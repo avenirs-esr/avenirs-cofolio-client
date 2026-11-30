@@ -16,10 +16,11 @@ const { feedbackAttachments, downloadFeedbackAttachment } = useDownloadFeedbackA
 </script>
 
 <template>
-  <div class="av-row av-gap-sm av-align-start">
+  <div class="av-flex av-wrap av-row av-gap-sm av-align-start">
     <AvFilePill
       v-for="file in feedbackAttachments"
       :key="file.id"
+      class="av-ellipsis"
       :name="file.fileName"
       :size="file.fileSize"
       :type="file.fileType"

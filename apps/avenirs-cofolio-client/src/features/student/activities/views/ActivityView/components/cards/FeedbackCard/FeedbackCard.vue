@@ -65,7 +65,7 @@ const { downloadAllFeedbackAttachments } = useDownloadFeedbackAttachments(feedba
         <div class="av-col av-gap-sm">
           <div
             v-if="(feedback.attachments?.length ?? 0) > 1"
-            class="av-row av-justify-end"
+            class="av-row av-justify-start av-justify-end--md"
           >
             <AvButton
               :label="t('student.activities.views.ActivityView.FeedbackCard.downloadAllAttachments')"
