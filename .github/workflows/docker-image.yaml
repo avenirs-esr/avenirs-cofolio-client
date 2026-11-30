@@ -6,9 +6,7 @@ name: Docker image
 # Sur une pull request, les images sont seulement construites, pas publiées.
 on:
   push:
-    # TEMPORAIRE : ci/docker-image sert à créer les packages sur GHCR avant le merge.
-    # À retirer avant de merger dans develop.
-    branches: [ develop, ci/docker-image ]
+    branches: [ develop ]
     tags: [ '*' ]
   pull_request:
     branches: [ develop ]
