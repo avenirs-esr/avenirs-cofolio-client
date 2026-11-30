@@ -1,0 +1,34 @@
+name: Docker image
+
+# Construit les images des deux applications et les publie sur GHCR (multi-architecture) :
+#   ghcr.io/avenirs-esr/avenirs-cofolio-client
+#   ghcr.io/avenirs-esr/avenirs-cofolio-backoffice-client
+# Sur une pull request, les images sont seulement construites, pas publiées.
+on:
+  push:
+    # TEMPORAIRE : ci/docker-image sert à créer les packages sur GHCR avant le merge.
+    # À retirer avant de merger dans develop.
+    branches: [ develop, ci/docker-image ]
+    tags: [ '*' ]
+  pull_request:
+    branches: [ develop ]
+  workflow_dispatch:
+
+jobs:
+  cofolio-client:
+    uses: avenirs-esr/avenirs-workflows/.github/workflows/docker-image-workflow.yaml@main
+    permissions:
+      contents: read
+      packages: write
+    with:
+      image_name: avenirs-cofolio-client
+      dockerfile: apps/avenirs-cofolio-client/Dockerfile
+
+  cofolio-backoffice-client:
+    uses: avenirs-esr/avenirs-workflows/.github/workflows/docker-image-workflow.yaml@main
+    permissions:
+      contents: read
+      packages: write
+    with:
+      image_name: avenirs-cofolio-backoffice-client
+      dockerfile: apps/avenirs-cofolio-backoffice-client/Dockerfile
