@@ -3,6 +3,12 @@
   "compilerOptions": {
     "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.lib.tsbuildinfo"
   },
-  "include": ["src/**/*.ts", "src/**/*.vue", "src/**/*.json", "test-utils/msw/index.ts"],
+  "include": [
+    "src/**/*.ts",
+    "src/**/*.vue",
+    "src/**/*.json",
+    "test-utils/msw/index.ts",
+    "test-utils/unit/create-form-field-test-wrapper.ts"
+  ],
   "exclude": ["src/**/*.test.ts"]
 }

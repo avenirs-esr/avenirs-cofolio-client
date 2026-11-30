@@ -43,9 +43,10 @@ BddTest().given('a manage tool dropdown', () => {
   BddTest().when('the dropdown is mounted with default props', () => {
     beforeEach(() => mountWith())
 
-    BddTest().then('it should manage the tool with the delete action', () => {
+    BddTest().then('it should provide delete and update actions', () => {
       expect(getManageEntityDropdown().props('actions')).toStrictEqual([
         Action.DELETE,
+        Action.UPDATE,
       ])
     })
 
@@ -117,6 +118,21 @@ BddTest().given('a manage tool dropdown', () => {
     })
   })
 
+  BddTest().when('the update action is selected', () => {
+    beforeEach(async () => {
+      mountWith()
+      await getManageEntityDropdown().vm.$emit('actionSelected', Action.UPDATE)
+    })
+
+    BddTest().then('it should emit the updateSelected event', () => {
+      expect(wrapper.emitted('updateSelected')).toHaveLength(1)
+    })
+
+    BddTest().then('it should keep the delete tool modal closed', () => {
+      expect(getDeleteToolModal().props('opened')).toBe(false)
+    })
+  })
+
   BddTest().when('an unsupported action is selected', () => {
     beforeEach(async () => {
       mountWith()
@@ -125,6 +141,10 @@ BddTest().given('a manage tool dropdown', () => {
 
     BddTest().then('it should keep the delete tool modal closed', () => {
       expect(getDeleteToolModal().props('opened')).toBe(false)
+    })
+
+    BddTest().then('it should not emit any event', () => {
+      expect(wrapper.emitted()).toStrictEqual({})
     })
   })
 })

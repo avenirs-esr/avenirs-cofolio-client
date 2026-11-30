@@ -6,20 +6,23 @@ import { beforeEach, expect } from 'vitest'
 import { nextTick, ref } from 'vue'
 
 BddTest().given('an usePagination composable', () => {
+  let storeCurrentPage: Ref<number>
+  let storePageSizeSelected: Ref<PageSizes>
+  let totalPages: Ref<number>
+  let pagination: ReturnType<typeof usePagination>
+
+  beforeEach(() => {
+    storeCurrentPage = ref(2)
+    storePageSizeSelected = ref(PageSizes.FOUR)
+    totalPages = ref(10)
+    pagination = usePagination(storeCurrentPage, storePageSizeSelected)
+  })
+
   BddTest().and('initial pagination state', () => {
-    let storeCurrentPage: Ref<number>
-    let storePageSizeSelected: Ref<PageSizes>
-    let pagination: ReturnType<typeof usePagination>
-
-    beforeEach(() => {
-      storeCurrentPage = ref(2)
-      storePageSizeSelected = ref(PageSizes.FOUR)
-      pagination = usePagination(storeCurrentPage, storePageSizeSelected)
-    })
-
     BddTest().when('the composable is initialized', () => {
-      BddTest().then('currentPage should equal storeCurrentPage', () => {
+      BddTest().then('currentPage should be reset to 0', () => {
         expect(pagination.currentPage.value).toBe(0)
+        expect(storeCurrentPage.value).toBe(0)
       })
 
       BddTest().then('pageSizeSelected should equal storePageSizeSelected', () => {
@@ -31,31 +34,31 @@ BddTest().given('an usePagination composable', () => {
         expect(pagination).toHaveProperty('pageSizeSelected')
         expect(pagination).toHaveProperty('onUpdateCurrentPage')
         expect(pagination).toHaveProperty('onUpdatePageSize')
+        expect(pagination).toHaveProperty('resetCurrentPage')
 
         expect(typeof pagination.onUpdateCurrentPage).toBe('function')
         expect(typeof pagination.onUpdatePageSize).toBe('function')
+        expect(typeof pagination.resetCurrentPage).toBe('function')
       })
     })
+  })
 
+  BddTest().and('current page management', () => {
     BddTest().when('onUpdateCurrentPage is called', () => {
       beforeEach(() => {
         pagination.onUpdateCurrentPage(5)
       })
 
-      BddTest().then('currentPage should be updated', () => {
+      BddTest().then('currentPage should be updated in the store', () => {
         expect(pagination.currentPage.value).toBe(5)
         expect(storeCurrentPage.value).toBe(5)
       })
     })
 
-    BddTest().when('onUpdatePageSize is called', () => {
+    BddTest().when('resetCurrentPage is called', () => {
       beforeEach(() => {
-        pagination.onUpdatePageSize(PageSizes.TWELVE)
-      })
-
-      BddTest().then('pageSizeSelected should be updated', () => {
-        expect(pagination.pageSizeSelected.value).toBe(PageSizes.TWELVE)
-        expect(storePageSizeSelected.value).toBe(PageSizes.TWELVE)
+        pagination.onUpdateCurrentPage(5)
+        pagination.resetCurrentPage()
       })
 
       BddTest().then('currentPage should be reset to 0', () => {
@@ -63,26 +66,95 @@ BddTest().given('an usePagination composable', () => {
         expect(storeCurrentPage.value).toBe(0)
       })
     })
+  })
 
-    BddTest().when('pageSizeSelected is changed externally', () => {
+  BddTest().and('page size management', () => {
+    BddTest().when('onUpdatePageSize is called', () => {
       beforeEach(() => {
-        storeCurrentPage.value = 4
-        storePageSizeSelected.value = PageSizes.EIGHT
+        pagination.onUpdateCurrentPage(5)
+        pagination.onUpdatePageSize(PageSizes.TWELVE)
       })
 
-      BddTest().then('currentPage should be reset to 0 due to watch', () => {
+      BddTest().then('pageSizeSelected should be updated in the store', () => {
+        expect(pagination.pageSizeSelected.value).toBe(PageSizes.TWELVE)
+        expect(storePageSizeSelected.value).toBe(PageSizes.TWELVE)
+      })
+
+      BddTest().then('currentPage should be reset to 0', async () => {
+        await nextTick()
+
         expect(pagination.currentPage.value).toBe(0)
+        expect(storeCurrentPage.value).toBe(0)
       })
     })
 
-    BddTest().when('resetCurrentPage is called', () => {
+    BddTest().when('pageSizeSelected is changed externally', () => {
       beforeEach(() => {
-        pagination.resetCurrentPage()
+        pagination.onUpdateCurrentPage(4)
+        storePageSizeSelected.value = PageSizes.EIGHT
       })
 
-      BddTest().then('currentPage should be reset', () => {
+      BddTest().then('currentPage should be reset to 0', async () => {
+        await nextTick()
+
         expect(pagination.currentPage.value).toBe(0)
         expect(storeCurrentPage.value).toBe(0)
+      })
+    })
+  })
+
+  BddTest().and('total pages management', () => {
+    BddTest().when('totalPages is provided', () => {
+      beforeEach(() => {
+        pagination = usePagination(storeCurrentPage, storePageSizeSelected, totalPages)
+      })
+
+      BddTest().then('currentPage should be adjusted when it exceeds the last valid index', async () => {
+        pagination.onUpdateCurrentPage(12)
+
+        totalPages.value = 5
+        await nextTick()
+
+        expect(pagination.currentPage.value).toBe(4)
+        expect(storeCurrentPage.value).toBe(4)
+      })
+
+      BddTest().then('currentPage should not change when it is within the valid range', async () => {
+        pagination.onUpdateCurrentPage(3)
+
+        totalPages.value = 5
+        await nextTick()
+
+        expect(pagination.currentPage.value).toBe(3)
+      })
+
+      BddTest().then('currentPage should be reset to 0 when totalPages becomes 1', async () => {
+        pagination.onUpdateCurrentPage(5)
+
+        totalPages.value = 1
+        await nextTick()
+
+        expect(pagination.currentPage.value).toBe(0)
+      })
+
+      BddTest().then('currentPage should be reset to 0 when totalPages becomes 0', async () => {
+        pagination.onUpdateCurrentPage(5)
+
+        totalPages.value = 0
+        await nextTick()
+
+        expect(pagination.currentPage.value).toBe(0)
+      })
+
+      BddTest().then('currentPage should not change when totalPages is undefined', () => {
+        const paginationWithoutTotalPages = usePagination(
+          storeCurrentPage,
+          storePageSizeSelected,
+        )
+
+        paginationWithoutTotalPages.onUpdateCurrentPage(5)
+
+        expect(paginationWithoutTotalPages.currentPage.value).toBe(5)
       })
     })
   })
@@ -114,6 +186,7 @@ BddTest().given('an usePagination composable', () => {
 
       pagination1.onUpdatePageSize(PageSizes.TWELVE)
       await nextTick()
+
       expect(pagination1.pageSizeSelected.value).toBe(PageSizes.TWELVE)
       expect(pagination1.currentPage.value).toBe(0)
 

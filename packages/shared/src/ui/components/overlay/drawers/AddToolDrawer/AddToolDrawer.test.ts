@@ -1,288 +1,331 @@
-import type { AddToolDrawerProps } from '#shared/ui/components/overlay/drawers/AddToolDrawer/AddToolDrawer.vue'
 import type { VueWrapper } from '@vue/test-utils'
-import { CREATED_TOOL_ID } from '#shared/__mocks__/fixtures/tools.fixtures'
-import { server } from '#shared/__mocks__/msw/server'
-import { getCreateNationalToolUrl, getUploadNationalToolBannerUrl } from '#shared/api/avenir-esr'
-import { FormCancelConfirmButtonsStub } from '#shared/ui/components/interactions/buttons/FormCancelConfirmButtons/FormCancelConfirmButtons.stub'
-import { ImageUploadStub } from '#shared/ui/components/interactions/files/ImageUpload/ImageUpload.stub'
-import { InputStub } from '#shared/ui/components/interactions/inputs/Input/Input.stub'
-import { ToolDescriptionTextareaStub } from '#shared/ui/components/interactions/inputs/ToolDescriptionTextarea/ToolDescriptionTextarea.stub'
-import { ToolNameInputStub } from '#shared/ui/components/interactions/inputs/ToolNameInput/ToolNameInput.stub'
+import { useAddToolForm } from '#shared/composables/use-add-tool-form/use-add-tool-form'
+import { useUnsavedChangesGuard } from '#shared/composables/use-unsaved-changes-guard/use-unsaved-changes-guard'
+import { ToolBannerFormFieldStub } from '#shared/ui/components/interactions/formFields/tools/ToolBannerFormField/ToolBannerFormField.stub'
+import { ToolDescriptionFormFieldStub } from '#shared/ui/components/interactions/formFields/tools/ToolDescriptionFormField/ToolDescriptionFormField.stub'
+import { ToolNameFormFieldStub } from '#shared/ui/components/interactions/formFields/tools/ToolNameFormField/ToolNameFormField.stub'
+import { ToolUrlFormFieldStub } from '#shared/ui/components/interactions/formFields/tools/ToolUrlFormField/ToolUrlFormField.stub'
 import AddToolDrawer from '#shared/ui/components/overlay/drawers/AddToolDrawer/AddToolDrawer.vue'
 import { DrawerStub } from '#shared/ui/components/overlay/drawers/Drawer/Drawer.stub'
 import { ConfirmationModalStub } from '#shared/ui/components/overlay/modals/ConfirmationModal/ConfirmationModal.stub'
-import { BANNER_RATIO } from '#shared/utils/image.config'
 import { BddTest } from '@avenirs-esr/avenirs-dsav/test-utils'
-import { mountComponent } from '@avenirs-esr/shared/test-utils/unit'
-import { flushPromises } from '@vue/test-utils'
-import { afterEach, beforeEach, expect, vi } from 'vitest'
+import { FormCancelConfirmButtonsStub } from '@avenirs-esr/shared'
+import { flushPromises, mount } from '@vue/test-utils'
+import { beforeEach, expect, vi } from 'vitest'
+import { ref } from 'vue'
 
-const { mockAddErrorMessage, mockAddSuccessMessage, mockCanLeave, mockConfirm, mockCancel } = vi.hoisted(() => ({
-  mockAddErrorMessage: vi.fn(),
-  mockAddSuccessMessage: vi.fn(),
-  mockCanLeave: vi.fn<() => Promise<boolean>>(),
-  mockConfirm: vi.fn(),
-  mockCancel: vi.fn(),
+const mockHandleSubmit = vi.fn()
+const mockReset = vi.fn()
+const mockIsDirty = ref(false)
+const mockIsFormValid = ref(false)
+const mockIsSubmitting = ref(false)
+
+const mockForm = {
+  handleSubmit: mockHandleSubmit,
+  reset: mockReset,
+  useStore: () => mockIsDirty,
+}
+
+const mockModalOpened = ref(false)
+const mockOpenModal = vi.fn()
+const mockCloseModal = vi.fn()
+
+const mockCanLeave = vi.fn()
+const mockConfirm = vi.fn()
+const mockCancel = vi.fn()
+
+const mockOnToolAdded = vi.fn()
+
+vi.mock('#shared/composables/use-add-tool-form/use-add-tool-form', () => ({
+  useAddToolForm: vi.fn(({ onToolAdded }) => {
+    mockOnToolAdded.mockImplementation(onToolAdded)
+
+    return {
+      form: mockForm,
+      isFormValid: mockIsFormValid,
+      isSubmitting: mockIsSubmitting,
+    }
+  })
 }))
 
-vi.mock('#shared/stores/toaster/toaster', () => ({
-  useToasterStore: () => ({
-    addErrorMessage: mockAddErrorMessage,
-    addSuccessMessage: mockAddSuccessMessage,
-  }),
+vi.mock('#shared/composables/use-modal/use-modal', () => ({
+  useModal: vi.fn(() => ({
+    modalOpened: mockModalOpened,
+    openModal: mockOpenModal,
+    closeModal: mockCloseModal,
+  }))
 }))
 
 vi.mock('#shared/composables/use-unsaved-changes-guard/use-unsaved-changes-guard', () => ({
-  useUnsavedChangesGuard: () => ({
+  useUnsavedChangesGuard: vi.fn(() => ({
     canLeave: mockCanLeave,
     confirm: mockConfirm,
     cancel: mockCancel,
-  }),
+  }))
 }))
 
-const REQUIRED_ERROR = 'Ce champ est requis.'
-const BANNER = new File(['banner'], 'banner.png', { type: 'image/png' })
-
-const requestedPaths: string[] = []
-
-afterEach(() => {
-  server.events.removeAllListeners()
-})
-
-BddTest().given('an add tool drawer', () => {
+BddTest().given('an AddToolDrawer component', () => {
   let wrapper: VueWrapper<InstanceType<typeof AddToolDrawer>>
 
   const stubs = {
     Drawer: DrawerStub,
-    Input: InputStub,
-    ToolNameInput: ToolNameInputStub,
-    ToolDescriptionTextarea: ToolDescriptionTextareaStub,
-    ImageUpload: ImageUploadStub,
-    FormCancelConfirmButtons: FormCancelConfirmButtonsStub,
     ConfirmationModal: ConfirmationModalStub,
+    FormCancelConfirmButtons: FormCancelConfirmButtonsStub,
+    ToolNameFormField: ToolNameFormFieldStub,
+    ToolBannerFormField: ToolBannerFormFieldStub,
+    ToolDescriptionFormField: ToolDescriptionFormFieldStub,
+    ToolUrlFormField: ToolUrlFormFieldStub,
   }
 
-  const mountWith = (props: Partial<AddToolDrawerProps> = {}) => {
-    wrapper = mountComponent(AddToolDrawer, {
-      props: { show: true, isNational: true, ...props },
+  const mountWith = (props = {
+    show: true,
+    isNational: false,
+  }) => {
+    wrapper = mount(AddToolDrawer, {
+      props,
       global: { stubs },
-    }, { usePinia: false })
+    })
   }
 
   const getDrawer = () => wrapper.findComponent(DrawerStub)
-  const getNameInput = () => wrapper.findComponent(ToolNameInputStub)
-  const getDescriptionInput = () => wrapper.findComponent(ToolDescriptionTextareaStub)
-  const getUrlInput = () => wrapper.findComponent(InputStub)
-  const getBannerUpload = () => wrapper.findComponent(ImageUploadStub)
+  const getForm = () => wrapper.find('form')
+  const getNameField = () => wrapper.findComponent(ToolNameFormFieldStub)
+  const getBannerField = () => wrapper.findComponent(ToolBannerFormFieldStub)
+  const getDescriptionField = () => wrapper.findComponent(ToolDescriptionFormFieldStub)
+  const getUrlField = () => wrapper.findComponent(ToolUrlFormFieldStub)
   const getButtons = () => wrapper.findComponent(FormCancelConfirmButtonsStub)
   const getConfirmationModal = () => wrapper.findComponent(ConfirmationModalStub)
 
-  const fillRequiredFields = async () => {
-    await getNameInput().vm.$emit('update:modelValue', 'Outil')
-    await getDescriptionInput().vm.$emit('update:modelValue', 'Une description')
-    await getUrlInput().vm.$emit('update:modelValue', 'https://www.example.com')
-  }
-
-  const submit = async () => {
-    await getButtons().vm.$emit('submit')
-    await vi.waitFor(() => expect(wrapper.emitted('close')).toHaveLength(1))
-  }
-
   beforeEach(() => {
     vi.clearAllMocks()
-    requestedPaths.splice(0)
-    server.events.on('request:start', ({ request }) => {
-      requestedPaths.push(new URL(request.url).pathname)
-    })
+
+    mockIsDirty.value = false
+    mockIsFormValid.value = false
+    mockIsSubmitting.value = false
+    mockModalOpened.value = false
+
+    mockCanLeave.mockResolvedValue(true)
+
+    mountWith()
   })
 
-  BddTest().when('the drawer is mounted for a national tool', () => {
-    beforeEach(() => mountWith())
+  BddTest().when('the component is mounted', () => {
+    BddTest().then('it should initialize the add form as a local tool', () => {
+      expect(useAddToolForm).toHaveBeenCalledWith({
+        isNational: false,
+        onToolAdded: expect.any(Function),
+      })
+    })
 
-    BddTest().then('it should pass the show state and the national title to the drawer', () => {
+    BddTest().then('it should give the form to every field', () => {
+      expect(getNameField().props('form')).toBe(mockForm)
+      expect(getBannerField().props('form')).toBe(mockForm)
+      expect(getDescriptionField().props('form')).toBe(mockForm)
+      expect(getUrlField().props('form')).toBe(mockForm)
+    })
+
+    BddTest().then('it should configure the unsaved changes guard', () => {
+      expect(useUnsavedChangesGuard).toHaveBeenCalledWith({
+        isDirty: mockIsDirty,
+        openModal: mockOpenModal,
+        closeModal: mockCloseModal,
+      })
+    })
+
+    BddTest().then('it should display the drawer', () => {
       expect(getDrawer().props('show')).toBe(true)
-      expect(getDrawer().props('ariaLabel')).toBe('Ajouter un outil national')
-      expect(wrapper.text()).toContain('Ajouter un outil national')
     })
 
-    BddTest().then('it should render a required tool name input', () => {
-      expect(getNameInput().props('required')).toBe(true)
-      expect(getNameInput().props('modelValue')).toBe('')
+    BddTest().then('it should forward the form state to the buttons', () => {
+      expect(getButtons().props()).toMatchObject({
+        isFormValid: false,
+        isSubmitting: false,
+      })
     })
 
-    BddTest().then('it should render an optional banner upload with the banner ratio', () => {
-      expect(wrapper.text()).toContain('Bannière')
-      expect(getBannerUpload().props('modelValue')).toBeNull()
-      expect(getBannerUpload().attributes('aspect-ratio')).toBe(String(BANNER_RATIO))
-    })
-
-    BddTest().then('it should render a required tool description textarea', () => {
-      expect(getDescriptionInput().props('required')).toBe(true)
-      expect(getDescriptionInput().props('modelValue')).toBe('')
-    })
-
-    BddTest().then('it should render a required url input', () => {
-      expect(getUrlInput().props('label')).toBe('URL de l\'outil')
-      expect(getUrlInput().props('required')).toBe(true)
-      expect(getUrlInput().attributes('type')).toBe('url')
-    })
-
-    BddTest().then('it should render the add button disabled until the form is filled in', () => {
-      expect(getButtons().props('confirmLabel')).toBe('Ajouter')
-      expect(getButtons().props('isFormValid')).toBe(false)
-      expect(getButtons().props('isSubmitting')).toBe(false)
+    BddTest().then('it should configure the confirmation modal', () => {
+      expect(getConfirmationModal().props('opened')).toBe(false)
+      expect(getConfirmationModal().props('description')).toBeTruthy()
     })
   })
 
-  // TODO: https://github.com/avenirs-esr/AVENIRS-Project/issues/3014
-  // Commented out local tool tests due to issue #3014 and swagger update
-  // BddTest().when('the drawer is mounted for a local tool', () => {
-  //   beforeEach(() => mountWith({ isNational: false }))
-
-  //   BddTest().then('it should display the local title', () => {
-  //     expect(getDrawer().props('ariaLabel')).toBe('Ajouter un outil local')
-  //   })
-
-  //   BddTest().and('a valid tool is submitted', () => {
-  //     beforeEach(async () => {
-  //       await fillRequiredFields()
-  //       await submit()
-  //     })
-
-  //     BddTest().then('it should create a local tool', () => {
-  //       expect(requestedPaths).toContain(getCreateLocalToolUrl())
-  //       expect(requestedPaths).not.toContain(getCreateNationalToolUrl())
-  //     })
-  //   })
-  // })
-
-  BddTest().when('the required fields are filled in', () => {
-    beforeEach(async () => {
-      mountWith()
-      await fillRequiredFields()
-    })
-
-    BddTest().then('it should enable the add button', () => {
-      expect(getButtons().props('isFormValid')).toBe(true)
-    })
-
-    BddTest().and('the form is submitted', () => {
-      beforeEach(submit)
-
-      BddTest().then('it should create the national tool without uploading a banner', () => {
-        expect(requestedPaths).toContain(getCreateNationalToolUrl())
-        expect(requestedPaths.some(path => path.endsWith('/banner'))).toBe(false)
-      })
-
-      BddTest().then('it should notify the success, reset the form and close the drawer', () => {
-        expect(mockAddSuccessMessage).toHaveBeenCalledOnce()
-        expect(getNameInput().props('modelValue')).toBe('')
-        expect(getButtons().props('isFormValid')).toBe(false)
-        expect(wrapper.emitted('close')).toHaveLength(1)
+  BddTest().when('the component is mounted for a national tool', () => {
+    beforeEach(() => {
+      mountWith({
+        show: true,
+        isNational: true,
       })
     })
 
-    BddTest().and('a banner is added before submitting', () => {
-      beforeEach(async () => {
-        const onUpdate = getBannerUpload().props('onUpdate') as (file: File) => void
-        onUpdate(BANNER)
-        await flushPromises()
-        await submit()
-      })
-
-      BddTest().then('it should upload the banner of the created tool', () => {
-        expect(requestedPaths).toContain(getUploadNationalToolBannerUrl(CREATED_TOOL_ID))
-      })
-    })
-
-    BddTest().and('the banner is added then deleted before submitting', () => {
-      beforeEach(async () => {
-        const onUpdate = getBannerUpload().props('onUpdate') as (file: File) => void
-        const onDeleteImage = getBannerUpload().props('onDeleteImage') as () => void
-        onUpdate(BANNER)
-        await flushPromises()
-        expect(getBannerUpload().props('modelValue')).toStrictEqual(BANNER)
-        onDeleteImage()
-        await flushPromises()
-        await submit()
-      })
-
-      BddTest().then('it should not upload any banner', () => {
-        expect(requestedPaths).toContain(getCreateNationalToolUrl())
-        expect(requestedPaths.some(path => path.endsWith('/banner'))).toBe(false)
+    BddTest().then('it should initialize the add form as a national tool', () => {
+      expect(useAddToolForm).toHaveBeenCalledWith({
+        isNational: true,
+        onToolAdded: expect.any(Function),
       })
     })
   })
 
-  BddTest().when('only the name is filled in and the form is submitted', () => {
+  BddTest().when('the drawer visibility changes', () => {
     beforeEach(async () => {
-      mountWith()
-      await getNameInput().vm.$emit('update:modelValue', 'Outil')
-      await getButtons().vm.$emit('submit')
+      await wrapper.setProps({ show: false })
+    })
+
+    BddTest().then('it should forward the visibility to the drawer', () => {
+      expect(getDrawer().props('show')).toBe(false)
+    })
+  })
+
+  BddTest().when('the form is valid and submitting', () => {
+    beforeEach(async () => {
+      mockIsFormValid.value = true
+      mockIsSubmitting.value = true
+
       await flushPromises()
     })
 
-    BddTest().then('it should flag the missing required fields once', () => {
-      expect(getNameInput().props('errorMessage')).toBe('')
-      expect(getDescriptionInput().props('errorMessage')).toBe(REQUIRED_ERROR)
-      expect(getUrlInput().props('errorMessage')).toBe(REQUIRED_ERROR)
+    BddTest().then('it should forward the state to the buttons', () => {
+      expect(getButtons().props()).toMatchObject({
+        isFormValid: true,
+        isSubmitting: true,
+      })
+    })
+  })
+
+  BddTest().when('the form is submitted', () => {
+    beforeEach(async () => {
+      await getForm().trigger('submit')
     })
 
-    BddTest().then('it should neither call the API nor close the drawer', () => {
-      expect(requestedPaths).toEqual([])
+    BddTest().then('it should submit the form', () => {
+      expect(mockHandleSubmit).toHaveBeenCalledTimes(1)
+    })
+  })
+
+  BddTest().when('the submit button is clicked', () => {
+    beforeEach(() => {
+      getButtons().vm.$emit('submit')
+    })
+
+    BddTest().then('it should submit the form', () => {
+      expect(mockHandleSubmit).toHaveBeenCalledTimes(1)
+    })
+  })
+
+  BddTest().when('the cancel button is clicked and the user can leave', () => {
+    beforeEach(async () => {
+      getButtons().vm.$emit('cancel')
+      await flushPromises()
+    })
+
+    BddTest().then('it should check whether the user can leave', () => {
+      expect(mockCanLeave).toHaveBeenCalledTimes(1)
+    })
+
+    BddTest().then('it should reset the form', () => {
+      expect(mockReset).toHaveBeenCalledTimes(1)
+    })
+
+    BddTest().then('it should emit close', () => {
+      expect(wrapper.emitted('close')).toHaveLength(1)
+    })
+  })
+
+  BddTest().when('the cancel button is clicked and the user cannot leave', () => {
+    beforeEach(async () => {
+      mockCanLeave.mockResolvedValue(false)
+
+      getButtons().vm.$emit('cancel')
+      await flushPromises()
+    })
+
+    BddTest().then('it should not reset the form', () => {
+      expect(mockReset).not.toHaveBeenCalled()
+    })
+
+    BddTest().then('it should not emit close', () => {
       expect(wrapper.emitted('close')).toBeUndefined()
     })
   })
 
-  BddTest().when('the user cancels', () => {
+  BddTest().when('the drawer close event is triggered', () => {
     beforeEach(async () => {
-      mountWith()
-      await getNameInput().vm.$emit('update:modelValue', 'Outil')
+      getDrawer().vm.$emit('close')
+      await flushPromises()
     })
 
-    BddTest().and('leaving is confirmed', () => {
-      beforeEach(async () => {
-        mockCanLeave.mockResolvedValue(true)
-        await getButtons().vm.$emit('cancel')
-        await flushPromises()
-      })
-
-      BddTest().then('it should reset the form, close the drawer and not create any tool', () => {
-        expect(getNameInput().props('modelValue')).toBe('')
-        expect(wrapper.emitted('close')).toHaveLength(1)
-        expect(requestedPaths).toEqual([])
-      })
+    BddTest().then('it should check whether the user can leave', () => {
+      expect(mockCanLeave).toHaveBeenCalledTimes(1)
     })
 
-    BddTest().and('leaving is refused', () => {
-      beforeEach(async () => {
-        mockCanLeave.mockResolvedValue(false)
-        await getDrawer().vm.$emit('close')
-        await flushPromises()
-      })
-
-      BddTest().then('it should keep the drawer open with the filled in values', () => {
-        expect(getNameInput().props('modelValue')).toBe('Outil')
-        expect(wrapper.emitted('close')).toBeUndefined()
-      })
+    BddTest().then('it should close the drawer', () => {
+      expect(wrapper.emitted('close')).toHaveLength(1)
     })
   })
 
-  BddTest().when('the unsaved changes confirmation modal is answered', () => {
-    beforeEach(() => mountWith())
+  BddTest().when('the user cannot leave and closes the drawer', () => {
+    beforeEach(async () => {
+      mockCanLeave.mockResolvedValue(false)
 
-    BddTest().then('it should forward the confirmation to the unsaved changes guard', async () => {
-      await getConfirmationModal().vm.$emit('confirm')
-      expect(mockConfirm).toHaveBeenCalledOnce()
+      getDrawer().vm.$emit('close')
+      await flushPromises()
     })
 
-    BddTest().then('it should forward the cancellation to the unsaved changes guard', async () => {
-      await getConfirmationModal().vm.$emit('close')
-      expect(mockCancel).toHaveBeenCalledOnce()
+    BddTest().then('it should not close the drawer', () => {
+      expect(wrapper.emitted('close')).toBeUndefined()
+      expect(mockReset).not.toHaveBeenCalled()
+    })
+  })
+
+  BddTest().when('the drawer is closed', () => {
+    let previousForm: Element
+
+    beforeEach(async () => {
+      previousForm = getForm().element
+
+      getButtons().vm.$emit('cancel')
+      await flushPromises()
     })
 
-    BddTest().then('it should describe that the entered information will not be saved', () => {
-      expect(getConfirmationModal().props('description')).toBe('Les informations renseignées ne seront pas enregistrées.')
+    BddTest().then('it should reset the form', () => {
+      expect(mockReset).toHaveBeenCalledTimes(1)
+    })
+
+    BddTest().then('it should recreate the form', () => {
+      expect(getForm().element).not.toBe(previousForm)
+    })
+  })
+
+  BddTest().when('the tool is successfully added', () => {
+    beforeEach(() => {
+      mockOnToolAdded()
+    })
+
+    BddTest().then('it should reset the form', () => {
+      expect(mockReset).toHaveBeenCalledTimes(1)
+    })
+
+    BddTest().then('it should emit close', () => {
+      expect(wrapper.emitted('close')).toHaveLength(1)
+    })
+  })
+
+  BddTest().when('the confirmation modal is closed', () => {
+    beforeEach(() => {
+      getConfirmationModal().vm.$emit('close')
+    })
+
+    BddTest().then('it should cancel the unsaved changes confirmation', () => {
+      expect(mockCancel).toHaveBeenCalledTimes(1)
+    })
+  })
+
+  BddTest().when('the confirmation modal is confirmed', () => {
+    beforeEach(() => {
+      getConfirmationModal().vm.$emit('confirm')
+    })
+
+    BddTest().then('it should confirm the unsaved changes', () => {
+      expect(mockConfirm).toHaveBeenCalledTimes(1)
     })
   })
 })

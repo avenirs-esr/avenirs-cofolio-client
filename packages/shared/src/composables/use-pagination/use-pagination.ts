@@ -20,7 +20,7 @@ export function usePagination (storeCurrentPage: Ref<number>, storePageSizeSelec
   }
 
   watch(totalPageCount, (pages) => {
-    if (pages) {
+    if (pages !== undefined) {
       const lastValidIndex = Math.max(0, pages - 1)
       if (currentPage.value > lastValidIndex) {
         currentPage.value = lastValidIndex

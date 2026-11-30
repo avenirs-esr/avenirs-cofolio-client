@@ -14,6 +14,10 @@ export const ImageUploadStub = defineComponent({
       type: String,
       required: true
     },
+    aspectRatio: {
+      type: Number,
+      required: false
+    },
     onDeleteImage: Function,
     onUpdate: Function,
   },
