@@ -1,3 +1,6 @@
+export { UpdateInProgressBadgeStub } from '#shared/ui/components/badges/UpdateInProgressBadge/UpdateInProgressBadge.stub'
+export { default as UpdateInProgressBadge } from '#shared/ui/components/badges/UpdateInProgressBadge/UpdateInProgressBadge.vue'
+export type { UpdateInProgressBadgeProps } from '#shared/ui/components/badges/UpdateInProgressBadge/UpdateInProgressBadge.vue'
 export { CardStub } from '#shared/ui/components/cards/Card/Card.stub'
 export { default as Card } from '#shared/ui/components/cards/Card/Card.vue'
 export type { CardProps } from '#shared/ui/components/cards/Card/Card.vue'

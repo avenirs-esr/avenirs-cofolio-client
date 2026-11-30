@@ -2,7 +2,7 @@
 import type { ActivityContentDTO, ActivityDraftUpdateRequest, FileDTO } from '@avenirs-esr/shared/api/avenir-esr'
 import type { EditActivityFormData } from '@/features/staff/activities/types/forms.types'
 import { AvTab, AvTabs, MDI_ICONS, RI_ICONS, useAvBreakpoints } from '@avenirs-esr/avenirs-dsav'
-import { BaseApiException, PageTitle, QuerySuspense, useApiErrors, useTaskLoading } from '@avenirs-esr/shared'
+import { BaseApiException, PageTitle, QuerySuspense, UpdateInProgressBadge, useApiErrors, useTaskLoading } from '@avenirs-esr/shared'
 import {
   EActivityRight,
   EActivityStatus,
@@ -20,7 +20,6 @@ import { useForm } from '@tanstack/vue-form'
 import { useQueryClient } from '@tanstack/vue-query'
 import { useI18n } from 'vue-i18n'
 import { getOverflowedParentActivityPeriod, getUncoveredSubActivitiesPeriod } from '@/common/activities/utils/activity-period'
-import UpdateInProgressBadge from '@/common/components/badges/UpdateInProgressBadge/UpdateInProgressBadge.vue'
 import { useNavigation } from '@/common/composables'
 import { useEnumRouteQuery } from '@/common/composables/use-enum-route-query/use-enum-route-query'
 import { useQueueAutoSave } from '@/common/composables/use-queue-auto-save/use-queue-auto-save'

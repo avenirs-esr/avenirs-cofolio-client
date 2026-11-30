@@ -30,6 +30,11 @@
       }
     },
     "components": {
+      "badges": {
+        "UpdateInProgressBadge": {
+          "label": "Modification en cours"
+        }
+      },
       "base": {
         "ToolBanner": {
           "alt": "Image décorative de l'outil"

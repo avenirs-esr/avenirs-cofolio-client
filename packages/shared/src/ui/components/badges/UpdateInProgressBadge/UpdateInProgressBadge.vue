@@ -18,7 +18,7 @@ const { t } = useI18n()
     data-testid="update-in-progress-badge"
   >
     <AvBadge
-      :label="t('global.badges.UpdateInProgressBadge.label')"
+      :label="t('global.components.badges.UpdateInProgressBadge.label')"
       background-color="var(--dark-background-primary1)"
       color="var(--dark-foreground)"
       :icon="MDI_ICONS.PENCIL_OUTLINE"

@@ -1,7 +1,8 @@
 import type { VueWrapper } from '@vue/test-utils'
+import UpdateInProgressBadge from '#shared/ui/components/badges/UpdateInProgressBadge/UpdateInProgressBadge.vue'
 import { AvBadgeStub, BddTest } from '@avenirs-esr/avenirs-dsav/test-utils'
 import { mount } from '@vue/test-utils'
-import UpdateInProgressBadge from '@/common/components/badges/UpdateInProgressBadge/UpdateInProgressBadge.vue'
+import { beforeEach, expect } from 'vitest'
 
 BddTest().given('an UpdateInProgressBadge component', () => {
   let wrapper: VueWrapper<InstanceType<typeof UpdateInProgressBadge>>

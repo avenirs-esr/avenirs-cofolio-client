@@ -1,12 +1,11 @@
 import type { VueWrapper } from '@vue/test-utils'
 import type { MyPerspectiveCardProps } from '@/features/student/activities/views/ActivityView/components/cards/MyPerspectiveCard/MyPerspectiveCard.vue'
 import { AvButtonStub, AvIconTextStub, BddTest } from '@avenirs-esr/avenirs-dsav/test-utils'
-import { CardStub, RichTextEditorStub } from '@avenirs-esr/shared'
+import { CardStub, RichTextEditorStub, UpdateInProgressBadgeStub } from '@avenirs-esr/shared'
 import { EDeclaredActivityStatus } from '@avenirs-esr/shared/api/avenir-esr'
 import { findAvButtonByTestId, getAvButtonByTestId, mountComponent } from '@avenirs-esr/shared/test-utils/unit'
 import { flushPromises } from '@vue/test-utils'
 import { beforeEach, expect } from 'vitest'
-import { UpdateInProgressBadgeStub } from '@/common/components/badges/UpdateInProgressBadge/UpdateInProgressBadge.stub'
 import MyPerspectiveCard from '@/features/student/activities/views/ActivityView/components/cards/MyPerspectiveCard/MyPerspectiveCard.vue'
 
 const mockAddSuccessMessage = vi.fn()
