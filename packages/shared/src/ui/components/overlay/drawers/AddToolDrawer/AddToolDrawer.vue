@@ -3,15 +3,14 @@ import { useAddToolForm } from '#shared/composables/use-add-tool-form/use-add-to
 import { useModal } from '#shared/composables/use-modal/use-modal'
 import { useUnsavedChangesGuard } from '#shared/composables/use-unsaved-changes-guard/use-unsaved-changes-guard'
 import FormCancelConfirmButtons from '#shared/ui/components/interactions/buttons/FormCancelConfirmButtons/FormCancelConfirmButtons.vue'
-import ImageUpload from '#shared/ui/components/interactions/files/ImageUpload/ImageUpload.vue'
-import Input from '#shared/ui/components/interactions/inputs/Input/Input.vue'
-import ToolDescriptionTextarea from '#shared/ui/components/interactions/inputs/ToolDescriptionTextarea/ToolDescriptionTextarea.vue'
-import ToolNameInput from '#shared/ui/components/interactions/inputs/ToolNameInput/ToolNameInput.vue'
+import ToolBannerFormField from '#shared/ui/components/interactions/formFields/tools/ToolBannerFormField/ToolBannerFormField.vue'
+import ToolDescriptionFormField from '#shared/ui/components/interactions/formFields/tools/ToolDescriptionFormField/ToolDescriptionFormField.vue'
+import ToolNameFormField from '#shared/ui/components/interactions/formFields/tools/ToolNameFormField/ToolNameFormField.vue'
+import ToolUrlFormField from '#shared/ui/components/interactions/formFields/tools/ToolUrlFormField/ToolUrlFormField.vue'
 import Drawer from '#shared/ui/components/overlay/drawers/Drawer/Drawer.vue'
 import ConfirmationModal from '#shared/ui/components/overlay/modals/ConfirmationModal/ConfirmationModal.vue'
-import { BANNER_RATIO } from '#shared/utils/image.config'
 import { MDI_ICONS } from '@avenirs-esr/avenirs-dsav'
-import { computed, markRaw, ref } from 'vue'
+import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 export interface AddToolDrawerProps {
@@ -31,7 +30,6 @@ const { modalOpened, openModal, closeModal } = useModal()
 const isDirty = form.useStore(state => state.isDirty)
 const { canLeave, confirm, cancel } = useUnsavedChangesGuard({ isDirty, openModal, closeModal })
 
-const FormField = markRaw(form.Field)
 const i18nKey = 'global.components.overlay.drawers.AddToolDrawer'
 
 const formKey = ref(0)
@@ -67,64 +65,13 @@ async function handleCancel () {
         data-testid="add-tool-form"
         @submit.prevent.stop="form.handleSubmit"
       >
-        <FormField name="name">
-          <template #default="{ field }">
-            <ToolNameInput
-              :model-value="field.state.value"
-              :error-message="field.state.meta.errors.filter(Boolean).join(', ')"
-              required
-              data-testid="add-tool-name-input"
-              @blur="field.handleBlur"
-              @update:model-value="(value) => field.handleChange(value ?? '')"
-            />
-          </template>
-        </FormField>
+        <ToolNameFormField :form="form" />
 
-        <FormField name="banner">
-          <template #default="{ field }">
-            <div class="av-col av-gap-xs">
-              <span class="b2-regular av-text-text1">{{ t(`${i18nKey}.fields.banner.label`) }}</span>
-              <ImageUpload
-                :model-value="field.state.value"
-                :image-alt="t(`${i18nKey}.fields.banner.alt`)"
-                :aspect-ratio="BANNER_RATIO"
-                :on-update="(file) => field.handleChange(file)"
-                :on-delete-image="() => field.handleChange(null)"
-                data-testid="add-tool-banner-upload"
-              />
-            </div>
-          </template>
-        </FormField>
+        <ToolBannerFormField :form="form" />
 
-        <FormField name="description">
-          <template #default="{ field }">
-            <ToolDescriptionTextarea
-              :model-value="field.state.value"
-              :error-message="field.state.meta.errors.filter(Boolean).join(', ')"
-              required
-              data-testid="add-tool-description-input"
-              @blur="field.handleBlur"
-              @update:model-value="(value) => field.handleChange(value ?? '')"
-            />
-          </template>
-        </FormField>
+        <ToolDescriptionFormField :form="form" />
 
-        <FormField name="url">
-          <template #default="{ field }">
-            <Input
-              :model-value="field.state.value"
-              type="url"
-              :label="t(`${i18nKey}.fields.url.label`)"
-              :placeholder="t(`${i18nKey}.fields.url.placeholder`)"
-              :prefix-icon="MDI_ICONS.LINK"
-              :error-message="field.state.meta.errors.filter(Boolean).join(', ')"
-              required
-              data-testid="add-tool-url-input"
-              @blur="field.handleBlur"
-              @update:model-value="(value) => field.handleChange(String(value ?? ''))"
-            />
-          </template>
-        </FormField>
+        <ToolUrlFormField :form="form" />
       </form>
     </div>
 

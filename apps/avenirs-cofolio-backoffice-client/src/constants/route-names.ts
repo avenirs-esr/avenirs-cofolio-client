@@ -24,6 +24,7 @@ export const ROUTES = {
    * Route names and paths for the national tools module.
    */
   NATIONAL_TOOL: { name: 'national-tool', path: '/national-tool/:id' },
+  NATIONAL_TOOL_UPDATE: { name: 'national-tool-update', path: '/national-tool/:id/update' },
   NATIONAL_TOOLS: { name: 'national-tools', path: '/national-tools' },
 
   /**

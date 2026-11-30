@@ -27,6 +27,16 @@
       "useImageUpload": {
         "loaded": "Document chargé.",
         "size": "La taille du fichier dépasse la limite autorisée."
+      },
+      "useUpdateToolForm": {
+        "errors": {
+          "update": "Erreur lors de la mise à jour de l'outil"
+        },
+        "partialSuccess": {
+          "description": "La bannière n'a pas pu être enregistrée.",
+          "title": "L'outil a été mis à jour sans sa bannière"
+        },
+        "success": "L'outil a été mis à jour."
       }
     },
     "components": {
@@ -53,6 +63,11 @@
         "ToolDetailsContainer": {
           "labels": {
             "url": "URL de l'outil"
+          }
+        },
+        "ToolUpdateContainer": {
+          "confirmationModal": {
+            "description": "Les informations renseignées ne seront pas enregistrées."
           }
         }
       },
@@ -112,6 +127,18 @@
             "size": "5 Mo max",
             "sizeIndication": "Poids\u00A0: ",
             "title": "Ajouter une image"
+          }
+        },
+        "formFields": {
+          "tools": {
+            "ToolBannerFormField": {
+              "label": "Bannière de l'outil",
+              "alt": "Bannière"
+            },
+            "ToolUrlFormField": {
+              "label": "URL de l'outil",
+              "placeholder": "https://www.exemple.com"
+            }
           }
         },
         "inputs": {
@@ -236,16 +263,6 @@
             "add": "Ajouter",
             "confirmationModal": {
               "description": "Les informations renseignées ne seront pas enregistrées."
-            },
-            "fields": {
-              "banner": {
-                "alt": "Bannière de l'outil",
-                "label": "Bannière"
-              },
-              "url": {
-                "label": "URL de l'outil",
-                "placeholder": "https://www.exemple.com"
-              }
             },
             "title": {
               "local": "Ajouter un outil local",

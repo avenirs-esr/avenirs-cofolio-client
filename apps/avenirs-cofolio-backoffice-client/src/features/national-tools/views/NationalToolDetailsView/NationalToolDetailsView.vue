@@ -18,6 +18,10 @@ const { data: tool, isLoading } = useGetNationalTool(toolId)
 
 const trailingLinks = computed(() => [{ text: tool.value?.name ?? '' }])
 
+function onUpdateSelected () {
+  router.push({ name: ROUTES.NATIONAL_TOOL_UPDATE.name, params: { id: toolId.value } })
+}
+
 function onToolDeleted () {
   router.replace(ROUTES.NATIONAL_TOOLS)
 }
@@ -33,6 +37,7 @@ function onToolDeleted () {
         v-if="tool"
         :tool="tool"
         :is-loading="isLoading"
+        @update-selected="onUpdateSelected"
         @deleted="onToolDeleted"
       />
     </template>
