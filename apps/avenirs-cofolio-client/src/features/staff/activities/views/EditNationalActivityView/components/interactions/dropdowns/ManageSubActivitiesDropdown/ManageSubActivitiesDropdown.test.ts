@@ -10,6 +10,7 @@ import ManageSubActivitiesDropdown from '@/features/staff/activities/views/EditN
 const ENTITY_NAME = 'les sous-activités'
 const DELETE_EMPTY_TOOLTIP = 'Aucune sous-activité à supprimer'
 const DELETE_ENROLLED_STUDENT_TOOLTIP = 'Les sous-activités ne peuvent plus être supprimées car des apprenant(e)s sont inscrit(e)s à cette activité'
+const ADD_ENROLLED_STUDENT_TOOLTIP = 'Les sous-activités ne peuvent plus être ajoutées car des apprenant(e)s sont inscrit(e)s à cette activité'
 
 BddTest().given('a ManageSubActivitiesDropdown component', () => {
   let wrapper: VueWrapper<InstanceType<typeof ManageSubActivitiesDropdown>>
@@ -28,8 +29,11 @@ BddTest().given('a ManageSubActivitiesDropdown component', () => {
   const getDropdown = () => wrapper.findComponent(ManageEntityDropdownStub)
   const getAddButton = () => wrapper.find(`[data-testid="${Action.ADD}"]`)
   const getDeleteButton = () => wrapper.find(`[data-testid="${Action.DELETE}"]`)
-  const getDeleteAction = () => (getDropdown().props('actions') as (Action | ActionItem)[])
-    .find(action => typeof action !== 'string' && action.type === Action.DELETE) as ActionItem
+  const getAction = (type: Action) => (getDropdown().props('actions') as (Action | ActionItem)[])
+    .find(action => typeof action !== 'string' && action.type === type) as ActionItem
+
+  const getAddAction = () => getAction(Action.ADD)
+  const getDeleteAction = () => getAction(Action.DELETE)
 
   BddTest().when('the component is mounted', () => {
     beforeEach(() => {
@@ -41,7 +45,10 @@ BddTest().given('a ManageSubActivitiesDropdown component', () => {
     })
 
     BddTest().then('it should contain the add and delete actions', () => {
-      expect(getDropdown().props('actions')).toEqual([Action.ADD, expect.objectContaining({ type: Action.DELETE })])
+      expect(getDropdown().props('actions')).toEqual([
+        expect.objectContaining({ type: Action.ADD }),
+        expect.objectContaining({ type: Action.DELETE }),
+      ])
     })
 
     BddTest().then('it should disable the delete action, as there is no sub-activity', () => {
@@ -113,13 +120,14 @@ BddTest().given('a ManageSubActivitiesDropdown component', () => {
       })
     })
 
+    BddTest().then('it should disable the add action, with the enrolled students tooltip', () => {
+      expect(getAddAction().disabled).toBe(true)
+      expect(getAddAction().disabledTooltip).toBe(ADD_ENROLLED_STUDENT_TOOLTIP)
+    })
+
     BddTest().then('it should disable the delete action, with the enrolled students tooltip', () => {
       expect(getDeleteAction().disabled).toBe(true)
       expect(getDeleteAction().disabledTooltip).toBe(DELETE_ENROLLED_STUDENT_TOOLTIP)
-    })
-
-    BddTest().then('it should keep the add action available', () => {
-      expect(getAddButton().attributes('disabled')).toBeUndefined()
     })
   })
 

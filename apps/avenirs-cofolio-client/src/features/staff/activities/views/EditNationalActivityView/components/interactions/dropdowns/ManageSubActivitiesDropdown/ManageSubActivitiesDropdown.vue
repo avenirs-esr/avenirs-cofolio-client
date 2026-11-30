@@ -24,7 +24,13 @@ const emit = defineEmits<{
 const { t } = useI18n()
 
 const actions = computed<(Action | ActionItem)[]>(() => [
-  Action.ADD,
+  {
+    type: Action.ADD,
+    disabled: hasEnrolledStudent,
+    disabledTooltip: hasEnrolledStudent
+      ? t('staff.activities.views.EditNationalActivityView.ManageSubActivitiesDropdown.addEnrolledStudentTooltip')
+      : undefined
+  },
   {
     type: Action.DELETE,
     disabled: hasEnrolledStudent || !hasSubActivities,
