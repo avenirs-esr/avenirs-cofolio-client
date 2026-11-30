@@ -14,6 +14,7 @@ import NotificationsPopoverBody from '@/common/notifications/components/Notifica
 import { NotificationsPopoverEmptyOrDisabledStub } from '@/common/notifications/components/NotificationsPopoverEmptyOrDisabled/NotificationsPopoverEmptyOrDisabled.stub'
 import { NotificationsPopoverListStub } from '@/common/notifications/components/NotificationsPopoverList/NotificationsPopoverList.stub'
 import { NotificationsPopoverPreferenceToggleStub } from '@/common/notifications/components/NotificationsPopoverPreferenceToggle/NotificationsPopoverPreferenceToggle.stub'
+import { useMenuBurgerStore } from '@/common/stores/menu-burger.store'
 
 BddTest().given('a notifications popover body', () => {
   let wrapper: VueWrapper<InstanceType<typeof NotificationsPopoverBody>>
@@ -136,11 +137,18 @@ BddTest().given('a notifications popover body', () => {
   })
 
   BddTest().when('user clicks close button', () => {
-    beforeEach(() => mountDefault())
-
-    BddTest().then('it should emit close', async () => {
+    beforeEach(async () => {
+      await mountDefault()
+      useMenuBurgerStore().displayMenuBurgerDrawer()
       await getCloseButton().trigger('click')
+    })
+
+    BddTest().then('it should emit close', () => {
       expect(wrapper.emitted('close')?.length).toBe(1)
+    })
+
+    BddTest().then('it should hide the menu burger drawer', () => {
+      expect(useMenuBurgerStore().showMenuBurgerDrawer).toBe(false)
     })
   })
 })

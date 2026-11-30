@@ -10,6 +10,7 @@ import NotificationsPopoverEmptyOrDisabled from '@/common/notifications/componen
 import NotificationsPopoverList from '@/common/notifications/components/NotificationsPopoverList/NotificationsPopoverList.vue'
 import NotificationsPopoverPreferenceToggle from '@/common/notifications/components/NotificationsPopoverPreferenceToggle/NotificationsPopoverPreferenceToggle.vue'
 import { usePaginatedNotifications } from '@/common/notifications/composables/use-paginated-notifications/use-paginated-notifications'
+import { useMenuBurgerStore } from '@/common/stores/menu-burger.store'
 import { useToasterStore } from '@/store'
 
 const { userCategory } = defineProps<{ userCategory: EUserCategory }>()
@@ -27,6 +28,7 @@ const slots = defineSlots<{
   empty?: Slot
 }>()
 
+const { hideMenuBurgerDrawer } = useMenuBurgerStore()
 const { t } = useI18n()
 const queryClient = useQueryClient()
 const { getErrorMessage } = useApiErrors()
@@ -92,6 +94,7 @@ function handleSeen (id: string) {
 
 function handleClose () {
   emit('close')
+  hideMenuBurgerDrawer()
 }
 
 onUnmounted(syncNotifications)
