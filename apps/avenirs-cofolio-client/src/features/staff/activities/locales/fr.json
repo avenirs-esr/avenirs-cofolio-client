@@ -340,6 +340,7 @@
             "saveActivityContent": "Une erreur est survenue lors de l'enregistrement de l'activité | Des erreurs sont survenues lors de l'enregistrement de l'activité"
           },
           "ManageSubActivitiesDropdown": {
+            "addEnrolledStudentTooltip": "Les sous-activités ne peuvent plus être ajoutées car des apprenant(e)s sont inscrit(e)s à cette activité",
             "deleteEmptyTooltip": "Aucune sous-activité à supprimer",
             "deleteEnrolledStudentTooltip": "Les sous-activités ne peuvent plus être supprimées car des apprenant(e)s sont inscrit(e)s à cette activité",
             "entityName": "les sous-activités"

@@ -340,6 +340,7 @@
             "saveActivityContent": "An error occurred while saving the activity | Errors occurred while saving the activity"
           },
           "ManageSubActivitiesDropdown": {
+            "addEnrolledStudentTooltip": "Sub-activities can no longer be added because learners are enrolled in this activity",
             "deleteEmptyTooltip": "No sub-activity to delete",
             "deleteEnrolledStudentTooltip": "Sub-activities can no longer be deleted because learners are enrolled in this activity",
             "entityName": "sub-activities"
