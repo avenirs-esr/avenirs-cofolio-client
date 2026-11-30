@@ -27,6 +27,16 @@
       "useImageUpload": {
         "loaded": "File loaded.",
         "size": "The file size exceeds the allowed limit."
+      },
+      "useUpdateToolForm": {
+        "errors": {
+          "update": "Error while updating the tool"
+        },
+        "partialSuccess": {
+          "description": "The banner could not be saved.",
+          "title": "The tool was updated without its banner"
+        },
+        "success": "The tool has been updated."
       }
     },
     "components": {
@@ -53,6 +63,11 @@
         "ToolDetailsContainer": {
           "labels": {
             "url": "Tool URL"
+          }
+        },
+        "ToolUpdateContainer": {
+          "confirmationModal": {
+            "description": "The information provided will not be saved."
           }
         }
       },
@@ -112,6 +127,18 @@
             "size": "5 MB max",
             "sizeIndication": "Size\u00A0: ",
             "title": "Add an image"
+          }
+        },
+        "formFields": {
+          "tools": {
+            "ToolBannerFormField": {
+              "alt": "Tool banner",
+              "label": "Banner"
+            },
+            "ToolUrlFormField": {
+              "label": "Tool URL",
+              "placeholder": "https://www.example.com"
+            }
           }
         },
         "inputs": {
@@ -236,16 +263,6 @@
             "add": "Add",
             "confirmationModal": {
               "description": "The information entered will not be saved."
-            },
-            "fields": {
-              "banner": {
-                "alt": "Tool banner",
-                "label": "Banner"
-              },
-              "url": {
-                "label": "Tool URL",
-                "placeholder": "https://www.example.com"
-              }
             },
             "title": {
               "local": "Add a local tool",

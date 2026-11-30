@@ -14,19 +14,23 @@ export interface ManageToolDropdownProps extends AvInteractiveProps {
 const { tool, ...avInteractiveProps } = defineProps<ManageToolDropdownProps>()
 
 const emit = defineEmits<{
+  (e: 'updateSelected'): void
   (e: 'deleted'): void
 }>()
 
 const { modalOpened, openModal, closeModal } = useModal()
 const { t } = useI18n()
 
-const actions = [Action.DELETE]
+const actions = [Action.DELETE, Action.UPDATE]
 
 const i18nKey = 'global.components.interactions.dropdowns.ManageToolDropdown'
 
 function onActionSelected (action: Action) {
   if (action === Action.DELETE) {
     openModal()
+  }
+  if (action === Action.UPDATE) {
+    emit('updateSelected')
   }
 }
 

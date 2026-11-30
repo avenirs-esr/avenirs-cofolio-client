@@ -1,8 +1,9 @@
 <script lang="ts" setup>
 import type { ToolDTO } from '#shared/api/avenir-esr/index'
 import { EToolType, invalidateGetLocalTools, invalidateGetNationalTools, useDeleteLocalTools, useDeleteNationalTools } from '#shared/api/avenir-esr/index'
-import { usePaginatedTools, useTaskLoading } from '#shared/composables/index'
 import { useModal } from '#shared/composables/use-modal/use-modal'
+import { usePaginatedTools } from '#shared/composables/use-paginated-tools/use-paginated-tools'
+import { useTaskLoading } from '#shared/composables/use-task-loading/use-task-loading'
 import { BG_COLORS, ICON_COLORS, TEXT_COLORS } from '#shared/constants/colors'
 import { ICONS } from '#shared/constants/icons'
 import { useToasterStore } from '#shared/stores/index'
