@@ -1,10 +1,9 @@
 <script lang="ts" setup>
 import type { ESelfKnowledgeCategory } from '@avenirs-esr/shared/api/avenir-esr'
 import { toSentenceCase } from '@avenirs-esr/avenirs-dsav'
-import { UpdatePageTitle } from '@avenirs-esr/shared'
+import { UpdateInProgressBadge, UpdatePageTitle } from '@avenirs-esr/shared'
 import { useGetSelfKnowledgeElementDetails } from '@avenirs-esr/shared/api/avenir-esr'
 import { useI18n } from 'vue-i18n'
-import UpdateInProgressBadge from '@/common/components/badges/UpdateInProgressBadge/UpdateInProgressBadge.vue'
 import { useNavigation } from '@/common/composables'
 import { useIdentifyRoute } from '@/common/composables/use-identify-route/use-identitfy-route'
 import { ROUTES } from '@/common/constants'

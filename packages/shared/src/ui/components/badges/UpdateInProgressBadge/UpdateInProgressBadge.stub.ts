@@ -1,3 +1,5 @@
+import { defineComponent } from 'vue'
+
 export const UpdateInProgressBadgeStub = defineComponent({
   name: 'UpdateInProgressBadge',
   props: {
