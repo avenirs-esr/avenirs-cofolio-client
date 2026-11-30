@@ -84,6 +84,7 @@ const trailingLinks = computed(() => [{ text: pageSubTitle.value }])
             :text="pageSubTitle"
             text-color="var(--dark-background-primary1)"
             typography-class="n5"
+            inline
             gap="var(--spacing-xs)"
             data-testid="page-sub-title"
           />

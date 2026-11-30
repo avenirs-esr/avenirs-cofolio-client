@@ -14,7 +14,8 @@ import { useToolFormValidators } from '#shared/composables/use-tool-form-validat
 import { useToasterStore } from '#shared/stores/toaster/toaster'
 import { useForm } from '@tanstack/vue-form'
 import { useQueryClient } from '@tanstack/vue-query'
-import { toValue, watch } from 'vue'
+import { whenever } from '@vueuse/core'
+import { toValue } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 export interface UpdateToolFormData {
@@ -160,20 +161,9 @@ export function useUpdateToolForm ({ id, isNational, onToolUpdated, tool }: UseU
     onToolUpdated?.()
   }
 
-  watch(
+  whenever(
     () => toValue(tool),
-    (newTool) => {
-      if (!newTool) {
-        return
-      }
-
-      form.reset({
-        name: newTool.name ?? '',
-        banner: null,
-        description: newTool.description ?? '',
-        url: newTool.url ?? '',
-      })
-    },
+    () => form.reset(getDefaultValues()),
     { immediate: true }
   )
 
