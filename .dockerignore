@@ -1,0 +1,16 @@
+**/.git
+**/node_modules
+**/.pnpm-store
+**/dist
+**/coverage
+**/test-results
+**/playwright-report
+**/a11y/reports
+**/a11y/.output
+**/*.tsbuildinfo
+**/.env*
+**/.DS_Store
+.github
+.husky
+.vscode
+.agents
