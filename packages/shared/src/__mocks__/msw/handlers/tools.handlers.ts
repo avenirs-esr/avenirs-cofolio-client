@@ -1,4 +1,4 @@
-import type { CreateLocalToolRequest, CreateNationalToolRequest, ToolDTO } from '#shared/api/avenir-esr'
+import type { CreateLocalToolRequest, CreateNationalToolRequest, ToolDTO, UpdateToolRequest } from '#shared/api/avenir-esr'
 import {
   createMockedCreatedLocalToolDTO,
   createMockedCreatedNationalToolDTO,
@@ -6,6 +6,7 @@ import {
   createMockedGetLocalToolsResponse,
   createMockedGetNationalToolsResponse,
   createMockedToolBannerFileDTO,
+  createMockedUpdatedToolDTO,
   getToolDTO,
   INVALID_TOOL_ID,
   MOCKED_TOOLS_TOTAL_ELEMENTS
@@ -21,6 +22,8 @@ import {
   getGetLocalToolUrl,
   getGetNationalToolsUrl,
   getGetNationalToolUrl,
+  getUpdateLocalToolUrl,
+  getUpdateNationalToolUrl,
   getUploadLocalToolBannerUrl,
   getUploadNationalToolBannerUrl
 } from '#shared/api/avenir-esr'
@@ -187,6 +190,28 @@ const uploadLocalToolBannerHandler = http.post(`*${getUploadLocalToolBannerUrl('
   return successJsonResponse(createMockedToolBannerFileDTO(toolId))
 })
 
+export const updateNationalToolErrorHandler = http.put(`*${getUpdateNationalToolUrl(':toolId')}`, async () => internalServerError(),)
+
+const updateNationalToolHandler = http.put(`*${getUpdateNationalToolUrl(':toolId')}`, async ({ params, request }) => {
+  const toolId = String(params.toolId)
+  const body = await request.json() as UpdateToolRequest
+
+  return successJsonResponse(createMockedUpdatedToolDTO(toolId, body, EToolType.NATIONAL))
+})
+
+export const updateLocalToolErrorHandler = http.put(`*${getUpdateLocalToolUrl(':toolId')}`, async () => internalServerError(),)
+
+const updateLocalToolHandler = http.put(`*${getUpdateLocalToolUrl(':toolId')}`, async ({ params, request }) => {
+  const toolId = String(params.toolId)
+  const body = await request.json() as UpdateToolRequest
+
+  const type = toolId.startsWith(EToolType.REGIONAL.toLowerCase())
+    ? EToolType.REGIONAL
+    : EToolType.LOCAL
+
+  return successJsonResponse(createMockedUpdatedToolDTO(toolId, body, type))
+})
+
 export const toolsHandlers = [
   getNationalToolsHandler,
   getLocalToolsHandler,
@@ -199,4 +224,6 @@ export const toolsHandlers = [
   deleteLocalToolsHandler,
   uploadNationalToolBannerHandler,
   uploadLocalToolBannerHandler,
+  updateNationalToolHandler,
+  updateLocalToolHandler,
 ]

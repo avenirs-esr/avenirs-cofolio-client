@@ -5,7 +5,8 @@ import type {
   GetLocalToolsParams,
   GetNationalToolsParams,
   PagedResponseToolDTO,
-  ToolDTO
+  ToolDTO,
+  UpdateToolRequest
 } from '#shared/api/avenir-esr'
 import { EFileType, EToolType } from '#shared/api/avenir-esr'
 import { PageSizes } from '@avenirs-esr/avenirs-dsav'
@@ -139,5 +140,19 @@ export function createMockedToolBannerFileDTO (toolId: string, fileName = 'banne
     fileSize: 1024,
     url: `https://example.com/${toolId}/${fileName}`,
     uploadedAt: '2026-11-23T10:00:00Z',
+  }
+}
+
+export function createMockedUpdatedToolDTO (
+  toolId: string,
+  request: UpdateToolRequest,
+  type: EToolType,
+  overrides: Partial<ToolDTO> = {},
+): ToolDTO {
+  return {
+    ...getToolDTO(0, type),
+    id: toolId,
+    ...request,
+    ...overrides,
   }
 }

@@ -1,12 +1,63 @@
 import { fileURLToPath } from 'node:url'
 import vue from '@vitejs/plugin-vue'
-import { defineConfig } from 'vitest/config'
+import {
+  configDefaults,
+  coverageConfigDefaults,
+  defineConfig,
+} from 'vitest/config'
+
+const sharedRoot = fileURLToPath(new URL('./', import.meta.url))
+
+const sharedTestUtilsPath = fileURLToPath(
+  new URL('./test-utils/', import.meta.url),
+)
+
+const coverageDirectory = fileURLToPath(
+  new URL('./coverage/', import.meta.url),
+)
+
+const sharedExclusions = [
+  'e2e/*',
+  'a11y/*',
+  '**/*types.ts',
+  '**/*stub.ts',
+  '**/*.stories.ts',
+  'src/common/types/*',
+  'src/bootstrap.ts',
+  'src/main.ts',
+  'src/features/**/index.ts',
+  'src/api/**/generated/**',
+  '**/*.d.ts',
+  '**/*.fixtures.ts',
+  '**/*.handlers.ts',
+  'src/App.vue',
+  'public/mockServiceWorker.js',
+  'src/__mocks__/*',
+]
+
+const COVERAGE_THRESHOLD = 85
 
 export default defineConfig({
   plugins: [vue()],
+
+  resolve: {
+    alias: [
+      {
+        find: /^#shared\/test-utils\/(.*)$/,
+        replacement: `${sharedTestUtilsPath}$1`,
+      },
+    ],
+  },
+
   test: {
     globals: true,
-    root: fileURLToPath(new URL('./', import.meta.url)),
+    root: sharedRoot,
+
+    exclude: [
+      ...configDefaults.exclude,
+      ...sharedExclusions,
+    ],
+
     projects: [
       {
         extends: true,
@@ -14,7 +65,10 @@ export default defineConfig({
           name: 'runtime',
           environment: 'node',
           include: ['src/**/*.test.ts'],
-          exclude: ['src/ui/**/*.test.ts', 'src/composables/**/*.test.ts'],
+          exclude: [
+            'src/ui/**/*.test.ts',
+            'src/composables/**/*.test.ts',
+          ],
         },
       },
       {
@@ -31,7 +85,9 @@ export default defineConfig({
           name: 'composables',
           environment: 'jsdom',
           setupFiles: [
-            fileURLToPath(new URL('./vitest-msw-setup.ts', import.meta.url)),
+            fileURLToPath(
+              new URL('./vitest-msw-setup.ts', import.meta.url),
+            ),
           ],
           include: ['src/composables/**/*.test.ts'],
         },
@@ -42,23 +98,35 @@ export default defineConfig({
           name: 'ui',
           environment: 'jsdom',
           setupFiles: [
-            fileURLToPath(new URL('./vitest-setup.ts', import.meta.url)),
-            fileURLToPath(new URL('./vitest-msw-setup.ts', import.meta.url)),
+            fileURLToPath(
+              new URL('./vitest-setup.ts', import.meta.url),
+            ),
+            fileURLToPath(
+              new URL('./vitest-msw-setup.ts', import.meta.url),
+            ),
           ],
           include: ['src/ui/**/*.test.ts'],
         },
       },
     ],
+
     coverage: {
       provider: 'v8',
-      reporter: ['text', 'json-summary'],
-      include: ['src/**/*.{ts,vue}', 'test-utils/**/*.ts'],
-      exclude: ['**/*.test.ts', 'src/api/avenir-esr/generated/**', 'src/api/fetch/types.ts', 'src/exceptions/types.ts'],
+      reportsDirectory: coverageDirectory,
+      reporter: ['text', 'json-summary', 'html'],
+      include: [
+        'src/**/*.{ts,vue}',
+        'test-utils/**/*.ts',
+      ],
+      exclude: [
+        ...coverageConfigDefaults.exclude,
+        ...sharedExclusions,
+      ],
       thresholds: {
-        branches: 85,
-        functions: 85,
-        lines: 85,
-        statements: 85,
+        branches: COVERAGE_THRESHOLD,
+        functions: COVERAGE_THRESHOLD,
+        lines: COVERAGE_THRESHOLD,
+        statements: COVERAGE_THRESHOLD,
       },
     },
   },

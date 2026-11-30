@@ -10,6 +10,7 @@ export const CardStub = defineComponent({
     titleHeight: { type: String },
     collapsible: { type: Boolean, default: false },
     collapsed: { type: Boolean, default: false },
+    radius: { type: String, default: 'var(--radius-2xl)' }
   },
   template: `
     <div data-testid="card-stub">
