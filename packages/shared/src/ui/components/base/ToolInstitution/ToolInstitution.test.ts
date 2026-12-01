@@ -27,7 +27,9 @@ BddTest().given('a tool institution component', () => {
       name: 'Default tool',
       description: 'Default tool description',
       url: 'http://default-tool.com',
-      type: EToolType.NATIONAL
+      type: EToolType.NATIONAL,
+      createdAt: '',
+      updatedAt: ''
     }
 
     wrapper = mountComponent(ToolInstitution, {

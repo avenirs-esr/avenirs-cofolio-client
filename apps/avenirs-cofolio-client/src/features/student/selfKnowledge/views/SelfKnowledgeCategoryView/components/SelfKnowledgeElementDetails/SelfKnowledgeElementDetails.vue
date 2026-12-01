@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import type { SelfKnowledgeElementDetailsDTO } from '@avenirs-esr/shared/api/avenir-esr'
 import { AvFilePill } from '@avenirs-esr/avenirs-dsav'
+import { CreationUpdateDateDetails } from '@avenirs-esr/shared'
 import { useI18n } from 'vue-i18n'
-import { CreationUpdateDateDetails } from '@/common/components'
 import ValorizedBadge from '@/common/components/badges/ValorizedBadge/ValorizedBadge.vue'
 import Rating from '@/common/components/base/Rating/Rating.vue'
 import CategoryElementDescriptionTextarea from '@/features/student/selfKnowledge/components/interactions/inputs/CategoryElementDescriptionTextarea/CategoryElementDescriptionTextarea.vue'

@@ -46,6 +46,10 @@
         }
       },
       "base": {
+        "CreationUpdateDateDetails": {
+          "createdAt": "Created on {date}",
+          "updatedAt": "Updated on {date}"
+        },
         "ToolBanner": {
           "alt": "Decorative image of the tool"
         }

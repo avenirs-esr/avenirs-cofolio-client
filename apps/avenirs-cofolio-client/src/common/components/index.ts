@@ -1,6 +1,5 @@
 export { default as Rating, type RatingProps } from './base/Rating/Rating.vue'
 export { default as ProfileCard, type ProfileCardProps } from './cards/ProfileCard/ProfileCard.vue'
-export { default as CreationUpdateDateDetails, type CreationUpdateDateDetailsProps } from './CreationUpdateDateDetails/CreationUpdateDateDetails.vue'
 export { default as Footer } from './Footer/Footer.vue'
 export { default as AssociationBadge, type AssociationBadgeProps } from '@/common/components/badges/AssociationBadge/AssociationBadge.vue'
 export { default as EnabledDisabledStatusBadge } from '@/common/components/badges/EnabledDisabledStatusBadge/EnabledDisabledStatusBadge.vue'

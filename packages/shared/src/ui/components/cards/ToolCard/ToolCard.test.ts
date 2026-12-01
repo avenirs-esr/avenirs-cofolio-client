@@ -52,7 +52,10 @@ BddTest().given('a tool card', () => {
     },
     description: 'Test tool description',
     url: 'https://example.com',
-    type: EToolType.NATIONAL
+    type: EToolType.NATIONAL,
+    createdAt: '2024-01-15T10:30:00',
+    updatedAt: '2024-01-15T10:30:00'
+
   }
 
   const defaultProps: ToolCardProps = {
