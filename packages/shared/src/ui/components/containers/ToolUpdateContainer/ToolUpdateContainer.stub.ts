@@ -8,15 +8,12 @@ export const ToolUpdateContainerStub = defineComponent({
   props: {
     tool: {
       type: Object as PropType<ToolDTO | undefined>,
-      required: true,
     },
     error: {
       type: Object as PropType<BaseApiException | null>,
-      required: true,
     },
     isFetching: {
       type: Boolean,
-      required: true,
     },
   },
   template: '<div data-testid="tool-update-container-stub" />',
