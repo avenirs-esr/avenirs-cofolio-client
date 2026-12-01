@@ -8,8 +8,14 @@ import { afterEach, beforeEach, expect, vi } from 'vitest'
 import { ROUTES } from '@/common/constants'
 import AdminToolDetailsView from '@/features/staff/admin/views/AdminToolDetailsView/AdminToolDetailsView.vue'
 
-const { navigateToStaffAdminToolsMock } = vi.hoisted(() => ({
+const {
+  navigateToStaffAdminToolsMock,
+  navigateToStaffAdminUpdateLocalToolMock,
+  navigateToStaffAdminUpdateRegionalToolMock,
+} = vi.hoisted(() => ({
   navigateToStaffAdminToolsMock: vi.fn(),
+  navigateToStaffAdminUpdateLocalToolMock: vi.fn(),
+  navigateToStaffAdminUpdateRegionalToolMock: vi.fn(),
 }))
 
 const route = reactive<{ name: string }>({
@@ -32,6 +38,8 @@ vi.mock('@/common/composables', async (importOriginal) => {
     ...actual,
     useNavigation: () => ({
       navigateToStaffAdminTools: navigateToStaffAdminToolsMock,
+      navigateToStaffAdminUpdateLocalTool: navigateToStaffAdminUpdateLocalToolMock,
+      navigateToStaffAdminUpdateRegionalTool: navigateToStaffAdminUpdateRegionalToolMock,
     }),
   }
 })
@@ -60,13 +68,12 @@ BddTest().given('an admin tool details view', () => {
     await flushPromises()
 
     await vi.waitFor(() => {
-      const dropdown = getManageToolDropdown()
-      expect(dropdown.exists()).toBe(true)
+      expect(getManageToolDropdown().exists()).toBe(true)
     })
   }
 
   beforeEach(() => {
-    navigateToStaffAdminToolsMock.mockClear()
+    vi.clearAllMocks()
   })
 
   afterEach(() => {
@@ -106,6 +113,13 @@ BddTest().given('an admin tool details view', () => {
     BddTest().then('it should pass the loading state to the manage tool dropdown', () => {
       expect(getManageToolDropdown().props('isLoading')).toBe(false)
     })
+
+    BddTest().then('it should not navigate to a tool update view', () => {
+      getManageToolDropdown().vm.$emit('update-selected')
+
+      expect(navigateToStaffAdminUpdateLocalToolMock).not.toHaveBeenCalled()
+      expect(navigateToStaffAdminUpdateRegionalToolMock).not.toHaveBeenCalled()
+    })
   })
 
   BddTest().when('the view is mounted on a regional tool route', () => {
@@ -125,6 +139,15 @@ BddTest().given('an admin tool details view', () => {
       expect(getManageToolDropdown().exists()).toBe(true)
       expect(getManageToolDropdown().props('tool')).toBeDefined()
     })
+
+    BddTest().then('it should navigate to the regional tool update view when update is selected', () => {
+      getManageToolDropdown().vm.$emit('update-selected')
+
+      expect(navigateToStaffAdminUpdateRegionalToolMock).toHaveBeenCalledExactlyOnceWith({
+        id: 'test-tool-id',
+      })
+      expect(navigateToStaffAdminUpdateLocalToolMock).not.toHaveBeenCalled()
+    })
   })
 
   BddTest().when('the view is mounted on a local tool route', () => {
@@ -138,6 +161,15 @@ BddTest().given('an admin tool details view', () => {
 
     BddTest().then('it should enable the manage tool dropdown', () => {
       expect(getManageToolDropdown().props('disabled')).toBe(false)
+    })
+
+    BddTest().then('it should navigate to the local tool update view when update is selected', () => {
+      getManageToolDropdown().vm.$emit('update-selected')
+
+      expect(navigateToStaffAdminUpdateLocalToolMock).toHaveBeenCalledExactlyOnceWith({
+        id: 'test-tool-id',
+      })
+      expect(navigateToStaffAdminUpdateRegionalToolMock).not.toHaveBeenCalled()
     })
   })
 
