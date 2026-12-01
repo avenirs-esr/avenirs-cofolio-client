@@ -10,7 +10,7 @@ const mockBannerUrl = ref<string>()
 const mockUseStorageImage = vi.fn()
 
 vi.mock('#shared/composables/use-storage-image/use-storage-image', () => ({
-  useStorageImage: (fileId: MaybeRefOrGetter<string | undefined>, defaultPicture?: 'profile' | 'cover') => {
+  useStorageImage: (fileId: MaybeRefOrGetter<string | undefined>, defaultPicture?: 'profile' | 'cover' | 'none') => {
     mockUseStorageImage(toValue(fileId), defaultPicture)
 
     return { url: computed(() => mockBannerUrl.value) }
@@ -36,8 +36,8 @@ BddTest().given('a tool banner', () => {
       mountWith('banner-123')
     })
 
-    BddTest().then('it should load the cover image using the banner identifier', () => {
-      expect(mockUseStorageImage).toHaveBeenCalledWith('banner-123', 'cover')
+    BddTest().then('it should load the image using the banner identifier without a default picture', () => {
+      expect(mockUseStorageImage).toHaveBeenCalledWith('banner-123', 'none')
     })
 
     BddTest().then('it should render the image with its resolved URL and alternative text', () => {
@@ -46,6 +46,10 @@ BddTest().given('a tool banner', () => {
       expect(banner.attributes('src')).toBe('blob:http://localhost/banner')
       expect(banner.attributes('alt')).toBe('Image décorative de l\'outil')
     })
+
+    BddTest().then('it should not render the gradient', () => {
+      expect(wrapper.find('[data-testid="tool-gradient"]').exists()).toBe(false)
+    })
   })
 
   BddTest().when('the component is mounted without a banner identifier', () => {
@@ -53,8 +57,8 @@ BddTest().given('a tool banner', () => {
       mountWith()
     })
 
-    BddTest().then('it should load the default cover image', () => {
-      expect(mockUseStorageImage).toHaveBeenCalledWith(undefined, 'cover')
+    BddTest().then('it should load the image without a banner identifier and without a default picture', () => {
+      expect(mockUseStorageImage).toHaveBeenCalledWith(undefined, 'none')
     })
   })
 
@@ -64,8 +68,9 @@ BddTest().given('a tool banner', () => {
       mountWith('banner-123')
     })
 
-    BddTest().then('it should render the image without a source', () => {
-      expect(wrapper.get('[data-testid="tool-banner"]').attributes('src')).toBeUndefined()
+    BddTest().then('it should render the gradient instead of the image', () => {
+      expect(wrapper.find('[data-testid="tool-gradient"]').exists()).toBe(true)
+      expect(wrapper.find('[data-testid="tool-banner"]').exists()).toBe(false)
     })
   })
 })

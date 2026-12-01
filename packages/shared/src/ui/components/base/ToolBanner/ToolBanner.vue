@@ -10,13 +10,19 @@ export interface ToolBannerProps {
 const { bannerId } = defineProps<ToolBannerProps>()
 
 const { t } = useI18n()
-const { url: bannerUrl } = useStorageImage(() => bannerId, 'cover')
+const { url: bannerUrl } = useStorageImage(() => bannerId, 'none')
 
 const bannerRatio = `${BANNER_RATIO}`
 </script>
 
 <template>
+  <div
+    v-if="!bannerUrl"
+    class="gradient av-bg-linear-gradient av-h-full av-radius-md"
+    data-testid="tool-gradient"
+  />
   <img
+    v-else
     :src="bannerUrl"
     :alt="t(`global.components.base.ToolBanner.alt`)"
     class="banner av-w-full av-h-full av-radius-md"
@@ -25,7 +31,8 @@ const bannerRatio = `${BANNER_RATIO}`
 </template>
 
 <style lang="scss" scoped>
-.banner {
+.banner,
+.gradient {
   aspect-ratio: v-bind('bannerRatio');
   object-fit: cover;
 }
