@@ -5,6 +5,10 @@ import { ASSOCIATION_CONTEXT_CONFIGS, ASSOCIATION_PAIRS } from '@/features/stude
 
 type AssociationDTO = AssociationsDTO[keyof AssociationsDTO][number]
 
+export function isDirectAssociation<T extends AssociationDTO> (association: T): association is T & { associationId: string } {
+  return !!association.associationId
+}
+
 export function isAssociable (contextType: EAssociationContextType, associatedContextType: EAssociationContextType): boolean {
   return ASSOCIATION_PAIRS.some(
     ([first, second]) =>
@@ -60,21 +64,22 @@ export function getElementAssociations (
     []
   )
 
-  return elementAssociations.map((association) => {
-    const { id, title, contextType } = getAssociatedElement(association)
-    return { associationId: association.associationId, id, title, contextType }
-  })
+  return elementAssociations
+    .filter(isDirectAssociation)
+    .map((association) => {
+      const { id, title, contextType } = getAssociatedElement(association)
+      return { associationId: association.associationId, id, title, contextType }
+    })
 }
 
 export function countAssociations (
   associations: AssociationsDTO | undefined,
   associatedContextTypes: EAssociationContextType[] = Object.values(EAssociationContextType),
 ): number {
-  return associatedContextTypes.reduce(
-    (count, associatedContextType) =>
-      count + (associations?.[ASSOCIATION_CONTEXT_CONFIGS[associatedContextType].associationsKey].length ?? 0),
-    0,
-  )
+  return associatedContextTypes.reduce((count, associatedContextType) => {
+    const associationsOfType: AssociationDTO[] = associations?.[ASSOCIATION_CONTEXT_CONFIGS[associatedContextType].associationsKey] ?? []
+    return count + associationsOfType.filter(isDirectAssociation).length
+  }, 0)
 }
 
 /**

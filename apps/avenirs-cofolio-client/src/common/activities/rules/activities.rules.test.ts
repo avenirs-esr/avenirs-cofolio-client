@@ -30,7 +30,8 @@ function buildDeclaredActivityAssociation (status: EDeclaredActivityStatus, asso
       summary: 'summary',
       description: 'description',
       status
-    }
+    },
+    subAssociations: [],
   }
 }
 
