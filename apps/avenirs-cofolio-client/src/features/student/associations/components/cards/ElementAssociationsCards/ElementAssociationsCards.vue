@@ -20,7 +20,8 @@ import {
   countAssociations,
   getAssociableContextTypes,
   getContextTypeSlug,
-  isAssociationLimited
+  isAssociationLimited,
+  isDirectAssociation
 } from '@/features/student/associations/utils/associations.utils'
 
 export interface ElementAssociationsCardsProps {
@@ -76,7 +77,7 @@ const ASSOCIATED_CARD_CONFIG: Partial<Record<EAssociationContextType, ElementAss
   },
   [EAssociationContextType.DECLARED_ACTIVITY]: {
     component: AssociatedActivityCard,
-    getAssociations: association => association.declaredActivityAssociations,
+    getAssociations: association => association.declaredActivityAssociations.filter(isDirectAssociation),
     getCardProps: association => ({ declaredActivity: (association as DeclaredActivityAssociationDTO).declaredActivity })
   },
   [EAssociationContextType.DECLARED_SKILL]: {

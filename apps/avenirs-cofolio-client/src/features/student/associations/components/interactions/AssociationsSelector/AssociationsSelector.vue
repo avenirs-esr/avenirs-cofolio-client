@@ -8,6 +8,7 @@ import { useI18n } from 'vue-i18n'
 import DeclaredActivityStatusBadge from '@/common/activities/badges/DeclaredActivityStatusBadge/DeclaredActivityStatusBadge.vue'
 import { isDeletableDeclaredActivityAssociation } from '@/common/activities/rules/activities.rules'
 import { ASSOCIATION_TYPE_ICONS } from '@/common/associations/constants/association-type.constants'
+import { isDirectAssociation } from '@/features/student/associations/utils/associations.utils'
 import DeclaredExperienceTypeBadge
   from '@/features/student/personalCareer/components/badges/DeclaredExperienceTypeBadge/DeclaredExperienceTypeBadge.vue'
 import DeclaredProgramStatusBadge
@@ -40,7 +41,7 @@ const selectableElements = computed<CompactCardSelectorProps['elements']>(() => 
         showSlot: !!getTraceComplementaryInfo(trace)
       }))
     case EAssociationContextType.DECLARED_ACTIVITY:
-      return associations.declaredActivityAssociations.map(association => ({
+      return associations.declaredActivityAssociations.filter(isDirectAssociation).map(association => ({
         id: association.associationId,
         title: association.declaredActivity.title,
         baseElement: association.declaredActivity,

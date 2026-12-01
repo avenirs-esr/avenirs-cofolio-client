@@ -8,6 +8,7 @@ import { mountComponent } from '@avenirs-esr/shared/test-utils/unit'
 import { beforeEach, expect } from 'vitest'
 import {
   createMockedDeclaredActivityAssociation,
+  createMockedDeclaredActivityAssociationThroughSubActivity,
   createMockedDeclaredExperienceAssociations,
   createMockedDeclaredSkillAssociations,
   createMockedTraceAssociations,
@@ -127,6 +128,33 @@ BddTest().given('an associations selector', () => {
       BddTest().then('it should update the model with the association id', () => {
         expect(wrapper.emitted('update:modelValue')).toEqual([[['1']]])
       })
+    })
+  })
+
+  BddTest().when('it is mounted with a declared activity associated only through one of its sub-activities', () => {
+    const directAssociation = createMockedDeclaredActivityAssociation({ associationId: '1' })
+    const associations: AssociationsDTO = {
+      ...mockedEmptyAssociations,
+      declaredActivityAssociations: [
+        directAssociation,
+        createMockedDeclaredActivityAssociationThroughSubActivity('sub-association-1'),
+      ],
+    }
+
+    beforeEach(() => {
+      wrapper = mountSelector({
+        associatedContextType: EAssociationContextType.DECLARED_ACTIVITY,
+        associations,
+      })
+    })
+
+    BddTest().then('it should only propose the declared activity associated itself', () => {
+      expect(findSelector().props('elements')).toEqual([
+        expect.objectContaining({
+          id: directAssociation.associationId,
+          baseElement: directAssociation.declaredActivity,
+        })
+      ])
     })
   })
 

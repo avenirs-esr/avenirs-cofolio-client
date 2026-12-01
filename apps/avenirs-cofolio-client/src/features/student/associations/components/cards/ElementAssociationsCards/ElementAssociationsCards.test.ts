@@ -9,6 +9,7 @@ import { mountComponent } from '@avenirs-esr/shared/test-utils/unit'
 import { beforeEach, expect, vi } from 'vitest'
 import {
   createMockedDeclaredActivityAssociations,
+  createMockedDeclaredActivityAssociationThroughSubActivity,
   createMockedDeclaredExperienceAssociations,
   createMockedDeclaredProgramAssociations,
   createMockedDeclaredSkillAssociations,
@@ -284,6 +285,49 @@ BddTest().given('an element associations cards component', () => {
       wrapper.findAllComponents(AssociatedDeclaredProgramCardStub).forEach((itemCard, index) => {
         expect(itemCard.props('declaredProgram')).toEqual(mockedTraceAssociations.declaredProgramAssociations[index].declaredProgram)
       })
+    })
+  })
+
+  BddTest().when('the associations of a trace include a declared activity associated only through one of its sub-activities', () => {
+    const [directAssociation] = createMockedDeclaredActivityAssociations(1)
+    const associations: AssociationsDTO = {
+      ...mockedEmptyAssociations,
+      declaredActivityAssociations: [
+        directAssociation,
+        createMockedDeclaredActivityAssociationThroughSubActivity('sub-association-1'),
+      ],
+    }
+
+    beforeEach(() => {
+      mountWith({
+        ...traceProps,
+        associations,
+      })
+    })
+
+    BddTest().then('it should only render and count the declared activity associated itself', () => {
+      const card = getCards().find(card => card.attributes('data-testid') === 'associated-declared-activities-card')
+
+      expect(card?.props('title')).toContain('(1)')
+      expectItemCards(AssociatedActivityCardStub, 1)
+      expect(wrapper.findComponent(AssociatedActivityCardStub).props('declaredActivity')).toEqual(directAssociation.declaredActivity)
+    })
+  })
+
+  BddTest().when('the associations of a trace only include a declared activity associated through one of its sub-activities', () => {
+    beforeEach(() => {
+      mountWith({
+        ...traceProps,
+        associations: {
+          ...mockedEmptyAssociations,
+          declaredActivityAssociations: [createMockedDeclaredActivityAssociationThroughSubActivity('sub-association-1')],
+        },
+      })
+    })
+
+    BddTest().then('it should display the empty state', () => {
+      expect(wrapper.findComponent(QuerySuspenseStub).props('isEmpty')).toBe(true)
+      expect(getCards()).toHaveLength(0)
     })
   })
 

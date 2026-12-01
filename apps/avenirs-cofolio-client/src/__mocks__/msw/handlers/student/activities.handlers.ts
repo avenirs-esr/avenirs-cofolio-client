@@ -1,5 +1,5 @@
 import type { BaseApiException } from '@avenirs-esr/shared'
-import type { ActivityNavigationDTO, ActivityPresentationDTO, DeclaredActivityDetailsDTO, EActivityThematic, ESortField, ESortOrder, GetDeclaredActivitiesViewParams, PagedResponseActivityOverviewDTO, PagedResponseDeclaredActivityViewDTO } from '@avenirs-esr/shared/api/avenir-esr'
+import type { ActivityNavigationDTO, ActivityPresentationDTO, DeclaredActivityDetailsDTO, EActivityThematic, ESortField, ESortOrder, GetDeclaredActivitiesViewParams, PagedResponseActivityOverviewDTO, PagedResponseDeclaredActivityViewDTO, SubDeclaredActivityDetailsDTO } from '@avenirs-esr/shared/api/avenir-esr'
 import { ErrorCodes, HttpStatusCode } from '@avenirs-esr/shared'
 import {
 
@@ -227,7 +227,12 @@ export const subActivityDetailsHandler = http.get(`*${getGetSubActivityDetailsUr
     )
   }
 
-  return successJsonResponse(subActivityContent)
+  const subDeclaredActivityDetails: SubDeclaredActivityDetailsDTO = {
+    id: `sub-declared-activity-${params.subActivityId as string}`,
+    activity: subActivityContent,
+  }
+
+  return successJsonResponse(subDeclaredActivityDetails)
 })
 
 export const activitiesViewHandler = http.get(

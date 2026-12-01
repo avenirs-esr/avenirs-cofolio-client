@@ -14,14 +14,14 @@ export interface SubActivityDetailsProps {
 
 const { declaredActivityDetails, subActivity } = defineProps<SubActivityDetailsProps>()
 
-const { data: subActivityContent, isLoading, isError, error } = useGetSubActivityDetails(
+const { data: subDeclaredActivityDetails, isLoading, isError, error } = useGetSubActivityDetails(
   () => declaredActivityDetails.id,
   () => subActivity.id,
   { query: { staleTime: TanstackStaleTimeConfig.DETAILS } },
 )
 
-const subActivityDetails = computed<DeclaredActivityDetailsDTO | undefined>(() => subActivityContent.value
-  ? { ...declaredActivityDetails, activity: subActivityContent.value }
+const subActivityDetails = computed<DeclaredActivityDetailsDTO | undefined>(() => subDeclaredActivityDetails.value
+  ? { ...declaredActivityDetails, activity: subDeclaredActivityDetails.value.activity }
   : undefined,
 )
 </script>

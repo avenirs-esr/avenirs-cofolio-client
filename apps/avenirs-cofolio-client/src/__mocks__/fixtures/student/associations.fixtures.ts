@@ -49,7 +49,8 @@ export function createMockedDeclaredActivityAssociation (
       description: 'description',
       status: EDeclaredActivityStatus.SUBSCRIBED,
       ...declaredActivityOverrides
-    }
+    },
+    subAssociations: [],
   }
 }
 
@@ -67,8 +68,27 @@ export function createMockedDeclaredActivityAssociations (count: number): Declar
       startDate: '2026-01-01',
       endDate: '2026-06-30',
       updatedAt: '2026-01-01T00:00:00Z'
-    }
+    },
+    subAssociations: [],
   }))
+}
+
+export function createMockedDeclaredActivityAssociationThroughSubActivity (subAssociationId: string): DeclaredActivityAssociationDTO {
+  const { declaredActivity } = createMockedDeclaredActivityAssociation({ associationId: subAssociationId })
+
+  return {
+    associationId: undefined,
+    declaredActivity,
+    subAssociations: [{
+      associationId: subAssociationId,
+      subDeclaredActivity: {
+        id: `sub-declared-activity-${subAssociationId}`,
+        activityId: `sub-activity-${subAssociationId}`,
+        title: `Sub-activity ${subAssociationId}`,
+        status: declaredActivity.status,
+      },
+    }],
+  }
 }
 
 export function createMockedDeclaredSkillAssociations (count: number): SkillProgressAssociationDTO[] {
@@ -158,6 +178,7 @@ export const mockedTraceDeclaredActivityAssociations: DeclaredActivityAssociatio
       startDate: '2025-01-10',
       endDate: '2025-01-20',
     },
+    subAssociations: [],
   },
   {
     associationId: 'id-2-2',
@@ -169,7 +190,8 @@ export const mockedTraceDeclaredActivityAssociations: DeclaredActivityAssociatio
       status: EDeclaredActivityStatus.SUBSCRIBED,
       summary: 'Activité centrée sur l\'exploration des futurs possibles. L\'apprenant(e) identifie différents domaines professionnels susceptibles de correspondre à son profil et analyse les conditions d\'accès, les environnements de travail et les perspectives d\'évolution associées.',
       description: '<h3>Objectifs</h3><ul><li>Identifier différents domaines professionnels correspondant au profil de l\'apprenant(e)</li><li>Analyser les conditions d\'accès, les environnements de travail et les perspectives d\'évolution associées à ces domaines</li><li>Utiliser ces informations pour affiner son projet professionnel</li></ul>',
-    }
+    },
+    subAssociations: [],
   }
 ]
 

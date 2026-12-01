@@ -3411,7 +3411,7 @@
             "content": {
               "*/*": {
                 "schema": {
-                  "$ref": "#/components/schemas/ActivityContentDTO"
+                  "$ref": "#/components/schemas/SubDeclaredActivityDetailsDTO"
                 }
               }
             }
@@ -8273,6 +8273,13 @@
               "COMPLETED",
               "UNSUBSCRIBED"
             ]
+          },
+          "mainActivityId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "mainActivityTitle": {
+            "type": "string"
           }
         }
       },
@@ -8491,11 +8498,17 @@
           },
           "declaredActivity": {
             "$ref": "#/components/schemas/DeclaredActivityViewDTO"
+          },
+          "subAssociations": {
+            "items": {
+              "$ref": "#/components/schemas/SubDeclaredActivityAssociationDTO"
+            },
+            "type": "array"
           }
         },
         "required": [
-          "associationId",
-          "declaredActivity"
+          "declaredActivity",
+          "subAssociations"
         ]
       },
       "DeclaredActivityViewDTO": {
@@ -8704,6 +8717,84 @@
           "endDate",
           "startDate"
         ]
+      },
+      "SubDeclaredActivityAssociationDTO": {
+        "properties": {
+          "associationId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "subDeclaredActivity": {
+            "$ref": "#/components/schemas/SubDeclaredActivityViewDTO"
+          }
+        },
+        "required": [
+          "associationId",
+          "subDeclaredActivity"
+        ],
+        "type": "object"
+      },
+      "SubDeclaredActivityDetailsDTO": {
+        "properties": {
+          "activity": {
+            "$ref": "#/components/schemas/ActivityContentDTO"
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "activity",
+          "id"
+        ],
+        "type": "object"
+      },
+      "SubDeclaredActivityViewDTO": {
+        "properties": {
+          "activityId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "optionalEndDate": {
+            "format": "date",
+            "type": "string"
+          },
+          "optionalStartDate": {
+            "format": "date",
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/EDeclaredActivityStatus",
+            "enum": [
+              "SUBSCRIBED",
+              "IN_PROGRESS",
+              "SUBMITTED_FOR_FEEDBACK",
+              "SUBMITTED_FOR_ASSESSMENT",
+              "CONSULTED",
+              "COMPLETED",
+              "UNSUBSCRIBED"
+            ],
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "activityId",
+          "id",
+          "status",
+          "title"
+        ],
+        "type": "object"
       },
       "SubscribeDeclaredActivityRequest": {
         "type": "object",

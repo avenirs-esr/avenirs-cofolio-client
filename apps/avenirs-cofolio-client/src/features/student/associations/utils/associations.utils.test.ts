@@ -1,8 +1,8 @@
 import type { IdTitle } from '@avenirs-esr/shared'
-import type { AssociationsDTO } from '@avenirs-esr/shared/api/avenir-esr'
+import type { AssociationsDTO, DeclaredActivityAssociationDTO } from '@avenirs-esr/shared/api/avenir-esr'
 import type { ElementAssociation } from '@/features/student/associations/types/associations.types'
 import { BddTest } from '@avenirs-esr/avenirs-dsav/test-utils'
-import { EAssociationContextType } from '@avenirs-esr/shared/api/avenir-esr'
+import { EAssociationContextType, EDeclaredActivityStatus } from '@avenirs-esr/shared/api/avenir-esr'
 import { expect } from 'vitest'
 import {
   createMockedDeclaredActivityAssociations,
@@ -12,6 +12,7 @@ import {
   createMockedTraceAssociations,
   mockedEmptyAssociations,
 } from '@/__mocks__/fixtures/student/associations.fixtures'
+import { EMPTY_ASSOCIATIONS } from '@/features/student/associations/constants/associations.constants'
 import {
   countAssociations,
   countElementAssociations,
@@ -21,6 +22,7 @@ import {
   isAssociable,
   isAssociationLimited,
   isAssociationLimitReached,
+  isDirectAssociation,
 } from '@/features/student/associations/utils/associations.utils'
 
 const associations: AssociationsDTO = {
@@ -30,6 +32,27 @@ const associations: AssociationsDTO = {
   declaredExperienceAssociations: createMockedDeclaredExperienceAssociations(4),
   declaredProgramAssociations: createMockedDeclaredProgramAssociations(2),
 }
+
+BddTest().given('isDirectAssociation', () => {
+  const associatedDeclaredActivity = createMockedDeclaredActivityAssociations(1)[0]!
+
+  BddTest().when('the association has an id', () => {
+    BddTest().then('it should return true', () => {
+      expect(isDirectAssociation(associatedDeclaredActivity)).toBe(true)
+    })
+  })
+
+  BddTest().when('the declared activity is associated only through its sub-activities', () => {
+    BddTest().then('it should return false', () => {
+      const associationThroughSubActivities: DeclaredActivityAssociationDTO = {
+        ...associatedDeclaredActivity,
+        associationId: undefined,
+      }
+
+      expect(isDirectAssociation(associationThroughSubActivities)).toBe(false)
+    })
+  })
+})
 
 BddTest().given('isAssociable', () => {
   BddTest().then('it should allow the pairs supported by the API, both ways', () => {
@@ -102,7 +125,7 @@ BddTest().given('getElementAssociations', () => {
         toElementAssociation(associationId, trace, EAssociationContextType.TRACE),
       ),
       [EAssociationContextType.DECLARED_ACTIVITY]: associations.declaredActivityAssociations.map(({ associationId, declaredActivity }) =>
-        toElementAssociation(associationId, declaredActivity, EAssociationContextType.DECLARED_ACTIVITY),
+        toElementAssociation(associationId!, declaredActivity, EAssociationContextType.DECLARED_ACTIVITY),
       ),
       [EAssociationContextType.DECLARED_SKILL]: associations.skillProgressAssociations.map(({ associationId, skillProgress }) =>
         toElementAssociation(associationId, skillProgress, EAssociationContextType.DECLARED_SKILL),
@@ -214,5 +237,44 @@ BddTest().given('getContextTypeSlug', () => {
     expect(getContextTypeSlug(EAssociationContextType.DECLARED_ACTIVITY, true)).toBe('declared-activities')
     expect(getContextTypeSlug(EAssociationContextType.DECLARED_EXPERIENCE, true)).toBe('declared-experiences')
     expect(getContextTypeSlug(EAssociationContextType.DECLARED_PROGRAM, true)).toBe('declared-programs')
+  })
+})
+
+BddTest().given('a declared activity associated only through one of its sub-activities', () => {
+  const associatedDeclaredActivity = createMockedDeclaredActivityAssociations(1)[0]!
+  const associations: AssociationsDTO = {
+    ...EMPTY_ASSOCIATIONS,
+    declaredActivityAssociations: [
+      associatedDeclaredActivity,
+      {
+        declaredActivity: { ...associatedDeclaredActivity.declaredActivity, id: 'other-declared-activity', title: 'Autre activité' },
+        subAssociations: [{
+          associationId: 'sub-activity-association',
+          subDeclaredActivity: {
+            id: 'sub-declared-activity',
+            activityId: 'sub-activity',
+            title: 'Sous-activité',
+            status: EDeclaredActivityStatus.IN_PROGRESS,
+          },
+        }],
+      },
+    ],
+  }
+
+  BddTest().when('counting the associations', () => {
+    BddTest().then('it should only count the declared activity associated itself', () => {
+      expect(countAssociations(associations, [EAssociationContextType.DECLARED_ACTIVITY])).toBe(1)
+    })
+  })
+
+  BddTest().when('listing the associations', () => {
+    BddTest().then('it should only list the declared activity associated itself', () => {
+      expect(getElementAssociations(associations, EAssociationContextType.DECLARED_ACTIVITY)).toEqual([{
+        associationId: associatedDeclaredActivity.associationId,
+        id: associatedDeclaredActivity.declaredActivity.id,
+        title: associatedDeclaredActivity.declaredActivity.title,
+        contextType: EAssociationContextType.DECLARED_ACTIVITY,
+      }])
+    })
   })
 })
