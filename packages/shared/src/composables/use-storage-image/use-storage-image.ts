@@ -1,5 +1,5 @@
 import type { MaybeRefOrGetter } from 'vue'
-import { useGetDefaultCoverPicture, useGetDefaultProfilePicture, useGetResourceByFileId } from '@avenirs-esr/shared/api/avenir-esr'
+import { useGetDefaultCoverPicture, useGetDefaultProfilePicture, useGetResourceByFileId, useGetResourceByFileId1 } from '@avenirs-esr/shared/api/avenir-esr'
 import { computed, onBeforeUnmount, ref, toValue, watch } from 'vue'
 
 /**
@@ -12,11 +12,21 @@ import { computed, onBeforeUnmount, ref, toValue, watch } from 'vue'
  * @param defaultPicture - Type d'image par défaut à charger quand `fileId` est absent.
  * @returns `url` : URL d'objet de l'image, `undefined` tant qu'aucune image n'est disponible.
  */
-export function useStorageImage (fileId: MaybeRefOrGetter<string | undefined>, defaultPicture?: 'profile' | 'cover' | 'none') {
+export function useStorageImage (fileId: MaybeRefOrGetter<string | undefined>, defaultPicture?: 'profile' | 'cover' | 'none', scope: 'public' | 'back-office' = 'public') {
   const hasFile = computed(() => !!toValue(fileId))
   const isDefaultEnabled = (kind: 'profile' | 'cover') => computed(() => !hasFile.value && defaultPicture === kind)
 
-  const { data: file } = useGetResourceByFileId(() => toValue(fileId) ?? '', { query: { enabled: hasFile } })
+  const { data: publicFile } = useGetResourceByFileId(
+    () => toValue(fileId) ?? '',
+    { query: { enabled: computed(() => hasFile.value && scope === 'public') } },
+  )
+  const { data: backOfficeFile } = useGetResourceByFileId1(
+    () => toValue(fileId) ?? '',
+    { query: { enabled: computed(() => hasFile.value && scope === 'back-office') } },
+  )
+
+  const file = computed(() => scope === 'back-office' ? backOfficeFile.value : publicFile.value)
+
   const { data: defaultProfile } = useGetDefaultProfilePicture({ query: { enabled: isDefaultEnabled('profile') } })
   const { data: defaultCover } = useGetDefaultCoverPicture({ query: { enabled: isDefaultEnabled('cover') } })
 
