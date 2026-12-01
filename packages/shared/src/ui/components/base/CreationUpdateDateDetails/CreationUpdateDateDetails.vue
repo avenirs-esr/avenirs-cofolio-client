@@ -1,8 +1,9 @@
 <script setup lang="ts">
+import { useDateUtils } from '#shared/composables/use-date-utils/use-date-utils'
+import { PLURAL_COUNT_FOR_FEMININE, PLURAL_COUNT_FOR_MASCULINE } from '#shared/constants/text'
 import { AvIconText, MDI_ICONS, RI_ICONS } from '@avenirs-esr/avenirs-dsav'
-import { useDateUtils } from '@avenirs-esr/shared'
+import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { PLURAL_COUNT_FOR_FEMININE, PLURAL_COUNT_FOR_MASCULINE } from '@/common/utils/constants'
 
 export interface CreationUpdateDateDetailsProps {
   createdAt?: string
@@ -15,12 +16,12 @@ const { createdAt, updatedAt, hasFeminineLabel = false } = defineProps<CreationU
 const { t } = useI18n()
 const { formatTranslatedDateTime } = useDateUtils()
 
-const createdAtValue = computed(() => t('global.dates.createdAt', {
+const createdAtValue = computed(() => t('global.components.base.CreationUpdateDateDetails.createdAt', {
   date: createdAt ? formatTranslatedDateTime(createdAt) : '',
   count: hasFeminineLabel ? PLURAL_COUNT_FOR_FEMININE : PLURAL_COUNT_FOR_MASCULINE,
 }))
 
-const updatedAtValue = computed(() => t('global.dates.updatedAt', {
+const updatedAtValue = computed(() => t('global.components.base.CreationUpdateDateDetails.updatedAt', {
   date: updatedAt ? formatTranslatedDateTime(updatedAt) : '',
   count: hasFeminineLabel ? PLURAL_COUNT_FOR_FEMININE : PLURAL_COUNT_FOR_MASCULINE,
 }))

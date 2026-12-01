@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import type { TraceDetailDTO } from '@avenirs-esr/shared/api/avenir-esr'
 import { AvIconText, bytesToMegabytes, MDI_ICONS } from '@avenirs-esr/avenirs-dsav'
+import { CreationUpdateDateDetails } from '@avenirs-esr/shared'
 import { useI18n } from 'vue-i18n'
-import { CreationUpdateDateDetails } from '@/common/components'
 import ValorizedBadge from '@/common/components/badges/ValorizedBadge/ValorizedBadge.vue'
 import TraceAiJustificationTextarea from '@/features/student/traces/components/interactions/inputs/TraceAiJustificationTextarea/TraceAiJustificationTextarea.vue'
 import TraceFileUpload from '@/features/student/traces/components/interactions/inputs/TraceFileUpload/TraceFileUpload.vue'

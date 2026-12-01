@@ -46,6 +46,10 @@
         }
       },
       "base": {
+        "CreationUpdateDateDetails": {
+          "createdAt": "Créé le {date} | Créée le {date}",
+          "updatedAt": "Modifié le {date} | Modifiée le {date}"
+        },
         "ToolBanner": {
           "alt": "Image décorative de l'outil"
         }

@@ -1,4 +1,5 @@
 import type { VueWrapper } from '@vue/test-utils'
+import { CreationUpdateDateDetailsStub } from '#shared/ui/components/base/CreationUpdateDateDetails/CreationUpdateDateDetails.stub'
 import { ToolBannerStub } from '#shared/ui/components/base/ToolBanner/ToolBanner.stub'
 import { ToolInstitutionStub } from '#shared/ui/components/base/ToolInstitution/ToolInstitution.stub'
 import { QuerySuspenseStub } from '#shared/ui/components/containers/QuerySuspense/QuerySuspense.stub'
@@ -18,6 +19,7 @@ BddTest().given('a tool details container', () => {
     QuerySuspense: QuerySuspenseStub,
     ToolBanner: ToolBannerStub,
     ToolInstitution: ToolInstitutionStub,
+    CreationUpdateDateDetails: CreationUpdateDateDetailsStub,
   }
 
   const getQuerySuspense = () => wrapper.findComponent(QuerySuspenseStub)
@@ -73,6 +75,13 @@ BddTest().given('a tool details container', () => {
 
     BddTest().then('it should render the tool institution component', () => {
       expect(getToolInstitution().exists()).toBe(true)
+    })
+
+    BddTest().then('it should render the tool creation / update date', () => {
+      const creationUpdateDateDetails = wrapper.findComponent({ name: 'CreationUpdateDateDetails' })
+      expect(creationUpdateDateDetails.exists()).toBeTruthy()
+      expect(creationUpdateDateDetails.props('createdAt')).toBe('2024-01-01T10:30:00.000Z')
+      expect(creationUpdateDateDetails.props('updatedAt')).toBe('2024-01-02T10:30:00.000Z')
     })
   })
 

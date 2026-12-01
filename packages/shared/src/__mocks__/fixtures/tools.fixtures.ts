@@ -24,6 +24,8 @@ export function getToolDTO (index: number, forcedType?: EToolType): ToolDTO {
   if (forcedType) {
     type = forcedType
   }
+  const createdAt = new Date(Date.UTC(2024, 0, 1 + index, 10, 30))
+  const updatedAt = new Date(createdAt.getTime() + 24 * 60 * 60 * 1000)
 
   return {
     id: `${type.toLowerCase()}-tool-${index}`,
@@ -31,6 +33,8 @@ export function getToolDTO (index: number, forcedType?: EToolType): ToolDTO {
     description: `Description pour l'outil ${type.toLowerCase()} ${index}`,
     url: `https://example.com/${type.toLowerCase()}-tool-${index}`,
     type,
+    createdAt: createdAt.toISOString(),
+    updatedAt: updatedAt.toISOString(),
   }
 }
 
@@ -110,17 +114,21 @@ export function createMockedGetAvailableToolsResponse (
 export const CREATED_TOOL_ID = 'created-tool-id'
 
 export function createMockedCreatedNationalToolDTO (request: CreateNationalToolRequest, overrides: Partial<ToolDTO> = {}): ToolDTO {
+  const createdAt = new Date().toISOString()
   return {
     id: CREATED_TOOL_ID,
     name: request.name,
     description: request.description,
     url: request.url,
     type: EToolType.NATIONAL,
+    createdAt,
+    updatedAt: createdAt,
     ...overrides,
   }
 }
 
 export function createMockedCreatedLocalToolDTO (request: CreateLocalToolRequest, overrides: Partial<ToolDTO> = {}): ToolDTO {
+  const createdAt = new Date().toISOString()
   return {
     id: CREATED_TOOL_ID,
     name: request.name,
@@ -128,6 +136,8 @@ export function createMockedCreatedLocalToolDTO (request: CreateLocalToolRequest
     url: request.url,
     type: EToolType.LOCAL,
     ...(request.institutionId && { institution: { id: request.institutionId, name: 'Établissement' } }),
+    createdAt,
+    updatedAt: createdAt,
     ...overrides,
   }
 }

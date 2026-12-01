@@ -1,5 +1,6 @@
 <script lang="ts" setup>
 import { useGetLocalTool, useGetNationalTool } from '#shared/api/avenir-esr/index'
+import CreationUpdateDateDetails from '#shared/ui/components/base/CreationUpdateDateDetails/CreationUpdateDateDetails.vue'
 import ToolBanner from '#shared/ui/components/base/ToolBanner/ToolBanner.vue'
 import ToolInstitution from '#shared/ui/components/base/ToolInstitution/ToolInstitution.vue'
 import QuerySuspense from '#shared/ui/components/containers/QuerySuspense/QuerySuspense.vue'
@@ -83,6 +84,14 @@ const i18nKey = 'global.components.containers.ToolDetailsContainer.labels'
           <ToolDescriptionTextarea
             :model-value="tool?.description"
             disabled
+          />
+        </div>
+
+        <div class="av-row av-justify-end">
+          <CreationUpdateDateDetails
+            :created-at="tool?.createdAt"
+            :updated-at="tool?.updatedAt"
+            has-feminine-label
           />
         </div>
       </div>
