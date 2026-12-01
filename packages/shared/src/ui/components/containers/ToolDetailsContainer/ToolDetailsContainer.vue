@@ -85,14 +85,13 @@ const i18nKey = 'global.components.containers.ToolDetailsContainer.labels'
             :model-value="tool?.description"
             disabled
           />
-        </div>
-
-        <div class="av-row av-justify-end">
-          <CreationUpdateDateDetails
-            :created-at="tool?.createdAt"
-            :updated-at="tool?.updatedAt"
-            has-feminine-label
-          />
+          <div class="av-row av-justify-end">
+            <CreationUpdateDateDetails
+              :created-at="tool?.createdAt"
+              :updated-at="tool?.updatedAt"
+              has-feminine-label
+            />
+          </div>
         </div>
       </div>
     </div>
