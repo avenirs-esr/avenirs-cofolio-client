@@ -5,6 +5,7 @@ import { afterEach, beforeEach, expect, vi } from 'vitest'
 import { nextTick, ref, shallowRef } from 'vue'
 
 const mockFile = shallowRef<Blob>()
+const mockBackOfficeFile = shallowRef<Blob>()
 const mockDefaultProfile = shallowRef<Blob>()
 const mockDefaultCover = shallowRef<Blob>()
 
@@ -13,8 +14,9 @@ function enabledOf (mock: ReturnType<typeof vi.fn>) {
   return args?.at(-1)?.query.enabled.value
 }
 
-const { mockGetFile, mockGetProfile, mockGetCover } = vi.hoisted(() => ({
+const { mockGetFile, mockGetProfile, mockGetCover, mockGetBackOfficeFile } = vi.hoisted(() => ({
   mockGetFile: vi.fn(),
+  mockGetBackOfficeFile: vi.fn(),
   mockGetProfile: vi.fn(),
   mockGetCover: vi.fn(),
 }))
@@ -24,6 +26,10 @@ vi.mock('@avenirs-esr/shared/api/avenir-esr', async importOriginal => ({
   useGetResourceByFileId: (...args: unknown[]) => {
     mockGetFile(...args)
     return { data: mockFile }
+  },
+  useGetResourceByFileId1: (...args: unknown[]) => {
+    mockGetBackOfficeFile(...args)
+    return { data: mockBackOfficeFile }
   },
   useGetDefaultProfilePicture: (...args: unknown[]) => {
     mockGetProfile(...args)
@@ -53,6 +59,7 @@ BddTest().given('a useStorageImage composable', () => {
     objectUrlCount = 0
 
     mockFile.value = undefined
+    mockBackOfficeFile.value = undefined
     mockDefaultProfile.value = undefined
     mockDefaultCover.value = undefined
 
@@ -71,6 +78,19 @@ BddTest().given('a useStorageImage composable', () => {
       const { result } = mount('file-id', 'profile')
 
       expect(enabledOf(mockGetFile)).toBe(true)
+      expect(enabledOf(mockGetBackOfficeFile)).toBe(false)
+      expect(enabledOf(mockGetProfile)).toBe(false)
+      expect(enabledOf(mockGetCover)).toBe(false)
+      expect(result.url.value).toBe('blob:mock-0')
+    })
+  })
+
+  BddTest().when('a fileId is provided with the back-office scope', () => {
+    BddTest().then('it should enable the back-office file query only and expose the file url', () => {
+      mockBackOfficeFile.value = new Blob(['back-office-file'])
+      const { result } = mount('file-id', 'none', 'back-office')
+      expect(enabledOf(mockGetFile)).toBe(false)
+      expect(enabledOf(mockGetBackOfficeFile)).toBe(true)
       expect(enabledOf(mockGetProfile)).toBe(false)
       expect(enabledOf(mockGetCover)).toBe(false)
       expect(result.url.value).toBe('blob:mock-0')
@@ -84,6 +104,7 @@ BddTest().given('a useStorageImage composable', () => {
       const { result } = mount(undefined, 'profile')
 
       expect(enabledOf(mockGetFile)).toBe(false)
+      expect(enabledOf(mockGetBackOfficeFile)).toBe(false)
       expect(enabledOf(mockGetProfile)).toBe(true)
       expect(enabledOf(mockGetCover)).toBe(false)
       expect(result.url.value).toBe('blob:mock-0')
@@ -97,6 +118,7 @@ BddTest().given('a useStorageImage composable', () => {
       const { result } = mount(undefined, 'cover')
 
       expect(enabledOf(mockGetFile)).toBe(false)
+      expect(enabledOf(mockGetBackOfficeFile)).toBe(false)
       expect(enabledOf(mockGetProfile)).toBe(false)
       expect(enabledOf(mockGetCover)).toBe(true)
       expect(result.url.value).toBe('blob:mock-0')
@@ -108,6 +130,7 @@ BddTest().given('a useStorageImage composable', () => {
       const { result } = mount(undefined)
 
       expect(enabledOf(mockGetFile)).toBe(false)
+      expect(enabledOf(mockGetBackOfficeFile)).toBe(false)
       expect(enabledOf(mockGetProfile)).toBe(false)
       expect(enabledOf(mockGetCover)).toBe(false)
       expect(result.url.value).toBeUndefined()
@@ -120,6 +143,7 @@ BddTest().given('a useStorageImage composable', () => {
       const { result } = mount(undefined, 'none')
 
       expect(enabledOf(mockGetFile)).toBe(false)
+      expect(enabledOf(mockGetBackOfficeFile)).toBe(false)
       expect(enabledOf(mockGetProfile)).toBe(false)
       expect(enabledOf(mockGetCover)).toBe(false)
       expect(result.url.value).toBeUndefined()
@@ -140,6 +164,7 @@ BddTest().given('a useStorageImage composable', () => {
       await nextTick()
 
       expect(enabledOf(mockGetFile)).toBe(true)
+      expect(enabledOf(mockGetBackOfficeFile)).toBe(false)
       expect(enabledOf(mockGetProfile)).toBe(false)
       expect(enabledOf(mockGetCover)).toBe(false)
 
@@ -148,6 +173,29 @@ BddTest().given('a useStorageImage composable', () => {
 
       expect(enabledOf(mockGetFile)).toBe(false)
       expect(enabledOf(mockGetCover)).toBe(true)
+    })
+  })
+
+  BddTest().when('the fileId changes with the back-office scope', () => {
+    BddTest().then('it should reactively enable and disable the back-office query only', async () => {
+      const fileId = ref<string>()
+
+      mount(fileId, 'none', 'back-office')
+
+      expect(enabledOf(mockGetFile)).toBe(false)
+      expect(enabledOf(mockGetBackOfficeFile)).toBe(false)
+
+      fileId.value = 'file-id'
+      await nextTick()
+
+      expect(enabledOf(mockGetFile)).toBe(false)
+      expect(enabledOf(mockGetBackOfficeFile)).toBe(true)
+
+      fileId.value = undefined
+      await nextTick()
+
+      expect(enabledOf(mockGetFile)).toBe(false)
+      expect(enabledOf(mockGetBackOfficeFile)).toBe(false)
     })
   })
 

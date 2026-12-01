@@ -10,7 +10,7 @@ export interface ToolBannerProps {
 const { bannerId } = defineProps<ToolBannerProps>()
 
 const { t } = useI18n()
-const { url: bannerUrl } = useStorageImage(() => bannerId, 'none')
+const { url: bannerUrl } = useStorageImage(() => bannerId, 'none', 'back-office')
 
 const bannerRatio = `${BANNER_RATIO}`
 </script>
