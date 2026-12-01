@@ -22,7 +22,11 @@ export function useIdentifyRoute () {
 
   const isStaffHomeRoute = computed(() => route.name === ROUTES.STAFF.HOME.name)
 
+  const isStaffAdminLocalToolRoute = computed(() => route.name === ROUTES.STAFF.ADMIN.TOOL.LOCAL.name)
   const isStaffAdminNationalToolRoute = computed(() => route.name === ROUTES.STAFF.ADMIN.TOOL.NATIONAL.name)
+  const isStaffAdminRegionalToolRoute = computed(() => route.name === ROUTES.STAFF.ADMIN.TOOL.REGIONAL.name)
+  const isStaffAdminUpdateLocalToolRoute = computed(() => route.name === ROUTES.STAFF.ADMIN.TOOL.UPDATE.LOCAL.name)
+  const isStaffAdminUpdateRegionalToolRoute = computed(() => route.name === ROUTES.STAFF.ADMIN.TOOL.UPDATE.REGIONAL.name)
 
   const isStaffAdminGroupsRoute = computed(() => isRouteInRoutes(staffAdminGroupsRoutes))
 
@@ -34,7 +38,11 @@ export function useIdentifyRoute () {
 
   return {
     isStaffHomeRoute,
+    isStaffAdminLocalToolRoute,
     isStaffAdminNationalToolRoute,
+    isStaffAdminRegionalToolRoute,
+    isStaffAdminUpdateLocalToolRoute,
+    isStaffAdminUpdateRegionalToolRoute,
     isStaffAdminGroupsRoute,
     isStaffStudentTrackingRoute,
     isStudentToolsTracesRoute,

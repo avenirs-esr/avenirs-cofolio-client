@@ -95,6 +95,28 @@ export const staffAdminToolRegionalRoute: AvRoute = {
   },
 }
 
+export const staffAdminToolUpdateLocalRoute: AvRoute = {
+  ...ROUTES.STAFF.ADMIN.TOOL.UPDATE.LOCAL,
+  props: route => ({
+    id: route.params.id,
+  }),
+  component: () => import('@/features/staff/admin/views/AdminToolUpdateView/AdminToolUpdateView.vue'),
+  meta: {
+    breadcrumb: [...BASE_BREADCRUMBS.STAFF.ADMIN.TOOLS],
+  },
+}
+
+export const staffAdminToolUpdateRegionalRoute: AvRoute = {
+  ...ROUTES.STAFF.ADMIN.TOOL.UPDATE.REGIONAL,
+  props: route => ({
+    id: route.params.id,
+  }),
+  component: () => import('@/features/staff/admin/views/AdminToolUpdateView/AdminToolUpdateView.vue'),
+  meta: {
+    breadcrumb: [...BASE_BREADCRUMBS.STAFF.ADMIN.TOOLS],
+  },
+}
+
 export const staffAdminToolsRoute: AvRoute = {
   ...ROUTES.STAFF.ADMIN.TOOLS,
   component: () => import('@/features/staff/admin/views/AdminToolsView/AdminToolsView.vue'),
@@ -119,6 +141,8 @@ export const staffAdminToolsRoutes: AvRoute[] = [
   staffAdminToolLocalRoute,
   staffAdminToolNationalRoute,
   staffAdminToolRegionalRoute,
+  staffAdminToolUpdateLocalRoute,
+  staffAdminToolUpdateRegionalRoute,
   staffAdminToolsRoute,
 ]
 
