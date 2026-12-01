@@ -141,35 +141,39 @@ watch(isDirty, (newValue) => {
 
     <div
       v-memo="[isFormValid, isFeedbackEmpty, isDirty, isSaving, isPending, isLoading]"
-      class="av-row av-justify-end av-gap-sm av-p-md"
+      class="av-row--sm av-col av-justify-end"
     >
-      <AvButton
-        :label="t('global.buttons.exit')"
-        :icon="MDI_ICONS.CLOSE_CIRCLE_OUTLINE"
-        variant="OUTLINED"
-        :is-loading="(!isSubmitted && isDirty) || isSaving || isPending || isLoading"
-        data-testid="cancel-button"
-        @click="handleCancel"
-      />
-      <AvButton
-        :label="t('global.buttons.save')"
-        :icon="MDI_ICONS.CONTENT_SAVE_OUTLINE"
-        variant="OUTLINED"
-        :is-loading="isSaving || isPending || isLoading"
-        :disabled="!isDirty || !isFormValid"
-        :disabled-tooltip="saveDisabledTooltip"
-        data-testid="save-button"
-        @click="form.handleSubmit"
-      />
-      <AvButton
-        :label="confirmLabel"
-        :icon="MS_ICONS.SEND_OUTLINE_ROUNDED"
-        :is-loading="(!isSubmitted && isDirty) || isSaving || isPending || isLoading"
-        :disabled="isSeen || isFeedbackEmpty || !isFormValid"
-        :disabled-tooltip="confirmDisabledTooltip"
-        data-testid="confirm-button"
-        @click="handleConfirm"
-      />
+      <div class="av-row av-gap-sm av-p-md av-justify-end">
+        <AvButton
+          :label="t('global.buttons.exit')"
+          :icon="MDI_ICONS.CLOSE_CIRCLE_OUTLINE"
+          variant="OUTLINED"
+          :is-loading="(!isSubmitted && isDirty) || isSaving || isPending || isLoading"
+          data-testid="cancel-button"
+          @click="handleCancel"
+        />
+        <AvButton
+          :label="t('global.buttons.save')"
+          :icon="MDI_ICONS.CONTENT_SAVE_OUTLINE"
+          variant="OUTLINED"
+          :is-loading="isSaving || isPending || isLoading"
+          :disabled="!isDirty || !isFormValid"
+          :disabled-tooltip="saveDisabledTooltip"
+          data-testid="save-button"
+          @click="form.handleSubmit"
+        />
+      </div>
+      <div class="av-row av-justify-end av-pr-md">
+        <AvButton
+          :label="confirmLabel"
+          :icon="MS_ICONS.SEND_OUTLINE_ROUNDED"
+          :is-loading="(!isSubmitted && isDirty) || isSaving || isPending || isLoading"
+          :disabled="isSeen || isFeedbackEmpty || !isFormValid"
+          :disabled-tooltip="confirmDisabledTooltip"
+          data-testid="confirm-button"
+          @click="handleConfirm"
+        />
+      </div>
     </div>
   </div>
 </template>
