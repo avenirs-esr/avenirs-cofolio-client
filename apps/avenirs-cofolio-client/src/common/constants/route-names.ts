@@ -34,6 +34,10 @@ export const ROUTES = {
         LOCAL: { name: 'staff-admin-local-tool', path: 'admin/tool/local/:id' },
         NATIONAL: { name: 'staff-admin-national-tool', path: 'admin/tool/national/:id' },
         REGIONAL: { name: 'staff-admin-regional-tool', path: 'admin/tool/regional/:id' },
+        UPDATE: {
+          LOCAL: { name: 'staff-admin-local-tool-update', path: 'admin/tool/local/:id/update' },
+          REGIONAL: { name: 'staff-admin-regional-tool-update', path: 'admin/tool/regional/:id/update' }
+        }
       },
       TOOLS: { name: 'staff-admin-tools', path: 'admin/tools' },
       USER: { name: 'staff-admin-user', path: 'admin/user/:id' },

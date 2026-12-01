@@ -12,8 +12,12 @@ export interface NationalToolDetailsViewProps {
 const { id } = defineProps<NationalToolDetailsViewProps>()
 
 const { t } = useI18n()
-const { navigateToStaffAdminTools } = useNavigation()
-const { isStaffAdminNationalToolRoute: isNational } = useIdentifyRoute()
+const { navigateToStaffAdminTools, navigateToStaffAdminUpdateLocalTool, navigateToStaffAdminUpdateRegionalTool } = useNavigation()
+const {
+  isStaffAdminNationalToolRoute: isNational,
+  isStaffAdminLocalToolRoute: isLocal,
+  isStaffAdminRegionalToolRoute: isRegional
+} = useIdentifyRoute()
 
 const toolId = computed(() => id)
 
@@ -25,6 +29,15 @@ const tool = computed(() => isNational.value ? nationalTool.value : localTool.va
 const isLoading = computed(() => isFetchingNationalTool.value || isFetchingLocalTool.value)
 
 const trailingLinks = computed(() => [{ text: tool.value?.name ?? '' }])
+
+function onUpdateSelected () {
+  if (isLocal.value) {
+    navigateToStaffAdminUpdateLocalTool({ id: toolId.value })
+  }
+  else if (isRegional.value) {
+    navigateToStaffAdminUpdateRegionalTool({ id: toolId.value })
+  }
+}
 
 function onToolDeleted () {
   navigateToStaffAdminTools(true)
@@ -43,6 +56,7 @@ function onToolDeleted () {
         :is-loading="isLoading"
         :disabled="tool.type === EToolType.NATIONAL"
         :disabled-tooltip="t('staff.admin.tools.manageNationalDisabledTooltip')"
+        @update-selected="onUpdateSelected"
         @deleted="onToolDeleted"
       />
     </template>

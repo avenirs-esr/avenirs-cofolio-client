@@ -194,8 +194,36 @@ export function useNavigation () {
     return navigate(to)
   }
 
+  const navigateToStaffAdminLocalTool = ({ id }: { id: string }) => {
+    return navigate({
+      name: ROUTES.STAFF.ADMIN.TOOL.LOCAL.name,
+      params: { id },
+    })
+  }
+
+  const navigateToStaffAdminRegionalTool = ({ id }: { id: string }) => {
+    return navigate({
+      name: ROUTES.STAFF.ADMIN.TOOL.REGIONAL.name,
+      params: { id },
+    })
+  }
+
   const navigateToStaffAdminTools = (replace?: boolean) => {
     return navigate(ROUTES.STAFF.ADMIN.TOOLS, replace)
+  }
+
+  const navigateToStaffAdminUpdateLocalTool = ({ id }: { id: string }) => {
+    return navigate({
+      name: ROUTES.STAFF.ADMIN.TOOL.UPDATE.LOCAL.name,
+      params: { id },
+    })
+  }
+
+  const navigateToStaffAdminUpdateRegionalTool = ({ id }: { id: string }) => {
+    return navigate({
+      name: ROUTES.STAFF.ADMIN.TOOL.UPDATE.REGIONAL.name,
+      params: { id },
+    })
   }
 
   const navigateToStaffHome = (): Promise<NavigationFailure | void | undefined> => {
@@ -318,7 +346,11 @@ export function useNavigation () {
     navigateToStudentToolsKitUpdateSkill,
     navigateToStudentUpdateDeclaredProgram,
     navigateToStudentToolsKitUpdateDeclaredProgram,
+    navigateToStaffAdminLocalTool,
+    navigateToStaffAdminRegionalTool,
     navigateToStaffAdminTools,
+    navigateToStaffAdminUpdateLocalTool,
+    navigateToStaffAdminUpdateRegionalTool,
     navigateToStaffHome,
     navigateToStaffStudentTrackingActivityFeedbackDetails,
     navigateToActivity,
