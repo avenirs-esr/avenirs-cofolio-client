@@ -1,5 +1,6 @@
 import process from 'node:process'
 import { fileURLToPath, URL } from 'node:url'
+import basicSsl from '@vitejs/plugin-basic-ssl'
 import vue from '@vitejs/plugin-vue'
 import vueJsx from '@vitejs/plugin-vue-jsx'
 import AutoImport from 'unplugin-auto-import/vite'
@@ -21,6 +22,8 @@ export default ({ mode }: { mode: string }) => {
   // const isMSWEnabled = mode !== 'production' && env.VITE_ENABLE_MSW === 'true'
   const baseUrl = env.VITE_API_URL || 'http://localhost:3000'
   const basePath = env.VITE_BASE_PATH || '/cofolio/'
+  // HTTPS (self-signed) only when the server is exposed on the network with --host (e.g. mobile testing)
+  const isHostExposed = process.argv.some(arg => arg === '--host' || arg.startsWith('--host='))
 
   return defineConfig({
     define: {
@@ -37,8 +40,12 @@ export default ({ mode }: { mode: string }) => {
         template: process.env.VITEST && process.platform === 'win32' ? { transformAssetUrls: { includeAbsolute: false } } : undefined,
       }),
       vueJsx(),
+      {
+        ...basicSsl(),
+        apply: config => isHostExposed || !!config.server?.host,
+      },
       svgLoader(),
-      VueDevTools(),
+      !isHostExposed && VueDevTools(),
       AutoImport({
         include: [
           /\.[tj]sx?$/,
