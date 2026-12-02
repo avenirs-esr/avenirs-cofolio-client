@@ -8,6 +8,7 @@ import {
 } from '#shared/api/avenir-esr'
 import { useAddToolForm } from '#shared/composables/use-add-tool-form/use-add-tool-form'
 import { mountComposable } from '#shared/test-utils/mount-composable'
+import { ToolFormDataBannerAction } from '#shared/types/forms.types'
 import { BddTest } from '@avenirs-esr/avenirs-dsav/test-utils'
 import { successJsonResponse } from '@avenirs-esr/shared/test-utils/msw'
 import { http } from 'msw'
@@ -27,7 +28,7 @@ vi.mock('#shared/stores/toaster/toaster', () => ({
   }),
 }))
 
-const FIELD_NAMES = ['name', 'banner', 'description', 'url'] as const
+const FIELD_NAMES = ['name', 'bannerAction', 'description', 'url'] as const
 const REQUIRED_ERROR = 'Ce champ est requis.'
 const SUCCESS_MESSAGE = 'L\'outil a été ajouté.'
 const CREATE_ERROR_TITLE = 'Erreur lors de l\'ajout de l\'outil'
@@ -36,7 +37,7 @@ const PARTIAL_SUCCESS_DESCRIPTION = 'La bannière n\'a pas pu être enregistrée
 
 const VALID_VALUES: ToolFormData = {
   name: '  Outil  ',
-  banner: null,
+  bannerAction: ToolFormDataBannerAction.NONE,
   description: ' Une description ',
   url: ' https://www.example.com ',
 }
@@ -74,11 +75,16 @@ function mountUseAddToolForm (options: Partial<UseAddToolFormOptions> = {}) {
   return { ...result, onToolAdded }
 }
 
-async function submit (form: ReturnType<typeof mountUseAddToolForm>['form'], values: ToolFormData) {
+async function submit ({ form, bannerFile }: Pick<ReturnType<typeof mountUseAddToolForm>, 'form' | 'bannerFile'>, values: ToolFormData, file: File | null = null) {
   form.setFieldValue('name', values.name)
-  form.setFieldValue('banner', values.banner)
+  form.setFieldValue('bannerAction', values.bannerAction)
   form.setFieldValue('description', values.description)
   form.setFieldValue('url', values.url)
+
+  if (file) {
+    bannerFile.value = file
+  }
+
   await form.handleSubmit()
 }
 
@@ -96,7 +102,9 @@ BddTest().given('a useAddToolForm composable', () => {
       requests.push({
         method: request.method,
         pathname,
-        body: isJson ? await request.clone().json() : undefined,
+        body: isJson
+          ? await request.clone().json().catch(() => undefined)
+          : undefined,
       })
     })
   })
@@ -105,7 +113,7 @@ BddTest().given('a useAddToolForm composable', () => {
     BddTest().then('it should start with an empty, pristine and not submittable form', () => {
       const { form, isFormValid, isSubmitting } = mountUseAddToolForm()
 
-      expect(form.state.values).toEqual({ name: '', banner: null, description: '', url: '' })
+      expect(form.state.values).toEqual({ name: '', bannerAction: ToolFormDataBannerAction.NONE, description: '', url: '' })
       expect(isFormValid.value).toBe(false)
       expect(isSubmitting.value).toBe(false)
     })
@@ -130,7 +138,7 @@ BddTest().given('a useAddToolForm composable', () => {
       expect(form.getFieldMeta('name')?.errors).toEqual([REQUIRED_ERROR])
       expect(form.getFieldMeta('description')?.errors).toEqual([REQUIRED_ERROR])
       expect(form.getFieldMeta('url')?.errors).toEqual([REQUIRED_ERROR])
-      expect(form.getFieldMeta('banner')?.errors).toEqual([])
+      expect(form.getFieldMeta('bannerAction')?.errors).toEqual([])
       expect(requests).toEqual([])
       expect(onToolAdded).not.toHaveBeenCalled()
     })
@@ -141,7 +149,7 @@ BddTest().given('a useAddToolForm composable', () => {
 
     beforeEach(async () => {
       mounted = mountUseAddToolForm()
-      await submit(mounted.form, VALID_VALUES)
+      await submit(mounted, VALID_VALUES)
     })
 
     BddTest().then('it should create the national tool with the trimmed values', () => {
@@ -168,7 +176,7 @@ BddTest().given('a useAddToolForm composable', () => {
 
     beforeEach(async () => {
       mounted = mountUseAddToolForm()
-      await submit(mounted.form, { ...VALID_VALUES, banner: BANNER })
+      await submit(mounted, { ...VALID_VALUES, bannerAction: ToolFormDataBannerAction.UPDATE }, BANNER)
     })
 
     BddTest().then('it should upload the banner of the created tool', () => {
@@ -189,7 +197,7 @@ BddTest().given('a useAddToolForm composable', () => {
     beforeEach(async () => {
       server.use(createNationalToolErrorHandler)
       mounted = mountUseAddToolForm()
-      await submit(mounted.form, { ...VALID_VALUES, banner: BANNER })
+      await submit(mounted, { ...VALID_VALUES, bannerAction: ToolFormDataBannerAction.UPDATE }, BANNER)
     })
 
     BddTest().then('it should notify the creation error', () => {
@@ -211,7 +219,7 @@ BddTest().given('a useAddToolForm composable', () => {
         createMockedCreatedNationalToolDTO({ name: 'Outil', description: 'Une description', url: 'https://www.example.com' }, { id: INTERNAL_ERROR_TOOL_ID })
       )))
       mounted = mountUseAddToolForm()
-      await submit(mounted.form, { ...VALID_VALUES, banner: BANNER })
+      await submit(mounted, { ...VALID_VALUES, bannerAction: ToolFormDataBannerAction.UPDATE }, BANNER)
     })
 
     BddTest().then('it should notify a partial success instead of a success', () => {

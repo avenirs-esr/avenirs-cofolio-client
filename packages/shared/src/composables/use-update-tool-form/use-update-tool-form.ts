@@ -2,8 +2,12 @@ import type { ToolDTO } from '#shared/api/avenir-esr'
 import type { BaseApiException } from '#shared/exceptions'
 import type { MaybeRefOrGetter } from 'vue'
 import {
+  invalidateGetLocalTool,
   invalidateGetLocalTools,
+  invalidateGetNationalTool,
   invalidateGetNationalTools,
+  useDeleteLocalToolBanner,
+  useDeleteNationalToolBanner,
   useUpdateLocalTool,
   useUpdateNationalTool,
   useUploadLocalToolBanner,
@@ -12,15 +16,16 @@ import {
 import { useApiErrors } from '#shared/composables/use-api-errors/use-api-errors'
 import { useToolFormValidators } from '#shared/composables/use-tool-form-validators/use-tool-form-validators'
 import { useToasterStore } from '#shared/stores/toaster/toaster'
+import { ToolFormDataBannerAction } from '#shared/types/forms.types'
 import { useForm } from '@tanstack/vue-form'
 import { useQueryClient } from '@tanstack/vue-query'
 import { whenever } from '@vueuse/core'
-import { toValue } from 'vue'
+import { ref, toValue } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 export interface UpdateToolFormData {
   name: string
-  banner: File | null
+  bannerAction: ToolFormDataBannerAction
   description: string
   url: string
 }
@@ -40,6 +45,8 @@ export function useUpdateToolForm ({ id, isNational, onToolUpdated, tool }: UseU
   const validators = useToolFormValidators()
 
   const i18nKey = 'global.composables.useUpdateToolForm'
+
+  const bannerFile = ref<File | null>(null)
 
   function onError (error: BaseApiException) {
     addErrorMessage({
@@ -64,6 +71,11 @@ export function useUpdateToolForm ({ id, isNational, onToolUpdated, tool }: UseU
 
   const { mutateAsync: uploadLocalToolBanner } = useUploadLocalToolBanner()
 
+  const { mutateAsync: deleteNationalToolBanner }
+    = useDeleteNationalToolBanner()
+
+  const { mutateAsync: deleteLocalToolBanner } = useDeleteLocalToolBanner()
+
   function uploadToolBanner (toolId: string, file: File) {
     const data = { file }
 
@@ -77,7 +89,7 @@ export function useUpdateToolForm ({ id, isNational, onToolUpdated, tool }: UseU
 
     return {
       name: currentTool?.name ?? '',
-      banner: null,
+      bannerAction: ToolFormDataBannerAction.NONE,
       description: currentTool?.description ?? '',
       url: currentTool?.url ?? '',
     }
@@ -107,7 +119,7 @@ export function useUpdateToolForm ({ id, isNational, onToolUpdated, tool }: UseU
   const isFormValid = form.useStore(state => state.isValid && !state.isValidating && state.isDirty)
   const isSubmitting = form.useStore(state => state.isSubmitting)
 
-  async function updateTool ({ name, banner, description, url }: UpdateToolFormData) {
+  async function updateTool ({ name, bannerAction, description, url }: UpdateToolFormData) {
     let tool: ToolDTO | undefined
 
     const toolId = toValue(id)
@@ -122,7 +134,9 @@ export function useUpdateToolForm ({ id, isNational, onToolUpdated, tool }: UseU
       url: url?.trim(),
     }
 
-    if (toValue(isNational)) {
+    const isNationalTool = toValue(isNational)
+
+    if (isNationalTool) {
       tool = await updateNationalTool({ toolId, data }).catch(() => undefined)
     }
     else {
@@ -133,11 +147,24 @@ export function useUpdateToolForm ({ id, isNational, onToolUpdated, tool }: UseU
       return
     }
 
-    const isBannerUploaded = !banner || !tool.id || await uploadToolBanner(tool.id, banner)
-      .then(() => true)
-      .catch(() => false)
+    let isBannerUploaded = true
 
-    await (toValue(isNational) ? invalidateGetNationalTools(queryClient) : invalidateGetLocalTools(queryClient))
+    if (bannerAction === ToolFormDataBannerAction.UPDATE && bannerFile.value) {
+      isBannerUploaded = await uploadToolBanner(tool.id, bannerFile.value)
+        .then(() => true)
+        .catch(() => false)
+    }
+    else if (bannerAction === ToolFormDataBannerAction.DELETE) {
+      isBannerUploaded = await (isNationalTool
+        ? deleteNationalToolBanner({ toolId })
+        : deleteLocalToolBanner({ toolId })
+      ).then(() => true).catch(() => false)
+    }
+
+    await Promise.all([
+      isNationalTool ? invalidateGetNationalTools(queryClient) : invalidateGetLocalTools(queryClient),
+      isNationalTool ? invalidateGetNationalTool(queryClient, tool.id) : invalidateGetLocalTool(queryClient, tool.id)
+    ])
 
     if (isBannerUploaded) {
       addSuccessMessage({
@@ -152,9 +179,11 @@ export function useUpdateToolForm ({ id, isNational, onToolUpdated, tool }: UseU
       })
     }
 
+    bannerFile.value = null
+
     form.reset({
       name: data.name,
-      banner: null,
+      bannerAction: ToolFormDataBannerAction.NONE,
       description: data.description,
       url: data.url,
     })
@@ -169,6 +198,7 @@ export function useUpdateToolForm ({ id, isNational, onToolUpdated, tool }: UseU
 
   return {
     form,
+    bannerFile,
     isFormValid,
     isSubmitting,
   }

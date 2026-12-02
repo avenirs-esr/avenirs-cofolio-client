@@ -25,7 +25,7 @@ const emit = defineEmits<{
 }>()
 
 const { t } = useI18n()
-const { form, isFormValid, isSubmitting } = useAddToolForm({ isNational, onToolAdded: close })
+const { form, isFormValid, bannerFile, isSubmitting } = useAddToolForm({ isNational, onToolAdded: close })
 const { modalOpened, openModal, closeModal } = useModal()
 const isDirty = form.useStore(state => state.isDirty)
 const { canLeave, confirm, cancel } = useUnsavedChangesGuard({ isDirty, openModal, closeModal })
@@ -67,7 +67,10 @@ async function handleCancel () {
       >
         <ToolNameFormField :form="form" />
 
-        <ToolBannerFormField :form="form" />
+        <ToolBannerFormField
+          v-model="bannerFile"
+          :form="form"
+        />
 
         <ToolDescriptionFormField :form="form" />
 

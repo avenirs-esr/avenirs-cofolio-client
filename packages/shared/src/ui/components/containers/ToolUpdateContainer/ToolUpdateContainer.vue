@@ -33,7 +33,7 @@ const { t } = useI18n()
 const toolId = computed(() => tool.value?.id)
 const national = computed(() => tool.value?.type === EToolType.NATIONAL)
 
-const { form, isFormValid, isSubmitting } = useUpdateToolForm({
+const { form, bannerFile, isFormValid, isSubmitting } = useUpdateToolForm({
   id: toolId,
   isNational: national,
   tool,
@@ -65,7 +65,11 @@ async function handleCancel () {
         <div class="av-col av-gap-md av-flex-fill">
           <ToolNameFormField :form="form" />
 
-          <ToolBannerFormField :form="form" />
+          <ToolBannerFormField
+            v-model="bannerFile"
+            :form="form"
+            :remote-banner="tool?.banner"
+          />
 
           <ToolUrlFormField :form="form" />
         </div>

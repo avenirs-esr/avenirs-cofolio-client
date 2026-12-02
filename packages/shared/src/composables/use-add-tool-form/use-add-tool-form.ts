@@ -11,13 +11,15 @@ import {
 import { useApiErrors } from '#shared/composables/use-api-errors/use-api-errors'
 import { useToolFormValidators } from '#shared/composables/use-tool-form-validators/use-tool-form-validators'
 import { useToasterStore } from '#shared/stores/toaster/toaster'
+import { ToolFormDataBannerAction } from '#shared/types/forms.types'
 import { useForm } from '@tanstack/vue-form'
 import { useMutation, useQueryClient } from '@tanstack/vue-query'
+import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 export interface ToolFormData {
   name: string
-  banner: File | null
+  bannerAction: ToolFormDataBannerAction
   description: string
   url: string
 }
@@ -41,6 +43,8 @@ export function useAddToolForm ({ isNational, onToolAdded }: UseAddToolFormOptio
 
   const i18nKey = 'global.composables.useAddToolForm'
 
+  const bannerFile = ref<File | null>(null)
+
   const { mutateAsync: createTool } = useMutation<ToolDTO, BaseApiException, CreateNationalToolRequest | CreateLocalToolRequest>({
     mutationFn: data => isNational || !('institutionId' in data)
       ? createNationalTool(data)
@@ -57,7 +61,7 @@ export function useAddToolForm ({ isNational, onToolAdded }: UseAddToolFormOptio
       : uploadLocalToolBanner(toolId, { file }),
   })
 
-  async function addTool ({ name, banner, description, url }: ToolFormData) {
+  async function addTool ({ name, bannerAction, description, url }: ToolFormData) {
     const tool = await createTool({
       name: name.trim(),
       description: description.trim(),
@@ -68,7 +72,12 @@ export function useAddToolForm ({ isNational, onToolAdded }: UseAddToolFormOptio
       return
     }
 
-    const isBannerUploaded = !banner || !tool.id || await uploadToolBanner({ toolId: tool.id, file: banner })
+    const hasBannerToUpload
+      = bannerAction === ToolFormDataBannerAction.UPDATE
+        && !!bannerFile.value
+        && !!tool.id
+
+    const isBannerUploaded = !hasBannerToUpload || await uploadToolBanner({ toolId: tool.id, file: bannerFile.value! })
       .then(() => true)
       .catch(() => false)
 
@@ -92,7 +101,7 @@ export function useAddToolForm ({ isNational, onToolAdded }: UseAddToolFormOptio
 
   const defaultValues: ToolFormData = {
     name: '',
-    banner: null,
+    bannerAction: ToolFormDataBannerAction.NONE,
     description: '',
     url: '',
   }
@@ -123,6 +132,7 @@ export function useAddToolForm ({ isNational, onToolAdded }: UseAddToolFormOptio
 
   return {
     form,
+    bannerFile,
     isFormValid,
     isSubmitting,
   }
