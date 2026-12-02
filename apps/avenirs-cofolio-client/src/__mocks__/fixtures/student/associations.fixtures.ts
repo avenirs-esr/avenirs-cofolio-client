@@ -272,28 +272,28 @@ export function createMockedAssociationLimits (contextType: EAssociationContextT
 }
 
 export const mockedActivitySearchResults: AssociationSearchResultDTO[] = [
-  { id: 'activity-search-1', title: 'Définir ses valeurs', category: EActivityThematic.SELF_KNOWLEDGE, disabled: false, limitReached: false },
-  { id: 'activity-search-2', title: 'Explorer ses pistes d\'orientation', category: EActivityThematic.FUTURE_PLANS, disabled: false, limitReached: false },
-  { id: 'activity-search-3', title: 'Construire son projet professionnel', category: EActivityThematic.FUTURE_PLANS, disabled: true, limitReached: false },
-  { id: 'activity-search-4', title: 'Développer ses compétences transversales', category: EActivityThematic.TRANSVERSAL, disabled: true, limitReached: true }
+  { id: 'activity-search-1', title: 'Définir ses valeurs', category: EActivityThematic.SELF_KNOWLEDGE, disabled: false, limitReached: false, children: [] },
+  { id: 'activity-search-2', title: 'Explorer ses pistes d\'orientation', category: EActivityThematic.FUTURE_PLANS, disabled: false, limitReached: false, children: [] },
+  { id: 'activity-search-3', title: 'Construire son projet professionnel', category: EActivityThematic.FUTURE_PLANS, disabled: true, limitReached: false, children: [] },
+  { id: 'activity-search-4', title: 'Développer ses compétences transversales', category: EActivityThematic.TRANSVERSAL, disabled: true, limitReached: true, children: [] }
 ]
 
 export const mockedSkillSearchResults: AssociationSearchResultDTO[] = [
-  { id: 'skill-search-1', title: 'Gestion de projet agile', category: ESkillReferentialType.ROME4, disabled: false, limitReached: false },
-  { id: 'skill-search-2', title: 'Communication interpersonnelle', category: ESkillReferentialType.XXI, disabled: false, limitReached: false },
-  { id: 'skill-search-3', title: 'Analyse de données', category: ESkillReferentialType.ROME4, disabled: true, limitReached: false }
+  { id: 'skill-search-1', title: 'Gestion de projet agile', category: ESkillReferentialType.ROME4, disabled: false, limitReached: false, children: [] },
+  { id: 'skill-search-2', title: 'Communication interpersonnelle', category: ESkillReferentialType.XXI, disabled: false, limitReached: false, children: [] },
+  { id: 'skill-search-3', title: 'Analyse de données', category: ESkillReferentialType.ROME4, disabled: true, limitReached: false, children: [] }
 ]
 
 export const mockedExperienceSearchResults: AssociationSearchResultDTO[] = [
-  { id: 'experience-search-1', title: 'Définir ses valeurs', category: EExperienceType.PERSONAL, disabled: false, limitReached: false },
-  { id: 'experience-search-2', title: 'Explorer ses pistes d\'orientation', category: EExperienceType.PROFESSIONAL, disabled: false, limitReached: false },
-  { id: 'experience-search-3', title: 'Développeur Web Full Stack', category: EExperienceType.PROFESSIONAL, disabled: true, limitReached: false }
+  { id: 'experience-search-1', title: 'Définir ses valeurs', category: EExperienceType.PERSONAL, disabled: false, limitReached: false, children: [] },
+  { id: 'experience-search-2', title: 'Explorer ses pistes d\'orientation', category: EExperienceType.PROFESSIONAL, disabled: false, limitReached: false, children: [] },
+  { id: 'experience-search-3', title: 'Développeur Web Full Stack', category: EExperienceType.PROFESSIONAL, disabled: true, limitReached: false, children: [] }
 ]
 
 export const mockedProgramSearchResults: AssociationSearchResultDTO[] = [
-  { id: 'program-search-1', title: 'Master en Informatique', category: 'Université Paris-Saclay', disabled: false, limitReached: false },
-  { id: 'program-search-2', title: 'Licence de Psychologie', category: 'Université Lumière Lyon 2', disabled: false, limitReached: false },
-  { id: 'program-search-3', title: 'BUT Métiers du Multimédia et de l\'Internet', category: 'IUT de Bordeaux', disabled: true, limitReached: false }
+  { id: 'program-search-1', title: 'Master en Informatique', category: 'Université Paris-Saclay', disabled: false, limitReached: false, children: [] },
+  { id: 'program-search-2', title: 'Licence de Psychologie', category: 'Université Lumière Lyon 2', disabled: false, limitReached: false, children: [] },
+  { id: 'program-search-3', title: 'BUT Métiers du Multimédia et de l\'Internet', category: 'IUT de Bordeaux', disabled: true, limitReached: false, children: [] }
 ]
 
 /**
@@ -306,7 +306,8 @@ export function createMockedTraceSearchResults (isAssociated?: boolean): Associa
       id: `trace-${associated ? 'associee' : 'non-associee'}${index + 1}`,
       title: `Ma super trace ${associated ? 'associée' : 'non associée'} numéro ${index + 1}`,
       disabled: false,
-      limitReached: false
+      limitReached: false,
+      children: [],
     })))
 }
 
