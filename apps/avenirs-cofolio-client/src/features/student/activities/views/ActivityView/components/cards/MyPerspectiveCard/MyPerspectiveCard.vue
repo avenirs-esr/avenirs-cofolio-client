@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { EFeedbackStatus } from '@avenirs-esr/shared/api/avenir-esr'
-import { AvButton, AvIconText, MDI_ICONS } from '@avenirs-esr/avenirs-dsav'
+import { AvButton, AvIconText, MDI_ICONS, useAvBreakpoints } from '@avenirs-esr/avenirs-dsav'
 import { Card, ICONS, RichTextEditor, UpdateInProgressBadge, useApiErrors, useFormValidators, useTaskLoading } from '@avenirs-esr/shared'
 import { EActivityStatus, EDeclaredActivityStatus, invalidateGetActivityPresentation, invalidateGetDeclaredActivityDetails, useUpdateReflection } from '@avenirs-esr/shared/api/avenir-esr'
 import { useQueryClient } from '@tanstack/vue-query'
@@ -27,6 +27,7 @@ const { addSuccessMessage, addErrorMessage } = useToasterStore()
 const queryClient = useQueryClient()
 const { isLoading, withTaskLoading } = useTaskLoading()
 const { validateMax } = useFormValidators()
+const { isMobile } = useAvBreakpoints()
 
 const readonly = ref(true)
 const content = ref(perspective ?? '<p></p>')
@@ -130,7 +131,7 @@ watch(content, () => {
           data-testid="my-perspective-card-title"
         />
 
-        <div>
+        <div v-if="!isMobile">
           <AvButton
             v-if="readonly"
             :label="t('global.buttons.update')"
@@ -187,6 +188,25 @@ watch(content, () => {
             @click="readonly = true"
           />
         </div>
+      </div>
+      <div
+        v-if="isMobile"
+        class="av-row av-justify-end"
+      >
+        <AvButton
+          v-if="readonly"
+          :label="t('global.buttons.update')"
+          :icon="MDI_ICONS.PENCIL_OUTLINE"
+          variant="OUTLINED"
+          :disabled="isPerspectiveEditingDisabled(activityStatus)"
+          :disabled-tooltip="editDisabledTooltip"
+          data-testid="my-perspective-card-edit-button"
+          @click="readonly = false"
+        />
+        <UpdateInProgressBadge
+          v-else
+          :show="!readonly"
+        />
       </div>
     </div>
   </Card>
