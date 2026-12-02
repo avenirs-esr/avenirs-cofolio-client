@@ -5,6 +5,7 @@ import { useUnsavedChangesGuard } from '#shared/composables/use-unsaved-changes-
 import FormCancelConfirmButtons from '#shared/ui/components/interactions/buttons/FormCancelConfirmButtons/FormCancelConfirmButtons.vue'
 import ToolBannerFormField from '#shared/ui/components/interactions/formFields/tools/ToolBannerFormField/ToolBannerFormField.vue'
 import ToolDescriptionFormField from '#shared/ui/components/interactions/formFields/tools/ToolDescriptionFormField/ToolDescriptionFormField.vue'
+import ToolInstitutionFormField from '#shared/ui/components/interactions/formFields/tools/ToolInstitutionFormField/ToolInstitutionFormField.vue'
 import ToolNameFormField from '#shared/ui/components/interactions/formFields/tools/ToolNameFormField/ToolNameFormField.vue'
 import ToolUrlFormField from '#shared/ui/components/interactions/formFields/tools/ToolUrlFormField/ToolUrlFormField.vue'
 import Drawer from '#shared/ui/components/overlay/drawers/Drawer/Drawer.vue'
@@ -65,6 +66,11 @@ async function handleCancel () {
         data-testid="add-tool-form"
         @submit.prevent.stop="form.handleSubmit"
       >
+        <ToolInstitutionFormField
+          v-if="!isNational"
+          :form="form"
+        />
+
         <ToolNameFormField :form="form" />
 
         <ToolBannerFormField

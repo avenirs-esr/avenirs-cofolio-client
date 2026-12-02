@@ -3,6 +3,7 @@ import { useAddToolForm } from '#shared/composables/use-add-tool-form/use-add-to
 import { useUnsavedChangesGuard } from '#shared/composables/use-unsaved-changes-guard/use-unsaved-changes-guard'
 import { ToolBannerFormFieldStub } from '#shared/ui/components/interactions/formFields/tools/ToolBannerFormField/ToolBannerFormField.stub'
 import { ToolDescriptionFormFieldStub } from '#shared/ui/components/interactions/formFields/tools/ToolDescriptionFormField/ToolDescriptionFormField.stub'
+import { ToolInstitutionFormFieldStub } from '#shared/ui/components/interactions/formFields/tools/ToolInstitutionFormField/ToolInstitutionFormField.stub'
 import { ToolNameFormFieldStub } from '#shared/ui/components/interactions/formFields/tools/ToolNameFormField/ToolNameFormField.stub'
 import { ToolUrlFormFieldStub } from '#shared/ui/components/interactions/formFields/tools/ToolUrlFormField/ToolUrlFormField.stub'
 import AddToolDrawer from '#shared/ui/components/overlay/drawers/AddToolDrawer/AddToolDrawer.vue'
@@ -45,7 +46,7 @@ vi.mock('#shared/composables/use-add-tool-form/use-add-tool-form', () => ({
       isFormValid: mockIsFormValid,
       isSubmitting: mockIsSubmitting,
     }
-  })
+  }),
 }))
 
 vi.mock('#shared/composables/use-modal/use-modal', () => ({
@@ -53,7 +54,7 @@ vi.mock('#shared/composables/use-modal/use-modal', () => ({
     modalOpened: mockModalOpened,
     openModal: mockOpenModal,
     closeModal: mockCloseModal,
-  }))
+  })),
 }))
 
 vi.mock('#shared/composables/use-unsaved-changes-guard/use-unsaved-changes-guard', () => ({
@@ -61,7 +62,7 @@ vi.mock('#shared/composables/use-unsaved-changes-guard/use-unsaved-changes-guard
     canLeave: mockCanLeave,
     confirm: mockConfirm,
     cancel: mockCancel,
-  }))
+  })),
 }))
 
 BddTest().given('an AddToolDrawer component', () => {
@@ -74,6 +75,7 @@ BddTest().given('an AddToolDrawer component', () => {
     ToolNameFormField: ToolNameFormFieldStub,
     ToolBannerFormField: ToolBannerFormFieldStub,
     ToolDescriptionFormField: ToolDescriptionFormFieldStub,
+    ToolInstitutionFormField: ToolInstitutionFormFieldStub,
     ToolUrlFormField: ToolUrlFormFieldStub,
   }
 
@@ -92,6 +94,7 @@ BddTest().given('an AddToolDrawer component', () => {
   const getNameField = () => wrapper.findComponent(ToolNameFormFieldStub)
   const getBannerField = () => wrapper.findComponent(ToolBannerFormFieldStub)
   const getDescriptionField = () => wrapper.findComponent(ToolDescriptionFormFieldStub)
+  const getInstitutionField = () => wrapper.findComponent(ToolInstitutionFormFieldStub)
   const getUrlField = () => wrapper.findComponent(ToolUrlFormFieldStub)
   const getButtons = () => wrapper.findComponent(FormCancelConfirmButtonsStub)
   const getConfirmationModal = () => wrapper.findComponent(ConfirmationModalStub)
@@ -118,6 +121,7 @@ BddTest().given('an AddToolDrawer component', () => {
     })
 
     BddTest().then('it should give the form to every field', () => {
+      expect(getInstitutionField().props('form')).toBe(mockForm)
       expect(getNameField().props('form')).toBe(mockForm)
       expect(getBannerField().props('form')).toBe(mockForm)
       expect(getDescriptionField().props('form')).toBe(mockForm)
@@ -134,6 +138,11 @@ BddTest().given('an AddToolDrawer component', () => {
 
     BddTest().then('it should display the drawer', () => {
       expect(getDrawer().props('show')).toBe(true)
+      expect(getDrawer().props('ariaLabel')).toBeTruthy()
+    })
+
+    BddTest().then('it should display the institution field for a local tool', () => {
+      expect(getInstitutionField().exists()).toBe(true)
     })
 
     BddTest().then('it should forward the form state to the buttons', () => {
@@ -158,10 +167,14 @@ BddTest().given('an AddToolDrawer component', () => {
     })
 
     BddTest().then('it should initialize the add form as a national tool', () => {
-      expect(useAddToolForm).toHaveBeenCalledWith({
+      expect(useAddToolForm).toHaveBeenLastCalledWith({
         isNational: true,
         onToolAdded: expect.any(Function),
       })
+    })
+
+    BddTest().then('it should not display the institution field', () => {
+      expect(getInstitutionField().exists()).toBe(false)
     })
   })
 

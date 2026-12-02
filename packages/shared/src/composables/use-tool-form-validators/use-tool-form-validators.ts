@@ -17,9 +17,14 @@ export function useToolFormValidators () {
     return validateLink(url?.trim(), true)
   }
 
+  function validateInstitutionId (institutionId: ToolFormData['institutionId']) {
+    return validateRequired(institutionId?.trim())
+  }
+
   return {
     validateName,
     validateDescription,
     validateUrl,
+    validateInstitutionId,
   }
 }

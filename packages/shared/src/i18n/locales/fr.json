@@ -139,6 +139,15 @@
               "label": "Bannière de l'outil",
               "alt": "Bannière"
             },
+            "ToolInstitutionFormField": {
+              "disabledTooltip": "Aucune option sélectionnable",
+              "label": "Périmètre et établissement",
+              "optionsGroups": {
+                "LOCAL": "Local",
+                "REGIONAL": "Régional"
+              },
+              "placeholder": "Choisissez un établissement"
+            },
             "ToolUrlFormField": {
               "label": "URL de l'outil",
               "placeholder": "https://www.exemple.com"

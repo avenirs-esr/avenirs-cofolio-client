@@ -95,7 +95,7 @@
           "title": "Institution users"
         },
         "AdminToolsView": {
-          "addDisabledTootlip": "Adding will be enabled as part of a future development (US#3014)",
+          "addDisabledTootlip": "No affiliated institution found. You cannot add a regional or local tool without an affiliated institution.",
           "title": "Tools for learners"
         },
         "InstitutionGroupDetailedView": {

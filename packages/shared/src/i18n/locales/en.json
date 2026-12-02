@@ -139,6 +139,15 @@
               "alt": "Tool banner",
               "label": "Banner"
             },
+            "ToolInstitutionFormField": {
+              "disabledTooltip": "No selectable option",
+              "label": "Scope and institution",
+              "optionsGroups": {
+                "LOCAL": "Local",
+                "REGIONAL": "Regional"
+              },
+              "placeholder": "Choose an institution"
+            },
             "ToolUrlFormField": {
               "label": "Tool URL",
               "placeholder": "https://www.example.com"
