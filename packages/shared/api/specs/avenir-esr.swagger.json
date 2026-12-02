@@ -9840,9 +9840,16 @@
           },
           "description": {
             "type": "string"
+          },
+          "children": {
+            "items": {
+              "$ref": "#/components/schemas/AssociationSearchResultDTO"
+            },
+            "type": "array"
           }
         },
         "required": [
+          "children",
           "disabled",
           "id",
           "limitReached",
