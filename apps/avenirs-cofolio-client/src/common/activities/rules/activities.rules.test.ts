@@ -3,6 +3,7 @@ import { BddTest } from '@avenirs-esr/avenirs-dsav/test-utils'
 import { EActivityThematic, EDeclaredActivityStatus, EFeedbackStatus } from '@avenirs-esr/shared/api/avenir-esr'
 import { expect } from 'vitest'
 import {
+  getDeclaredActivityAssociationLockReason,
   hasPendingFeedback,
   isActivityAssociationToTraceDisabled,
   isActivityAssociationToTraceLimited,
@@ -18,6 +19,7 @@ import {
   isSubActivity,
   shouldDisplayTraceLimit
 } from '@/common/activities/rules/activities.rules'
+import { DeclaredActivityAssociationLockReason } from '@/common/activities/rules/activities.rules.types'
 
 function buildDeclaredActivityAssociation (status: EDeclaredActivityStatus, associationId = 'association-1'): DeclaredActivityAssociationDTO {
   return {
@@ -305,6 +307,34 @@ BddTest().given('isDeclaredActivitySubmittedForAssessment', () => {
   BddTest().when('the declared activity status is undefined', () => {
     BddTest().then('it should return false', () => {
       expect(isDeclaredActivitySubmittedForAssessment(undefined)).toBe(false)
+    })
+  })
+})
+
+BddTest().given('getDeclaredActivityAssociationLockReason', () => {
+  const lockReasons: Record<EDeclaredActivityStatus, DeclaredActivityAssociationLockReason | undefined> = {
+    [EDeclaredActivityStatus.SUBSCRIBED]: undefined,
+    [EDeclaredActivityStatus.IN_PROGRESS]: undefined,
+    [EDeclaredActivityStatus.SUBMITTED_FOR_FEEDBACK]: undefined,
+    [EDeclaredActivityStatus.SUBMITTED_FOR_ASSESSMENT]: DeclaredActivityAssociationLockReason.SUBMITTED,
+    [EDeclaredActivityStatus.CONSULTED]: undefined,
+    [EDeclaredActivityStatus.COMPLETED]: DeclaredActivityAssociationLockReason.COMPLETED,
+    [EDeclaredActivityStatus.UNSUBSCRIBED]: DeclaredActivityAssociationLockReason.UNSUBSCRIBED,
+  }
+
+  Object.values(EDeclaredActivityStatus).forEach((status) => {
+    const lockReason = lockReasons[status]
+
+    BddTest().when(`the declared activity is ${status}`, () => {
+      BddTest().then(lockReason ? `it should lock the associations as ${lockReason}` : 'it should not lock the associations', () => {
+        expect(getDeclaredActivityAssociationLockReason(status)).toBe(lockReason)
+      })
+    })
+  })
+
+  BddTest().when('the declared activity status is undefined', () => {
+    BddTest().then('it should not lock the associations', () => {
+      expect(getDeclaredActivityAssociationLockReason(undefined)).toBeUndefined()
     })
   })
 })

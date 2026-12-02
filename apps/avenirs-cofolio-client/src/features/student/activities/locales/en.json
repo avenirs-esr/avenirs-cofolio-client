@@ -7,6 +7,13 @@
           "label": "New"
         }
       },
+      "composables": {
+        "useDeclaredActivityAssociationLock": {
+          "COMPLETED": "You can no longer edit the associations because you have completed the activity",
+          "SUBMITTED": "You can no longer edit the associations because you have submitted your activity",
+          "UNSUBSCRIBED": "You can no longer edit the associations because you have unsubscribed from the activity"
+        }
+      },
       "drawers": {
         "UpdateActivityDrawer": {
           "confirmationModal": {
@@ -114,17 +121,19 @@
         },
         "ActivityView": {
           "ActivityDetailedDropdown": {
-            "associateAction": {
-              "completedDisabledTooltip": "You can no longer edit the associations because you have completed the activity.",
-              "submittedDisabledTooltip": "You can no longer edit the associations because you have unsubscribed from the activity",
-              "unsubscribedDisabledTooltip": "You can no longer modify the associations because you have submitted your activity"
-            },
             "deleteAction": {
               "disabledTooltip": "You cannot delete an activity you are subscribed to"
             }
           },
           "ActivityDetailedSideNavigation": {
             "myReflection": "My reflection"
+          },
+          "ActivityDetails": {
+            "modalities": {
+              "title": "Activity settings",
+              "traceAssociationTitle": "Traces association"
+            },
+            "recommendedCompletionContexts": "Recommended completion context(s)"
           },
           "AssessmentInfoCard": {
             "comment": "Qualitative assessment",
@@ -198,13 +207,6 @@
             "success": "Your activity has been successfully submitted. You will be notified when your referent advisor has responded.",
             "updatableFeedback": "Feedback request sent on {date}. You can update your request, this does not constitute a new iteration."
           },
-          "ActivityDetails": {
-            "modalities": {
-              "title": "Activity settings",
-              "traceAssociationTitle": "Traces association"
-            },
-            "recommendedCompletionContexts": "Recommended completion context(s)"
-          },
           "ReceivedAssessmentSection": {
             "grade": "{grade}\u00A0/\u00A0{maxGrade}",
             "gradeMessage": "Grade given is for indicative purposes only. It does not constitute an official grade transmitted to your academic office.",
@@ -232,6 +234,9 @@
               "descriptionUnlimited": "Are you sure you want to submit your activity? You have an unlimited number of feedback requests available for this activity.",
               "title": "Ask for feedback"
             }
+          },
+          "SubActivityDetails": {
+            "loadingErrorTitle": "An error occurred while loading the sub-activity"
           }
         }
       }

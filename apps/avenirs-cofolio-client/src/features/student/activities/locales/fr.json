@@ -7,6 +7,13 @@
           "label": "Nouveau"
         }
       },
+      "composables": {
+        "useDeclaredActivityAssociationLock": {
+          "COMPLETED": "Vous ne pouvez plus modifier les associations, car vous avez terminé votre activité",
+          "SUBMITTED": "Vous ne pouvez plus modifier les associations car vous avez soumis votre activité",
+          "UNSUBSCRIBED": "Vous ne pouvez plus modifier les associations car vous vous êtes désinscrit(e) de l'activité"
+        }
+      },
       "drawers": {
         "UpdateActivityDrawer": {
           "confirmationModal": {
@@ -114,17 +121,19 @@
         },
         "ActivityView": {
           "ActivityDetailedDropdown": {
-            "associateAction": {
-              "completedDisabledTooltip": "Vous ne pouvez plus modifier les associations, car vous avez terminé votre activité.",
-              "unsubscribedDisabledTooltip": "Vous ne pouvez plus modifier les associations car vous vous êtes désinscrit(e) de l'activité",
-              "submittedDisabledTooltip": "Vous ne pouvez plus modifier les associations car vous avez soumis votre activité"
-            },
             "deleteAction": {
               "disabledTooltip": "Vous ne pouvez pas supprimer une activité à laquelle vous êtes inscrit(e)"
             }
           },
           "ActivityDetailedSideNavigation": {
             "myReflection": "Ma réflexion"
+          },
+          "ActivityDetails": {
+            "modalities": {
+              "title": "Modalités de l’activité",
+              "traceAssociationTitle": "Association de traces"
+            },
+            "recommendedCompletionContexts": "Contexte(s) de réalisation conseillé(s)"
           },
           "AssessmentInfoCard": {
             "comment": "Appréciation qualitative",
@@ -198,13 +207,6 @@
             "success": "Votre activité a été soumise avec succès. Vous serez notifié lorsque que votre conseiller référent vous aura répondu.",
             "updatableFeedback": "Demande de feedback envoyée le {date}. Vous pouvez mettre à jour votre demande, ceci ne constitue pas une nouvelle itération."
           },
-          "ActivityDetails": {
-            "modalities": {
-              "title": "Modalités de l’activité",
-              "traceAssociationTitle": "Association de traces"
-            },
-            "recommendedCompletionContexts": "Contexte(s) de réalisation conseillé(s)"
-          },
           "ReceivedAssessmentSection": {
             "grade": "{grade}\u00A0/\u00A0{maxGrade}",
             "gradeMessage": "Note donnée à titre indicatif. Elle ne constitue pas une note officielle transmise à votre service de scolarité.",
@@ -232,6 +234,9 @@
               "descriptionUnlimited": "Êtes-vous certain(e) de vouloir soumettre votre activité\u00A0? Vous disposez d'un nombre illimité de demandes de feedback pour cette activité.",
               "title": "Demander un feedback"
             }
+          },
+          "SubActivityDetails": {
+            "loadingErrorTitle": "Une erreur est survenue lors du chargement de la sous-activité"
           }
         }
       }

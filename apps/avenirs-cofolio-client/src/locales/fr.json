@@ -251,7 +251,8 @@
     "ManageEntityDropdown": {
       "entityNames": {
         "activity": "mon activité",
-        "element": "mon élément"
+        "element": "mon élément",
+        "subActivity": "ma sous-activité"
       }
     },
     "megabyteUnit": "Mo",

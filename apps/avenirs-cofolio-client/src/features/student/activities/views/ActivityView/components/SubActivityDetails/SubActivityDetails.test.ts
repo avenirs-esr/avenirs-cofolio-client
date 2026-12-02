@@ -5,13 +5,12 @@ import { ErrorCodes, QuerySuspenseStub } from '@avenirs-esr/shared'
 import { EErrorCode } from '@avenirs-esr/shared/api/avenir-esr'
 import { mountComponent } from '@avenirs-esr/shared/test-utils/unit'
 import { beforeEach, expect, vi } from 'vitest'
-import {
-  createMockedDeclaredActivityDetails,
-  createMockedSubActivityContent,
-} from '@/__mocks__/fixtures/student/activities.fixtures'
-import { ActivityErrorMessageStub } from '@/features/student/activities/components/errors/ActivityErrorMessage/ActivityErrorMessage.stub'
+import { createMockedDeclaredActivityDetails, createMockedSubActivityContent } from '@/__mocks__/fixtures/student/activities.fixtures'
 import { ActivityDetailsStub } from '@/features/student/activities/views/ActivityView/components/ActivityDetails/ActivityDetails.stub'
+import { SubActivityDetailedDropdownStub } from '@/features/student/activities/views/ActivityView/components/overlays/SubActivityDetailedDropdown/SubActivityDetailedDropdown.stub'
 import SubActivityDetails from '@/features/student/activities/views/ActivityView/components/SubActivityDetails/SubActivityDetails.vue'
+
+const LOADING_ERROR_TITLE = 'Une erreur est survenue lors du chargement de la sous-activité'
 
 BddTest().given('a sub-activity details component', () => {
   let wrapper: VueWrapper<InstanceType<typeof SubActivityDetails>>
@@ -24,7 +23,7 @@ BddTest().given('a sub-activity details component', () => {
   const stubs = {
     QuerySuspense: QuerySuspenseStub,
     ActivityDetails: ActivityDetailsStub,
-    ActivityErrorMessage: ActivityErrorMessageStub,
+    SubActivityDetailedDropdown: SubActivityDetailedDropdownStub,
   }
 
   function mountSubActivityDetails (props: SubActivityDetailsProps) {
@@ -33,6 +32,31 @@ BddTest().given('a sub-activity details component', () => {
       global: { stubs },
     })
   }
+
+  const getDropdown = () => wrapper.findComponent(SubActivityDetailedDropdownStub)
+  const getQuerySuspense = () => wrapper.findComponent(QuerySuspenseStub)
+
+  BddTest().when('the sub-activity content is loading', () => {
+    beforeEach(() => {
+      mountSubActivityDetails({
+        declaredActivityDetails,
+        subActivity: {
+          id: 'loading-sub-activity',
+          title: 'Sous-activité en chargement',
+          publishable: true,
+        },
+      })
+    })
+
+    BddTest().then('it should show the dropdown loading, without declared activity to manage yet', () => {
+      expect(getDropdown().props()).toMatchObject({
+        subDeclaredActivityId: '',
+        status: declaredActivityDetails.status,
+        isLoading: true,
+        disabled: false,
+      })
+    })
+  })
 
   BddTest().when('the sub-activity content is loaded', () => {
     beforeEach(async () => {
@@ -52,8 +76,14 @@ BddTest().given('a sub-activity details component', () => {
       })
     })
 
-    BddTest().then('it should not render an error message', () => {
-      expect(wrapper.findComponent(ActivityErrorMessageStub).exists()).toBe(false)
+    BddTest().then('it should let the declared activity of the sub-activity be managed under the status of the main one', () => {
+      expect(getDropdown().props()).toMatchObject({
+        subDeclaredActivityId: `sub-declared-activity-${subActivity.id}`,
+        status: declaredActivityDetails.status,
+        isLoading: false,
+        disabled: false,
+        disabledTooltip: undefined,
+      })
     })
   })
 
@@ -68,15 +98,24 @@ BddTest().given('a sub-activity details component', () => {
         },
       })
 
-      await vi.waitFor(() => expect(wrapper.findComponent(ActivityErrorMessageStub).exists()).toBe(true))
+      await vi.waitFor(() => expect(getQuerySuspense().props('error')).toBeTruthy())
     })
 
     BddTest().then('it should not render the activity details', () => {
       expect(wrapper.findComponent(ActivityDetailsStub).exists()).toBe(false)
     })
 
-    BddTest().then('it should pass the not found error to the error message', () => {
-      expect(wrapper.findComponent(ActivityErrorMessageStub).props('error')).toMatchObject({ code: EErrorCode.ACTIVITY_NOT_FOUND })
+    BddTest().then('it should display the not found error as a loading error', () => {
+      expect(getQuerySuspense().props('error')).toMatchObject({ code: EErrorCode.ACTIVITY_NOT_FOUND })
+      expect(getQuerySuspense().props('errorTitle')).toBe(LOADING_ERROR_TITLE)
+    })
+
+    BddTest().then('it should disable the dropdown with the loading error as tooltip', () => {
+      expect(getDropdown().props()).toMatchObject({
+        isLoading: false,
+        disabled: true,
+        disabledTooltip: LOADING_ERROR_TITLE,
+      })
     })
   })
 
@@ -91,15 +130,24 @@ BddTest().given('a sub-activity details component', () => {
         },
       })
 
-      await vi.waitFor(() => expect(wrapper.findComponent(ActivityErrorMessageStub).exists()).toBe(true))
+      await vi.waitFor(() => expect(getQuerySuspense().props('error')).toBeTruthy())
     })
 
     BddTest().then('it should not render the activity details', () => {
       expect(wrapper.findComponent(ActivityDetailsStub).exists()).toBe(false)
     })
 
-    BddTest().then('it should pass the server error to the error message', () => {
-      expect(wrapper.findComponent(ActivityErrorMessageStub).props('error')).toMatchObject({ code: ErrorCodes.SERVER })
+    BddTest().then('it should display the server error as a loading error', () => {
+      expect(getQuerySuspense().props('error')).toMatchObject({ code: ErrorCodes.SERVER })
+      expect(getQuerySuspense().props('errorTitle')).toBe(LOADING_ERROR_TITLE)
+    })
+
+    BddTest().then('it should disable the dropdown with the loading error as tooltip', () => {
+      expect(getDropdown().props()).toMatchObject({
+        isLoading: false,
+        disabled: true,
+        disabledTooltip: LOADING_ERROR_TITLE,
+      })
     })
   })
 })
