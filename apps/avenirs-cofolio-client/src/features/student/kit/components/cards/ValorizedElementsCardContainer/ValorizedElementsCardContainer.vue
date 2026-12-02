@@ -39,17 +39,21 @@ defineSlots<{
     title-background="var(--card)"
   >
     <template #title>
-      <div class="av-row av-align-center av-justify-between av-gap-sm av-w-full">
-        <span class="s1-regular">
-          {{ title }}
-        </span>
-        <AvButton
-          v-if="seeAllLabel && seeAllTo"
-          :label="seeAllLabel"
-          :icon="MDI_ICONS.ARROW_RIGHT_THIN"
-          :to="seeAllTo"
-          data-testid="see-all-button"
-        />
+      <div class="av-col av-w-full">
+        <div class="av-row av-align-center">
+          <span class="s1-regular">
+            {{ title }}
+          </span>
+        </div>
+        <div class="av-row av-justify-end">
+          <AvButton
+            v-if="seeAllLabel && seeAllTo"
+            :label="seeAllLabel"
+            :icon="MDI_ICONS.ARROW_RIGHT_THIN"
+            :to="seeAllTo"
+            data-testid="see-all-button"
+          />
+        </div>
       </div>
     </template>
     <QuerySuspense
