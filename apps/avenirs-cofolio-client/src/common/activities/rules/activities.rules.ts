@@ -4,6 +4,7 @@ import {
   EDeclaredActivityStatus,
   EFeedbackStatus
 } from '@avenirs-esr/shared/api/avenir-esr'
+import { DeclaredActivityAssociationLockReason } from '@/common/activities/rules/activities.rules.types'
 import { ACTIVITY_TRACE_SETTING_DISABLED_VALUE, ACTIVITY_TRACE_SETTING_INFINITY_VALUE } from '@/features/staff/activities'
 
 const NOT_DELETABLE_DECLARED_ACTIVITY_STATUSES = new Set([EDeclaredActivityStatus.SUBMITTED_FOR_FEEDBACK, EDeclaredActivityStatus.SUBMITTED_FOR_ASSESSMENT, EDeclaredActivityStatus.COMPLETED])
@@ -62,6 +63,22 @@ export function isDeclaredActivitySubmitted (activityStatus?: EDeclaredActivityS
 
 export function isDeclaredActivitySubmittedForAssessment (activityStatus?: EDeclaredActivityStatus): boolean {
   return activityStatus === EDeclaredActivityStatus.SUBMITTED_FOR_ASSESSMENT
+}
+
+export function getDeclaredActivityAssociationLockReason (status?: EDeclaredActivityStatus): DeclaredActivityAssociationLockReason | undefined {
+  if (isDeclaredActivityUnsubscribed(status)) {
+    return DeclaredActivityAssociationLockReason.UNSUBSCRIBED
+  }
+
+  if (isDeclaredActivitySubmittedForAssessment(status)) {
+    return DeclaredActivityAssociationLockReason.SUBMITTED
+  }
+
+  if (isDeclaredActivityCompleted(status)) {
+    return DeclaredActivityAssociationLockReason.COMPLETED
+  }
+
+  return undefined
 }
 
 export function isAssessmentEnabled (activity: Pick<ActivityContentDTO, 'assessment'>): boolean {

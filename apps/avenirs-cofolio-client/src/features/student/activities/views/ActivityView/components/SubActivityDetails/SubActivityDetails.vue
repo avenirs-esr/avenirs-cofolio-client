@@ -2,9 +2,10 @@
 import type { DeclaredActivityDetailsDTO, SubActivityOverviewDTO } from '@avenirs-esr/shared/api/avenir-esr'
 import { QuerySuspense } from '@avenirs-esr/shared'
 import { useGetSubActivityDetails } from '@avenirs-esr/shared/api/avenir-esr'
-import ActivityErrorMessage from '@/features/student/activities/components/errors/ActivityErrorMessage/ActivityErrorMessage.vue'
+import { useI18n } from 'vue-i18n'
 import ActivityDetails
   from '@/features/student/activities/views/ActivityView/components/ActivityDetails/ActivityDetails.vue'
+import SubActivityDetailedDropdown from '@/features/student/activities/views/ActivityView/components/overlays/SubActivityDetailedDropdown/SubActivityDetailedDropdown.vue'
 import { TanstackStaleTimeConfig } from '@/plugins/tanstack-query/config'
 
 export interface SubActivityDetailsProps {
@@ -13,6 +14,8 @@ export interface SubActivityDetailsProps {
 }
 
 const { declaredActivityDetails, subActivity } = defineProps<SubActivityDetailsProps>()
+
+const { t } = useI18n()
 
 const { data: subDeclaredActivityDetails, isLoading, isError, error } = useGetSubActivityDetails(
   () => declaredActivityDetails.id,
@@ -24,21 +27,34 @@ const subActivityDetails = computed<DeclaredActivityDetailsDTO | undefined>(() =
   ? { ...declaredActivityDetails, activity: subDeclaredActivityDetails.value.activity }
   : undefined,
 )
+
+const loadingErrorTitle = computed(() => t('student.activities.views.ActivityView.SubActivityDetails.loadingErrorTitle'))
 </script>
 
 <template>
-  <QuerySuspense
-    :error="error"
-    :is-loading="isLoading && !isError"
+  <div
+    class="av-col av-gap-md"
     data-testid="sub-activity-details"
   >
-    <template #error>
-      <ActivityErrorMessage :error="error" />
-    </template>
+    <div class="av-row av-justify-end">
+      <SubActivityDetailedDropdown
+        :sub-declared-activity-id="subDeclaredActivityDetails?.id ?? ''"
+        :status="declaredActivityDetails.status"
+        :is-loading="isLoading && !isError"
+        :disabled="isError"
+        :disabled-tooltip="isError ? loadingErrorTitle : undefined"
+      />
+    </div>
 
-    <ActivityDetails
-      v-if="subActivityDetails"
-      :declared-activity-details="subActivityDetails"
-    />
-  </QuerySuspense>
+    <QuerySuspense
+      :error="error"
+      :error-title="loadingErrorTitle"
+      :is-loading="isLoading && !isError"
+    >
+      <ActivityDetails
+        v-if="subActivityDetails"
+        :declared-activity-details="subActivityDetails"
+      />
+    </QuerySuspense>
+  </div>
 </template>

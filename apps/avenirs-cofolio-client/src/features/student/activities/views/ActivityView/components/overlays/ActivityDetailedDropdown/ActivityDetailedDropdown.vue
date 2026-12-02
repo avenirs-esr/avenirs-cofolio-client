@@ -4,7 +4,8 @@ import type { EDeclaredActivityStatus } from '@avenirs-esr/shared/api/avenir-esr
 import { Action } from '@avenirs-esr/shared'
 import { EActivityStatus, EAssociationContextType } from '@avenirs-esr/shared/api/avenir-esr'
 import { useI18n } from 'vue-i18n'
-import { isDeclaredActivityCompleted, isDeclaredActivitySubmittedForAssessment, isDeclaredActivityUnsubscribed } from '@/common/activities/rules/activities.rules'
+import { useDeclaredActivityAssociationLock } from '@/common/activities/composables/use-declared-activity-association-lock/use-declared-activity-association-lock'
+import { isDeclaredActivityUnsubscribed } from '@/common/activities/rules/activities.rules'
 import ManageAssociableEntityDropdown from '@/features/student/associations/components/overlays/dropdowns/ManageAssociableEntityDropdown/ManageAssociableEntityDropdown.vue'
 
 export interface ActivityDetailedDropdownProps {
@@ -25,24 +26,7 @@ const { t } = useI18n()
 
 const isUnsubscribed = computed(() => isDeclaredActivityUnsubscribed(status))
 
-const actionInteractiveProps = computed(() => {
-  let disabledTooltip: string | undefined
-
-  if (isDeclaredActivityUnsubscribed(status)) {
-    disabledTooltip = t('student.activities.views.ActivityView.ActivityDetailedDropdown.associateAction.unsubscribedDisabledTooltip')
-  }
-  else if (isDeclaredActivitySubmittedForAssessment(status)) {
-    disabledTooltip = t('student.activities.views.ActivityView.ActivityDetailedDropdown.associateAction.submittedDisabledTooltip')
-  }
-  else if (isDeclaredActivityCompleted(status)) {
-    disabledTooltip = t('student.activities.views.ActivityView.ActivityDetailedDropdown.associateAction.completedDisabledTooltip')
-  }
-
-  return {
-    disabled: !!disabledTooltip,
-    disabledTooltip
-  }
-})
+const actionInteractiveProps = useDeclaredActivityAssociationLock(() => status)
 
 const deleteAction = computed<ActionItem>(() => ({
   type: Action.DELETE,
