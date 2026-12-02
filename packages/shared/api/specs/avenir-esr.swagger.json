@@ -5544,6 +5544,50 @@
         }
       }
     },
+    "/back-office/institutions/administrators/{userId}": {
+      "post": {
+        "tags": [
+          "institution-administrator-controller"
+        ],
+        "operationId": "designateInstitutionAdministrator",
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DesignateInstitutionAdministratorRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/InstitutionAdministratorDTO"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/back-office/files": {
       "post": {
         "tags": [
@@ -6941,6 +6985,26 @@
         }
       }
     },
+    "/back-office/access/staff/scope/institutions": {
+      "get": {
+        "tags": [
+          "access-controller"
+        ],
+        "operationId": "staffScopeInstitutions",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/StaffScopeInstitutionsDTO"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/back-office/admin/groups/{id}": {
       "delete": {
         "tags": [
@@ -7160,6 +7224,111 @@
                   "items": {
                     "$ref": "#/components/schemas/ExternalSkillDTO"
                   }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/statistics/events": {
+      "post": {
+        "tags": [
+          "statistic-event-controller"
+        ],
+        "operationId": "recordEvent",
+        "parameters": [
+          {
+            "name": "X-ADMIN-TOKEN",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StatisticEventCreationRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreationResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/statistics/events/count": {
+      "get": {
+        "tags": [
+          "statistic-event-controller"
+        ],
+        "operationId": "countEvents",
+        "parameters": [
+          {
+            "name": "type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/EStatisticEventType"
+            }
+          },
+          {
+            "name": "institutionId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "fromDate",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "toDate",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "X-ADMIN-TOKEN",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/StatisticEventCountDTO"
                 }
               }
             }
@@ -11781,6 +11950,50 @@
           "url"
         ]
       },
+      "DesignateInstitutionAdministratorRequest": {
+        "type": "object",
+        "properties": {
+          "institutionIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        }
+      },
+      "InstitutionAdministratorDTO": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "sigle": {
+            "type": "string"
+          },
+          "uai": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "$ref": "#/components/schemas/EInstitutionType",
+            "enum": [
+              "PRIMARY",
+              "SECONDARY"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "type",
+          "uai"
+        ]
+      },
       "ExternalUserImportFailureResponse": {
         "type": "object",
         "properties": {
@@ -12675,6 +12888,43 @@
           "institutions"
         ]
       },
+      "ScopeInstitutionDTO": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "title": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title"
+        ]
+      },
+      "StaffScopeInstitutionsDTO": {
+        "type": "object",
+        "properties": {
+          "primary": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ScopeInstitutionDTO"
+            }
+          },
+          "secondary": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ScopeInstitutionDTO"
+            }
+          }
+        },
+        "required": [
+          "primary",
+          "secondary"
+        ]
+      },
       "EExternalSource": {
         "type": "string",
         "description": "Enum for external source",
@@ -12898,6 +13148,92 @@
         "required": [
           "data",
           "page"
+        ]
+      },
+      "StatisticEventCreationRequest": {
+        "type": "object",
+        "properties": {
+          "eventId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Optional emitter-side id making the recording idempotent"
+          },
+          "eventType": {
+            "type": "string",
+            "$ref": "#/components/schemas/EStatisticEventType",
+            "enum": [
+              "USER_LOGGED_IN",
+              "ACTIVITY_CREATED",
+              "SKILL_DECLARED",
+              "TRACE_CREATED",
+              "FEEDBACK_REQUESTED",
+              "FEEDBACK_SUBMITTED",
+              "EVALUATION_SUBMITTED"
+            ]
+          },
+          "userId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "userCategory": {
+            "type": "string",
+            "$ref": "#/components/schemas/EUserCategory",
+            "enum": [
+              "STAFF",
+              "STUDENT"
+            ]
+          },
+          "occurredAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "objectType": {
+            "type": "string",
+            "description": "Optional kind of the target of the action (xAPI object), e.g. ACTIVITY"
+          },
+          "objectId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Optional identifier of the target of the action (xAPI object)"
+          },
+          "metadata": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object"
+            },
+            "description": "Optional, limited complementary data. The institutionId and programId keys are provided only when the action is attached to an institution or a program"
+          }
+        },
+        "required": [
+          "eventType",
+          "occurredAt",
+          "userCategory",
+          "userId"
+        ]
+      },
+      "StatisticEventCountDTO": {
+        "type": "object",
+        "properties": {
+          "count": {
+            "type": "integer",
+            "format": "int64"
+          }
+        },
+        "required": [
+          "count"
+        ]
+      },
+      "EStatisticEventType": {
+        "type": "string",
+        "description": "Enum for statistic event type",
+        "enum": [
+          "USER_LOGGED_IN",
+          "ACTIVITY_CREATED",
+          "SKILL_DECLARED",
+          "TRACE_CREATED",
+          "FEEDBACK_REQUESTED",
+          "FEEDBACK_SUBMITTED",
+          "EVALUATION_SUBMITTED"
         ]
       }
     }

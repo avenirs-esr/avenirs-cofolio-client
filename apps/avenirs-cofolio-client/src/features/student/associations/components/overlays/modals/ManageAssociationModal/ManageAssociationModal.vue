@@ -283,7 +283,7 @@ watchEffect(() => {
 
   <ConfirmManageAssociationModal
     :opened="modalOpened"
-    :title="t(`${modalKey}.confirmModal.title.${mode}`)"
+    :title="t(`${modalKey}.confirmModal.title.${mode}`, { count: selectedAssociations.length })"
     :items="selectedAssociations"
     @cancel="closeModal"
     @confirm="onConfirm"

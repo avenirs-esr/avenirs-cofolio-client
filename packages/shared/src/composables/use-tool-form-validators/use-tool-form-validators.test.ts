@@ -56,4 +56,20 @@ BddTest().given('a useToolFormValidators composable', () => {
       expect(validators.validateUrl('https://www.example.com')).toBeUndefined()
     })
   })
+
+  BddTest().when('the institution ID is validated', () => {
+    BddTest().then('it should require a non blank institution ID', () => {
+      expect(validators.validateInstitutionId(undefined)).toBe(REQUIRED_ERROR)
+      expect(validators.validateInstitutionId('')).toBe(REQUIRED_ERROR)
+      expect(validators.validateInstitutionId('   ')).toBe(REQUIRED_ERROR)
+    })
+
+    BddTest().then('it should accept a non blank institution ID', () => {
+      expect(validators.validateInstitutionId('institution-id')).toBeUndefined()
+    })
+
+    BddTest().then('it should accept an institution ID with surrounding spaces', () => {
+      expect(validators.validateInstitutionId('  institution-id  ')).toBeUndefined()
+    })
+  })
 })

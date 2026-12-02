@@ -1,8 +1,15 @@
 import type { VueWrapper } from '@vue/test-utils'
 import { BddTest } from '@avenirs-esr/avenirs-dsav/test-utils'
-import { ManageToolsDropdownStub, PageTitleStub, ToolTabsStub } from '@avenirs-esr/shared'
-import { mount } from '@vue/test-utils'
-import { beforeEach, expect } from 'vitest'
+import {
+  ManageToolsDropdownStub,
+  PageTitleStub,
+  ToolTabsStub,
+} from '@avenirs-esr/shared'
+import { accessHandlers } from '@avenirs-esr/shared/mocks/msw/access'
+import { mountComponent } from '@avenirs-esr/shared/test-utils/unit'
+import { beforeEach, expect, vi } from 'vitest'
+import { getStaffScopeErrorHandler } from '@/__mocks__/msw/handlers/staffs/staff-scope.handlers'
+import { server } from '@/__mocks__/msw/server'
 import { ROUTES } from '@/common/constants'
 import AdminToolsView from '@/features/staff/admin/views/AdminToolsView/AdminToolsView.vue'
 
@@ -18,7 +25,7 @@ BddTest().given('an admin tools view', () => {
   }
 
   const mountView = () => {
-    wrapper = mount(AdminToolsView, {
+    wrapper = mountComponent(AdminToolsView, {
       global: { stubs },
     })
   }
@@ -27,9 +34,23 @@ BddTest().given('an admin tools view', () => {
   const getToolTabs = () => wrapper.findComponent(ToolTabsStub)
   const getManageToolsDropdown = () => wrapper.findComponent(ManageToolsDropdownStub)
 
-  BddTest().when('the view is mounted', () => {
-    beforeEach(() => {
+  const waitForInstitutions = async () => {
+    await vi.waitFor(() => {
+      expect(getManageToolsDropdown().props('addInteractiveProps')).toMatchObject({
+        disabled: false,
+      })
+    })
+  }
+
+  beforeEach(() => {
+    vi.clearAllMocks()
+  })
+
+  BddTest().when('the view is mounted with available institutions', () => {
+    beforeEach(async () => {
+      server.use(...accessHandlers)
       mountView()
+      await waitForInstitutions()
     })
 
     BddTest().then('it should render the page title', () => {
@@ -53,18 +74,44 @@ BddTest().given('an admin tools view', () => {
     })
 
     BddTest().then('it should pass the national tools route name to ToolTabs', () => {
-      expect(getToolTabs().props('nationalBaseRouteName')).toBe(ROUTES.STAFF.ADMIN.TOOL.NATIONAL.name)
+      expect(getToolTabs().props('nationalBaseRouteName')).toBe(
+        ROUTES.STAFF.ADMIN.TOOL.NATIONAL.name,
+      )
     })
 
     BddTest().then('it should pass the regional tools route name to ToolTabs', () => {
-      expect(getToolTabs().props('regionalBaseRouteName')).toBe(ROUTES.STAFF.ADMIN.TOOL.REGIONAL.name)
+      expect(getToolTabs().props('regionalBaseRouteName')).toBe(
+        ROUTES.STAFF.ADMIN.TOOL.REGIONAL.name,
+      )
     })
 
     BddTest().then('it should pass the local tools route name to ToolTabs', () => {
-      expect(getToolTabs().props('localBaseRouteName')).toBe(ROUTES.STAFF.ADMIN.TOOL.LOCAL.name)
+      expect(getToolTabs().props('localBaseRouteName')).toBe(
+        ROUTES.STAFF.ADMIN.TOOL.LOCAL.name,
+      )
     })
 
-    BddTest().then('it should pass disabled add interactive props to ManageToolsDropdown', () => {
+    BddTest().then('it should enable adding tools when institutions are available', () => {
+      expect(getManageToolsDropdown().props('addInteractiveProps')).toMatchObject({
+        disabled: false,
+        disabledTooltip: expect.any(String),
+      })
+    })
+  })
+
+  BddTest().when('no institution is available', () => {
+    beforeEach(async () => {
+      server.use(getStaffScopeErrorHandler)
+      mountView()
+
+      await vi.waitFor(() => {
+        expect(getManageToolsDropdown().props('addInteractiveProps')).toMatchObject({
+          disabled: true,
+        })
+      })
+    })
+
+    BddTest().then('it should disable adding tools', () => {
       expect(getManageToolsDropdown().props('addInteractiveProps')).toMatchObject({
         disabled: true,
         disabledTooltip: expect.any(String),

@@ -22,6 +22,7 @@ export interface ToolFormData {
   bannerAction: ToolFormDataBannerAction
   description: string
   url: string
+  institutionId?: string
 }
 
 export interface UseAddToolFormOptions {
@@ -47,8 +48,8 @@ export function useAddToolForm ({ isNational, onToolAdded }: UseAddToolFormOptio
 
   const { mutateAsync: createTool } = useMutation<ToolDTO, BaseApiException, CreateNationalToolRequest | CreateLocalToolRequest>({
     mutationFn: data => isNational || !('institutionId' in data)
-      ? createNationalTool(data)
-      : createLocalTool(data),
+      ? createNationalTool(data as CreateNationalToolRequest)
+      : createLocalTool(data as CreateLocalToolRequest),
     onError: error => addErrorMessage({
       title: t(`${i18nKey}.errors.create`),
       description: getErrorMessage(error),
@@ -61,11 +62,12 @@ export function useAddToolForm ({ isNational, onToolAdded }: UseAddToolFormOptio
       : uploadLocalToolBanner(toolId, { file }),
   })
 
-  async function addTool ({ name, bannerAction, description, url }: ToolFormData) {
+  async function addTool ({ name, bannerAction, description, url, institutionId }: ToolFormData) {
     const tool = await createTool({
       name: name.trim(),
       description: description.trim(),
       url: url.trim(),
+      ...(institutionId ? { institutionId } : {}),
     }).catch(() => undefined)
 
     if (!tool) {
@@ -117,6 +119,9 @@ export function useAddToolForm ({ isNational, onToolAdded }: UseAddToolFormOptio
             name: isTouched('name') ? validators.validateName(value.name) : undefined,
             description: isTouched('description') ? validators.validateDescription(value.description) : undefined,
             url: isTouched('url') ? validators.validateUrl(value.url) : undefined,
+            institutionId: !isNational && isTouched('institutionId')
+              ? validators.validateInstitutionId(value.institutionId)
+              : undefined,
           }
         }
       },

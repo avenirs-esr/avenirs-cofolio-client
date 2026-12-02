@@ -1,15 +1,19 @@
 <script setup lang="ts">
 import type { AvInteractiveProps } from '@avenirs-esr/avenirs-dsav'
 import { ManageToolsDropdown, PageTitle, ToolTabs } from '@avenirs-esr/shared'
+import { useStaffScopeInstitutions } from '@avenirs-esr/shared/api/avenir-esr'
 import { useI18n } from 'vue-i18n'
 import { ROUTES } from '@/common/constants'
 
 const { t } = useI18n()
+const { data } = useStaffScopeInstitutions()
+
+const options = computed(() => [...(data.value?.primary ?? []), ...(data.value?.secondary ?? [])])
 
 const viewKey = 'staff.admin.views.AdminToolsView'
 
 const addInteractiveProps = computed<AvInteractiveProps>(() => ({
-  disabled: true,
+  disabled: options.value.length === 0,
   disabledTooltip: t(`${viewKey}.addDisabledTootlip`)
 }))
 </script>
