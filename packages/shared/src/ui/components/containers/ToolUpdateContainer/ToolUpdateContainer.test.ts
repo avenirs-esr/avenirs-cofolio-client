@@ -40,6 +40,7 @@ vi.mock('#shared/composables/use-update-tool-form/use-update-tool-form', () => (
 
     return {
       form: mockForm,
+      bannerFile: ref(null),
       isFormValid: mockIsFormValid,
       isSubmitting: mockIsSubmitting,
     }

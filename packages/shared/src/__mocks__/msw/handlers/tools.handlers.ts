@@ -12,10 +12,13 @@ import {
   MOCKED_TOOLS_TOTAL_ELEMENTS
 } from '#shared/__mocks__/fixtures/tools.fixtures'
 import {
+  EErrorCode,
   EToolType,
   getCreateLocalToolUrl,
   getCreateNationalToolUrl,
+  getDeleteLocalToolBannerUrl,
   getDeleteLocalToolsUrl,
+  getDeleteNationalToolBannerUrl,
   getDeleteNationalToolsUrl,
   getGetAvailableToolsUrl,
   getGetLocalToolsUrl,
@@ -27,8 +30,9 @@ import {
   getUploadLocalToolBannerUrl,
   getUploadNationalToolBannerUrl
 } from '#shared/api/avenir-esr'
+import { HttpStatusCode } from '#shared/api/http-status'
 import { internalServerError, successJsonResponse } from '@avenirs-esr/shared/test-utils/msw'
-import { http } from 'msw'
+import { http, HttpResponse } from 'msw'
 
 export const INTERNAL_ERROR_TOOL_ID = 'INTERNAL_ERROR_ID'
 
@@ -190,6 +194,48 @@ const uploadLocalToolBannerHandler = http.post(`*${getUploadLocalToolBannerUrl('
   return successJsonResponse(createMockedToolBannerFileDTO(toolId))
 })
 
+const deleteNationalToolBannerHandler = http.delete(
+  `*${getDeleteNationalToolBannerUrl(':toolId')}`,
+  ({ params }) => {
+    const toolId = String(params.toolId)
+
+    if (toolId === INTERNAL_ERROR_TOOL_ID) {
+      return HttpResponse.json(
+        {
+          code: EErrorCode.TOOL_NOT_FOUND,
+          message: 'Tool not found',
+        },
+        { status: HttpStatusCode.NOT_FOUND }
+      )
+    }
+
+    return new HttpResponse(null, {
+      status: HttpStatusCode.NO_CONTENT,
+    })
+  }
+)
+
+const deleteLocalToolBannerHandler = http.delete(
+  `*${getDeleteLocalToolBannerUrl(':toolId')}`,
+  ({ params }) => {
+    const toolId = String(params.toolId)
+
+    if (toolId === INTERNAL_ERROR_TOOL_ID) {
+      return HttpResponse.json(
+        {
+          code: EErrorCode.TOOL_NOT_FOUND,
+          message: 'Tool not found',
+        },
+        { status: HttpStatusCode.NOT_FOUND }
+      )
+    }
+
+    return new HttpResponse(null, {
+      status: HttpStatusCode.NO_CONTENT,
+    })
+  }
+)
+
 export const updateNationalToolErrorHandler = http.put(`*${getUpdateNationalToolUrl(':toolId')}`, async () => internalServerError(),)
 
 const updateNationalToolHandler = http.put(`*${getUpdateNationalToolUrl(':toolId')}`, async ({ params, request }) => {
@@ -222,6 +268,8 @@ export const toolsHandlers = [
   createLocalToolHandler,
   deleteNationalToolsHandler,
   deleteLocalToolsHandler,
+  deleteNationalToolBannerHandler,
+  deleteLocalToolBannerHandler,
   uploadNationalToolBannerHandler,
   uploadLocalToolBannerHandler,
   updateNationalToolHandler,

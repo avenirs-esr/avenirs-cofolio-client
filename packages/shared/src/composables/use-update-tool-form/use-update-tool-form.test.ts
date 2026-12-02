@@ -8,6 +8,7 @@ import {
 import { server } from '#shared/__mocks__/msw/server'
 import {
   EToolType,
+  getDeleteNationalToolBannerUrl,
   getUpdateLocalToolUrl,
   getUpdateNationalToolUrl,
   getUploadLocalToolBannerUrl,
@@ -15,6 +16,7 @@ import {
 } from '#shared/api/avenir-esr'
 import { useUpdateToolForm } from '#shared/composables/use-update-tool-form/use-update-tool-form'
 import { mountComposable } from '#shared/test-utils/mount-composable'
+import { ToolFormDataBannerAction } from '#shared/types/forms.types'
 import { BddTest } from '@avenirs-esr/avenirs-dsav/test-utils'
 import { afterEach, beforeEach, expect, vi } from 'vitest'
 import { nextTick, ref } from 'vue'
@@ -37,7 +39,7 @@ vi.mock('#shared/stores/toaster/toaster', () => ({
   }),
 }))
 
-const FIELD_NAMES = ['name', 'banner', 'description', 'url'] as const
+const FIELD_NAMES = ['name', 'bannerAction', 'description', 'url'] as const
 
 const TOOL = getToolDTO(0)
 const TOOL_ID = TOOL.id
@@ -50,7 +52,7 @@ const PARTIAL_SUCCESS_DESCRIPTION = 'La bannière n\'a pas pu être enregistrée
 
 const VALID_VALUES: UpdateToolFormData = {
   name: '  Nouvel outil  ',
-  banner: null,
+  bannerAction: ToolFormDataBannerAction.NONE,
   description: ' Une nouvelle description ',
   url: ' https://www.example.com ',
 }
@@ -94,13 +96,18 @@ function mountUseUpdateToolForm (options: Partial<UseUpdateToolFormOptions> = {}
 }
 
 async function submit (
-  form: ReturnType<typeof mountUseUpdateToolForm>['form'],
+  { form, bannerFile }: Pick<ReturnType<typeof mountUseUpdateToolForm>, 'form' | 'bannerFile'>,
   values: UpdateToolFormData,
+  file: File | null = null,
 ) {
   form.setFieldValue('name', values.name)
-  form.setFieldValue('banner', values.banner)
+  form.setFieldValue('bannerAction', values.bannerAction)
   form.setFieldValue('description', values.description)
   form.setFieldValue('url', values.url)
+
+  if (file) {
+    bannerFile.value = file
+  }
 
   await form.handleSubmit()
 }
@@ -121,7 +128,9 @@ BddTest().given('a useUpdateToolForm composable', () => {
       requests.push({
         method: request.method,
         pathname,
-        body: isJson ? await request.clone().json() : undefined,
+        body: isJson
+          ? await request.clone().json().catch(() => undefined)
+          : undefined,
       })
     })
   })
@@ -132,7 +141,7 @@ BddTest().given('a useUpdateToolForm composable', () => {
 
       expect(form.state.values).toEqual({
         name: TOOL.name,
-        banner: null,
+        bannerAction: ToolFormDataBannerAction.NONE,
         description: TOOL.description,
         url: TOOL.url,
       })
@@ -165,7 +174,6 @@ BddTest().given('a useUpdateToolForm composable', () => {
       expect(form.getFieldMeta('name')?.errors).toEqual([REQUIRED_ERROR])
       expect(form.getFieldMeta('description')?.errors).toEqual([REQUIRED_ERROR])
       expect(form.getFieldMeta('url')?.errors).toEqual([REQUIRED_ERROR])
-      expect(form.getFieldMeta('banner')?.errors).toEqual([])
 
       expect(requests).toEqual([])
       expect(onToolUpdated).not.toHaveBeenCalled()
@@ -177,7 +185,7 @@ BddTest().given('a useUpdateToolForm composable', () => {
 
     beforeEach(async () => {
       mounted = mountUseUpdateToolForm()
-      await submit(mounted.form, VALID_VALUES)
+      await submit(mounted, VALID_VALUES)
     })
 
     BddTest().then('it should update the national tool with trimmed values', () => {
@@ -207,7 +215,7 @@ BddTest().given('a useUpdateToolForm composable', () => {
     BddTest().then('it should reset the form with the updated values', () => {
       expect(mounted.form.state.values).toEqual({
         name: 'Nouvel outil',
-        banner: null,
+        bannerAction: ToolFormDataBannerAction.NONE,
         description: 'Une nouvelle description',
         url: 'https://www.example.com',
       })
@@ -221,7 +229,7 @@ BddTest().given('a useUpdateToolForm composable', () => {
 
     beforeEach(async () => {
       mounted = mountUseUpdateToolForm()
-      await submit(mounted.form, { ...VALID_VALUES, banner: BANNER })
+      await submit(mounted, { ...VALID_VALUES, bannerAction: ToolFormDataBannerAction.UPDATE }, BANNER)
     })
 
     BddTest().then('it should update the tool and upload its banner', () => {
@@ -246,7 +254,7 @@ BddTest().given('a useUpdateToolForm composable', () => {
       server.use(updateNationalToolErrorHandler)
 
       mounted = mountUseUpdateToolForm()
-      await submit(mounted.form, { ...VALID_VALUES, banner: BANNER })
+      await submit(mounted, { ...VALID_VALUES, bannerAction: ToolFormDataBannerAction.UPDATE }, BANNER)
     })
 
     BddTest().then('it should notify the update error', () => {
@@ -278,7 +286,7 @@ BddTest().given('a useUpdateToolForm composable', () => {
         isNational: true,
       })
 
-      await submit(mounted.form, { ...VALID_VALUES, banner: BANNER })
+      await submit(mounted, { ...VALID_VALUES, bannerAction: ToolFormDataBannerAction.UPDATE }, BANNER)
     })
 
     BddTest().then('it should notify a partial success instead of a success', () => {
@@ -306,7 +314,7 @@ BddTest().given('a useUpdateToolForm composable', () => {
         isNational: false,
       })
 
-      await submit(mounted.form, { ...VALID_VALUES, banner: BANNER })
+      await submit(mounted, { ...VALID_VALUES, bannerAction: ToolFormDataBannerAction.UPDATE }, BANNER)
     })
 
     BddTest().then('it should use the local tool endpoints', () => {
@@ -336,7 +344,7 @@ BddTest().given('a useUpdateToolForm composable', () => {
         isNational: false,
       })
 
-      await submit(mounted.form, VALID_VALUES)
+      await submit(mounted, VALID_VALUES)
     })
 
     BddTest().then('it should notify the update error', () => {
@@ -351,15 +359,36 @@ BddTest().given('a useUpdateToolForm composable', () => {
 
   BddTest().when('the tool identifier is undefined', () => {
     BddTest().then('it should not call the API or notify success', async () => {
-      const { form, onToolUpdated } = mountUseUpdateToolForm({
+      const mounted = mountUseUpdateToolForm({
         id: undefined,
       })
 
-      await submit(form, VALID_VALUES)
+      await submit(mounted, VALID_VALUES)
 
       expect(requests).toEqual([])
       expect(mockAddSuccessMessage).not.toHaveBeenCalled()
-      expect(onToolUpdated).not.toHaveBeenCalled()
+      expect(mounted.onToolUpdated).not.toHaveBeenCalled()
+    })
+  })
+
+  BddTest().when('the banner of a national tool is deleted', () => {
+    let mounted: ReturnType<typeof mountUseUpdateToolForm>
+
+    beforeEach(async () => {
+      mounted = mountUseUpdateToolForm()
+      await submit(mounted, { ...VALID_VALUES, bannerAction: ToolFormDataBannerAction.DELETE })
+    })
+
+    BddTest().then('it should call the delete banner endpoint and no upload', () => {
+      expect(findRequest('DELETE', getDeleteNationalToolBannerUrl(TOOL_ID))).toBeDefined()
+      expect(findRequest('POST', getUploadNationalToolBannerUrl(TOOL_ID))).toBeUndefined()
+    })
+
+    BddTest().then('it should notify the success and call onToolUpdated', () => {
+      expect(mockAddSuccessMessage).toHaveBeenCalledWith(
+        expect.objectContaining({ description: SUCCESS_MESSAGE }),
+      )
+      expect(mounted.onToolUpdated).toHaveBeenCalledOnce()
     })
   })
 
@@ -395,7 +424,7 @@ BddTest().given('a useUpdateToolForm composable', () => {
 
       expect(result.form.state.values).toEqual({
         name: newTool.name,
-        banner: null,
+        bannerAction: ToolFormDataBannerAction.NONE,
         description: newTool.description,
         url: newTool.url,
       })
