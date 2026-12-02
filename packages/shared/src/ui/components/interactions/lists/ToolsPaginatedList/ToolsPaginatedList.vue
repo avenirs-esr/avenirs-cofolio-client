@@ -79,7 +79,7 @@ watch(
       :on-update-page-size="onUpdatePageSize"
       without-page-size-picker
     >
-      <div class="av-row av-wrap av-gap-sm">
+      <div class="tools-grid av-w-full av-gap-sm">
         <ToolCard
           v-for="tool in tools"
           :key="tool.id"
@@ -90,3 +90,11 @@ watch(
     </Pagination>
   </QuerySuspense>
 </template>
+
+<style lang="scss" scoped>
+.tools-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(0, 27rem));
+  justify-content: center;
+}
+</style>
