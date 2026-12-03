@@ -10,7 +10,7 @@ import { mountComposable } from 'tests/utils'
 import { afterEach, beforeEach, expect, vi } from 'vitest'
 import { nextTick } from 'vue'
 import { mockedDeclaredActivityDetails } from '@/__mocks__/fixtures/student/activities.fixtures'
-import { createMockedAssociationLimits, createMockedAssociationSearchResponse, createMockedTraceSearchResults } from '@/__mocks__/fixtures/student/associations.fixtures'
+import { createMockedAssociationLimits, createMockedAssociationSearchResponse, createMockedTraceSearchResults, flattenSearchResults, mockedActivitySearchResults } from '@/__mocks__/fixtures/student/associations.fixtures'
 import { invalidTraceId } from '@/__mocks__/fixtures/student/traces.fixtures'
 import { createGetAssociationLimitsHandler, searchForAssociationErrorHandler, searchForAssociationWithNewElementErrorHandler } from '@/__mocks__/msw/handlers/student/associations.handlers'
 import { server } from '@/__mocks__/msw/server'
@@ -86,6 +86,10 @@ function getSearchResults (associatedContextType: EAssociationContextType, filte
   }).data
 }
 
+function getListedResults (associatedContextType: EAssociationContextType, filter = DEFAULT_ASSOCIATION_SEARCH_FILTER, keyword?: string): AssociationSearchResultDTO[] {
+  return flattenSearchResults(getSearchResults(associatedContextType, filter, keyword))
+}
+
 function toState ({ id, disabled, limitReached }: AssociationSearchResultDTO) {
   return {
     id,
@@ -158,12 +162,33 @@ BddTest().given('the useAssociationSearchResults composable', () => {
 
     BddTest().when(`the search results of the ${contextType} are mapped`, () => {
       BddTest().then('it should keep the id, the title, the category and the flags of every result, in order', () => {
-        expect(composable.toAssociations(results, contextType).map(pickMapped)).toEqual(results.map(pickMapped))
+        expect(composable.toAssociations(results, contextType).map(pickMapped)).toEqual(flattenSearchResults(results).map(pickMapped))
       })
 
       BddTest().then('it should include the requested context type in every association', () => {
-        expect(composable.toAssociations(results, contextType).map(item => item.contextType)).toEqual(results.map(() => contextType))
+        expect(composable.toAssociations(results, contextType).map(item => item.contextType)).toEqual(flattenSearchResults(results).map(() => contextType))
       })
+    })
+  })
+
+  BddTest().when('a search result with children is mapped', () => {
+    const parentResult = mockedActivitySearchResults.find(({ children }) => children.length > 0)!
+
+    BddTest().then('it should list its children right after it, described by its title, with their position', () => {
+      const associations = composable.toAssociations([parentResult], EAssociationContextType.DECLARED_ACTIVITY)
+
+      expect(associations.map(({ id, description, childIndex }) => ({ id, description, childIndex }))).toEqual([
+        {
+          id: parentResult.id,
+          description: expect.any(String),
+          childIndex: undefined,
+        },
+        ...parentResult.children.map((child, index) => ({
+          id: child.id,
+          description: parentResult.title,
+          childIndex: index + 1,
+        }))
+      ])
     })
   })
 
@@ -246,15 +271,15 @@ BddTest().given('the useAssociationSearch composable', () => {
   const getAssociationStates = () => getAssociations().map(({ id, disabled, limitReached, disabledTooltip }) => ({ id, disabled, limitReached, disabledTooltip }))
 
   const expectAssociations = (associatedContextType: EAssociationContextType, filter?: AssociationSearchFilter, keyword?: string) => {
-    expect(getAssociationDetails()).toEqual(getSearchResults(associatedContextType, filter, keyword).map(toExpectedAssociation))
+    expect(getAssociationDetails()).toEqual(getListedResults(associatedContextType, filter, keyword).map(toExpectedAssociation))
   }
 
   const expectNothingBlocked = (associatedContextType = EAssociationContextType.TRACE) => {
-    expect(getAssociationStates()).toEqual(getSearchResults(associatedContextType).map(toState))
+    expect(getAssociationStates()).toEqual(getListedResults(associatedContextType).map(toState))
   }
 
   const expectBlockedExcept = (selected: string[], associatedContextType = EAssociationContextType.TRACE) => {
-    expect(getAssociationStates()).toEqual(getSearchResults(associatedContextType).map(result => result.disabled || selected.includes(result.id) ? toState(result) : toBlockedState(result)))
+    expect(getAssociationStates()).toEqual(getListedResults(associatedContextType).map(result => result.disabled || selected.includes(result.id) ? toState(result) : toBlockedState(result)))
   }
 
   const expectNoErrorMessage = () => {
@@ -316,7 +341,7 @@ BddTest().given('the useAssociationSearch composable', () => {
 
         BddTest().then('it should include the associated context type in every result', () => {
           expect(getAssociations().map(item => item.contextType)).toEqual(
-            getSearchResults(associatedContextType).map(() => associatedContextType)
+            getListedResults(associatedContextType).map(() => associatedContextType)
           )
         })
 

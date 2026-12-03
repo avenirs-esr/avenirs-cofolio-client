@@ -30,7 +30,8 @@ export interface UseAssociationSearchOptions {
 
 /**
  * Maps the generic search results returned by the association API to the associations
- * displayed by the association pickers, translating the category when a translation exists.
+ * displayed by the association pickers, translating the category when a translation exists
+ * and listing the children of an element right after it.
  */
 export function useAssociationSearchResults () {
   const { t } = useI18n()
@@ -52,7 +53,14 @@ export function useAssociationSearchResults () {
   }
 
   const toAssociations = (searchResults: AssociationSearchResultDTO[], contextType: EAssociationContextType): Association[] =>
-    searchResults.map(searchResult => toAssociation(searchResult, contextType))
+    searchResults.flatMap(searchResult => [
+      toAssociation(searchResult, contextType),
+      ...searchResult.children.map((child, index) => ({
+        ...toAssociation(child, contextType),
+        description: searchResult.title,
+        childIndex: index + 1
+      }))
+    ])
 
   return {
     toAssociation,

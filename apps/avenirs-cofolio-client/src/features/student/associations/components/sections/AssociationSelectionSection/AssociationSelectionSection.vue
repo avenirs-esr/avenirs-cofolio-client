@@ -1,7 +1,6 @@
 <script setup lang="ts">
-import type { AvAutocompleteOption } from '@avenirs-esr/avenirs-dsav'
 import type { EAssociationContextType } from '@avenirs-esr/shared/api/avenir-esr'
-import type { Association, AssociationSelections } from '@/features/student/associations/types/associations.types'
+import type { Association, AssociationSelections, SearchAssociationOption } from '@/features/student/associations/types/associations.types'
 import { useI18n } from 'vue-i18n'
 import AssociationContextTypeSelect
   from '@/features/student/associations/components/interactions/AssociationContextTypeSelect/AssociationContextTypeSelect.vue'
@@ -48,27 +47,29 @@ const {
   enabled: () => enabled
 })
 
-function toAutocompleteOption (association: Association): AvAutocompleteOption {
+function toAutocompleteOption (association: Association): SearchAssociationOption {
   return {
     value: association.id,
     label: association.title,
     description: association.description,
     disabled: association.disabled,
-    disabledTooltip: association.disabledTooltip
+    disabledTooltip: association.disabledTooltip,
+    childIndex: association.childIndex,
   }
 }
 
-function toAssociation (option: AvAutocompleteOption): Association {
+function toAssociation (option: SearchAssociationOption): Association {
   return {
     id: option.value.toString(),
     title: option.label,
     description: option.description,
-    disabled: option.disabled ?? false
+    disabled: option.disabled ?? false,
+    childIndex: option.childIndex,
   }
 }
 
-const autocompleteOptions = computed<AvAutocompleteOption[]>(() => associations.value.map(toAutocompleteOption))
-const autocompleteSelectedOptions = computed<AvAutocompleteOption[]>({
+const autocompleteOptions = computed<SearchAssociationOption[]>(() => associations.value.map(toAutocompleteOption))
+const autocompleteSelectedOptions = computed<SearchAssociationOption[]>({
   get: () => activeAssociations.value.map(toAutocompleteOption),
   set: (options) => {
     selections.value = {

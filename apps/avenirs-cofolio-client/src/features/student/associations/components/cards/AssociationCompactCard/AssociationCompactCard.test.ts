@@ -1,7 +1,7 @@
 import type { AssociationCompactCardProps } from '@/features/student/associations/components/cards/AssociationCompactCard/AssociationCompactCard.vue'
 import { ICONS_DATA_URL } from '@avenirs-esr/avenirs-dsav'
 import { AvBadgeStub, BddTest } from '@avenirs-esr/avenirs-dsav/test-utils'
-import { BG_COLORS, FloatingIconCardStub, ICON_COLORS, TEXT_COLORS } from '@avenirs-esr/shared'
+import { BG_COLORS, FloatingIconCardStub, ICON_COLORS, ICONS, TEXT_COLORS } from '@avenirs-esr/shared'
 import { EActivityThematic, EAssociationContextType, EExperienceType, ESkillReferentialType } from '@avenirs-esr/shared/api/avenir-esr'
 import { mountComponent } from '@avenirs-esr/shared/test-utils/unit'
 import { beforeEach, expect } from 'vitest'
@@ -197,6 +197,97 @@ BddTest().given('an association compact card', () => {
     })
 
     BddTest().then('it should not render any badge', () => {
+      expectNoBadge()
+    })
+  })
+
+  BddTest().when('it is mounted with a child of a declared activity', () => {
+    beforeEach(() => {
+      wrapper = mountCard({
+        contextType: EAssociationContextType.DECLARED_ACTIVITY,
+        association: {
+          id: 'sub-activity-1',
+          title: 'Lister ses valeurs',
+          description: 'Définir ses valeurs',
+          childIndex: 1,
+        }
+      })
+    })
+
+    BddTest().then('it should use the icon of the children with the colors of the activities', () => {
+      expect(findFloatingIconCard().props()).toMatchObject({
+        color: BG_COLORS[EAssociationContextType.DECLARED_ACTIVITY],
+        iconOptions: {
+          name: ICONS.SUB_ACTIVITY,
+          color: ICON_COLORS[EAssociationContextType.DECLARED_ACTIVITY],
+        },
+      })
+    })
+
+    BddTest().then('it should display the title of its parent as its main activity', () => {
+      expect(getCompactCardInfo().text()).toBe('Activité principale\u00A0: Définir ses valeurs')
+      expectNoBadge()
+    })
+  })
+
+  BddTest().when('it is mounted with a child of a declared activity having a category', () => {
+    beforeEach(() => {
+      wrapper = mountCard({
+        contextType: EAssociationContextType.DECLARED_ACTIVITY,
+        association: {
+          id: 'sub-activity-1',
+          title: 'Lister ses valeurs',
+          category: EActivityThematic.SELF_KNOWLEDGE,
+          description: 'Définir ses valeurs',
+          childIndex: 1,
+        },
+      })
+    })
+
+    BddTest().then('it should render the badge of its category, like any categorized element', () => {
+      expect(wrapper.findComponent(ActivityThematicBadgeStub).props('thematic')).toBe(EActivityThematic.SELF_KNOWLEDGE)
+      expect(getCompactCardInfo().exists()).toBe(false)
+    })
+  })
+
+  BddTest().when('it is mounted with a child of another context type', () => {
+    beforeEach(() => {
+      wrapper = mountCard({
+        contextType: EAssociationContextType.DECLARED_SKILL,
+        association: {
+          id: 'skill-child-1',
+          title: 'Compétence enfant',
+          description: 'Compétence',
+          childIndex: 1,
+        },
+      })
+    })
+
+    BddTest().then('it should keep the icon of its context type, which has none of its own for its children', () => {
+      expect(findFloatingIconCard().props('iconOptions')).toMatchObject({
+        name: ASSOCIATION_TYPE_ICONS[EAssociationContextType.DECLARED_SKILL],
+      })
+    })
+
+    BddTest().then('it should display its description as is', () => {
+      expect(getCompactCardInfo().text()).toBe('Compétence')
+    })
+  })
+
+  BddTest().when('it is mounted with an element having a description but no category', () => {
+    beforeEach(() => {
+      wrapper = mountCard({
+        contextType: EAssociationContextType.DECLARED_SKILL,
+        association: {
+          id: 'skill-1',
+          title: 'Gestion de projet agile',
+          description: 'Compétence transversale',
+        },
+      })
+    })
+
+    BddTest().then('it should display the description as plain text rather than a badge', () => {
+      expect(getCompactCardInfo().text()).toBe('Compétence transversale')
       expectNoBadge()
     })
   })
