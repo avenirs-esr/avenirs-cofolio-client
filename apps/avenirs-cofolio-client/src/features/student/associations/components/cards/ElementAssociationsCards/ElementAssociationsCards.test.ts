@@ -7,6 +7,7 @@ import { BaseApiErrorCode, ICONS, QuerySuspenseStub } from '@avenirs-esr/shared'
 import { EAssociationContextType as AssociationContextType } from '@avenirs-esr/shared/api/avenir-esr'
 import { mountComponent } from '@avenirs-esr/shared/test-utils/unit'
 import { beforeEach, expect, vi } from 'vitest'
+import { toValue } from 'vue'
 import {
   createMockedDeclaredActivityAssociations,
   createMockedDeclaredActivityAssociationThroughSubActivity,
@@ -30,6 +31,8 @@ import { useAssociationLimits } from '@/features/student/associations/composable
 
 const DECLARED_ACTIVITY_EMPTY_ASSOCIATIONS = 'Aucune association pour cette activité.'
 const DECLARED_ACTIVITY_FETCH_ERROR_TITLE = 'Une erreur est survenue lors de la récupération des éléments associés à l\'activité.'
+const DECLARED_SUB_ACTIVITY_EMPTY_ASSOCIATIONS = 'Aucune association pour cette sous-activité'
+const DECLARED_SUB_ACTIVITY_FETCH_ERROR_TITLE = 'Une erreur est survenue lors de la récupération des associations de la sous-activité'
 
 vi.mock('@/features/student/associations/composables/use-association-limit/use-association-limit', () => ({
   useAssociationLimits: vi.fn()
@@ -66,6 +69,13 @@ BddTest().given('an element associations cards component', () => {
     contextType: AssociationContextType.TRACE,
     elementId: 'trace-1',
     associations: mockedTraceAssociations
+  }
+
+  const declaredSubActivityProps: ElementAssociationsCardsProps = {
+    contextType: AssociationContextType.DECLARED_ACTIVITY,
+    elementId: 'sub-declared-activity-1',
+    associations: mockedDeclaredActivityAssociations,
+    isChild: true
   }
 
   const declaredProgramProps: ElementAssociationsCardsProps = {
@@ -157,6 +167,12 @@ BddTest().given('an element associations cards component', () => {
         'associated-traces-card',
         'associated-declared-skills-card'
       ])
+    })
+
+    BddTest().then('it should read the association limits of the declared activity', () => {
+      expect(useAssociationLimits).toHaveBeenLastCalledWith(expect.objectContaining({
+        contextType: AssociationContextType.DECLARED_ACTIVITY
+      }))
     })
 
     BddTest().then('it should render the associated cards with their associations', () => {
@@ -376,6 +392,97 @@ BddTest().given('an element associations cards component', () => {
 
     BddTest().then('it should render the component with the test id of the context type', () => {
       expect(wrapper.find('[data-testid="declared-experience-associations"]').exists()).toBe(true)
+    })
+  })
+
+  BddTest().when('the associations of a declared sub-activity are displayed', () => {
+    beforeEach(() => {
+      mountWith(declaredSubActivityProps)
+    })
+
+    BddTest().then('it should render the component with the test id of a declared activity', () => {
+      expect(wrapper.find('[data-testid="declared-activity-associations"]').exists()).toBe(true)
+    })
+
+    BddTest().then('it should read the association limits of the declared sub-activity', () => {
+      expect(useAssociationLimits).toHaveBeenLastCalledWith(expect.objectContaining({
+        contextType: AssociationContextType.DECLARED_ACTIVITY
+      }))
+      expect(toValue(vi.mocked(useAssociationLimits).mock.lastCall?.[0].elementId)).toBe(declaredSubActivityProps.elementId)
+    })
+
+    BddTest().then('it should render the query suspense with the texts of the sub-activity', () => {
+      const querySuspense = wrapper.findComponent(QuerySuspenseStub)
+
+      expect(querySuspense.props('isEmpty')).toBe(false)
+      expect(querySuspense.props('errorTitle')).toBe(DECLARED_SUB_ACTIVITY_FETCH_ERROR_TITLE)
+      expect(querySuspense.props('emptyStateMessage')).toBe(DECLARED_SUB_ACTIVITY_EMPTY_ASSOCIATIONS)
+    })
+
+    BddTest().then('it should render the same associations cards as a declared activity', () => {
+      expect(getCards().map(card => card.attributes('data-testid'))).toEqual([
+        'associated-traces-card',
+        'associated-declared-skills-card'
+      ])
+      expectItemCards(AssociatedTraceCardStub, mockedDeclaredActivityAssociations.traceAssociations.length)
+      expectItemCards(AssociatedSkillCardStub, mockedDeclaredActivityAssociations.skillProgressAssociations.length)
+    })
+  })
+
+  BddTest().when('the associations of a declared activity are displayed with the child flag disabled', () => {
+    beforeEach(() => {
+      mountWith({
+        ...declaredSubActivityProps,
+        isChild: false
+      })
+    })
+
+    BddTest().then('it should render the query suspense with the texts of the declared activity', () => {
+      const querySuspense = wrapper.findComponent(QuerySuspenseStub)
+
+      expect(querySuspense.props('errorTitle')).toBe(DECLARED_ACTIVITY_FETCH_ERROR_TITLE)
+      expect(querySuspense.props('emptyStateMessage')).toBe(DECLARED_ACTIVITY_EMPTY_ASSOCIATIONS)
+    })
+  })
+
+  BddTest().when('a declared sub-activity has no associations', () => {
+    beforeEach(() => {
+      mountWith({
+        ...declaredSubActivityProps,
+        associations: mockedEmptyAssociations
+      })
+    })
+
+    BddTest().then('it should display the empty state of the sub-activity', () => {
+      const querySuspense = wrapper.findComponent(QuerySuspenseStub)
+
+      expect(querySuspense.props('isEmpty')).toBe(true)
+      expect(querySuspense.props('emptyStateMessage')).toBe(DECLARED_SUB_ACTIVITY_EMPTY_ASSOCIATIONS)
+      expect(getCards()).toHaveLength(0)
+    })
+  })
+
+  BddTest().when('the associations of a declared sub-activity failed to load', () => {
+    const error: BaseApiException = {
+      name: 'mockError',
+      message: 'error',
+      status: 500,
+      code: BaseApiErrorCode.SERVER
+    }
+
+    beforeEach(() => {
+      mountWith({
+        ...declaredSubActivityProps,
+        associations: undefined,
+        error
+      })
+    })
+
+    BddTest().then('it should display the error of the sub-activity', () => {
+      const querySuspense = wrapper.findComponent(QuerySuspenseStub)
+
+      expect(querySuspense.props('error')).toEqual(error)
+      expect(querySuspense.props('errorTitle')).toBe(DECLARED_SUB_ACTIVITY_FETCH_ERROR_TITLE)
     })
   })
 

@@ -12,6 +12,7 @@ export function createElementAssociationsCardsStub (getLimit: (associatedContext
       associations: { type: Object as PropType<AssociationsDTO>, default: undefined },
       error: { type: Object, default: null },
       isLoading: { type: Boolean, default: false },
+      isChild: { type: Boolean, default: false },
     },
     setup: () => ({ getLimit }),
     template: `

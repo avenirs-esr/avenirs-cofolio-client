@@ -44,6 +44,10 @@
           "associateLimitReachedTooltip": "You have reached the maximum number of activities that can be associated.",
           "associateSuccess": "You have associated {count} activity. Find it in the \"My associated activities\" category. | You have associated {count} activities. Find them in the \"My associated activities\" category.",
           "cancelConfirmation": "Are you sure you want to abandon the activity association?",
+          "child": {
+            "emptyAssociations": "No associations for this sub-activity",
+            "fetchAssociationsError": "An error occurred while fetching the sub-activity associations"
+          },
           "childDescription": "Main activity: {parentTitle}",
           "confirmButtonDisabledTooltip": "Select at least one activity to associate",
           "dropdownLabel": "one/many activity(ies)",
