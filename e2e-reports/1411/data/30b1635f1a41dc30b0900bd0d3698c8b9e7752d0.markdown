@@ -1,0 +1,348 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: tests/student/lifeProject/activitiesCatalog/activitiesCatalog.mobile.feature.spec.js >> Student Project Activities Catalog Page >> Activities Navigation - Mobile >> Student can navigate by selecting an activity from select navigation
+- Location: .features-gen/tests/student/lifeProject/activitiesCatalog/activitiesCatalog.mobile.feature.spec.js:26:5
+
+# Error details
+
+```
+Error: Thematic SELF_KNOWLEDGE should have at least 2 activities
+
+expect(locator).toBeVisible() failed
+
+Locator: getByTestId('av-select-collapse').locator('[data-testid="av-select-child-option"][data-group-id="SELF_KNOWLEDGE"]').nth(1)
+Expected: visible
+Timeout: 10000ms
+Error: element(s) not found
+
+Call log:
+  - Thematic SELF_KNOWLEDGE should have at least 2 activities with timeout 10000ms
+  - waiting for getByTestId('av-select-collapse').locator('[data-testid="av-select-child-option"][data-group-id="SELF_KNOWLEDGE"]').nth(1)
+
+```
+
+```yaml
+- navigation "Accès rapide":
+  - list:
+    - listitem:
+      - link "Aller au contenu principal":
+        - /url: "#main"
+    - listitem:
+      - link "Aller au pied de page":
+        - /url: "#footer"
+- banner:
+  - text: "Une maintenance est prévue le 15 novembre de 18h à 20h : le service sera"
+  - strong: indisponible
+  - text: pendant cette période.
+  - link "Accueil - Cofolio Apprenant":
+    - /url: /cofolio/student
+    - img
+  - button "Menu"
+  - button "Changer d'univers"
+- main:
+  - navigation "Fil d'Ariane":
+    - button "Voir le fil d'Ariane"
+  - heading "Toutes les activités disponibles" [level=1]
+  - text: Accéder à
+  - button "Identifier ses motivations profondes" [expanded]
+  - paragraph: Utilisez la tabulation (ou les touches flèches) pour naviguer dans la liste des suggestions
+  - list:
+    - text: Me connaître
+    - listitem:
+      - radio "Identifier ses motivations profondes" [checked]
+      - text: Identifier ses motivations profondes
+    - listitem:
+      - radio "Définir ses valeurs"
+      - text: Définir ses valeurs
+    - listitem:
+      - radio "Clarifier son identité personnelle"
+      - text: Clarifier son identité personnelle
+    - listitem:
+      - radio "Identifier ses centres d'intérêt"
+      - text: Identifier ses centres d'intérêt
+    - text: Explorer mes futurs
+    - listitem:
+      - radio "Explorer ses pistes d'orientation"
+      - text: Explorer ses pistes d'orientation
+    - listitem:
+      - radio "Formuler un projet professionnel provisoire"
+      - text: Formuler un projet professionnel provisoire
+    - listitem:
+      - radio "Explorer les métiers d'un secteur"
+      - text: Explorer les métiers d'un secteur
+    - listitem:
+      - radio "Comparer plusieurs projets possibles"
+      - text: Comparer plusieurs projets possibles
+    - text: Mes formations
+    - listitem:
+      - radio "Analyser son parcours de formation"
+      - text: Analyser son parcours de formation
+    - listitem:
+      - radio "Identifier les compétences acquises en formation"
+      - text: Identifier les compétences acquises en formation
+    - listitem:
+      - radio "Analyser la cohérence de sa formation"
+      - text: Analyser la cohérence de sa formation
+    - listitem:
+      - radio "Identifier les compétences académiques clés"
+      - text: Identifier les compétences académiques clés
+    - text: Mes expériences
+    - listitem:
+      - radio "Analyser une expérience significative"
+      - text: Analyser une expérience significative
+    - listitem:
+      - radio "Valoriser une expérience professionnelle"
+      - text: Valoriser une expérience professionnelle
+    - listitem:
+      - radio "Analyser un stage réalisé"
+      - text: Analyser un stage réalisé
+    - listitem:
+      - radio "Identifier ses réussites marquantes"
+      - text: Identifier ses réussites marquantes
+    - text: Mes trajectoires
+    - listitem:
+      - radio "Cartographier son parcours"
+      - text: Cartographier son parcours
+    - listitem:
+      - radio "Identifier les tournants décisifs"
+      - text: Identifier les tournants décisifs
+    - listitem:
+      - radio "Retracer les étapes clés de son parcours"
+      - text: Retracer les étapes clés de son parcours
+    - listitem:
+      - radio "Analyser une réorientation"
+      - text: Analyser une réorientation
+    - text: CV
+    - listitem:
+      - radio "Rédiger un CV structuré"
+      - text: Rédiger un CV structuré
+    - listitem:
+      - radio "Adapter son CV à une offre"
+      - text: Adapter son CV à une offre
+    - listitem:
+      - radio "Structurer son CV"
+      - text: Structurer son CV
+    - listitem:
+      - radio "Rédiger une lettre de motivation"
+      - text: Rédiger une lettre de motivation
+    - text: Transverse
+    - listitem:
+      - radio "Développer ses compétences transversales"
+      - text: Développer ses compétences transversales
+    - listitem:
+      - radio "Renforcer sa capacité d'adaptation"
+      - text: Renforcer sa capacité d'adaptation
+    - listitem:
+      - radio "Développer son esprit d'équipe"
+      - text: Développer son esprit d'équipe
+    - listitem:
+      - radio "Renforcer sa communication orale"
+      - text: Renforcer sa communication orale
+    - text: Autre
+    - listitem:
+      - radio "Découvrir une activité complémentaire"
+      - text: Découvrir une activité complémentaire
+    - listitem:
+      - radio "Explorer une autre thématique"
+      - text: Explorer une autre thématique
+    - listitem:
+      - radio "Identifier une nouvelle opportunité"
+      - text: Identifier une nouvelle opportunité
+    - listitem:
+      - radio "Développer un projet personnel"
+      - text: Développer un projet personnel
+  - status
+  - link "Précédent":
+    - /url: /cofolio/student/activities/catalog/OTHER/d6b1e9c5-8f2a-4a77-9c3e-1d7b5f2a6e88
+  - link "Suivant":
+    - /url: /cofolio/student/activities/catalog/SELF_KNOWLEDGE/3f7c9a2e-5d44-4b7a-9c6f-2a6e8e91b1a1
+  - img "Image de l'activité Connaissance de soi - Définir ses valeurs"
+  - text: "Activité “Connaissance de soi” : Définir ses valeurs"
+  - status: Me connaître
+  - text: Extrait de l'activité Activité faisant partie de la catégorie Connaissance de soi. Activité au cours de laquelle l'apprenant(e) détermine des valeurs auxquelles il/elle est attaché(e) et réfléchit à la façon dont ces valeurs s'incarnent dans ses comportements et ses pratiques quotidiennes. Cette activité constitue un préalable aux activités axées sur le projet de vie. Contexte(s) de réalisation conseillé(s) - À réaliser en amont d'un entretien avec un(e) conseiller/conseillère ou chargé(e) d'orientation et/ou d'insertion professionnelle - avant une autre activité si parcours d'activités Cofolio
+  - button "M'inscrire à l'activité"
+- contentinfo:
+  - link "Logo ANR":
+    - /url: https://anr.fr/ProjetIA-21-DMAV-0001
+    - img "Logo ANR"
+  - link "Logo France 2030":
+    - /url: https://www.info.gouv.fr/actualite/france-2030-attractivite-de-l-excellence-universitaire-francaise-le-gouvernement-investit-pres-de
+    - img "Logo France 2030"
+  - text: Ce travail a bénéficié d'une aide de l'État gérée par l'Agence Nationale de la Recherche au titre du programme d'investissements d'avenir intégré à France 2030, portant la référence ANR-21-DMAV-0001
+  - img "Logo Cofolio"
+  - text: Un ePortfolio pour l'Enseignement Supérieur et la Recherche Informations légales
+  - list:
+    - listitem:
+      - 'link "Accessibilité : partiellement conforme"':
+        - /url: /cofolio/student/accessibility
+    - listitem:
+      - link "Conditions générales d'utilisation":
+        - /url: /cofolio/student/cgu
+    - listitem:
+      - link "Données personnelles":
+        - /url: /cofolio/student/personal-data
+    - listitem:
+      - link "Gestion des cookies":
+        - /url: /cofolio/student/cookies
+  - text: Autres sites
+  - list:
+    - listitem:
+      - link "Volet ESR du programme AVENIR(s) - Accueil":
+        - /url: https://avenirs-esr.fr/
+        - text: avenirs-esr.fr
+  - text: Partenaires
+  - link "Volet ESR du programme AVENIR(s) - Accueil":
+    - /url: https://avenirs-esr.fr/
+    - img "Logo Avenir(s) ESR"
+  - link "Communauté d'établissements français d'enseignement supérieur pour l'innovation numérique - Accueil":
+    - /url: https://www.esup-portail.org/
+    - img "Logo Esup Portail"
+  - link "@ESUP-Portail. Tous droits réservés. - Accueil":
+    - /url: https://www.esup-portail.org/
+    - text: "@ESUP-Portail. Tous droits réservés."
+```
+
+# Test source
+
+```ts
+  73  |     await expect(heading, `Missing thematic: ${thematic}`).toHaveCount(1)
+  74  | 
+  75  |     return heading
+  76  |   }
+  77  | 
+  78  |   async verifyVisible () {
+  79  |     await expect(this.select()).toBeVisible()
+  80  |     await expect(this.trigger()).toBeVisible()
+  81  |   }
+  82  | 
+  83  |   async verifyHidden () {
+  84  |     await expect(this.select()).toBeHidden()
+  85  |   }
+  86  | 
+  87  |   async verifyHasThematics () {
+  88  |     await this.openSelect()
+  89  | 
+  90  |     await expect(this.enabledOptions()).toHaveCount(
+  91  |       ActivitiesSelectNavigation.EXPECTED_ENABLED_OPTIONS,
+  92  |     )
+  93  | 
+  94  |     await this.closeSelect()
+  95  |   }
+  96  | 
+  97  |   async verifyFirstThematicIs (expected: string) {
+  98  |     await this.openSelect()
+  99  | 
+  100 |     const first = this.thematicLabels().first()
+  101 | 
+  102 |     await expect(first).toBeVisible()
+  103 |     await expect(first).toHaveText(expected)
+  104 | 
+  105 |     await this.closeSelect()
+  106 |   }
+  107 | 
+  108 |   async verifyFirstThematicHasAtLeastOneActivity () {
+  109 |     await this.openSelect()
+  110 | 
+  111 |     const firstThematic = this.thematicLabels().first()
+  112 | 
+  113 |     await expect(firstThematic).toBeVisible()
+  114 | 
+  115 |     const thematicId = await this.thematicId(firstThematic)
+  116 |     const firstActivity = this.activitiesOfThematic(thematicId).first()
+  117 | 
+  118 |     await expect(
+  119 |       firstActivity,
+  120 |       'Expected at least 1 activity in the first thematic',
+  121 |     ).toBeVisible()
+  122 | 
+  123 |     await this.closeSelect()
+  124 |   }
+  125 | 
+  126 |   async verifyFirstActivityTitleOfFirstThematic (expectedTitle: string) {
+  127 |     await this.openSelect()
+  128 | 
+  129 |     const firstThematic = this.thematicLabels().first()
+  130 | 
+  131 |     await expect(firstThematic).toBeVisible()
+  132 | 
+  133 |     const thematicId = await this.thematicId(firstThematic)
+  134 |     const firstActivity = this.activitiesOfThematic(thematicId).first()
+  135 | 
+  136 |     await expect(firstActivity).toBeVisible()
+  137 |     await expect(firstActivity).toContainText(expectedTitle)
+  138 | 
+  139 |     await this.closeSelect()
+  140 |   }
+  141 | 
+  142 |   async verifyLastActivityTitleOfFirstThematic (expectedTitle: string) {
+  143 |     await this.openSelect()
+  144 | 
+  145 |     const firstThematic = this.thematicLabels().first()
+  146 | 
+  147 |     await expect(firstThematic).toBeVisible()
+  148 | 
+  149 |     const thematicId = await this.thematicId(firstThematic)
+  150 |     const lastActivity = this.activitiesOfThematic(thematicId).last()
+  151 | 
+  152 |     await expect(
+  153 |       lastActivity,
+  154 |       'Expected at least 1 activity in the first thematic',
+  155 |     ).toBeVisible()
+  156 | 
+  157 |     await expect(lastActivity).toContainText(expectedTitle)
+  158 | 
+  159 |     await this.closeSelect()
+  160 |   }
+  161 | 
+  162 |   async selectSecondActivityOfThematic (thematic: string) {
+  163 |     await this.openSelect()
+  164 | 
+  165 |     await this.thematicHeading(thematic)
+  166 | 
+  167 |     const activities = this.activitiesOfThematic(thematic)
+  168 |     const secondActivity = activities.nth(1)
+  169 | 
+  170 |     await expect(
+  171 |       secondActivity,
+  172 |       `Thematic ${thematic} should have at least 2 activities`,
+> 173 |     ).toBeVisible()
+      |       ^ Error: Thematic SELF_KNOWLEDGE should have at least 2 activities
+  174 | 
+  175 |     const checkbox = secondActivity.locator('input[type="checkbox"]')
+  176 |     const id = await checkbox.getAttribute('id')
+  177 | 
+  178 |     expect(
+  179 |       id,
+  180 |       `Second activity in ${thematic} should have a checkbox id`,
+  181 |     ).toBeTruthy()
+  182 | 
+  183 |     const label = this.collapse().locator(`label[for="${id}"]`)
+  184 | 
+  185 |     await clickOnElement(label)
+  186 |   }
+  187 | 
+  188 |   async verifyAllExpectedThematics (expected: string[]) {
+  189 |     await this.openSelect()
+  190 | 
+  191 |     for (const thematic of expected) {
+  192 |       await this.thematicHeading(thematic)
+  193 | 
+  194 |       const firstActivity = this.activitiesOfThematic(thematic).first()
+  195 | 
+  196 |       await expect(
+  197 |         firstActivity,
+  198 |         `Thematic ${thematic} should have at least 1 activity`,
+  199 |       ).toBeVisible()
+  200 |     }
+  201 | 
+  202 |     await this.closeSelect()
+  203 |   }
+  204 | }
+  205 | 
+```
