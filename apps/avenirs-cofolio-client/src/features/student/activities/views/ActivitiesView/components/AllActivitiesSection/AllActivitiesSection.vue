@@ -88,7 +88,7 @@ const filterOptions: AvTagPickerOption[] = [
         >
           <div
             v-if="activities.length > 0"
-            class="av-row av-align-stretch av-justify-center av-gap-sm av-wrap"
+            class="av-grid-auto-fill av-justify-center av-gap-sm"
             data-testid="cards-layout"
           >
             <ActivityCard

@@ -79,7 +79,7 @@ watch(
       :on-update-page-size="onUpdatePageSize"
       without-page-size-picker
     >
-      <div class="av-row av-wrap av-gap-sm">
+      <div class="av-grid-auto-fill av-justify-center av-gap-sm">
         <ToolCard
           v-for="tool in tools"
           :key="tool.id"
