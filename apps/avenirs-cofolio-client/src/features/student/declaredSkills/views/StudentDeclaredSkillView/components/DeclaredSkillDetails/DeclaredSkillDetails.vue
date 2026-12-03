@@ -90,12 +90,10 @@ const { isMobile } = useAvBreakpoints()
 .layout-declared-skill-details {
   &__main {
     flex: 1 1 300px;
-    min-width: 300px;
   }
 
   &__side {
     flex: 1 1 300px;
-    min-width: 300px;
 
     :deep(textarea) {
       min-height: 35vh !important;
