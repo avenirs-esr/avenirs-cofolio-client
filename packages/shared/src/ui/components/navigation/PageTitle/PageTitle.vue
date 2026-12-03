@@ -38,7 +38,7 @@ const { breadcrumbLinks } = useBreadcrumb(() => trailingLinks)
         :links="breadcrumbLinks"
       />
       <div class="av-row av-wrap av-align-baseline av-gap-x-md av-gap-y-xs av-justify-between">
-        <div class="av-row av-align-center av-gap-md">
+        <div class="av-row av-align-center av-gap-x-md av-gap-y-xs av-wrap">
           <slot name="title">
             <h1>{{ title }}</h1>
           </slot>
