@@ -14,6 +14,7 @@ import { ROUTES } from '@/common/constants'
 import AdminToolsView from '@/features/staff/admin/views/AdminToolsView/AdminToolsView.vue'
 
 const INFORMATION_TOOLTIP = 'Vous ne pouvez pas gérer les outils nationaux depuis cette interface'
+const ADD_DISABLED_TOOLTIP = 'Aucun établissement affilié trouvé. Vous ne pouvez pas ajouter d\'outil régional ou local sans établissement affilié.'
 
 BddTest().given('an admin tools view', () => {
   let wrapper: VueWrapper<InstanceType<typeof AdminToolsView>>
@@ -94,7 +95,7 @@ BddTest().given('an admin tools view', () => {
     BddTest().then('it should enable adding tools when institutions are available', () => {
       expect(getManageToolsDropdown().props('addInteractiveProps')).toMatchObject({
         disabled: false,
-        disabledTooltip: expect.any(String),
+        disabledTooltip: ADD_DISABLED_TOOLTIP,
       })
     })
   })
@@ -114,7 +115,7 @@ BddTest().given('an admin tools view', () => {
     BddTest().then('it should disable adding tools', () => {
       expect(getManageToolsDropdown().props('addInteractiveProps')).toMatchObject({
         disabled: true,
-        disabledTooltip: expect.any(String),
+        disabledTooltip: ADD_DISABLED_TOOLTIP,
       })
     })
   })

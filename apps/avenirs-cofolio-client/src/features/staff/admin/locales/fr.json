@@ -95,7 +95,7 @@
           "title": "Utilisateurs de l'établissement"
         },
         "AdminToolsView": {
-          "addDisabledTootlip": "Aucun établissement affilié trouvé. Vous ne pouvez pas ajouter d'outil régional ou local sans établissement affilié.",
+          "addDisabledTooltip": "Aucun établissement affilié trouvé. Vous ne pouvez pas ajouter d'outil régional ou local sans établissement affilié.",
           "title": "Outils pour les apprenant(e)s"
         },
         "InstitutionGroupDetailedView": {

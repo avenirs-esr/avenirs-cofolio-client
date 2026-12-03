@@ -168,11 +168,15 @@ const createNationalToolHandler = http.post(`*${getCreateNationalToolUrl()}`, as
   return successJsonResponse(createMockedCreatedNationalToolDTO(body))
 })
 
+export const createLocalToolErrorHandler = http.post(`*${getCreateLocalToolUrl()}`, internalServerError)
+
 const createLocalToolHandler = http.post(`*${getCreateLocalToolUrl()}`, async ({ request }) => {
   const body = await request.json() as CreateLocalToolRequest
 
   return successJsonResponse(createMockedCreatedLocalToolDTO(body))
 })
+
+export const uploadNationalToolBannerErrorHandler = http.post(`*${getUploadNationalToolBannerUrl(':toolId')}`, internalServerError)
 
 const uploadNationalToolBannerHandler = http.post(`*${getUploadNationalToolBannerUrl(':toolId')}`, async ({ params }) => {
   const toolId = String(params.toolId)
@@ -183,6 +187,8 @@ const uploadNationalToolBannerHandler = http.post(`*${getUploadNationalToolBanne
 
   return successJsonResponse(createMockedToolBannerFileDTO(toolId))
 })
+
+export const uploadLocalToolBannerErrorHandler = http.post(`*${getUploadLocalToolBannerUrl(':toolId')}`, internalServerError)
 
 const uploadLocalToolBannerHandler = http.post(`*${getUploadLocalToolBannerUrl(':toolId')}`, async ({ params }) => {
   const toolId = String(params.toolId)
