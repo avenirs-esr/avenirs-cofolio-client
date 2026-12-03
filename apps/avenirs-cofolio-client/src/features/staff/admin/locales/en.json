@@ -95,7 +95,7 @@
           "title": "Institution users"
         },
         "AdminToolsView": {
-          "addDisabledTootlip": "No affiliated institution found. You cannot add a regional or local tool without an affiliated institution.",
+          "addDisabledTooltip": "No affiliated institution found. You cannot add a regional or local tool without an affiliated institution.",
           "title": "Tools for learners"
         },
         "InstitutionGroupDetailedView": {

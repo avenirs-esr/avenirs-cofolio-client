@@ -1,12 +1,7 @@
 import type { ToolFormData } from '#shared/composables/use-add-tool-form/use-add-tool-form'
 import type { AvSelectOptionGroup } from '@avenirs-esr/avenirs-dsav'
 import type { VueWrapper } from '@vue/test-utils'
-import {
-  accessHandlers,
-  getStaffScopeInstitutionsErrorHandler,
-  getStaffScopeInstitutionsOnlyPrimaryHandler,
-  getStaffScopeInstitutionsOnlySecondaryHandler,
-} from '#shared/__mocks__/msw/handlers/access.handlers'
+import { accessHandlers, createStaffScopeInstitutionsHandler, getStaffScopeInstitutionsErrorHandler } from '#shared/__mocks__/msw/handlers/access.handlers'
 import { server } from '#shared/__mocks__/msw/server'
 import { EToolType } from '#shared/api/avenir-esr/index'
 import { createFormFieldTestWrapper, mountComponent } from '#shared/test-utils/unit'
@@ -171,7 +166,7 @@ BddTest().given('a ToolInstitutionFormField component', () => {
 
   BddTest().when('only primary institutions are available', () => {
     beforeEach(async () => {
-      server.use(getStaffScopeInstitutionsOnlyPrimaryHandler)
+      server.use(createStaffScopeInstitutionsHandler(20, 0))
       await mountWith(20, 0)
     })
 
@@ -190,7 +185,7 @@ BddTest().given('a ToolInstitutionFormField component', () => {
 
   BddTest().when('only secondary institutions are available', () => {
     beforeEach(async () => {
-      server.use(getStaffScopeInstitutionsOnlySecondaryHandler)
+      server.use(createStaffScopeInstitutionsHandler(0, 20))
       await mountWith(0, 20)
     })
 

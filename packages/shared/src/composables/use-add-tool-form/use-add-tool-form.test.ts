@@ -1,6 +1,11 @@
 import type { ToolFormData, UseAddToolFormOptions } from '#shared/composables/use-add-tool-form/use-add-tool-form'
-import { CREATED_TOOL_ID, createMockedCreatedNationalToolDTO } from '#shared/__mocks__/fixtures/tools.fixtures'
-import { createNationalToolErrorHandler, INTERNAL_ERROR_TOOL_ID } from '#shared/__mocks__/msw/handlers/tools.handlers'
+import { CREATED_TOOL_ID } from '#shared/__mocks__/fixtures/tools.fixtures'
+import {
+  createLocalToolErrorHandler,
+  createNationalToolErrorHandler,
+  uploadLocalToolBannerErrorHandler,
+  uploadNationalToolBannerErrorHandler,
+} from '#shared/__mocks__/msw/handlers/tools.handlers'
 import { server } from '#shared/__mocks__/msw/server'
 import {
   getCreateLocalToolUrl,
@@ -12,8 +17,6 @@ import { useAddToolForm } from '#shared/composables/use-add-tool-form/use-add-to
 import { mountComposable } from '#shared/test-utils/mount-composable'
 import { ToolFormDataBannerAction } from '#shared/types/forms.types'
 import { BddTest } from '@avenirs-esr/avenirs-dsav/test-utils'
-import { successJsonResponse } from '@avenirs-esr/shared/test-utils/msw'
-import { http } from 'msw'
 import { afterEach, beforeEach, expect, vi } from 'vitest'
 
 const { mockAddErrorMessage, mockAddSuccessMessage, mockAddWarningMessage } = vi.hoisted(() => ({
@@ -86,7 +89,11 @@ function mountUseAddToolForm (options: Partial<UseAddToolFormOptions> = {}) {
   return { ...result, onToolAdded }
 }
 
-async function submit ({ form, bannerFile }: Pick<ReturnType<typeof mountUseAddToolForm>, 'form' | 'bannerFile'>, values: ToolFormData, file: File | null = null) {
+async function submit (
+  { form, bannerFile }: Pick<ReturnType<typeof mountUseAddToolForm>, 'form' | 'bannerFile'>,
+  values: ToolFormData,
+  file: File | null = null,
+) {
   form.setFieldValue('name', values.name)
   form.setFieldValue('bannerAction', values.bannerAction)
   form.setFieldValue('description', values.description)
@@ -105,17 +112,6 @@ async function submit ({ form, bannerFile }: Pick<ReturnType<typeof mountUseAddT
 
 function findRequest (method: string, pathname: string) {
   return requests.find(request => request.method === method && request.pathname === pathname)
-}
-
-function createToolResponse (id = CREATED_TOOL_ID) {
-  return createMockedCreatedNationalToolDTO(
-    {
-      name: 'Outil',
-      description: 'Une description',
-      url: 'https://www.example.com',
-    },
-    { id },
-  )
 }
 
 BddTest().given('a useAddToolForm composable', () => {
@@ -141,7 +137,12 @@ BddTest().given('a useAddToolForm composable', () => {
     BddTest().then('it should start with an empty, pristine and not submittable form', () => {
       const { form, isFormValid, isSubmitting } = mountUseAddToolForm()
 
-      expect(form.state.values).toEqual({ name: '', bannerAction: ToolFormDataBannerAction.NONE, description: '', url: '' })
+      expect(form.state.values).toEqual({
+        name: '',
+        bannerAction: ToolFormDataBannerAction.NONE,
+        description: '',
+        url: '',
+      })
       expect(isFormValid.value).toBe(false)
       expect(isSubmitting.value).toBe(false)
     })
@@ -208,7 +209,10 @@ BddTest().given('a useAddToolForm composable', () => {
 
     beforeEach(async () => {
       mounted = mountUseAddToolForm()
-      await submit(mounted, { ...VALID_VALUES, bannerAction: ToolFormDataBannerAction.UPDATE }, BANNER)
+      await submit(mounted, {
+        ...VALID_VALUES,
+        bannerAction: ToolFormDataBannerAction.UPDATE,
+      }, BANNER)
     })
 
     BddTest().then('it should upload the banner of the created tool', () => {
@@ -233,7 +237,10 @@ BddTest().given('a useAddToolForm composable', () => {
       server.use(createNationalToolErrorHandler)
 
       mounted = mountUseAddToolForm()
-      await submit(mounted, { ...VALID_VALUES, bannerAction: ToolFormDataBannerAction.UPDATE }, BANNER)
+      await submit(mounted, {
+        ...VALID_VALUES,
+        bannerAction: ToolFormDataBannerAction.UPDATE,
+      }, BANNER)
     })
 
     BddTest().then('it should notify the creation error', () => {
@@ -253,18 +260,17 @@ BddTest().given('a useAddToolForm composable', () => {
     let mounted: ReturnType<typeof mountUseAddToolForm>
 
     beforeEach(async () => {
-      server.use(
-        http.post(`*${getCreateNationalToolUrl()}`, () => successJsonResponse(
-          createToolResponse(INTERNAL_ERROR_TOOL_ID),
-        )),
-      )
+      server.use(uploadNationalToolBannerErrorHandler)
 
       mounted = mountUseAddToolForm()
-      await submit(mounted, { ...VALID_VALUES, bannerAction: ToolFormDataBannerAction.UPDATE }, BANNER)
+      await submit(mounted, {
+        ...VALID_VALUES,
+        bannerAction: ToolFormDataBannerAction.UPDATE,
+      }, BANNER)
     })
 
     BddTest().then('it should notify a partial success instead of a success', () => {
-      expect(findRequest('POST', getUploadNationalToolBannerUrl(INTERNAL_ERROR_TOOL_ID))).toBeDefined()
+      expect(findRequest('POST', getUploadNationalToolBannerUrl(CREATED_TOOL_ID))).toBeDefined()
 
       expect(mockAddWarningMessage).toHaveBeenCalledWith({
         title: PARTIAL_SUCCESS_TITLE,
@@ -284,14 +290,7 @@ BddTest().given('a useAddToolForm composable', () => {
     let mounted: ReturnType<typeof mountUseAddToolForm>
 
     beforeEach(async () => {
-      server.use(
-        http.post(`*${getCreateLocalToolUrl()}`, () => successJsonResponse(
-          createToolResponse(),
-        )),
-      )
-
       mounted = mountUseAddToolForm({ isNational: false })
-
       await submit(mounted, VALID_LOCAL_VALUES)
     })
 
@@ -323,18 +322,11 @@ BddTest().given('a useAddToolForm composable', () => {
     let mounted: ReturnType<typeof mountUseAddToolForm>
 
     beforeEach(async () => {
-      server.use(
-        http.post(`*${getCreateLocalToolUrl()}`, () => successJsonResponse(
-          createToolResponse(),
-        )),
-      )
-
       mounted = mountUseAddToolForm({ isNational: false })
-
       await submit(mounted, {
         ...VALID_LOCAL_VALUES,
         bannerAction: ToolFormDataBannerAction.UPDATE,
-      }, BANNER,)
+      }, BANNER)
     })
 
     BddTest().then('it should use the local tool endpoints', () => {
@@ -358,16 +350,13 @@ BddTest().given('a useAddToolForm composable', () => {
     let mounted: ReturnType<typeof mountUseAddToolForm>
 
     beforeEach(async () => {
-      server.use(
-        http.post(`*${getCreateLocalToolUrl()}`, () => new Response(null, { status: 500 })),
-      )
+      server.use(createLocalToolErrorHandler)
 
       mounted = mountUseAddToolForm({ isNational: false })
-
       await submit(mounted, {
         ...VALID_LOCAL_VALUES,
         bannerAction: ToolFormDataBannerAction.UPDATE,
-      }, BANNER,)
+      }, BANNER)
     })
 
     BddTest().then('it should notify the creation error', () => {
@@ -387,19 +376,13 @@ BddTest().given('a useAddToolForm composable', () => {
     let mounted: ReturnType<typeof mountUseAddToolForm>
 
     beforeEach(async () => {
-      server.use(
-        http.post(`*${getCreateLocalToolUrl()}`, () => successJsonResponse(
-          createToolResponse(),
-        )),
-        http.post(`*${getUploadLocalToolBannerUrl(CREATED_TOOL_ID)}`, () => new Response(null, { status: 500 })),
-      )
+      server.use(uploadLocalToolBannerErrorHandler)
 
       mounted = mountUseAddToolForm({ isNational: false })
-
       await submit(mounted, {
         ...VALID_LOCAL_VALUES,
         bannerAction: ToolFormDataBannerAction.UPDATE,
-      }, BANNER,)
+      }, BANNER)
     })
 
     BddTest().then('it should notify a partial success instead of a success', () => {

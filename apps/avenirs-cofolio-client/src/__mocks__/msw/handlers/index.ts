@@ -1,9 +1,4 @@
-import {
-  accessHandlers,
-  getStaffScopeInstitutionsErrorHandler,
-  getStaffScopeInstitutionsOnlyPrimaryHandler,
-  getStaffScopeInstitutionsOnlySecondaryHandler,
-} from '@avenirs-esr/shared/mocks/msw/access'
+import { accessHandlers } from '@avenirs-esr/shared/mocks/msw/access'
 import { toolsHandlers } from '@avenirs-esr/shared/mocks/msw/tools'
 import { cguHandlers } from '@/__mocks__/msw/handlers/shared/cgu.handlers'
 import { externalUserHandlers } from '@/__mocks__/msw/handlers/shared/external-user.handlers'
@@ -31,12 +26,6 @@ import { selfKnowledgeHandlers } from '@/__mocks__/msw/handlers/student/self-kno
 import { skillsHandlers } from '@/__mocks__/msw/handlers/student/skills.handlers'
 import { tracesHandlers } from '@/__mocks__/msw/handlers/student/traces.handlers'
 import { studentUserHandlers } from '@/__mocks__/msw/handlers/student/user.handlers'
-
-export {
-  getStaffScopeInstitutionsErrorHandler,
-  getStaffScopeInstitutionsOnlyPrimaryHandler,
-  getStaffScopeInstitutionsOnlySecondaryHandler,
-}
 
 export const handlers = [
   ...cguHandlers,
@@ -66,6 +55,9 @@ export const handlers = [
   ...studentKitHandlers,
   ...genericHandlers,
   ...externalUserHandlers,
+]
+
+export const sharedHandlers = [
   ...toolsHandlers,
   ...accessHandlers,
 ]

@@ -14,7 +14,7 @@ const viewKey = 'staff.admin.views.AdminToolsView'
 
 const addInteractiveProps = computed<AvInteractiveProps>(() => ({
   disabled: options.value.length === 0,
-  disabledTooltip: t(`${viewKey}.addDisabledTootlip`)
+  disabledTooltip: t(`${viewKey}.addDisabledTooltip`)
 }))
 </script>
 
