@@ -17,7 +17,7 @@ import { useDissociationState } from '@/features/student/associations/composable
 import { DEFAULT_ASSOCIATION_SEARCH_FILTER } from '@/features/student/associations/constants/associations.constants'
 import { countAssociations, getAssociableContextTypes, getContextTypeSlug, getElementAssociations } from '@/features/student/associations/utils/associations.utils'
 
-type AssociationOption = AvAutocompleteOption & Pick<Association, 'category' | 'contextType'>
+type AssociationOption = AvAutocompleteOption & Pick<Association, 'category' | 'contextType' | 'childIndex'>
 
 export interface ManageAssociationModalProps {
   opened: boolean

@@ -1,5 +1,6 @@
 import type { AvAutocompleteOption } from '@avenirs-esr/avenirs-dsav'
-import { BddTest } from '@avenirs-esr/avenirs-dsav/test-utils'
+import type { SearchAssociationOption } from '@/features/student/associations/types/associations.types'
+import { AvListItemStub, BddTest } from '@avenirs-esr/avenirs-dsav/test-utils'
 import { mount } from '@vue/test-utils'
 import { afterEach, beforeEach, expect, vi } from 'vitest'
 import { AutocompleteStub } from '@/common/components/interaction/selects/Autocomplete/Autocomplete.stub'
@@ -35,6 +36,8 @@ BddTest().given('a search association layout', () => {
     Autocomplete: AutocompleteStub,
     SelectedAssociateItemsContainer: SelectedAssociateItemsContainerStub
   }
+
+  const getOptionItems = () => wrapper.findAllComponents(AvListItemStub)
 
   beforeEach(() => {
     wrapper = mount(SearchAssociationLayout, {
@@ -90,6 +93,7 @@ BddTest().given('a search association layout', () => {
         placeholder: 'Search items'
       })
       expect(autocomplete.props('dropdownClass')).toBeUndefined()
+      expect(autocomplete.props('serverSideFiltering')).toBe(true)
     })
 
     BddTest().then('it should render the selected items container', () => {
@@ -277,6 +281,36 @@ BddTest().given('a search association layout', () => {
 
     BddTest().then('it should still render the selected items container', () => {
       expect(wrapper.findComponent(SelectedAssociateItemsContainerStub).exists()).toBe(true)
+    })
+  })
+
+  BddTest().when('the options include the children of an element', () => {
+    const optionsWithChild: SearchAssociationOption[] = [
+      { label: 'Définir ses valeurs', value: 'activity-1', description: 'Me connaître' },
+      { label: 'Lister ses valeurs', value: 'sub-activity-1', description: 'Définir ses valeurs', childIndex: 1 }
+    ]
+
+    beforeEach(() => {
+      wrapper = mount(SearchAssociationLayout, {
+        props: {
+          modelValue: [],
+          options: optionsWithChild,
+          items: [],
+        },
+        global: { stubs },
+      })
+    })
+
+    BddTest().then('it should list the element as a main option, with its description', () => {
+      const [parent] = getOptionItems()
+      expect(parent!.props('index')).toBeUndefined()
+      expect(parent!.text()).toContain('Me connaître')
+    })
+
+    BddTest().then('it should list the child as an indented option, with its position and the title of its parent', () => {
+      const [_, child] = getOptionItems()
+      expect(child!.props('index')).toBe(1)
+      expect(child!.text()).toContain('Définir ses valeurs')
     })
   })
 })

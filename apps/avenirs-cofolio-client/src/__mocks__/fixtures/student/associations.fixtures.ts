@@ -275,7 +275,18 @@ export const mockedActivitySearchResults: AssociationSearchResultDTO[] = [
   { id: 'activity-search-1', title: 'Définir ses valeurs', category: EActivityThematic.SELF_KNOWLEDGE, disabled: false, limitReached: false, children: [] },
   { id: 'activity-search-2', title: 'Explorer ses pistes d\'orientation', category: EActivityThematic.FUTURE_PLANS, disabled: false, limitReached: false, children: [] },
   { id: 'activity-search-3', title: 'Construire son projet professionnel', category: EActivityThematic.FUTURE_PLANS, disabled: true, limitReached: false, children: [] },
-  { id: 'activity-search-4', title: 'Développer ses compétences transversales', category: EActivityThematic.TRANSVERSAL, disabled: true, limitReached: true, children: [] }
+  { id: 'activity-search-4', title: 'Développer ses compétences transversales', category: EActivityThematic.TRANSVERSAL, disabled: true, limitReached: true, children: [] },
+  {
+    id: 'activity-search-5',
+    title: 'Faire le bilan de ses valeurs',
+    category: EActivityThematic.SELF_KNOWLEDGE,
+    disabled: false,
+    limitReached: false,
+    children: [
+      { id: 'sub-activity-search-1', title: 'Lister ses valeurs', disabled: false, limitReached: false, children: [] },
+      { id: 'sub-activity-search-2', title: 'Hiérarchiser ses valeurs', disabled: true, limitReached: true, children: [] }
+    ],
+  }
 ]
 
 export const mockedSkillSearchResults: AssociationSearchResultDTO[] = [
@@ -337,8 +348,12 @@ export function createMockedAssociationSearchResponse (
 ): PagedResponseAssociationSearchResultDTO {
   const normalizedKeyword = keyword?.trim().toLowerCase()
 
+  function matches (title: string) {
+    return !normalizedKeyword || title.toLowerCase().includes(normalizedKeyword)
+  }
+
   const filtered = getMockedSearchResults(associatedContextType, isAssociated)
-    .filter(({ title }) => !normalizedKeyword || title.toLowerCase().includes(normalizedKeyword))
+    .filter(({ title, children }) => matches(title) || children.some(child => matches(child.title)))
 
   const start = page * pageSize
 
@@ -351,4 +366,18 @@ export function createMockedAssociationSearchResponse (
       totalPages: Math.ceil(filtered.length / pageSize)
     }
   }
+}
+
+/**
+ * Returns the search results as the association pickers list them: the children of each
+ * result right after it, described by the title of their parent.
+ */
+export function flattenSearchResults (results: AssociationSearchResultDTO[]): AssociationSearchResultDTO[] {
+  return results.flatMap(result => [
+    result,
+    ...result.children.map(child => ({
+      ...child,
+      description: result.title,
+    }))
+  ])
 }

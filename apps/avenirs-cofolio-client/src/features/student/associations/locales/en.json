@@ -44,11 +44,12 @@
           "associateLimitReachedTooltip": "You have reached the maximum number of activities that can be associated.",
           "associateSuccess": "You have associated {count} activity. Find it in the \"My associated activities\" category. | You have associated {count} activities. Find them in the \"My associated activities\" category.",
           "cancelConfirmation": "Are you sure you want to abandon the activity association?",
+          "childDescription": "Main activity: {parentTitle}",
           "confirmButtonDisabledTooltip": "Select at least one activity to associate",
           "dropdownLabel": "one/many activity(ies)",
           "emptyAssociations": "No association for this activity.",
           "fetchAssociationsError": "An error occurred while fetching the activity associations",
-          "searchPlaceholder": "Search for an activity...",
+          "searchPlaceholder": "Search for an activity or a sub-activity...",
           "selectionLabel": "My activities"
         },
         "DECLARED_EXPERIENCE": {

@@ -1,14 +1,14 @@
 import type { AvAutocompleteOption } from '@avenirs-esr/avenirs-dsav'
 import type { AssociationSearchResultDTO } from '@avenirs-esr/shared/api/avenir-esr'
 import type { ComponentMountingOptions, VueWrapper } from '@vue/test-utils'
-import type { Association, AssociationSelections } from '@/features/student/associations/types/associations.types'
+import type { Association, AssociationSelections, SearchAssociationOption } from '@/features/student/associations/types/associations.types'
 import { BddTest } from '@avenirs-esr/avenirs-dsav/test-utils'
 import { EAssociationContextType } from '@avenirs-esr/shared/api/avenir-esr'
 import { mountComponent } from '@avenirs-esr/shared/test-utils/unit'
 import { flushPromises } from '@vue/test-utils'
 import { beforeEach, expect, vi } from 'vitest'
 import { nextTick } from 'vue'
-import { createMockedAssociationSearchResponse } from '@/__mocks__/fixtures/student/associations.fixtures'
+import { createMockedAssociationSearchResponse, flattenSearchResults } from '@/__mocks__/fixtures/student/associations.fixtures'
 import { searchForAssociationWithNewElementErrorHandler } from '@/__mocks__/msw/handlers/student/associations.handlers'
 import { server } from '@/__mocks__/msw/server'
 import { AssociationContextTypeSelectStub } from '@/features/student/associations/components/interactions/AssociationContextTypeSelect/AssociationContextTypeSelect.stub'
@@ -29,7 +29,7 @@ const SEARCH_PLACEHOLDERS: Record<EAssociationContextType, string | Record<Assoc
     [AssociationSearchFilter.ASSOCIATED]: 'Rechercher une trace associée...',
     [AssociationSearchFilter.UNASSOCIATED]: 'Rechercher une trace non associée...'
   },
-  [EAssociationContextType.DECLARED_ACTIVITY]: 'Rechercher une activité...',
+  [EAssociationContextType.DECLARED_ACTIVITY]: 'Rechercher une activité ou une sous-activité...',
   [EAssociationContextType.DECLARED_SKILL]: 'Rechercher une compétence...',
   [EAssociationContextType.DECLARED_EXPERIENCE]: 'Rechercher une expérience...',
   [EAssociationContextType.DECLARED_PROGRAM]: 'Rechercher une formation...'
@@ -145,7 +145,7 @@ BddTest().given('an association selection section', () => {
   }
 
   const expectOptions = (activeContextType: EAssociationContextType, filter?: AssociationSearchFilter, keyword?: string) => {
-    expect(getLayoutOptions()).toEqual(getSearchResults(activeContextType, filter, keyword).map(toExpectedOption))
+    expect(getLayoutOptions()).toEqual(flattenSearchResults(getSearchResults(activeContextType, filter, keyword)).map(toExpectedOption))
   }
 
   const expectSelection = (selected: SelectedOption[]) => {
@@ -502,6 +502,56 @@ BddTest().given('an association selection section', () => {
 
       BddTest().then('it should not change why the other declared activities cannot be selected', () => {
         expectOptions(EAssociationContextType.DECLARED_ACTIVITY)
+      })
+    })
+  })
+
+  BddTest().when('the user searches the declared activities of a new trace, one of them having children', () => {
+    const parentResult = getSearchResults(EAssociationContextType.DECLARED_ACTIVITY).find(({ children }) => children.length > 0)!
+
+    beforeEach(async () => {
+      await mountWithResults({
+        contextType: EAssociationContextType.TRACE,
+      })
+      await switchTo(EAssociationContextType.DECLARED_ACTIVITY)
+    })
+
+    BddTest().then('it should list its children right after it, described by its title, with their position', () => {
+      const options = getLayoutOptions() as SearchAssociationOption[]
+      const parentPosition = options.findIndex(({ value }) => value === parentResult.id)
+
+      expect(options.slice(parentPosition + 1, parentPosition + 1 + parentResult.children.length)).toEqual(
+        parentResult.children.map((child, index) => expect.objectContaining({
+          value: child.id,
+          label: child.title,
+          description: parentResult.title,
+          childIndex: index + 1,
+        }))
+      )
+    })
+
+    BddTest().and('the user selects one of its children', () => {
+      let child: SearchAssociationOption
+
+      beforeEach(async () => {
+        const options = getLayoutOptions() as SearchAssociationOption[]
+        child = options.find(({ value }) => value === parentResult.children[0]!.id)!
+
+        getLayout().vm.$emit('update:modelValue', [child])
+        await nextTick()
+      })
+
+      BddTest().then('it should keep its position in the emitted selection', () => {
+        expect(getLastEmittedSelections()?.[EAssociationContextType.DECLARED_ACTIVITY]).toEqual([
+          expect.objectContaining({
+            id: child.value,
+            childIndex: 1,
+          })
+        ])
+      })
+
+      BddTest().then('it should display its title and the title of its parent', () => {
+        expectSelectedItems([child])
       })
     })
   })

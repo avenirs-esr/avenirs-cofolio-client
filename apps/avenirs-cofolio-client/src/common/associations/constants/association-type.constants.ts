@@ -8,3 +8,7 @@ export const ASSOCIATION_TYPE_ICONS: Record<EAssociationContextType, string> = {
   [EAssociationContextType.DECLARED_EXPERIENCE]: ICONS.EXPERIENCES,
   [EAssociationContextType.DECLARED_PROGRAM]: ICONS.DECLARED_PROGRAMS,
 }
+
+export const ASSOCIATION_TYPE_CHILD_ICONS: Partial<Record<EAssociationContextType, string>> = {
+  [EAssociationContextType.DECLARED_ACTIVITY]: ICONS.SUB_ACTIVITY,
+}

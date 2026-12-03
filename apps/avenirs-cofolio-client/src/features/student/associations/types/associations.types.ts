@@ -1,4 +1,4 @@
-import type { AvInteractiveProps } from '@avenirs-esr/avenirs-dsav'
+import type { AvAutocompleteOption, AvInteractiveProps } from '@avenirs-esr/avenirs-dsav'
 import type { IdTitle } from '@avenirs-esr/shared'
 import type { AssociationsDTO, DeclaredActivityAssociationDTO, DeclaredExperienceAssociationDTO, DeclaredProgramAssociationDTO, EAssociationContextType, SkillProgressAssociationDTO, TraceAssociationDTO } from '@avenirs-esr/shared/api/avenir-esr'
 import type { QueryKey } from '@tanstack/vue-query'
@@ -18,7 +18,14 @@ export type Association = IdTitle & AvInteractiveProps & {
   contextType?: EAssociationContextType
   /** The element cannot be associated because it reached its own limit of associations. */
   limitReached?: boolean
+  /** Position of the element among the children of its parent, starting at 1. Only set on children. */
+  childIndex?: number
 }
+
+/**
+ * An option of the association search: an element, or a child listed right after its parent.
+ */
+export type SearchAssociationOption = AvAutocompleteOption & Pick<Association, 'childIndex'>
 
 /**
  * The elements selected to be associated, grouped by the context type they belong to.

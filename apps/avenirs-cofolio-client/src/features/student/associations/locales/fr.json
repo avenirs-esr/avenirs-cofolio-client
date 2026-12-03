@@ -44,11 +44,12 @@
           "associateLimitReachedTooltip": "Vous avez atteint le nombre maximal d'activités pouvant être associées.",
           "associateSuccess": "Vous avez associé {count} activité. Retrouvez-la dans la catégorie \"Mes activités associées\". | Vous avez associé {count} activités. Retrouvez-les dans la catégorie \"Mes activités associées\".",
           "cancelConfirmation": "Êtes-vous certain(e) de vouloir abandonner l'association d'activités\u00A0?",
+          "childDescription": "Activité principale\u00A0: {parentTitle}",
           "confirmButtonDisabledTooltip": "Sélectionnez au moins une activité à associer",
           "dropdownLabel": "une/des activité(s)",
           "emptyAssociations": "Aucune association pour cette activité.",
           "fetchAssociationsError": "Une erreur est survenue lors de la récupération des éléments associés à l'activité.",
-          "searchPlaceholder": "Rechercher une activité...",
+          "searchPlaceholder": "Rechercher une activité ou une sous-activité...",
           "selectionLabel": "Mes activités"
         },
         "DECLARED_EXPERIENCE": {
