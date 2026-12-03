@@ -32,11 +32,11 @@ export class EditActivityResources {
   }
 
   private getAddResourceModalTypeOption (type: 'file' | 'link') {
-    const checkboxId = `select-collapse-options-list-${type}-checkbox`
+    const radioButtonId = `select-collapse-options-list-${type}-radio-button`
 
     return this.getAddResourceModal()
       .getByTestId('av-select-collapse')
-      .locator(`label[for="${checkboxId}"]`)
+      .locator(`label[for="${radioButtonId}"]`)
   }
 
   private getAddResourceModalFileUploadContainer () {

@@ -26,7 +26,7 @@ export class ActivitiesSelectNavigation extends BaseObject {
 
   private enabledOptions (): Locator {
     return this.collapse().locator(
-      '[data-testid="av-select-child-option"] input[type="checkbox"]:enabled',
+      '[data-testid="av-select-option"] input[type="radio"]:enabled',
     )
   }
 
@@ -42,7 +42,7 @@ export class ActivitiesSelectNavigation extends BaseObject {
 
   private activitiesOfThematic (thematic: string): Locator {
     return this.collapse().locator(
-      `[data-testid="av-select-child-option"][data-group-id="${thematic}"]`,
+      `[data-testid="av-select-option"][data-group-id="${thematic}"]`,
     )
   }
 
@@ -172,12 +172,12 @@ export class ActivitiesSelectNavigation extends BaseObject {
       `Thematic ${thematic} should have at least 2 activities`,
     ).toBeVisible()
 
-    const checkbox = secondActivity.locator('input[type="checkbox"]')
-    const id = await checkbox.getAttribute('id')
+    const radio = secondActivity.locator('input[type="radio"]')
+    const id = await radio.getAttribute('id')
 
     expect(
       id,
-      `Second activity in ${thematic} should have a checkbox id`,
+      `Second activity in ${thematic} should have a radio id`,
     ).toBeTruthy()
 
     const label = this.collapse().locator(`label[for="${id}"]`)

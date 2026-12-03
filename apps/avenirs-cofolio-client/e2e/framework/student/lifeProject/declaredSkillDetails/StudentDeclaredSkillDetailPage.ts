@@ -32,7 +32,7 @@ class StudentDeclaredSkillDetailPage extends BasePage {
   }
 
   getTypeOption (type: string) {
-    return this.page.locator(`label[for="select-collapse-options-list-${type}-checkbox"]`)
+    return this.page.locator(`label[for="select-collapse-options-list-${type}-radio-button"]`)
   }
 
   getDissociateActionItem () {
@@ -118,7 +118,7 @@ class StudentDeclaredSkillDetailPage extends BasePage {
   @When('the student selects the activities type in the association type select')
   async selectActivityTypeInDeleteModal () {
     await clickOnElement(this.getAssociationTypeSelect())
-    await this.page.locator('label[for="select-collapse-options-list-DECLARED_ACTIVITY-checkbox"]').waitFor({ state: 'visible' })
+    await this.page.locator('label[for="select-collapse-options-list-DECLARED_ACTIVITY-radio-button"]').waitFor({ state: 'visible' })
     await clickOnElement(this.getTypeOption('DECLARED_ACTIVITY'))
   }
 

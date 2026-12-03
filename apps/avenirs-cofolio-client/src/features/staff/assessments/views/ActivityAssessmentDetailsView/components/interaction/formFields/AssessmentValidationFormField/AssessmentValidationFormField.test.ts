@@ -49,8 +49,8 @@ BddTest().given('an assessment validation form field', () => {
 
     BddTest().then('it should render a required radio set without any selection', () => {
       const radioSet = getRadioSet()
-      expect(radioSet.attributes('legend')).toBe(LEGEND)
-      expect(radioSet.attributes('required')).toBeDefined()
+      expect(radioSet.props('legend')).toBe(LEGEND)
+      expect(radioSet.props('required')).toBeDefined()
       expect(radioSet.props('modelValue')).toBeUndefined()
     })
 
