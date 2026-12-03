@@ -236,6 +236,7 @@
             }
           },
           "SubActivityDetails": {
+            "associationsTitle": "My associated elements ({count})",
             "loadingErrorTitle": "An error occurred while loading the sub-activity"
           }
         }

@@ -236,6 +236,7 @@
             }
           },
           "SubActivityDetails": {
+            "associationsTitle": "Mes éléments associés ({count})",
             "loadingErrorTitle": "Une erreur est survenue lors du chargement de la sous-activité"
           }
         }

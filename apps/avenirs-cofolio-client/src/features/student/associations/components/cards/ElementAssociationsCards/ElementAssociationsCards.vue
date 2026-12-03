@@ -30,6 +30,7 @@ export interface ElementAssociationsCardsProps {
   associations: AssociationsDTO | undefined
   error?: BaseApiException | null
   isLoading?: boolean
+  isChild?: boolean
 }
 
 const {
@@ -38,12 +39,15 @@ const {
   associations: _associations,
   error,
   isLoading = false,
+  isChild = false,
 } = defineProps<ElementAssociationsCardsProps>()
 
 defineSlots<{
   /** Displayed above the associated elements. */
   header?: Slot<{ getLimit: (associatedContextType: EAssociationContextType) => AssociationLimitState }>
 }>()
+
+const translationContextType = computed(() => isChild ? `${contextType}.child` : contextType)
 
 const { t } = useI18n()
 const { getLimit } = useAssociationLimits({
@@ -109,8 +113,8 @@ const ASSOCIATED_CARD_CONFIG: Partial<Record<EAssociationContextType, ElementAss
     />
     <QuerySuspense
       :error="error"
-      :error-title="t(`student.associations.contextTypes.${contextType}.fetchAssociationsError`)"
-      :empty-state-message="t(`student.associations.contextTypes.${contextType}.emptyAssociations`)"
+      :error-title="t(`student.associations.contextTypes.${translationContextType}.fetchAssociationsError`)"
+      :empty-state-message="t(`student.associations.contextTypes.${translationContextType}.emptyAssociations`)"
       :is-empty="countAll === 0"
       :is-loading="isLoading"
     >
