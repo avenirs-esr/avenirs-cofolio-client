@@ -1,5 +1,4 @@
-import { accessHandlers } from '@avenirs-esr/shared/mocks/msw/access'
-import { toolsHandlers } from '@avenirs-esr/shared/mocks/msw/tools'
+import { sharedHandlers } from '@avenirs-esr/shared/mocks/msw'
 import { cguHandlers } from '@/__mocks__/msw/handlers/shared/cgu.handlers'
 import { externalUserHandlers } from '@/__mocks__/msw/handlers/shared/external-user.handlers'
 import { filesHandlers } from '@/__mocks__/msw/handlers/shared/files.handlers'
@@ -28,6 +27,7 @@ import { tracesHandlers } from '@/__mocks__/msw/handlers/student/traces.handlers
 import { studentUserHandlers } from '@/__mocks__/msw/handlers/student/user.handlers'
 
 export const handlers = [
+  ...sharedHandlers,
   ...cguHandlers,
   ...filesHandlers,
   ...notificationsHandlers,
@@ -55,9 +55,4 @@ export const handlers = [
   ...studentKitHandlers,
   ...genericHandlers,
   ...externalUserHandlers,
-]
-
-export const sharedHandlers = [
-  ...toolsHandlers,
-  ...accessHandlers,
 ]
