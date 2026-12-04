@@ -61,7 +61,6 @@ const { t } = useI18n()
         />
 
         <DatePeriodPicker
-          width="var(--dimension-8xl)"
           disabled
           :start-date="startDate ?? ''"
           :end-date="endDate"
