@@ -43,8 +43,8 @@ const {
   closeModal: closeDeleteResourcesModal
 } = useModal()
 
-const localFiles = ref([...files])
-const localLinks = ref([...links])
+const localFiles = ref<(FileDTO | File)[]>([])
+const localLinks = ref<string[]>([])
 
 const resourceKeysSelected = ref<string[]>([])
 const resourceKeysDeleted = ref<string[]>([])
@@ -95,15 +95,56 @@ function onResourcesDeleted () {
   closeDeleteResourcesModal()
 }
 
-watch(() => isFormDirty, (dirty) => {
-  if (!dirty) {
-    localFiles.value = [...files]
-    localLinks.value = [...links]
+watch(
+  () => files,
+  (files) => {
+    localFiles.value = [
+      ...new Map(
+        files.map(file => [
+          'id' in file
+            ? file.id
+            : `${file.name}-${file.size}-${file.lastModified}`,
+          file
+        ])
+      ).values()
+    ]
+  },
+  { immediate: true }
+)
 
-    resourceKeysSelected.value = resourceKeysSelected.value.filter(key => selectableResources.value.some(resource => resource.value === key))
-    resourceKeysDeleted.value = []
+watch(
+  () => links,
+  (links) => {
+    localLinks.value = [...new Set(links)]
+  },
+  { immediate: true }
+)
+
+watch(
+  () => isFormDirty,
+  (dirty) => {
+    if (!dirty) {
+      localFiles.value = [
+        ...new Map(
+          files.map(file => [
+            'id' in file
+              ? file.id
+              : `${file.name}-${file.size}-${file.lastModified}`,
+            file
+          ])
+        ).values()
+      ]
+
+      localLinks.value = [...new Set(links)]
+
+      resourceKeysSelected.value = resourceKeysSelected.value.filter(key =>
+        selectableResources.value.some(resource => resource.value === key)
+      )
+
+      resourceKeysDeleted.value = []
+    }
   }
-})
+)
 </script>
 
 <template>

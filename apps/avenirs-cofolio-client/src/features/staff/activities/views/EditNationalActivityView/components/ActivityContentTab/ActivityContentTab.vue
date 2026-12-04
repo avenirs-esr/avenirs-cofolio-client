@@ -87,25 +87,38 @@ function addResource (payload: AddActivityResourceFormData) {
 }
 
 function deleteSelectedResources (
-  files: (FileDTO | File)[],
-  links: string[]
+  selectedFiles: (FileDTO | File)[],
+  selectedLinks: string[]
 ) {
-  let newLinks: string[] | undefined
-  let newFiles: (FileDTO | File)[] | undefined
+  const currentFiles = form.getFieldValue('files') ?? []
+  const currentLinks = form.getFieldValue('links') ?? []
 
-  if (files.length > 0) {
-    newFiles = form.getFieldValue('files').filter(file => files.every(selectedFile => isDifferentFile(file, selectedFile)))
-    form.setFieldValue('files', newFiles)
-  }
+  const selectedFileIds = new Set(
+    selectedFiles
+      .filter((file): file is FileDTO => 'id' in file)
+      .map(file => file.id)
+  )
 
-  if (links.length > 0) {
-    newLinks = form.getFieldValue('links').filter(link => !links.includes(link))
-    form.setFieldValue('links', newLinks)
-  }
+  const newFiles = currentFiles.filter((file) => {
+    if ('id' in file) {
+      return !selectedFileIds.has(file.id)
+    }
+
+    return !selectedFiles.some(selectedFile =>
+      isDifferentFile(file, selectedFile) === false
+    )
+  })
+
+  const newLinks = currentLinks.filter(link =>
+    !selectedLinks.includes(link)
+  )
+
+  form.setFieldValue('files', newFiles)
+  form.setFieldValue('links', newLinks)
 
   queueAutoSave({
-    ...(newFiles !== undefined && { files: newFiles }),
-    ...(newLinks !== undefined && { links: newLinks })
+    ...(selectedFiles.length > 0 && { files: newFiles }),
+    ...(selectedLinks.length > 0 && { links: newLinks })
   })
 }
 </script>
