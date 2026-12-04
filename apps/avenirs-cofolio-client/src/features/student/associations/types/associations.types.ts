@@ -15,7 +15,7 @@ export type Association = IdTitle & AvInteractiveProps & {
   /** Raw category returned by the API (activity thematic, skill type, experience type...). */
   category?: string
   /** The context type of the association. */
-  contextType?: EAssociationContextType
+  contextType: EAssociationContextType
   /** The element cannot be associated because it reached its own limit of associations. */
   limitReached?: boolean
   /** Position of the element among the children of its parent, starting at 1. Only set on children. */
@@ -25,7 +25,7 @@ export type Association = IdTitle & AvInteractiveProps & {
 /**
  * An option of the association search: an element, or a child listed right after its parent.
  */
-export type SearchAssociationOption = AvAutocompleteOption & Pick<Association, 'childIndex'>
+export type SearchAssociationOption = AvAutocompleteOption & Pick<Association, 'childIndex' | 'contextType'>
 
 /**
  * The elements selected to be associated, grouped by the context type they belong to.

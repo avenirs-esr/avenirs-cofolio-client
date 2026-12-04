@@ -5,14 +5,13 @@ import type { ActivityDraftUpdateRequest } from '@avenirs-esr/shared/api/avenir-
 import type { ActivityTarget } from '@/features/staff/activities/types/activity-targets.types'
 import type { EditActivityForm } from '@/features/staff/activities/types/forms.types'
 import { AvMessage, MDI_ICONS } from '@avenirs-esr/avenirs-dsav'
-import { QuerySuspense } from '@avenirs-esr/shared'
+import { Card, QuerySuspense } from '@avenirs-esr/shared'
 import { useStaffScope } from '@avenirs-esr/shared/api/avenir-esr'
 import { useI18n } from 'vue-i18n'
 import Autocomplete from '@/common/components/interaction/selects/Autocomplete/Autocomplete.vue'
+import DeleteOverlay from '@/common/components/overlay/DeleteOverlay/DeleteOverlay.vue'
 import { scopeToActivityTargets } from '@/features/staff/activities/utils/activity-targets.utils'
 import ToggleParameterCard from '@/features/staff/global/components/cards/ToggleParameterCard/ToggleParameterCard.vue'
-import SelectedAssociateItemsContainer
-  from '@/features/student/associations/components/cards/SelectedAssociateItemsContainer/SelectedAssociateItemsContainer.vue'
 
 interface ActivityTargetsFormFieldProps {
   form: EditActivityForm
@@ -187,30 +186,47 @@ function removeTarget (id: string) {
       :message="t('staff.activities.views.EditNationalActivityView.ActivityTargetsFormField.olderTargets')"
     />
 
-    <SelectedAssociateItemsContainer
+    <div
       v-if="selectedTargets.length > 0"
-      :items="selectedTargets"
-      horizontal
-      :disabled-tooltip="t('staff.activities.views.EditNationalActivityView.ActivityTargetsFormField.removeDisabledTooltip')"
+      class="av-h-full av-col av-gap-md"
       data-testid="activity-targets-selected-list"
-      @delete="removeTarget"
     >
-      <template #item="{ item }">
-        <div
-          class="av-col av-gap-xxs av-py-xs av-pl-sm av-pr-xl av-border-width-sm av-border-style-solid av-border-stroke av-radius-md av-background-base"
-          data-testid="activity-targets-selected-item"
-        >
-          <span
-            class="caption-light av-text-text1"
-            data-testid="activity-targets-selected-type"
-          >{{ item.typeLabel }}</span>
-          <span
-            class="b2-bold av-text-text1 av-wrap-anywhere"
-            :title="item.title"
-          >{{ item.title }}</span>
+      <span class="av-label b2-light">
+        {{
+          t('student.associations.cards.SelectedAssociateItemsContainer.label', { count: selectedTargets.length })
+        }}
+      </span>
+
+      <Card
+        class="av-flex-fill selected-associate-items-container"
+        title-background="var(--card2)"
+        background-color="var(--surface-background)"
+        border-color="transparent"
+      >
+        <div class="selected-associate-items-container__list av-h-full av-gap-sm av-row av-wrap av-align-start">
+          <DeleteOverlay
+            v-for="item in selectedTargets"
+            :key="item.id"
+            button-theme="PRIMARY"
+            @delete="() => removeTarget(item.id)"
+          >
+            <div
+              class="av-col av-gap-xxs av-py-xs av-pl-sm av-pr-xl av-border-width-sm av-border-style-solid av-border-stroke av-radius-md av-background-base"
+              data-testid="activity-targets-selected-item"
+            >
+              <span
+                class="caption-light av-text-text1"
+                data-testid="activity-targets-selected-type"
+              >{{ item.typeLabel }}</span>
+              <span
+                class="b2-bold av-text-text1 av-wrap-anywhere"
+                :title="item.title"
+              >{{ item.title }}</span>
+            </div>
+          </DeleteOverlay>
         </div>
-      </template>
-    </SelectedAssociateItemsContainer>
+      </Card>
+    </div>
   </div>
 </template>
 

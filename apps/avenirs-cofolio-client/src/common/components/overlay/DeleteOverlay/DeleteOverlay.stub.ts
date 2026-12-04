@@ -10,7 +10,12 @@ export const DeleteOverlayStub = defineComponent({
       data-testid="delete-overlay-stub"
     >
       <slot />
-      <button @click="$emit('delete')">delete</button>
+      <button
+        data-testid="delete-target"
+        @click="$emit('delete')"
+      >
+        delete
+      </button>
     </div>
   `
 })

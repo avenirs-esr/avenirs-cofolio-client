@@ -337,8 +337,8 @@ BddTest().given('an add declared skill drawer component', () => {
 
   BddTest().when('the association selection section emits a selections update', () => {
     const selections: AssociationSelections = {
-      [EAssociationContextType.DECLARED_ACTIVITY]: [{ id: 'activity-1', title: 'Activity 1' }],
-      [EAssociationContextType.TRACE]: [{ id: 'trace-1', title: 'Trace 1' }]
+      [EAssociationContextType.DECLARED_ACTIVITY]: [{ id: 'activity-1', title: 'Activity 1', contextType: EAssociationContextType.DECLARED_ACTIVITY }],
+      [EAssociationContextType.TRACE]: [{ id: 'trace-1', title: 'Trace 1', contextType: EAssociationContextType.TRACE }]
     }
 
     beforeEach(async () => {

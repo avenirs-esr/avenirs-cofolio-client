@@ -380,8 +380,8 @@ BddTest().given('an add declared experience form', () => {
         ...validData,
         associationSelections: {
           [EAssociationContextType.DECLARED_SKILL]: [
-            { id: 'skill-1', title: 'Skill 1' },
-            { id: 'skill-2', title: 'Skill 2' }
+            { id: 'skill-1', title: 'Skill 1', contextType: EAssociationContextType.DECLARED_SKILL },
+            { id: 'skill-2', title: 'Skill 2', contextType: EAssociationContextType.DECLARED_SKILL }
           ]
         }
       })
@@ -412,8 +412,8 @@ BddTest().given('an add declared experience form', () => {
         ...validData,
         associationSelections: {
           [EAssociationContextType.TRACE]: [
-            { id: 'trace-1', title: 'Trace 1' },
-            { id: 'trace-2', title: 'Trace 2' }
+            { id: 'trace-1', title: 'Trace 1', contextType: EAssociationContextType.TRACE },
+            { id: 'trace-2', title: 'Trace 2', contextType: EAssociationContextType.TRACE }
           ]
         }
       })
@@ -442,8 +442,8 @@ BddTest().given('an add declared experience form', () => {
       submitForm({
         ...validData,
         associationSelections: {
-          [EAssociationContextType.DECLARED_SKILL]: [{ id: 'skill-1', title: 'Skill 1' }],
-          [EAssociationContextType.TRACE]: [{ id: 'trace-1', title: 'Trace 1' }]
+          [EAssociationContextType.DECLARED_SKILL]: [{ id: 'skill-1', title: 'Skill 1', contextType: EAssociationContextType.DECLARED_SKILL }],
+          [EAssociationContextType.TRACE]: [{ id: 'trace-1', title: 'Trace 1', contextType: EAssociationContextType.TRACE }]
         }
       })
     })
@@ -468,7 +468,7 @@ BddTest().given('an add declared experience form', () => {
         ...validData,
         associationSelections: {
           [EAssociationContextType.DECLARED_SKILL]: [],
-          [EAssociationContextType.TRACE]: [{ id: 'trace-1', title: 'Trace 1' }]
+          [EAssociationContextType.TRACE]: [{ id: 'trace-1', title: 'Trace 1', contextType: EAssociationContextType.TRACE }]
         }
       })
     })
@@ -526,7 +526,7 @@ BddTest().given('an add declared experience form', () => {
       submitForm({
         ...validData,
         associationSelections: {
-          [EAssociationContextType.DECLARED_SKILL]: [{ id: 'skill-1', title: 'Skill 1' }]
+          [EAssociationContextType.DECLARED_SKILL]: [{ id: 'skill-1', title: 'Skill 1', contextType: EAssociationContextType.DECLARED_SKILL }]
         }
       })
     })
@@ -556,8 +556,8 @@ BddTest().given('an add declared experience form', () => {
       submitForm({
         ...validData,
         associationSelections: {
-          [EAssociationContextType.DECLARED_SKILL]: [{ id: 'skill-1', title: 'Skill 1' }],
-          [EAssociationContextType.TRACE]: [{ id: 'trace-1', title: 'Trace 1' }]
+          [EAssociationContextType.DECLARED_SKILL]: [{ id: 'skill-1', title: 'Skill 1', contextType: EAssociationContextType.DECLARED_SKILL }],
+          [EAssociationContextType.TRACE]: [{ id: 'trace-1', title: 'Trace 1', contextType: EAssociationContextType.TRACE }]
         }
       })
     })

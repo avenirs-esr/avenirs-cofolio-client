@@ -241,7 +241,7 @@ BddTest().given('the useDeclaredSkillForm composable', () => {
       submitForm({
         ...createValidFormData(),
         associationSelections: {
-          [EAssociationContextType.TRACE]: [{ id: 'trace-1', title: 'Trace 1' }]
+          [EAssociationContextType.TRACE]: [{ id: 'trace-1', title: 'Trace 1', contextType: EAssociationContextType.TRACE }]
         }
       })
 
@@ -294,8 +294,8 @@ BddTest().given('the useDeclaredSkillForm composable', () => {
         ...createValidFormData(),
         associationSelections: {
           [EAssociationContextType.DECLARED_ACTIVITY]: [
-            { id: 'activity-1', title: 'Activity 1' },
-            { id: 'activity-2', title: 'Activity 2' }
+            { id: 'activity-1', title: 'Activity 1', contextType: EAssociationContextType.DECLARED_ACTIVITY },
+            { id: 'activity-2', title: 'Activity 2', contextType: EAssociationContextType.DECLARED_ACTIVITY }
           ]
         }
       })
@@ -311,8 +311,8 @@ BddTest().given('the useDeclaredSkillForm composable', () => {
         ...createValidFormData(),
         associationSelections: {
           [EAssociationContextType.DECLARED_EXPERIENCE]: [
-            { id: 'experience-1', title: 'Experience 1' },
-            { id: 'experience-2', title: 'Experience 2' }
+            { id: 'experience-1', title: 'Experience 1', contextType: EAssociationContextType.DECLARED_EXPERIENCE },
+            { id: 'experience-2', title: 'Experience 2', contextType: EAssociationContextType.DECLARED_EXPERIENCE }
           ]
         }
       })
@@ -327,8 +327,8 @@ BddTest().given('the useDeclaredSkillForm composable', () => {
         ...createValidFormData(),
         associationSelections: {
           [EAssociationContextType.TRACE]: [
-            { id: 'trace-1', title: 'Trace 1' },
-            { id: 'trace-2', title: 'Trace 2' }
+            { id: 'trace-1', title: 'Trace 1', contextType: EAssociationContextType.TRACE },
+            { id: 'trace-2', title: 'Trace 2', contextType: EAssociationContextType.TRACE }
           ]
         }
       })
@@ -342,9 +342,9 @@ BddTest().given('the useDeclaredSkillForm composable', () => {
       await validateSubmission({
         ...createValidFormData(),
         associationSelections: {
-          [EAssociationContextType.DECLARED_ACTIVITY]: [{ id: 'activity-1', title: 'Activity 1' }],
-          [EAssociationContextType.DECLARED_EXPERIENCE]: [{ id: 'experience-1', title: 'Experience 1' }],
-          [EAssociationContextType.TRACE]: [{ id: 'trace-1', title: 'Trace 1' }]
+          [EAssociationContextType.DECLARED_ACTIVITY]: [{ id: 'activity-1', title: 'Activity 1', contextType: EAssociationContextType.DECLARED_ACTIVITY }],
+          [EAssociationContextType.DECLARED_EXPERIENCE]: [{ id: 'experience-1', title: 'Experience 1', contextType: EAssociationContextType.DECLARED_EXPERIENCE }],
+          [EAssociationContextType.TRACE]: [{ id: 'trace-1', title: 'Trace 1', contextType: EAssociationContextType.TRACE }]
         }
       })
 
@@ -361,8 +361,8 @@ BddTest().given('the useDeclaredSkillForm composable', () => {
         ...createValidFormData(),
         associationSelections: {
           [EAssociationContextType.DECLARED_ACTIVITY]: [],
-          [EAssociationContextType.DECLARED_SKILL]: [{ id: 'skill-2', title: 'Skill 2' }],
-          [EAssociationContextType.TRACE]: [{ id: 'trace-1', title: 'Trace 1' }]
+          [EAssociationContextType.DECLARED_SKILL]: [{ id: 'skill-2', title: 'Skill 2', contextType: EAssociationContextType.DECLARED_SKILL }],
+          [EAssociationContextType.TRACE]: [{ id: 'trace-1', title: 'Trace 1', contextType: EAssociationContextType.TRACE }]
         }
       })
 
@@ -381,8 +381,8 @@ BddTest().given('the useDeclaredSkillForm composable', () => {
       await validateSubmission({
         ...createValidFormData(),
         associationSelections: {
-          [EAssociationContextType.DECLARED_ACTIVITY]: [{ id: 'activity-1', title: 'Activity 1' }],
-          [EAssociationContextType.TRACE]: [{ id: 'trace-1', title: 'Trace 1' }]
+          [EAssociationContextType.DECLARED_ACTIVITY]: [{ id: 'activity-1', title: 'Activity 1', contextType: EAssociationContextType.DECLARED_ACTIVITY }],
+          [EAssociationContextType.TRACE]: [{ id: 'trace-1', title: 'Trace 1', contextType: EAssociationContextType.TRACE }]
         }
       })
 

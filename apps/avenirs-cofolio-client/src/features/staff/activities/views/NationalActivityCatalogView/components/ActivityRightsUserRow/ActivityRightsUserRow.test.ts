@@ -4,10 +4,10 @@ import { AvIconStub, AvSelectStub, AvTooltipStub, BddTest } from '@avenirs-esr/a
 import { EActivityRight, EAuthorization } from '@avenirs-esr/shared/api/avenir-esr'
 import { mountComponent } from '@avenirs-esr/shared/test-utils/unit'
 import { beforeEach, expect, vi } from 'vitest'
+import { DeleteOverlayStub } from '@/common/components/overlay/DeleteOverlay/DeleteOverlay.stub'
 import ActivityRightsUserRow
   from '@/features/staff/activities/views/NationalActivityCatalogView/components/ActivityRightsUserRow/ActivityRightsUserRow.vue'
 import { UserInfoStub } from '@/features/staff/admin/components/base/UserInfo/UserInfo.stub'
-import { DeleteOverlayStub } from '@/features/student/global/components/interaction/DeleteOverlay/DeleteOverlay.stub'
 
 const mockIsMobile = ref(false)
 

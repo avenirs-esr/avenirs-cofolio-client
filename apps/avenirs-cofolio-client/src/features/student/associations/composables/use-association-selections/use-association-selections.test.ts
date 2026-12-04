@@ -42,11 +42,11 @@ const CONTEXT_TYPE = EAssociationContextType.DECLARED_EXPERIENCE
 const ELEMENT_ID = 'experience-1'
 
 const traces = [
-  { id: 'trace-1', title: 'Trace 1' },
-  { id: 'trace-2', title: 'Trace 2' }
+  { id: 'trace-1', title: 'Trace 1', contextType: EAssociationContextType.TRACE },
+  { id: 'trace-2', title: 'Trace 2', contextType: EAssociationContextType.TRACE }
 ]
-const skills = [{ id: 'skill-1', title: 'Compétence 1', category: 'ROME4' }]
-const activities = [{ id: 'activity-1', title: 'Activité 1' }]
+const skills = [{ id: 'skill-1', title: 'Compétence 1', category: 'ROME4', contextType: EAssociationContextType.DECLARED_SKILL }]
+const activities = [{ id: 'activity-1', title: 'Activité 1', contextType: EAssociationContextType.DECLARED_ACTIVITY }]
 
 function createServerErrorHandler (associatedContextType: EAssociationContextType) {
   return http.post(`*${getAssociateUrl(anyAssociationContextType, ':elementId', associatedContextType)}`, () => HttpResponse.json(
@@ -115,7 +115,7 @@ BddTest().given('the useAssociationSelections composable', () => {
       expect(composable.getIdsToAssociate({
         [EAssociationContextType.TRACE]: traces,
         [EAssociationContextType.DECLARED_ACTIVITY]: activities,
-        [EAssociationContextType.DECLARED_EXPERIENCE]: [{ id: 'experience-2', title: 'Expérience 2' }]
+        [EAssociationContextType.DECLARED_EXPERIENCE]: [{ id: 'experience-2', title: 'Expérience 2', contextType: EAssociationContextType.DECLARED_EXPERIENCE }]
       })).toEqual({
         [EAssociationContextType.TRACE]: ['trace-1', 'trace-2'],
         [EAssociationContextType.DECLARED_ACTIVITY]: ['activity-1']
@@ -202,7 +202,7 @@ BddTest().given('the useAssociationSelections composable', () => {
       ['empty selections', {}],
       ['only empty or non associable selections', {
         [EAssociationContextType.TRACE]: [],
-        [EAssociationContextType.DECLARED_EXPERIENCE]: [{ id: 'experience-2', title: 'Expérience 2' }]
+        [EAssociationContextType.DECLARED_EXPERIENCE]: [{ id: 'experience-2', title: 'Expérience 2', contextType: EAssociationContextType.DECLARED_EXPERIENCE }]
       }]
     ]
 

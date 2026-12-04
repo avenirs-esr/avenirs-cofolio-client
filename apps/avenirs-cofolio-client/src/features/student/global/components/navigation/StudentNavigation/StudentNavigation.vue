@@ -35,7 +35,7 @@ const toolsMenu = computed(() => ({
         {
           to: ROUTES.STUDENT.TOOLS_KIT,
           text: t('student.global.navigation.tabs.tools.items.kit'),
-          icon: MDI_ICONS.TOOLS
+          icon: MDI_ICONS.FILE_DOCUMENT_MULTIPLE_OUTLINE
         },
         {
           to: ROUTES.STUDENT.TOOLS_TOOLS,
