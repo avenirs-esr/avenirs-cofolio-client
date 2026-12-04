@@ -4,7 +4,6 @@ import type { Association } from '@/features/student/associations/types/associat
 import { Action, ConfirmationModal, ICONS, QuerySuspense, useModal, useTaskLoading, useToasterStore } from '@avenirs-esr/shared'
 import { EAssociationContextType, useGetAssociations } from '@avenirs-esr/shared/api/avenir-esr'
 import { useI18n } from 'vue-i18n'
-import AssociationCompactCard from '@/features/student/associations/components/cards/AssociationCompactCard/AssociationCompactCard.vue'
 import AssociationContextTypeSelect from '@/features/student/associations/components/interactions/AssociationContextTypeSelect/AssociationContextTypeSelect.vue'
 import AssociationSearchFilterSelect from '@/features/student/associations/components/interactions/AssociationSearchFilterSelect/AssociationSearchFilterSelect.vue'
 import AssociationsSelector from '@/features/student/associations/components/interactions/AssociationsSelector/AssociationsSelector.vue'
@@ -257,15 +256,6 @@ watchEffect(() => {
                 :context-type="(selectedType as EAssociationContextType)"
               />
             </template>
-
-            <template #selectedItem="{ item }">
-              <AssociationCompactCard
-                v-if="selectedType"
-                :context-type="(item.contextType ?? selectedType as EAssociationContextType)"
-                :association="item"
-                class="av-w-full"
-              />
-            </template>
           </SearchAssociationLayout>
         </template>
 
@@ -289,11 +279,3 @@ watchEffect(() => {
     @confirm="onConfirm"
   />
 </template>
-
-<style lang="scss" scoped>
-:deep(.selected-associate-items-container) {
-  max-height: 100%;
-  overflow-y: auto;
-  padding: var(--spacing-xs) !important;
-}
-</style>

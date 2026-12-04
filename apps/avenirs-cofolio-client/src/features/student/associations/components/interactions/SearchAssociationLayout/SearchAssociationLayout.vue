@@ -1,15 +1,14 @@
-<script setup lang="ts" generic="T extends SearchAssociationOption, U extends IdTitle = IdTitle">
+<script setup lang="ts" generic="T extends SearchAssociationOption">
 import type { AvInputProps } from '@avenirs-esr/avenirs-dsav'
-import type { IdTitle } from '@avenirs-esr/shared'
-import type { SearchAssociationOption } from '@/features/student/associations/types/associations.types'
+import type { Association, SearchAssociationOption } from '@/features/student/associations/types/associations.types'
 import { AvListItem, MDI_ICONS, useAvBreakpoints } from '@avenirs-esr/avenirs-dsav'
 import Autocomplete from '@/common/components/interaction/selects/Autocomplete/Autocomplete.vue'
 import SelectedAssociateItemsContainer
   from '@/features/student/associations/components/cards/SelectedAssociateItemsContainer/SelectedAssociateItemsContainer.vue'
 
-export interface SearchAssociationLayoutProps<T extends SearchAssociationOption, U extends IdTitle = IdTitle> {
+export interface SearchAssociationLayoutProps<T extends SearchAssociationOption> {
   options: T[]
-  items: U[]
+  items: Association[]
   inputOptions?: Omit<AvInputProps, 'id' | 'modelValue'>
   getOptionKey?: (option: T) => string | number
   getOptionLabel?: (option: T) => string
@@ -17,7 +16,7 @@ export interface SearchAssociationLayoutProps<T extends SearchAssociationOption,
   layout?: 'vertical' | 'horizontal'
 }
 
-const { layout = 'horizontal' } = defineProps<SearchAssociationLayoutProps<T, U>>()
+defineProps<SearchAssociationLayoutProps<T>>()
 
 const emit = defineEmits<{
   (e: 'delete', itemId: string): void
@@ -28,7 +27,7 @@ const emit = defineEmits<{
 
 defineSlots<{
   beforeSearch?: () => unknown
-  selectedItem?: (props: { item: U }) => unknown
+  selectedItem?: (props: { item: Association }) => unknown
 }>()
 
 const selectedOptions = defineModel<T[]>({ default: () => [] })
@@ -40,17 +39,11 @@ const { isMobile } = useAvBreakpoints()
 <template>
   <div
     class="search-association-layout av-col av-gap-sm"
-    :class="{
-      'av-row--md av-align-stretch--md': layout === 'horizontal',
-      'search-association-layout--mobile': isMobile,
-    }"
+    :class="{ 'search-association-layout--mobile': isMobile }"
     data-testid="search-association-layout"
   >
     <div
       class="av-col av-gap-sm"
-      :class="{
-        'av-flex-fill': layout === 'horizontal',
-      }"
       data-testid="search-association-layout-search"
     >
       <slot name="beforeSearch" />
@@ -98,20 +91,13 @@ const { isMobile } = useAvBreakpoints()
     </div>
 
     <div
-      class="av-flex-fill av-ellipsis-container av-col av-gap-sm"
+      class="av-h-full av-ellipsis-container av-col av-gap-sm"
       data-testid="search-association-layout-selected"
     >
       <SelectedAssociateItemsContainer
         :items="items"
         @delete="emit('delete', $event)"
-      >
-        <template #item="{ item }">
-          <slot
-            name="selectedItem"
-            :item="item"
-          />
-        </template>
-      </SelectedAssociateItemsContainer>
+      />
     </div>
   </div>
 </template>

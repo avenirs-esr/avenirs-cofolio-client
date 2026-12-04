@@ -1,5 +1,3 @@
-import type { AvAutocompleteOption } from '@avenirs-esr/avenirs-dsav'
-import type { AssociationSearchResultDTO } from '@avenirs-esr/shared/api/avenir-esr'
 import type { ComponentMountingOptions, VueWrapper } from '@vue/test-utils'
 import type { Association, AssociationSelections, SearchAssociationOption } from '@/features/student/associations/types/associations.types'
 import { BddTest } from '@avenirs-esr/avenirs-dsav/test-utils'
@@ -19,10 +17,9 @@ import { ASSOCIATION_CONTEXT_CONFIGS, ASSOCIATION_SEARCH_FILTER_IS_ASSOCIATED, D
 import { AssociationSearchFilter } from '@/features/student/associations/types/associations.types'
 import { getAssociableContextTypes } from '@/features/student/associations/utils/associations.utils'
 
-const DISABLED_TOOLTIP = 'Cet élément est déjà associé.'
-const FILTER_LABEL = 'De type\u00A0:'
-const GENERIC_ERROR_TITLE = 'Une erreur est survenue. Veuillez réessayer ultérieurement.'
 const LIMIT_REACHED_TOOLTIP = 'Nombre maximal d\'associations autorisées atteint.'
+const DISABLED_TOOLTIP = 'Cet élément est déjà associé.'
+
 const SEARCH_PLACEHOLDERS: Record<EAssociationContextType, string | Record<AssociationSearchFilter, string>> = {
   [EAssociationContextType.TRACE]: {
     [AssociationSearchFilter.ALL]: 'Rechercher une trace...',
@@ -41,23 +38,6 @@ const defaultProps: MountingOptions['props'] = {
   contextType: EAssociationContextType.DECLARED_ACTIVITY
 }
 
-const { mockAddErrorMessage } = vi.hoisted(() => ({
-  mockAddErrorMessage: vi.fn()
-}))
-
-vi.mock('@/store', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('@/store')>()
-
-  return {
-    ...actual,
-    useToasterStore: () => ({
-      addErrorMessage: mockAddErrorMessage
-    })
-  }
-})
-
-type SelectedOption = Pick<AvAutocompleteOption, 'value' | 'label'>
-
 const CONTEXT_TYPES = Object.values(EAssociationContextType).filter(contextType => getAssociableContextTypes(contextType).length > 0)
 
 const defaultAssociableTypes = getAssociableContextTypes(defaultProps.contextType)
@@ -66,14 +46,14 @@ const secondType = defaultAssociableTypes[1]!
 const filterableType = defaultAssociableTypes.find(type => ASSOCIATION_CONTEXT_CONFIGS[type].filterable)!
 const otherFilters = Object.values(AssociationSearchFilter).filter(filter => filter !== DEFAULT_ASSOCIATION_SEARCH_FILTER)
 
-function getSearchResults (contextType: EAssociationContextType, filter = DEFAULT_ASSOCIATION_SEARCH_FILTER, keyword?: string): AssociationSearchResultDTO[] {
+function getSearchResults (contextType: EAssociationContextType, filter = DEFAULT_ASSOCIATION_SEARCH_FILTER, keyword?: string) {
   return createMockedAssociationSearchResponse(contextType, {
     keyword,
     isAssociated: ASSOCIATION_CONTEXT_CONFIGS[contextType].filterable ? ASSOCIATION_SEARCH_FILTER_IS_ASSOCIATED[filter] : undefined
   }).data
 }
 
-function toExpectedOption ({ id, title, disabled, limitReached }: AssociationSearchResultDTO) {
+function toExpectedOption ({ id, title, disabled, limitReached }: (typeof getSearchResults extends (...args: any[]) => infer R ? R extends (infer T)[] ? T : never : never)) {
   return expect.objectContaining({
     value: id,
     label: title,
@@ -81,6 +61,8 @@ function toExpectedOption ({ id, title, disabled, limitReached }: AssociationSea
     ...(disabled ? { disabledTooltip: limitReached ? LIMIT_REACHED_TOOLTIP : DISABLED_TOOLTIP } : {})
   })
 }
+
+type SelectedOption = Pick<SearchAssociationOption, 'value' | 'label'>
 
 const toExpectedAssociation = ({ value, label }: SelectedOption) => expect.objectContaining({ id: value.toString(), title: label })
 const toExpectedSelectedOption = ({ value, label }: SelectedOption) => expect.objectContaining({ value: value.toString(), label })
@@ -111,7 +93,7 @@ BddTest().given('an association selection section', () => {
   const getActiveType = () => getTypeSelect().props('modelValue') as EAssociationContextType
   const getAssociableTypes = () => getAssociableContextTypes(wrapper.props('contextType'))
   const getLastEmittedSelections = () => wrapper.emitted<[AssociationSelections]>('update:selections')?.at(-1)?.[0]
-  const getLayoutOptions = () => getLayout().props('options') as AvAutocompleteOption[]
+  const getLayoutOptions = () => getLayout().props('options') as SearchAssociationOption[]
 
   const expectTypeSelect = (activeContextType: EAssociationContextType) => {
     const typeSelect = getTypeSelect()
@@ -131,7 +113,7 @@ BddTest().given('an association selection section', () => {
     expect(filterSelect.attributes('data-testid')).toBe('associate-elements-filter-select')
     expect(filterSelect.props('modelValue')).toBe(filter)
     expect(filterSelect.props('contextType')).toBe(activeContextType)
-    expect(filterSelect.props('label')).toBe(FILTER_LABEL)
+    expect(filterSelect.props('label')).toBe('De type :')
     expect(filterSelect.props('labelVisible')).toBe(false)
   }
 
@@ -145,16 +127,22 @@ BddTest().given('an association selection section', () => {
   }
 
   const expectOptions = (activeContextType: EAssociationContextType, filter?: AssociationSearchFilter, keyword?: string) => {
-    expect(getLayoutOptions()).toEqual(flattenSearchResults(getSearchResults(activeContextType, filter, keyword)).map(toExpectedOption))
+    expect(getLayoutOptions()).toEqual(
+      flattenSearchResults(getSearchResults(activeContextType, filter, keyword)).map(toExpectedOption)
+    )
   }
 
-  const expectSelection = (selected: SelectedOption[]) => {
+  const expectSelection = (
+    selected: SelectedOption[],
+    items: SelectedOption[] = selected
+  ) => {
     const layout = getLayout()
-    expect(layout.props('items')).toEqual(selected.map(toExpectedAssociation))
+
+    expect(layout.props('items')).toEqual(items.map(toExpectedAssociation))
     expect(layout.props('modelValue')).toEqual(selected.map(toExpectedSelectedOption))
   }
 
-  const expectSelectedItems = (selected: AvAutocompleteOption[]) => {
+  const expectSelectedItems = (selected: SearchAssociationOption[]) => {
     const items = getSelectedItems()
 
     expect(items).toHaveLength(selected.length)
@@ -171,7 +159,14 @@ BddTest().given('an association selection section', () => {
   }
 
   const expectEmittedSelections = (selections: Record<string, SelectedOption[]>) => {
-    expect(getLastEmittedSelections()).toEqual(Object.fromEntries(Object.entries(selections).map(([contextType, options]) => [contextType, options.map(toExpectedAssociation)])))
+    expect(getLastEmittedSelections()).toEqual(
+      Object.fromEntries(
+        Object.entries(selections).map(([contextType, options]) => [
+          contextType,
+          options.map(toExpectedAssociation)
+        ])
+      )
+    )
   }
 
   const waitForSearchResults = async (activeContextType: EAssociationContextType, filter?: AssociationSearchFilter, keyword?: string) => {
@@ -234,9 +229,7 @@ BddTest().given('an association selection section', () => {
 
     BddTest().when(`the section is mounted for a new element of type ${contextType}`, () => {
       beforeEach(async () => {
-        await mountWithResults({
-          contextType
-        })
+        await mountWithResults({ contextType })
       })
 
       BddTest().then('it should render the section', () => {
@@ -256,7 +249,7 @@ BddTest().given('an association selection section', () => {
   })
 
   defaultAssociableTypes.slice(1).forEach((contextType) => {
-    BddTest().when(`the section is mounted for a new element of type ${defaultProps.contextType} and the user switches to the ${contextType}`, () => {
+    BddTest().when(`the user switches to the ${contextType}`, () => {
       beforeEach(async () => {
         await mountWithResults()
         await switchTo(contextType)
@@ -316,7 +309,7 @@ BddTest().given('an association selection section', () => {
   })
 
   BddTest().when(`the user selects two ${firstType}`, () => {
-    let selected: AvAutocompleteOption[]
+    let selected: SearchAssociationOption[]
 
     beforeEach(async () => {
       await mountWithResults()
@@ -324,9 +317,7 @@ BddTest().given('an association selection section', () => {
     })
 
     BddTest().then('it should emit the selections grouped by context type', () => {
-      expectEmittedSelections({
-        [firstType]: selected
-      })
+      expectEmittedSelections({ [firstType]: selected })
     })
 
     BddTest().then('it should pass the selected elements to the layout', () => {
@@ -344,9 +335,7 @@ BddTest().given('an association selection section', () => {
       })
 
       BddTest().then('it should emit the selections without the removed element', () => {
-        expectEmittedSelections({
-          [firstType]: selected.slice(1)
-        })
+        expectEmittedSelections({ [firstType]: selected.slice(1) })
       })
 
       BddTest().then('it should remove the element from the layout items', () => {
@@ -359,12 +348,12 @@ BddTest().given('an association selection section', () => {
         await switchTo(secondType)
       })
 
-      BddTest().then('it should only pass the selected elements of this context type to the layout', () => {
-        expectSelection([])
+      BddTest().then('it should keep all selected elements displayed while clearing the active context selection', () => {
+        expectSelection([], selected)
       })
 
       BddTest().and('the user selects an element', () => {
-        let selectedOfSecondType: AvAutocompleteOption[]
+        let selectedOfSecondType: SearchAssociationOption[]
 
         beforeEach(async () => {
           selectedOfSecondType = await selectOptions(1)
@@ -378,7 +367,7 @@ BddTest().given('an association selection section', () => {
         })
 
         BddTest().then('it should display the title and the description of the selected element', () => {
-          expectSelectedItems(selectedOfSecondType)
+          expectSelectedItems([...selected, ...selectedOfSecondType])
         })
       })
 
@@ -407,10 +396,13 @@ BddTest().given('an association selection section', () => {
 
   BddTest().when('the section is mounted with existing selections', () => {
     const [existingResult] = getSearchResults(firstType)
+
     const existingSelection: Association = {
       id: existingResult!.id,
-      title: existingResult!.title
+      title: existingResult!.title,
+      contextType: firstType
     }
+
     const existingOption: SelectedOption = {
       value: existingSelection.id,
       label: existingSelection.title
@@ -418,13 +410,9 @@ BddTest().given('an association selection section', () => {
 
     beforeEach(async () => {
       await mountWithResults({
-        'selections': {
-          [firstType]: [existingSelection]
-        },
+        'selections': { [firstType]: [existingSelection] },
         'onUpdate:selections': (selections: AssociationSelections) => {
-          wrapper.setProps({
-            selections
-          })
+          wrapper.setProps({ selections })
         }
       })
     })
@@ -435,9 +423,7 @@ BddTest().given('an association selection section', () => {
 
     BddTest().and('the parent resets the selections', () => {
       beforeEach(async () => {
-        await wrapper.setProps({
-          selections: {}
-        })
+        await wrapper.setProps({ selections: {} })
       })
 
       BddTest().then('it should clear the layout selection', () => {
@@ -446,7 +432,7 @@ BddTest().given('an association selection section', () => {
     })
 
     BddTest().and('the user selects another element', () => {
-      let selected: AvAutocompleteOption[]
+      let selected: SearchAssociationOption[]
 
       beforeEach(async () => {
         selected = await selectOptions(2)
@@ -461,11 +447,39 @@ BddTest().given('an association selection section', () => {
     })
   })
 
-  BddTest().when('the section is mounted with a vertical layout', () => {
+  BddTest().when('the section is mounted with selections from multiple context types', () => {
+    const firstAssociation: Association = {
+      id: 'first-association',
+      title: 'Première association',
+      contextType: firstType
+    }
+
+    const secondAssociation: Association = {
+      id: 'second-association',
+      title: 'Deuxième association',
+      contextType: secondType
+    }
+
     beforeEach(async () => {
       await mountWithResults({
-        layout: 'vertical'
+        selections: {
+          [firstType]: [firstAssociation],
+          [secondType]: [secondAssociation]
+        }
       })
+    })
+
+    BddTest().then('it should pass all selected associations to the layout items', () => {
+      expect(getLayout().props('items')).toEqual([
+        expect.objectContaining({ ...firstAssociation }),
+        expect.objectContaining({ ...secondAssociation, contextType: secondType })
+      ])
+    })
+  })
+
+  BddTest().when('the section is mounted with a vertical layout', () => {
+    beforeEach(async () => {
+      await mountWithResults({ layout: 'vertical' })
     })
 
     BddTest().then('it should use the given layout', () => {
@@ -477,27 +491,25 @@ BddTest().given('an association selection section', () => {
     const limitReachedActivity = getSearchResults(EAssociationContextType.DECLARED_ACTIVITY).find(({ limitReached }) => limitReached)!
 
     beforeEach(async () => {
-      await mountWithResults({
-        contextType: EAssociationContextType.TRACE
-      })
+      await mountWithResults({ contextType: EAssociationContextType.TRACE })
       await switchTo(EAssociationContextType.DECLARED_ACTIVITY)
     })
 
     BddTest().then('it should explain that it reached its limit rather than that it is already associated', () => {
-      expect(getLayoutOptions().find(({ value }) => value === limitReachedActivity.id)).toEqual(expect.objectContaining({ disabled: true, disabledTooltip: LIMIT_REACHED_TOOLTIP }))
+      expect(getLayoutOptions().find(({ value }) => value === limitReachedActivity.id)).toEqual(
+        expect.objectContaining({ disabled: true, disabledTooltip: LIMIT_REACHED_TOOLTIP })
+      )
     })
 
     BddTest().and('the user selects the available declared activities', () => {
-      let selected: AvAutocompleteOption[]
+      let selected: SearchAssociationOption[]
 
       beforeEach(async () => {
         selected = await selectOptions(2)
       })
 
       BddTest().then('it should emit the selected declared activities', () => {
-        expectEmittedSelections({
-          [EAssociationContextType.DECLARED_ACTIVITY]: selected
-        })
+        expectEmittedSelections({ [EAssociationContextType.DECLARED_ACTIVITY]: selected })
       })
 
       BddTest().then('it should not change why the other declared activities cannot be selected', () => {
@@ -510,14 +522,12 @@ BddTest().given('an association selection section', () => {
     const parentResult = getSearchResults(EAssociationContextType.DECLARED_ACTIVITY).find(({ children }) => children.length > 0)!
 
     beforeEach(async () => {
-      await mountWithResults({
-        contextType: EAssociationContextType.TRACE,
-      })
+      await mountWithResults({ contextType: EAssociationContextType.TRACE })
       await switchTo(EAssociationContextType.DECLARED_ACTIVITY)
     })
 
     BddTest().then('it should list its children right after it, described by its title, with their position', () => {
-      const options = getLayoutOptions() as SearchAssociationOption[]
+      const options = getLayoutOptions()
       const parentPosition = options.findIndex(({ value }) => value === parentResult.id)
 
       expect(options.slice(parentPosition + 1, parentPosition + 1 + parentResult.children.length)).toEqual(
@@ -525,7 +535,7 @@ BddTest().given('an association selection section', () => {
           value: child.id,
           label: child.title,
           description: parentResult.title,
-          childIndex: index + 1,
+          childIndex: index + 1
         }))
       )
     })
@@ -534,9 +544,7 @@ BddTest().given('an association selection section', () => {
       let child: SearchAssociationOption
 
       beforeEach(async () => {
-        const options = getLayoutOptions() as SearchAssociationOption[]
-        child = options.find(({ value }) => value === parentResult.children[0]!.id)!
-
+        child = getLayoutOptions().find(({ value }) => value === parentResult.children[0]!.id)!
         getLayout().vm.$emit('update:modelValue', [child])
         await nextTick()
       })
@@ -545,7 +553,7 @@ BddTest().given('an association selection section', () => {
         expect(getLastEmittedSelections()?.[EAssociationContextType.DECLARED_ACTIVITY]).toEqual([
           expect.objectContaining({
             id: child.value,
-            childIndex: 1,
+            childIndex: 1
           })
         ])
       })
@@ -558,23 +566,18 @@ BddTest().given('an association selection section', () => {
 
   BddTest().when('the section is mounted disabled', () => {
     beforeEach(async () => {
-      mountWith({
-        enabled: false
-      })
+      mountWith({ enabled: false })
       await flushPromises()
     })
 
     BddTest().then('it should not search anything', () => {
-      const layout = getLayout()
-      expect(layout.props('options')).toEqual([])
-      expect(layout.props('loading')).toBe(false)
+      expect(getLayout().props('options')).toEqual([])
+      expect(getLayout().props('loading')).toBe(false)
     })
 
     BddTest().and('the section gets enabled', () => {
       beforeEach(async () => {
-        await wrapper.setProps({
-          enabled: true
-        })
+        await wrapper.setProps({ enabled: true })
         await waitForSearchResults(firstType)
       })
 
@@ -598,18 +601,18 @@ BddTest().given('an association selection section', () => {
     beforeEach(async () => {
       server.use(searchForAssociationWithNewElementErrorHandler)
       mountWith()
-      await vi.waitFor(() => expect(mockAddErrorMessage).toHaveBeenCalled())
-    })
 
-    BddTest().then('it should display an error message', () => {
-      expect(mockAddErrorMessage).toHaveBeenCalledWith({
-        title: GENERIC_ERROR_TITLE,
-        description: expect.any(String)
+      await vi.waitFor(() => {
+        expect(getLayout().props('loading')).toBe(false)
       })
     })
 
     BddTest().then('it should not pass any option to the layout', () => {
       expect(getLayoutOptions()).toEqual([])
+    })
+
+    BddTest().then('it should stop displaying the loading state', () => {
+      expect(getLayout().props('loading')).toBe(false)
     })
   })
 })

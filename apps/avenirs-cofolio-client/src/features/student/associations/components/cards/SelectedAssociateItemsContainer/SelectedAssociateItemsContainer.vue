@@ -1,24 +1,25 @@
-<script lang="ts" setup generic="U extends IdTitle = IdTitle">
-import type { IdTitle } from '@avenirs-esr/shared'
+<script lang="ts" setup>
+import type { EAssociationContextType } from '@avenirs-esr/shared/api/avenir-esr'
+import type { Association } from '@/features/student/associations/types/associations.types'
 import { Card } from '@avenirs-esr/shared'
 import { useI18n } from 'vue-i18n'
-import DeleteOverlay from '@/features/student/global/components/interaction/DeleteOverlay/DeleteOverlay.vue'
+import DeleteOverlay from '@/common/components/overlay/DeleteOverlay/DeleteOverlay.vue'
+import AssociationCompactCard from '@/features/student/associations/components/cards/AssociationCompactCard/AssociationCompactCard.vue'
 
-export interface SelectedAssociateItemsContainerProps<U extends IdTitle = IdTitle> {
-  items: U[]
-  isItemDisabled?: (item: U) => boolean
-  horizontal?: boolean
+export interface SelectedAssociateItemsContainerProps {
+  items: Association[]
+  isItemDisabled?: (item: Association) => boolean
   disabledTooltip?: string
 }
 
-const { isItemDisabled, disabledTooltip, horizontal = false } = defineProps<SelectedAssociateItemsContainerProps<U>>()
+const { isItemDisabled, disabledTooltip } = defineProps<SelectedAssociateItemsContainerProps>()
 
 defineEmits<{
   (e: 'delete', itemId: string): void
 }>()
 
 defineSlots<{
-  item: (props: { item: U }) => unknown
+  item: (props: { item: Association }) => unknown
 }>()
 
 const { t } = useI18n()
@@ -33,27 +34,24 @@ const { t } = useI18n()
     </span>
 
     <Card
-      class="av-flex-fill selected-associate-items-container"
+      class="selected-associate-items-container"
       title-background="var(--card2)"
       background-color="var(--surface-background)"
       border-color="transparent"
     >
-      <div
-        class="selected-associate-items-container__list av-h-full av-gap-sm"
-        :class="horizontal ? 'av-row av-wrap av-align-start' : 'av-col'"
-      >
+      <div class="selected-associate-items-container__list av-col av-w-full av-gap-sm">
         <DeleteOverlay
           v-for="item in items"
           :key="item.id"
           button-theme="PRIMARY"
           :disabled="isItemDisabled?.(item) ?? false"
           :disabled-tooltip="disabledTooltip"
-          :class="{ 'av-w-full': !horizontal }"
           @delete="$emit('delete', item.id)"
         >
-          <slot
-            name="item"
-            :item="item"
+          <AssociationCompactCard
+            :context-type="(item.contextType as EAssociationContextType)"
+            :association="item"
+            class="av-w-full"
           />
         </DeleteOverlay>
       </div>
@@ -62,6 +60,12 @@ const { t } = useI18n()
 </template>
 
 <style lang="scss" scoped>
+.selected-associate-items-container {
+  height: min(40dvh, 20rem);
+  overflow-y: auto;
+  padding: var(--spacing-xs) !important;
+}
+
 .selected-associate-items-container__list {
   overflow-y: auto;
 }
