@@ -8,15 +8,19 @@ export const AssociationCardStub = defineComponent({
     ...AvInteractivePropsStub,
     title: {
       type: String,
-      required: true
+      required: true,
     },
     contextType: {
       type: String as PropType<EAssociationContextType>,
-      required: true
+      required: true,
     },
     to: {
       type: [String, Object],
-      required: true
+      required: true,
+    },
+    isChild: {
+      type: Boolean,
+      default: false,
     },
   },
   template: '<div data-testid="association-card"><slot name="body" /><slot name="footer" /></div>'

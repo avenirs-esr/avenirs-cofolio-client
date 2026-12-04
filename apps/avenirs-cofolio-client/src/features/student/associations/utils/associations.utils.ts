@@ -72,21 +72,30 @@ export function getElementAssociations (
     })
 }
 
+function countSubAssociations (association: AssociationDTO): number {
+  return 'subAssociations' in association ? association.subAssociations.length : 0
+}
+
 export function countAssociations (
   associations: AssociationsDTO | undefined,
   associatedContextTypes: EAssociationContextType[] = Object.values(EAssociationContextType),
+  includeSubAssociations = false,
 ): number {
   return associatedContextTypes.reduce((count, associatedContextType) => {
     const associationsOfType: AssociationDTO[] = associations?.[ASSOCIATION_CONTEXT_CONFIGS[associatedContextType].associationsKey] ?? []
-    return count + associationsOfType.filter(isDirectAssociation).length
+    const directCount = associationsOfType.filter(isDirectAssociation).length
+    const subCount = includeSubAssociations
+      ? associationsOfType.reduce((total, association) => total + countSubAssociations(association), 0)
+      : 0
+    return count + directCount + subCount
   }, 0)
 }
 
 /**
- * Counts the associations of an element of the given context type.
+ * Counts the associations of an element of the given context type, including the sub-associations.
  */
 export function countElementAssociations (contextType: EAssociationContextType, associations: AssociationsDTO | undefined): number {
-  return countAssociations(associations, getAssociableContextTypes(contextType))
+  return countAssociations(associations, getAssociableContextTypes(contextType), true)
 }
 
 export function isAssociationLimited (limit: number | undefined): limit is number {

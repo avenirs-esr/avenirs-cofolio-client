@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { BaseApiException } from '@avenirs-esr/shared'
-import type { AssociationsDTO, DeclaredActivityAssociationDTO, DeclaredExperienceAssociationDTO, DeclaredProgramAssociationDTO, SkillProgressAssociationDTO, TraceAssociationDTO } from '@avenirs-esr/shared/api/avenir-esr'
+import type { AssociationsDTO } from '@avenirs-esr/shared/api/avenir-esr'
 import type { Slot } from 'vue'
 import type { ElementAssociationsCardsConfig } from '@/features/student/associations/components/cards/ElementAssociationsCards/ElementAssociationsCards.types'
 import type { AssociationLimitState } from '@/features/student/associations/composables/use-association-limit/use-association-limit'
@@ -20,8 +20,7 @@ import {
   countAssociations,
   getAssociableContextTypes,
   getContextTypeSlug,
-  isAssociationLimited,
-  isDirectAssociation
+  isAssociationLimited
 } from '@/features/student/associations/utils/associations.utils'
 
 export interface ElementAssociationsCardsProps {
@@ -59,10 +58,10 @@ const associableContextTypes = computed(() => getAssociableContextTypes(contextT
 const associations = computed(() => _associations ?? EMPTY_ASSOCIATIONS)
 const slug = computed(() => getContextTypeSlug(contextType))
 
-const countAll = computed(() => countAssociations(_associations, associableContextTypes.value))
+const countAll = computed(() => countAssociations(_associations, associableContextTypes.value, true))
 
 function getCount (associableContextType: EAssociationContextType) {
-  return countAssociations(_associations, [associableContextType])
+  return countAssociations(_associations, [associableContextType], true)
 }
 
 function getTitle (associatedContextType: EAssociationContextType) {
@@ -73,32 +72,45 @@ function getTitle (associatedContextType: EAssociationContextType) {
     : t(`student.associations.contextTypes.${associatedContextType}.associatedTitle`, { count })
 }
 
-const ASSOCIATED_CARD_CONFIG: Partial<Record<EAssociationContextType, ElementAssociationsCardsConfig>> = {
+const ASSOCIATED_CARD_CONFIG: Record<EAssociationContextType, ElementAssociationsCardsConfig> = {
   [EAssociationContextType.TRACE]: {
     component: AssociatedTraceCard,
-    getAssociations: association => association.traceAssociations,
-    getCardProps: association => ({ associatedTrace: (association as TraceAssociationDTO) })
+    getCards: ({ traceAssociations }) => traceAssociations.map(association => ({
+      key: association.associationId,
+      props: { associatedTrace: association },
+    })),
   },
   [EAssociationContextType.DECLARED_ACTIVITY]: {
     component: AssociatedActivityCard,
-    getAssociations: association => association.declaredActivityAssociations.filter(isDirectAssociation),
-    getCardProps: association => ({ declaredActivity: (association as DeclaredActivityAssociationDTO).declaredActivity })
+    getCards: ({ declaredActivityAssociations }) => declaredActivityAssociations.flatMap(({ associationId, declaredActivity, subAssociations }) => [
+      ...(associationId ? [{ key: associationId, props: { declaredActivity } }] : []),
+      ...subAssociations.map(subAssociation => ({
+        key: subAssociation.associationId,
+        props: { declaredActivity, subDeclaredActivity: subAssociation.subDeclaredActivity },
+      })),
+    ]),
   },
   [EAssociationContextType.DECLARED_SKILL]: {
     component: AssociatedSkillCard,
-    getAssociations: association => association.skillProgressAssociations,
-    getCardProps: association => ({ declaredSkill: (association as SkillProgressAssociationDTO).skillProgress })
+    getCards: ({ skillProgressAssociations }) => skillProgressAssociations.map(association => ({
+      key: association.associationId,
+      props: { declaredSkill: association.skillProgress },
+    })),
   },
   [EAssociationContextType.DECLARED_EXPERIENCE]: {
     component: AssociatedDeclaredExperienceCard,
-    getAssociations: association => association.declaredExperienceAssociations,
-    getCardProps: association => ({ declaredExperience: (association as DeclaredExperienceAssociationDTO).declaredExperience })
+    getCards: ({ declaredExperienceAssociations }) => declaredExperienceAssociations.map(association => ({
+      key: association.associationId,
+      props: { declaredExperience: association.declaredExperience },
+    })),
   },
   [EAssociationContextType.DECLARED_PROGRAM]: {
     component: AssociatedDeclaredProgramCard,
-    getAssociations: association => association.declaredProgramAssociations,
-    getCardProps: association => ({ declaredProgram: (association as DeclaredProgramAssociationDTO).declaredProgram })
-  }
+    getCards: ({ declaredProgramAssociations }) => declaredProgramAssociations.map(association => ({
+      key: association.associationId,
+      props: { declaredProgram: association.declaredProgram },
+    })),
+  },
 }
 </script>
 
@@ -132,9 +144,9 @@ const ASSOCIATED_CARD_CONFIG: Partial<Record<EAssociationContextType, ElementAss
             <template v-if="ASSOCIATED_CARD_CONFIG[associatedContextType]">
               <component
                 :is="ASSOCIATED_CARD_CONFIG[associatedContextType].component"
-                v-for="association in ASSOCIATED_CARD_CONFIG[associatedContextType].getAssociations(associations)"
-                :key="association.associationId"
-                v-bind="ASSOCIATED_CARD_CONFIG[associatedContextType].getCardProps(association)"
+                v-for="card in ASSOCIATED_CARD_CONFIG[associatedContextType].getCards(associations)"
+                :key="card.key"
+                v-bind="card.props"
               />
             </template>
           </AssociationsCard>
