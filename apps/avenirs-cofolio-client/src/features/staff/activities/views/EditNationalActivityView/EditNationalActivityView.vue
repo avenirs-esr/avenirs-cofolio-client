@@ -120,7 +120,13 @@ const trailingLinks = computed(() => [
 
 const hasPublishRight = computed(() => content.value?.rights.includes(EActivityRight.PUBLISH) ?? false)
 
-const remoteFiles = computed(() => content.value?.files ?? [])
+const remoteFiles = computed(() => {
+  const files = content.value?.files ?? []
+
+  return [
+    ...new Map(files.map(file => [file.id, file])).values()
+  ]
+})
 const subActivities = computed(() => content.value?.subActivities ?? [])
 
 const defaultValues: EditActivityFormData = reactive({
@@ -312,7 +318,17 @@ async function save (data?: ActivityDraftUpdateRequest) {
   }
 
   const newFiles = files.filter(localFile => !defaultValues.files.some(remoteFile => !isDifferentFile(localFile, remoteFile))) as File[]
-  const removedFiles = defaultValues.files.filter(remoteFile => !files.some(localFile => !isDifferentFile(remoteFile, localFile))) as FileDTO[]
+  const removedFiles = [
+    ...new Map(
+      defaultValues.files
+        .filter((remoteFile): remoteFile is FileDTO =>
+          !files.some(localFile =>
+            !isDifferentFile(remoteFile, localFile)
+          )
+        )
+        .map(file => [file.id, file])
+    ).values()
+  ] as FileDTO[]
 
   if (newFiles.length > 0 || removedFiles.length > 0) {
     promises.push(saveResourceFiles(newFiles, removedFiles))
