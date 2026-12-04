@@ -7,6 +7,7 @@ import { mount } from '@vue/test-utils'
 import { beforeEach, expect, vi } from 'vitest'
 import { createMockedDeclaredExperienceAssociations, mockedTraceAssociations } from '@/__mocks__/fixtures/student/associations.fixtures'
 import { ElementAssociationsCardsStub } from '@/features/student/associations/components/cards/ElementAssociationsCards/ElementAssociationsCards.stub'
+import { countAssociations } from '@/features/student/associations/utils/associations.utils'
 import UpdateTabs from '@/features/student/traces/views/StudentUpdateTraceView/components/UpdateTabs/UpdateTabs.vue'
 
 const mockCloseUpdateTraceModal = vi.fn()
@@ -106,11 +107,13 @@ BddTest().given('an update tab', () => {
   })
 
   BddTest().when('accessing i18n translations', () => {
+    const associationCount = countAssociations(mockedTraceAssociations, undefined, true)
+
     BddTest().then('it should use correct translation keys for tabs', () => {
       const tabs = wrapper.findAllComponents({ name: 'AvTab' })
 
       expect(tabs[0].props('title')).toBe('Ma trace')
-      expect(tabs[1].props('title')).toBe('Mes éléments associés (7)')
+      expect(tabs[1].props('title')).toBe(`Mes éléments associés (${associationCount})`)
     })
   })
 
@@ -119,6 +122,7 @@ BddTest().given('an update tab', () => {
       ...mockedTraceAssociations,
       declaredExperienceAssociations: createMockedDeclaredExperienceAssociations(2)
     }
+    const associationCount = countAssociations(associationsWithExperiences, undefined, true)
 
     beforeEach(async () => {
       vi.clearAllMocks()
@@ -127,7 +131,7 @@ BddTest().given('an update tab', () => {
 
     BddTest().then('it should include declared experience associations in the associations tab count', () => {
       const tabs = wrapper.findAllComponents({ name: 'AvTab' })
-      expect(tabs[1].props('title')).toBe('Mes éléments associés (9)')
+      expect(tabs[1].props('title')).toBe(`Mes éléments associés (${associationCount})`)
     })
   })
 

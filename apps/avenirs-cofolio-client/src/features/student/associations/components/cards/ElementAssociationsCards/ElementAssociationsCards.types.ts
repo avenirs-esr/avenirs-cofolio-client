@@ -1,9 +1,17 @@
 import type { AssociationsDTO } from '@avenirs-esr/shared/api/avenir-esr'
 import type { Component } from 'vue'
-import type { AllAssociationsType, AllCardsProps } from '@/features/student/associations/types/associations.types'
+import type { AllAssociationsType, AllCardsProps, AssociationEntry } from '@/features/student/associations/types/associations.types'
 
-export interface ElementAssociationsCardsConfig {
+export interface ElementAssociationsCardsConfig<TAssociation extends AllAssociationsType> {
   component: Component
-  getAssociations: (association: AssociationsDTO) => AllAssociationsType[]
-  getCardProps: (association: AllAssociationsType) => AllCardsProps
+  getAssociations: (associations: AssociationsDTO) => TAssociation[]
+  getCardProps: (entry: AssociationEntry<TAssociation>) => AllCardsProps
 }
+
+export interface ElementAssociationCard {
+  key: string
+  component: Component
+  props: AllCardsProps
+}
+
+export type ElementAssociationsCardsMapper = (associations: AssociationsDTO) => ElementAssociationCard[]

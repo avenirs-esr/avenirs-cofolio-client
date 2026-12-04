@@ -6,19 +6,26 @@ import type { Slot } from 'vue'
 import type { RouteLocationRaw } from 'vue-router'
 import { BG_COLORS, FloatingIconCard, ICON_COLORS, TEXT_COLORS } from '@avenirs-esr/shared'
 import { RouterLink } from 'vue-router'
-import { ASSOCIATION_TYPE_ICONS } from '@/common/associations/constants/association-type.constants'
+import { ASSOCIATION_TYPE_CHILD_ICONS, ASSOCIATION_TYPE_ICONS } from '@/common/associations/constants/association-type.constants'
 
 export interface AssociationCardProps extends AvInteractiveProps {
   title: string
   contextType: EAssociationContextType
   to: RouteLocationRaw
+  isChild?: boolean
 }
 
 defineOptions({
   inheritAttrs: false
 })
 
-const { title, contextType, to, disabled } = defineProps<AssociationCardProps>()
+const {
+  title,
+  contextType,
+  to,
+  isChild = false,
+  disabled
+} = defineProps<AssociationCardProps>()
 
 defineSlots<{
   body?: Slot
@@ -26,7 +33,7 @@ defineSlots<{
 }>()
 
 const iconOptions: IconOptions = {
-  name: ASSOCIATION_TYPE_ICONS[contextType],
+  name: (isChild ? ASSOCIATION_TYPE_CHILD_ICONS[contextType] : undefined) ?? ASSOCIATION_TYPE_ICONS[contextType],
   color: ICON_COLORS[contextType],
   borderColor: 'var(--stroke)',
   bottom: '-2.5rem',
