@@ -119,8 +119,13 @@ const trailingLinks = computed(() => [
 ])
 
 const hasPublishRight = computed(() => content.value?.rights.includes(EActivityRight.PUBLISH) ?? false)
+const remoteFiles = computed(() => {
+  const files = content.value?.files ?? []
 
-const remoteFiles = computed(() => content.value?.files ?? [])
+  return [
+    ...new Map(files.map(file => [file.id, file])).values()
+  ]
+})
 const subActivities = computed(() => content.value?.subActivities ?? [])
 
 const defaultValues: EditActivityFormData = reactive({
@@ -281,16 +286,12 @@ async function saveBanner (action: EditActivityFormDataBannerAction) {
 }
 
 async function saveResourceFiles (newFiles: File[], removedFiles: FileDTO[]) {
-  await Promise.all([
-    ...newFiles.map(file => uploadResourceFileMutation({
-      activityDraftId: id,
-      data: { file }
-    })),
-    ...removedFiles.map(file => deleteResourceFileMutation({
-      activityDraftId: id,
-      fileId: file.id
-    }))
-  ])
+  for (const file of newFiles) {
+    await uploadResourceFileMutation({ activityDraftId: id, data: { file } })
+  }
+  for (const file of removedFiles) {
+    await deleteResourceFileMutation({ activityDraftId: id, fileId: file.id })
+  }
 }
 
 async function saveActivity (data: ActivityDraftUpdateRequest) {
@@ -316,7 +317,6 @@ async function save (data?: ActivityDraftUpdateRequest) {
 
   if (newFiles.length > 0 || removedFiles.length > 0) {
     promises.push(saveResourceFiles(newFiles, removedFiles))
-    form.setFieldValue('files', defaultValues.files)
   }
 
   if (activityData) {
