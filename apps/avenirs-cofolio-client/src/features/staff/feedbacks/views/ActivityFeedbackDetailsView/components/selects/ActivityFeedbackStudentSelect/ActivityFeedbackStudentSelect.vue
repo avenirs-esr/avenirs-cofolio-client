@@ -104,7 +104,7 @@ function onSelectedItemChange (selected: AvSelectModelValue) {
       data-testid="previous-student-button"
       :to="prevOption ? { name: targetRouteName, params: { feedbackId: prevOption.feedbackId } } : undefined"
     />
-    <div class="activity-feedback-student-select av-col av-align-center av-w-full av-gap-xs">
+    <div class="activity-feedback-student-select av-col av-align-center av-flex-fill av-gap-xs">
       <div class="activity-feedback-student-select__control av-text-center">
         <AvSelect
           :model-value="selectedOption"
