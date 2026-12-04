@@ -377,8 +377,8 @@ BddTest().given('the useCreateTraceForm composable', () => {
       beforeEach(() => {
         submitForm(createFormDataWithSelections({
           [EAssociationContextType.DECLARED_ACTIVITY]: [
-            { id: 'activity-1', title: 'Activity 1' },
-            { id: 'activity-2', title: 'Activity 2' }
+            { id: 'activity-1', title: 'Activity 1', contextType: EAssociationContextType.DECLARED_ACTIVITY },
+            { id: 'activity-2', title: 'Activity 2', contextType: EAssociationContextType.DECLARED_ACTIVITY }
           ]
         }))
       })
@@ -408,7 +408,7 @@ BddTest().given('the useCreateTraceForm composable', () => {
     BddTest().and('declared skills are selected', () => {
       beforeEach(() => {
         submitForm(createFormDataWithSelections({
-          [EAssociationContextType.DECLARED_SKILL]: [{ id: 'skill-1', title: 'Skill 1' }]
+          [EAssociationContextType.DECLARED_SKILL]: [{ id: 'skill-1', title: 'Skill 1', contextType: EAssociationContextType.DECLARED_SKILL }]
         }))
       })
 
@@ -428,7 +428,7 @@ BddTest().given('the useCreateTraceForm composable', () => {
     BddTest().and('declared programs are selected', () => {
       beforeEach(() => {
         submitForm(createFormDataWithSelections({
-          [EAssociationContextType.DECLARED_PROGRAM]: [{ id: 'program-1', title: 'Program 1' }]
+          [EAssociationContextType.DECLARED_PROGRAM]: [{ id: 'program-1', title: 'Program 1', contextType: EAssociationContextType.DECLARED_PROGRAM }]
         }))
       })
 
@@ -448,8 +448,8 @@ BddTest().given('the useCreateTraceForm composable', () => {
     BddTest().and('both declared skills and activities are selected', () => {
       beforeEach(() => {
         submitForm(createFormDataWithSelections({
-          [EAssociationContextType.DECLARED_ACTIVITY]: [{ id: 'activity-1', title: 'Activity 1' }],
-          [EAssociationContextType.DECLARED_SKILL]: [{ id: 'skill-1', title: 'Skill 1' }]
+          [EAssociationContextType.DECLARED_ACTIVITY]: [{ id: 'activity-1', title: 'Activity 1', contextType: EAssociationContextType.DECLARED_ACTIVITY }],
+          [EAssociationContextType.DECLARED_SKILL]: [{ id: 'skill-1', title: 'Skill 1', contextType: EAssociationContextType.DECLARED_SKILL }]
         }))
       })
 
@@ -480,7 +480,7 @@ BddTest().given('the useCreateTraceForm composable', () => {
       beforeEach(() => {
         submitForm(createFormDataWithSelections({
           [EAssociationContextType.DECLARED_ACTIVITY]: [],
-          [EAssociationContextType.DECLARED_SKILL]: [{ id: 'skill-1', title: 'Skill 1' }]
+          [EAssociationContextType.DECLARED_SKILL]: [{ id: 'skill-1', title: 'Skill 1', contextType: EAssociationContextType.DECLARED_SKILL }]
         }))
       })
 
@@ -531,8 +531,8 @@ BddTest().given('the useCreateTraceForm composable', () => {
       beforeEach(() => {
         server.use(associateErrorHandler)
         submitForm(createFormDataWithSelections({
-          [EAssociationContextType.DECLARED_ACTIVITY]: [{ id: 'activity-1', title: 'Activity 1' }],
-          [EAssociationContextType.DECLARED_SKILL]: [{ id: 'skill-1', title: 'Skill 1' }]
+          [EAssociationContextType.DECLARED_ACTIVITY]: [{ id: 'activity-1', title: 'Activity 1', contextType: EAssociationContextType.DECLARED_ACTIVITY }],
+          [EAssociationContextType.DECLARED_SKILL]: [{ id: 'skill-1', title: 'Skill 1', contextType: EAssociationContextType.DECLARED_SKILL }]
         }))
       })
 

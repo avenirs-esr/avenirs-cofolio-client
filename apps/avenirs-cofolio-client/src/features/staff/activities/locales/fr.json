@@ -285,7 +285,6 @@
             "outOfScopeTitle": "Cible hors de votre périmètre",
             "placeholder": "Rechercher un établissement, une formation, une option ou un groupe",
             "remove": "Retirer la cible {title}",
-            "removeDisabledTooltip": "Cette cible ne peut plus être retirée",
             "targeted": "Activité ciblée\u00A0: {count} cible sélectionnée. | Activité ciblée\u00A0: {count} cibles sélectionnées.",
             "targetsDisabledTooltip": "Désactivez « Activité nationale » pour sélectionner des cibles",
             "title": "Portée de l'activité",

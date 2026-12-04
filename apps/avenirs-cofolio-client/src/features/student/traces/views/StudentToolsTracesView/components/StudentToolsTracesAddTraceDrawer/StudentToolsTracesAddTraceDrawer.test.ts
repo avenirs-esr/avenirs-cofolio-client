@@ -391,8 +391,8 @@ BddTest().given('a student tools traces add trace drawer component', () => {
 
   BddTest().when('the association selection section emits a selections update', () => {
     const selections: AssociationSelections = {
-      [EAssociationContextType.DECLARED_SKILL]: [{ id: 'skill-1', title: 'Skill 1' }],
-      [EAssociationContextType.DECLARED_ACTIVITY]: [{ id: 'activity-1', title: 'Activity 1' }]
+      [EAssociationContextType.DECLARED_SKILL]: [{ id: 'skill-1', title: 'Skill 1', contextType: EAssociationContextType.DECLARED_SKILL }],
+      [EAssociationContextType.DECLARED_ACTIVITY]: [{ id: 'activity-1', title: 'Activity 1', contextType: EAssociationContextType.DECLARED_ACTIVITY }]
     }
 
     beforeEach(async () => {

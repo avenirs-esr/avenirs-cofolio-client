@@ -285,7 +285,6 @@
             "outOfScopeTitle": "Target outside your scope",
             "placeholder": "Search an institution, a program, an option or a group",
             "remove": "Remove target {title}",
-            "removeDisabledTooltip": "This target can no longer be removed",
             "targeted": "Targeted activity: {count} target selected. | Targeted activity: {count} targets selected.",
             "targetsDisabledTooltip": "Disable “National activity” to select targets",
             "title": "Activity scope",

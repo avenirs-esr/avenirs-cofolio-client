@@ -12,13 +12,13 @@ import { ACTIVITY_WITH_AUTHORIZATIONS_ID, mockedActivityAuthorizations } from '@
 import { server } from '@/__mocks__/msw/server'
 import { IconTitleCardContainerStub } from '@/common/components/cards/IconTitleCardContainer/IconTitleCardContainer.stub'
 import { AutocompleteStub } from '@/common/components/interaction/selects/Autocomplete/Autocomplete.stub'
+import { DeleteOverlayStub } from '@/common/components/overlay/DeleteOverlay/DeleteOverlay.stub'
 import ActivityRightsSection
   from '@/features/staff/activities/views/NationalActivityCatalogView/components/ActivityRightsSection/ActivityRightsSection.vue'
 import ActivityRightsUserRow
   from '@/features/staff/activities/views/NationalActivityCatalogView/components/ActivityRightsUserRow/ActivityRightsUserRow.vue'
 import { UserInfoStub } from '@/features/staff/admin/components/base/UserInfo/UserInfo.stub'
 import { AuthorizationTypeBadgeStub } from '@/features/staff/admin/views/InstitutionUserDetailedView/components/badges/AuthorizationTypeBadge/AuthorizationTypeBadge.stub'
-import { DeleteOverlayStub } from '@/features/student/global/components/interaction/DeleteOverlay/DeleteOverlay.stub'
 
 const mockIsMobile = ref(false)
 const mockAddSuccessMessage = vi.fn()
