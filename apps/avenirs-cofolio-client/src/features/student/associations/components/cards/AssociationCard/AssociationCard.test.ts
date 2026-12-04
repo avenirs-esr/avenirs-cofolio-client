@@ -6,7 +6,7 @@ import { EAssociationContextType } from '@avenirs-esr/shared/api/avenir-esr'
 import { mountWithRouter } from '@avenirs-esr/shared/test-utils/unit'
 import { RouterLinkStub } from '@vue/test-utils'
 import { expect, vi } from 'vitest'
-import { ASSOCIATION_TYPE_ICONS } from '@/common/associations/constants/association-type.constants'
+import { ASSOCIATION_TYPE_CHILD_ICONS, ASSOCIATION_TYPE_ICONS } from '@/common/associations/constants/association-type.constants'
 import AssociationCard from '@/features/student/associations/components/cards/AssociationCard/AssociationCard.vue'
 
 BddTest().given('an association card', () => {
@@ -126,6 +126,48 @@ BddTest().given('an association card', () => {
         expect(card.props('iconOptions').name).toBe(ASSOCIATION_TYPE_ICONS[contextType])
         expect(card.props('color')).toBe(BG_COLORS[contextType])
       })
+    })
+  })
+
+  BddTest().when('the component is mounted for a child association', () => {
+    const contextType = EAssociationContextType.DECLARED_ACTIVITY
+
+    beforeEach(async () => {
+      wrapper = await mountWithRouter<typeof AssociationCard>(AssociationCard, {
+        props: {
+          title: 'Element',
+          contextType,
+          to: '/test',
+          isChild: true,
+        },
+        global: { stubs },
+      })
+    })
+
+    BddTest().then('it should use the child icon for this context type', () => {
+      const card = wrapper.findComponent(FloatingIconCardStub)
+      expect(card.props('iconOptions').name).toBe(ASSOCIATION_TYPE_CHILD_ICONS[contextType])
+    })
+  })
+
+  BddTest().when('the component is mounted for a child association without a specific child icon', () => {
+    const contextType = EAssociationContextType.DECLARED_SKILL
+
+    beforeEach(async () => {
+      wrapper = await mountWithRouter<typeof AssociationCard>(AssociationCard, {
+        props: {
+          title: 'Element',
+          contextType,
+          to: '/test',
+          isChild: true,
+        },
+        global: { stubs },
+      })
+    })
+
+    BddTest().then('it should fall back to the default icon for this context type', () => {
+      const card = wrapper.findComponent(FloatingIconCardStub)
+      expect(card.props('iconOptions').name).toBe(ASSOCIATION_TYPE_ICONS[contextType])
     })
   })
 })

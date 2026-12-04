@@ -1,8 +1,9 @@
-import type { DeclaredActivityViewDTO } from '@avenirs-esr/shared/api/avenir-esr'
+import type { DeclaredActivityViewDTO, SubDeclaredActivityViewDTO } from '@avenirs-esr/shared/api/avenir-esr'
 import type { VueWrapper } from '@vue/test-utils'
 import type { AssociatedActivityCardProps } from '@/features/student/associations/components/cards/AssociatedActivityCard/AssociatedActivityCard.vue'
 import { BddTest } from '@avenirs-esr/avenirs-dsav/test-utils'
 import { EActivityThematic, EAssociationContextType, EDeclaredActivityStatus } from '@avenirs-esr/shared/api/avenir-esr'
+import { mountComponent } from '@avenirs-esr/shared/test-utils/unit'
 import { mount } from '@vue/test-utils'
 import { expect, vi } from 'vitest'
 import {
@@ -89,6 +90,47 @@ BddTest().given('an associated activity card', () => {
       const associationCard = wrapper.findComponent(AssociationCardStub)
       expect(associationCard.props('disabled')).toBe(true)
       expect(associationCard.props('disabledTooltip')).toBe('Indisponible')
+    })
+  })
+
+  BddTest().when('the component is mounted with a sub-activity', () => {
+    const subDeclaredActivity: SubDeclaredActivityViewDTO = {
+      id: 'sub-declared-activity-1',
+      activityId: 'sub-activity-1',
+      title: 'Sub-activity title',
+      status: EDeclaredActivityStatus.IN_PROGRESS
+    }
+
+    beforeEach(() => {
+      wrapper = mountComponent(AssociatedActivityCard, {
+        props: {
+          declaredActivity: {
+            ...subDeclaredActivity,
+            mainDeclaredActivity: mockedDeclaredActivity,
+          },
+        },
+        global: { stubs },
+      })
+    })
+
+    BddTest().then('it should render the AssociationCard of the sub-activity, linked to its section in its main activity', () => {
+      expect(wrapper.findComponent(AssociationCardStub).props()).toMatchObject({
+        title: subDeclaredActivity.title,
+        contextType: EAssociationContextType.DECLARED_ACTIVITY,
+        to: {
+          name: ROUTES.STUDENT.ACTIVITY.name,
+          params: { id: mockedDeclaredActivity.id, thematic: mockedDeclaredActivity.thematic },
+          query: { section: subDeclaredActivity.activityId }
+        },
+        isChild: true,
+      })
+    })
+
+    BddTest().then('it should display the title of its main activity instead of the badges and the summary', () => {
+      expect(wrapper.find('[data-testid="activity-association-card-main-activity"]').text()).toBe(`Activité principale\u00A0: ${mockedDeclaredActivity.title}`)
+      expect(wrapper.findComponent(ActivityThematicBadgeStub).exists()).toBe(false)
+      expect(wrapper.findComponent(DeclaredActivityStatusBadgeStub).exists()).toBe(false)
+      expect(wrapper.find('[data-testid="activity-association-card-summary"]').exists()).toBe(false)
     })
   })
 })

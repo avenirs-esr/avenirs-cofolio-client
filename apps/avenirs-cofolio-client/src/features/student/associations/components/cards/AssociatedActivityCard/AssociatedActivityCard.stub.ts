@@ -1,5 +1,5 @@
-import type { DeclaredActivityViewDTO } from '@avenirs-esr/shared/api/avenir-esr'
 import type { PropType } from 'vue'
+import type { AssociatedActivityCardProps } from '@/features/student/associations/components/cards/AssociatedActivityCard/AssociatedActivityCard.vue'
 import { AvInteractivePropsStub } from '@avenirs-esr/avenirs-dsav/test-utils'
 
 export const AssociatedActivityCardStub = defineComponent({
@@ -7,7 +7,7 @@ export const AssociatedActivityCardStub = defineComponent({
   props: {
     ...AvInteractivePropsStub,
     declaredActivity: {
-      type: Object as PropType<DeclaredActivityViewDTO>,
+      type: Object as PropType<AssociatedActivityCardProps['declaredActivity']>,
       required: true
     },
   },

@@ -1,12 +1,31 @@
 import type { AssociationsDTO } from '@avenirs-esr/shared/api/avenir-esr'
-import type { Association, AssociationLimits, ElementAssociation } from '@/features/student/associations/types/associations.types'
+import type { Association, AssociationEntry, AssociationLimits, ElementAssociation, WithAssociationId } from '@/features/student/associations/types/associations.types'
 import { EAssociationContextType } from '@avenirs-esr/shared/api/avenir-esr'
 import { ASSOCIATION_CONTEXT_CONFIGS, ASSOCIATION_PAIRS } from '@/features/student/associations/constants/associations.constants'
 
 type AssociationDTO = AssociationsDTO[keyof AssociationsDTO][number]
 
-export function isDirectAssociation<T extends AssociationDTO> (association: T): association is T & { associationId: string } {
+export function isDirectAssociation<T extends AssociationDTO> (association: T): association is WithAssociationId<T> {
   return !!association.associationId
+}
+
+export function flattenAssociations<T extends AssociationDTO> (associations: T[]): AssociationEntry<T>[] {
+  function getSubAssociations (association: T): NonNullable<AssociationEntry<T>['subAssociation']>[] {
+    return 'subAssociations' in association
+      ? association.subAssociations as NonNullable<AssociationEntry<T>['subAssociation']>[]
+      : []
+  }
+
+  return associations.flatMap(association => [
+    ...(isDirectAssociation(association)
+      ? [{ associationId: association.associationId, association }]
+      : []),
+    ...getSubAssociations(association).map(subAssociation => ({
+      associationId: subAssociation.associationId,
+      association,
+      subAssociation,
+    })),
+  ])
 }
 
 export function isAssociable (contextType: EAssociationContextType, associatedContextType: EAssociationContextType): boolean {
@@ -75,18 +94,22 @@ export function getElementAssociations (
 export function countAssociations (
   associations: AssociationsDTO | undefined,
   associatedContextTypes: EAssociationContextType[] = Object.values(EAssociationContextType),
+  includeSubAssociations = false,
 ): number {
   return associatedContextTypes.reduce((count, associatedContextType) => {
     const associationsOfType: AssociationDTO[] = associations?.[ASSOCIATION_CONTEXT_CONFIGS[associatedContextType].associationsKey] ?? []
-    return count + associationsOfType.filter(isDirectAssociation).length
+    const countedAssociations = includeSubAssociations
+      ? flattenAssociations(associationsOfType)
+      : associationsOfType.filter(isDirectAssociation)
+    return count + countedAssociations.length
   }, 0)
 }
 
 /**
- * Counts the associations of an element of the given context type.
+ * Counts the associations of an element of the given context type, including the sub-associations.
  */
 export function countElementAssociations (contextType: EAssociationContextType, associations: AssociationsDTO | undefined): number {
-  return countAssociations(associations, getAssociableContextTypes(contextType))
+  return countAssociations(associations, getAssociableContextTypes(contextType), true)
 }
 
 export function isAssociationLimited (limit: number | undefined): limit is number {

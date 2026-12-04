@@ -56,11 +56,25 @@ export interface AssociationContextConfig {
 }
 
 /**
+ * A type with a required association ID.
+ *
+ * The `associationId` identifies the association itself, not the associated element.
+ */
+export type WithAssociationId<T> = T & { associationId: string }
+
+/**
+ * The type of the sub-associations of an association, `never` for the associations without
+ * sub-associations.
+ */
+export type SubAssociationOf<TAssociation>
+  = TAssociation extends { subAssociations: Array<infer TSubAssociation> }
+    ? TSubAssociation
+    : never
+
+/**
  * An association of an element, whatever the context type of the associated element.
  */
-export interface ElementAssociation extends Association {
-  associationId: string
-}
+export type ElementAssociation = WithAssociationId<Association>
 
 /**
  * Union type of all possible association DTOs.
@@ -71,6 +85,16 @@ export type AllAssociationsType
     | SkillProgressAssociationDTO
     | DeclaredExperienceAssociationDTO
     | DeclaredProgramAssociationDTO
+
+/**
+ * An association of an element, or one of its sub-associations with the association it
+ * belongs to.
+ */
+export type AssociationEntry<TAssociation extends AllAssociationsType = AllAssociationsType>
+  = WithAssociationId<{
+    association: TAssociation
+    subAssociation?: WithAssociationId<SubAssociationOf<TAssociation>>
+  }>
 
 /**
  * Union type of all possible card props for the association cards.

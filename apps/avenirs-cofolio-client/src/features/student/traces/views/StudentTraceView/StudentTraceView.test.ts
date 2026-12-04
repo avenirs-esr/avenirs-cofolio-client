@@ -12,6 +12,7 @@ import { server } from '@/__mocks__/msw/server'
 import { ROUTES } from '@/common/constants'
 import { downloadBlob } from '@/common/utils/download/download'
 import { ElementAssociationsCardsStub } from '@/features/student/associations/components/cards/ElementAssociationsCards/ElementAssociationsCards.stub'
+import { countAssociations } from '@/features/student/associations/utils/associations.utils'
 import { TraceDeletionConfirmationModalStub } from '@/features/student/traces/components/modals/TraceDeletionConfirmationModal/TraceDeletionConfirmationModal.stub'
 import { StudentTraceDetailsStub } from '@/features/student/traces/components/StudentTraceDetails/StudentTraceDetails.stub'
 import { TraceSettingsDropdownStub } from '@/features/student/traces/views/StudentTraceView/components/TraceSettingsDropdown/TraceSettingsDropdown.stub'
@@ -80,11 +81,7 @@ BddTest().given('a student trace view', () => {
     ElementAssociationsCards: ElementAssociationsCardsStub,
   }
 
-  const associationsCount
-    = mockedTraceAssociations.declaredActivityAssociations.length
-      + mockedTraceAssociations.skillProgressAssociations.length
-      + mockedTraceAssociations.declaredExperienceAssociations.length
-      + mockedTraceAssociations.declaredProgramAssociations.length
+  const associationsCount = countAssociations(mockedTraceAssociations, undefined, true)
 
   const title = mockedTraceDetailed.title
 

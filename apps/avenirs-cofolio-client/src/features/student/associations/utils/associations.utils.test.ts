@@ -6,6 +6,7 @@ import { EAssociationContextType, EDeclaredActivityStatus } from '@avenirs-esr/s
 import { expect } from 'vitest'
 import {
   createMockedDeclaredActivityAssociations,
+  createMockedDeclaredActivityAssociationThroughSubActivity,
   createMockedDeclaredExperienceAssociations,
   createMockedDeclaredProgramAssociations,
   createMockedDeclaredSkillAssociations,
@@ -16,6 +17,7 @@ import { EMPTY_ASSOCIATIONS } from '@/features/student/associations/constants/as
 import {
   countAssociations,
   countElementAssociations,
+  flattenAssociations,
   getAssociableContextTypes,
   getContextTypeSlug,
   getElementAssociations,
@@ -32,24 +34,84 @@ const associations: AssociationsDTO = {
   declaredExperienceAssociations: createMockedDeclaredExperienceAssociations(4),
   declaredProgramAssociations: createMockedDeclaredProgramAssociations(2),
 }
+const declaredActivityAssociationOnly = createMockedDeclaredActivityAssociations(1)[0]!
+const associationThroughSubActivity = createMockedDeclaredActivityAssociationThroughSubActivity('sub-only-1')
+
+const declaredActivityAssociationAndSub: DeclaredActivityAssociationDTO = {
+  ...declaredActivityAssociationOnly,
+  subAssociations: associationThroughSubActivity.subAssociations,
+}
+
+const associationsWithOnlyMainActivity: AssociationsDTO = {
+  ...EMPTY_ASSOCIATIONS,
+  declaredActivityAssociations: [declaredActivityAssociationOnly],
+}
+
+const associationsWithOnlySubActivities: AssociationsDTO = {
+  ...EMPTY_ASSOCIATIONS,
+  declaredActivityAssociations: [associationThroughSubActivity],
+}
+
+const associationsWithMainAndSubActivities: AssociationsDTO = {
+  ...EMPTY_ASSOCIATIONS,
+  declaredActivityAssociations: [declaredActivityAssociationAndSub],
+}
 
 BddTest().given('isDirectAssociation', () => {
-  const associatedDeclaredActivity = createMockedDeclaredActivityAssociations(1)[0]!
-
   BddTest().when('the association has an id', () => {
     BddTest().then('it should return true', () => {
-      expect(isDirectAssociation(associatedDeclaredActivity)).toBe(true)
+      expect(isDirectAssociation(declaredActivityAssociationOnly)).toBe(true)
     })
   })
 
   BddTest().when('the declared activity is associated only through its sub-activities', () => {
     BddTest().then('it should return false', () => {
-      const associationThroughSubActivities: DeclaredActivityAssociationDTO = {
-        ...associatedDeclaredActivity,
-        associationId: undefined,
-      }
+      expect(isDirectAssociation(associationThroughSubActivity)).toBe(false)
+    })
+  })
+})
 
-      expect(isDirectAssociation(associationThroughSubActivities)).toBe(false)
+BddTest().given('flattenAssociations', () => {
+  BddTest().when('the associations list is empty', () => {
+    BddTest().then('it should return an empty list', () => {
+      expect(flattenAssociations([])).toEqual([])
+    })
+  })
+
+  BddTest().when('only the main activity is associated', () => {
+    BddTest().then('it should only return the main activity', () => {
+      expect(flattenAssociations([declaredActivityAssociationOnly])).toEqual([{
+        associationId: declaredActivityAssociationOnly.associationId,
+        association: declaredActivityAssociationOnly,
+      }])
+    })
+  })
+
+  BddTest().when('only sub-activities are associated', () => {
+    BddTest().then('it should only return the sub-activities', () => {
+      expect(flattenAssociations([associationThroughSubActivity])).toEqual(
+        associationThroughSubActivity.subAssociations.map(subAssociation => ({
+          associationId: subAssociation.associationId,
+          association: associationThroughSubActivity,
+          subAssociation,
+        }))
+      )
+    })
+  })
+
+  BddTest().when('the main activity and its sub-activities are associated', () => {
+    BddTest().then('it should return the main activity followed by its sub-activities', () => {
+      expect(flattenAssociations([declaredActivityAssociationAndSub])).toEqual([
+        {
+          associationId: declaredActivityAssociationAndSub.associationId,
+          association: declaredActivityAssociationAndSub,
+        },
+        ...declaredActivityAssociationAndSub.subAssociations.map(subAssociation => ({
+          associationId: subAssociation.associationId,
+          association: declaredActivityAssociationAndSub,
+          subAssociation,
+        })),
+      ])
     })
   })
 })
@@ -168,17 +230,59 @@ BddTest().when('the associated context type has no configuration', () => {
 })
 
 BddTest().given('countAssociations', () => {
-  BddTest().then('it should count every association by default', () => {
-    expect(countAssociations(associations)).toBe(12)
+  BddTest().when('the associations are not loaded', () => {
+    BddTest().then('it should return 0', () => {
+      expect(countAssociations(undefined)).toBe(0)
+      expect(countAssociations(mockedEmptyAssociations)).toBe(0)
+    })
   })
 
-  BddTest().then('it should only count the associations to the given context types', () => {
-    expect(countAssociations(associations, [EAssociationContextType.TRACE, EAssociationContextType.DECLARED_SKILL])).toBe(5)
+  BddTest().when('counting all associations without including sub-associations', () => {
+    BddTest().then('it should count every direct association by default', () => {
+      expect(countAssociations(associations)).toBe(12)
+    })
   })
 
-  BddTest().then('it should return 0 when the associations are not loaded', () => {
-    expect(countAssociations(undefined)).toBe(0)
-    expect(countAssociations(mockedEmptyAssociations)).toBe(0)
+  BddTest().when('counting associations of specific context types without including sub-associations', () => {
+    BddTest().then('it should only count the direct associations of the given context types', () => {
+      expect(countAssociations(associations, [EAssociationContextType.TRACE, EAssociationContextType.DECLARED_SKILL])).toBe(5)
+    })
+  })
+
+  BddTest().when('counting associations without including sub-associations when only the main activity is associated', () => {
+    BddTest().then('it should count the main activity', () => {
+      expect(countAssociations(associationsWithOnlyMainActivity, [EAssociationContextType.DECLARED_ACTIVITY])).toBe(1)
+    })
+  })
+
+  BddTest().when('counting associations including sub-associations when only the main activity is associated', () => {
+    BddTest().then('it should count the main activity', () => {
+      expect(countAssociations(associationsWithOnlyMainActivity, [EAssociationContextType.DECLARED_ACTIVITY], true)).toBe(1)
+    })
+  })
+
+  BddTest().when('counting associations without including sub-associations when only sub-activities are associated', () => {
+    BddTest().then('it should not count the sub-activities', () => {
+      expect(countAssociations(associationsWithOnlySubActivities, [EAssociationContextType.DECLARED_ACTIVITY])).toBe(0)
+    })
+  })
+
+  BddTest().when('counting associations including sub-associations when only sub-activities are associated', () => {
+    BddTest().then('it should count the sub-activities', () => {
+      expect(countAssociations(associationsWithOnlySubActivities, [EAssociationContextType.DECLARED_ACTIVITY], true)).toBe(1)
+    })
+  })
+
+  BddTest().when('counting associations without including sub-associations when the main activity and its sub-activities are associated', () => {
+    BddTest().then('it should only count the main activity', () => {
+      expect(countAssociations(associationsWithMainAndSubActivities, [EAssociationContextType.DECLARED_ACTIVITY])).toBe(1)
+    })
+  })
+
+  BddTest().when('counting associations including sub-associations when the main activity and its sub-activities are associated', () => {
+    BddTest().then('it should count the main activity and its sub-activities', () => {
+      expect(countAssociations(associationsWithMainAndSubActivities, [EAssociationContextType.DECLARED_ACTIVITY], true)).toBe(2)
+    })
   })
 })
 
