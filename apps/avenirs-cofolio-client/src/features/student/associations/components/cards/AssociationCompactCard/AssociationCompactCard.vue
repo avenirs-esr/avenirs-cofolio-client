@@ -10,11 +10,10 @@ import ActivityThematicBadge from '@/common/activities/badges/ActivityThematicBa
 import { ASSOCIATION_TYPE_CHILD_ICONS, ASSOCIATION_TYPE_ICONS } from '@/common/associations/constants/association-type.constants'
 
 export interface AssociationCompactCardProps {
-  contextType: EAssociationContextType
   association: Association
 }
 
-const { contextType, association } = defineProps<AssociationCompactCardProps>()
+const { association } = defineProps<AssociationCompactCardProps>()
 
 const { t } = useI18n()
 
@@ -22,17 +21,18 @@ const descriptionRef = ref<HTMLElement | null>(null)
 const { isTruncated: isDescriptionTruncated } = useTextTruncation(descriptionRef)
 
 const isChild = computed(() => association.childIndex !== undefined)
+const contextType = computed(() => association.contextType)
 
-const description = computed(() => isChild.value && contextType === EAssociationContextType.DECLARED_ACTIVITY
+const description = computed(() => isChild.value && contextType.value === EAssociationContextType.DECLARED_ACTIVITY
   ? t('student.associations.contextTypes.DECLARED_ACTIVITY.childDescription', { parentTitle: association.description })
   : association.description)
 
-const color = computed(() => BG_COLORS[contextType])
-const titleColor = computed(() => TEXT_COLORS[contextType])
+const color = computed(() => BG_COLORS[contextType.value])
+const titleColor = computed(() => TEXT_COLORS[contextType.value])
 
 const iconOptions = computed<IconOptions>(() => ({
-  name: (isChild.value ? ASSOCIATION_TYPE_CHILD_ICONS[contextType] : undefined) ?? ASSOCIATION_TYPE_ICONS[contextType],
-  color: ICON_COLORS[contextType],
+  name: (isChild.value ? ASSOCIATION_TYPE_CHILD_ICONS[contextType.value] : undefined) ?? ASSOCIATION_TYPE_ICONS[contextType.value],
+  color: ICON_COLORS[contextType.value],
   bottom: '-2.5rem',
   borderColor: 'var(--stroke)'
 }))

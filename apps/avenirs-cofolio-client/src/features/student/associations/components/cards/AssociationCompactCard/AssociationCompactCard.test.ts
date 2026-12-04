@@ -41,7 +41,9 @@ BddTest().given('an association compact card', () => {
   scenarios.forEach(({ contextType, association }) => {
     BddTest().when(`it is mounted with a ${contextType} contextType`, () => {
       beforeEach(() => {
-        wrapper = mountCard({ contextType, association })
+        wrapper = mountCard({
+          association: { ...association, contextType }
+        })
       })
 
       BddTest().then('it should render the floating icon card with correct props', () => {
@@ -61,13 +63,14 @@ BddTest().given('an association compact card', () => {
   })
 
   BddTest().when('it is mounted with a trace', () => {
-    const props: AssociationCompactCardProps = {
-      contextType: EAssociationContextType.TRACE,
-      association: { id: 'trace-1', title: 'Ma super trace' }
-    }
-
     beforeEach(() => {
-      wrapper = mountCard(props)
+      wrapper = mountCard({
+        association: {
+          id: 'trace-1',
+          title: 'Ma super trace',
+          contextType: EAssociationContextType.TRACE
+        }
+      })
     })
 
     BddTest().then('it should render the floating icon card', () => {
@@ -82,8 +85,12 @@ BddTest().given('an association compact card', () => {
   BddTest().when('it is mounted with a trace having a description', () => {
     beforeEach(() => {
       wrapper = mountCard({
-        contextType: EAssociationContextType.TRACE,
-        association: { id: 'trace-2', title: 'Ma super trace', description: 'cv.pdf' }
+        association: {
+          id: 'trace-2',
+          title: 'Ma super trace',
+          description: 'cv.pdf',
+          contextType: EAssociationContextType.TRACE
+        }
       })
     })
 
@@ -99,12 +106,12 @@ BddTest().given('an association compact card', () => {
   BddTest().when('it is mounted with a categorized declared activity', () => {
     beforeEach(() => {
       wrapper = mountCard({
-        contextType: EAssociationContextType.DECLARED_ACTIVITY,
         association: {
           id: 'activity-1',
           title: 'Définir ses valeurs',
           category: EActivityThematic.SELF_KNOWLEDGE,
-          description: 'Connaissance de soi'
+          description: 'Connaissance de soi',
+          contextType: EAssociationContextType.DECLARED_ACTIVITY
         }
       })
     })
@@ -125,8 +132,12 @@ BddTest().given('an association compact card', () => {
   BddTest().when('it is mounted with a declared activity without category description', () => {
     beforeEach(() => {
       wrapper = mountCard({
-        contextType: EAssociationContextType.DECLARED_ACTIVITY,
-        association: { id: 'activity-1', title: 'Définir ses valeurs', category: EActivityThematic.SELF_KNOWLEDGE }
+        association: {
+          id: 'activity-1',
+          title: 'Définir ses valeurs',
+          category: EActivityThematic.SELF_KNOWLEDGE,
+          contextType: EAssociationContextType.DECLARED_ACTIVITY
+        }
       })
     })
 
@@ -136,18 +147,16 @@ BddTest().given('an association compact card', () => {
   })
 
   BddTest().when('it is mounted with a categorized declared skill', () => {
-    const props: AssociationCompactCardProps = {
-      contextType: EAssociationContextType.DECLARED_SKILL,
-      association: {
-        id: 'skill-1',
-        title: 'Gestion de projet agile',
-        category: ESkillReferentialType.ROME4,
-        description: 'Rome 4.0'
-      }
-    }
-
     beforeEach(() => {
-      wrapper = mountCard(props)
+      wrapper = mountCard({
+        association: {
+          id: 'skill-1',
+          title: 'Gestion de projet agile',
+          category: ESkillReferentialType.ROME4,
+          description: 'Rome 4.0',
+          contextType: EAssociationContextType.DECLARED_SKILL
+        }
+      })
     })
 
     BddTest().then('it should render the type badge with the category description', () => {
@@ -173,8 +182,11 @@ BddTest().given('an association compact card', () => {
   BddTest().when('it is mounted with a declared skill without category', () => {
     beforeEach(() => {
       wrapper = mountCard({
-        contextType: EAssociationContextType.DECLARED_SKILL,
-        association: { id: 'skill-1', title: 'Gestion de projet agile' }
+        association: {
+          id: 'skill-1',
+          title: 'Gestion de projet agile',
+          contextType: EAssociationContextType.DECLARED_SKILL
+        }
       })
     })
 
@@ -186,12 +198,12 @@ BddTest().given('an association compact card', () => {
   BddTest().when('it is mounted with a categorized declared experience', () => {
     beforeEach(() => {
       wrapper = mountCard({
-        contextType: EAssociationContextType.DECLARED_EXPERIENCE,
         association: {
           id: 'experience-1',
           title: 'Développeur Web Full Stack',
           category: EExperienceType.PROFESSIONAL,
-          description: 'Professionnelle'
+          description: 'Professionnelle',
+          contextType: EAssociationContextType.DECLARED_EXPERIENCE
         }
       })
     })
@@ -204,12 +216,12 @@ BddTest().given('an association compact card', () => {
   BddTest().when('it is mounted with a child of a declared activity', () => {
     beforeEach(() => {
       wrapper = mountCard({
-        contextType: EAssociationContextType.DECLARED_ACTIVITY,
         association: {
           id: 'sub-activity-1',
           title: 'Lister ses valeurs',
           description: 'Définir ses valeurs',
-          childIndex: 1,
+          contextType: EAssociationContextType.DECLARED_ACTIVITY,
+          childIndex: 1
         }
       })
     })
@@ -219,8 +231,8 @@ BddTest().given('an association compact card', () => {
         color: BG_COLORS[EAssociationContextType.DECLARED_ACTIVITY],
         iconOptions: {
           name: ICONS.SUB_ACTIVITY,
-          color: ICON_COLORS[EAssociationContextType.DECLARED_ACTIVITY],
-        },
+          color: ICON_COLORS[EAssociationContextType.DECLARED_ACTIVITY]
+        }
       })
     })
 
@@ -233,14 +245,14 @@ BddTest().given('an association compact card', () => {
   BddTest().when('it is mounted with a child of a declared activity having a category', () => {
     beforeEach(() => {
       wrapper = mountCard({
-        contextType: EAssociationContextType.DECLARED_ACTIVITY,
         association: {
           id: 'sub-activity-1',
           title: 'Lister ses valeurs',
           category: EActivityThematic.SELF_KNOWLEDGE,
           description: 'Définir ses valeurs',
-          childIndex: 1,
-        },
+          contextType: EAssociationContextType.DECLARED_ACTIVITY,
+          childIndex: 1
+        }
       })
     })
 
@@ -253,19 +265,19 @@ BddTest().given('an association compact card', () => {
   BddTest().when('it is mounted with a child of another context type', () => {
     beforeEach(() => {
       wrapper = mountCard({
-        contextType: EAssociationContextType.DECLARED_SKILL,
         association: {
           id: 'skill-child-1',
           title: 'Compétence enfant',
           description: 'Compétence',
-          childIndex: 1,
-        },
+          contextType: EAssociationContextType.DECLARED_SKILL,
+          childIndex: 1
+        }
       })
     })
 
     BddTest().then('it should keep the icon of its context type, which has none of its own for its children', () => {
       expect(findFloatingIconCard().props('iconOptions')).toMatchObject({
-        name: ASSOCIATION_TYPE_ICONS[EAssociationContextType.DECLARED_SKILL],
+        name: ASSOCIATION_TYPE_ICONS[EAssociationContextType.DECLARED_SKILL]
       })
     })
 
@@ -277,12 +289,12 @@ BddTest().given('an association compact card', () => {
   BddTest().when('it is mounted with an element having a description but no category', () => {
     beforeEach(() => {
       wrapper = mountCard({
-        contextType: EAssociationContextType.DECLARED_SKILL,
         association: {
           id: 'skill-1',
           title: 'Gestion de projet agile',
           description: 'Compétence transversale',
-        },
+          contextType: EAssociationContextType.DECLARED_SKILL
+        }
       })
     })
 

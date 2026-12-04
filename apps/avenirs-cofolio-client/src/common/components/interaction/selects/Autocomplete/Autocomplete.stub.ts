@@ -17,7 +17,7 @@ export const AutocompleteStub = defineComponent({
     showClearSelectionButton: null,
     dropdownClass: null,
   },
-  emits: ['update:modelValue', 'clear', 'loadMore', 'update:search'],
+  emits: ['update:modelValue', 'clear', 'clearSelection', 'loadMore', 'update:search'],
   template: `
     <div class="av-autocomplete-stub">
       <slot

@@ -34,6 +34,13 @@ const activeContextType = ref<EAssociationContextType>(selectableContextTypes.va
 
 const activeAssociations = computed<Association[]>(() => selections.value[activeContextType.value] ?? [])
 
+const allSelectedAssociations = computed<Association[]>(() => {
+  return Object.entries(selections.value)
+    .map(([contextType, associations]) => associations
+      .map(association => ({ ...association, contextType: (association.contextType ?? contextType as EAssociationContextType | undefined) })))
+    .flat()
+})
+
 const {
   searchQuery,
   searchFilter,
@@ -55,6 +62,7 @@ function toAutocompleteOption (association: Association): SearchAssociationOptio
     disabled: association.disabled,
     disabledTooltip: association.disabledTooltip,
     childIndex: association.childIndex,
+    contextType: association.contextType,
   }
 }
 
@@ -65,6 +73,7 @@ function toAssociation (option: SearchAssociationOption): Association {
     description: option.description,
     disabled: option.disabled ?? false,
     childIndex: option.childIndex,
+    contextType: option.contextType
   }
 }
 
@@ -104,7 +113,7 @@ watch(activeContextType, () => {
       v-model="autocompleteSelectedOptions"
       v-model:search="searchQuery"
       :options="autocompleteOptions"
-      :items="activeAssociations"
+      :items="allSelectedAssociations"
       :input-options="{ placeholder: searchPlaceholder }"
       :loading="isSearchLoading"
       :layout="layout"
@@ -125,16 +134,6 @@ watch(activeContextType, () => {
             :label-visible="false"
             data-testid="associate-elements-filter-select"
           />
-        </div>
-      </template>
-
-      <template #selectedItem="{ item }">
-        <div class="av-col">
-          <span class="caption-regular">{{ item.title }}</span>
-          <span
-            v-if="item.description"
-            class="caption-light"
-          >{{ item.description }}</span>
         </div>
       </template>
     </SearchAssociationLayout>

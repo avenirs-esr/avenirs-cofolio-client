@@ -14,8 +14,7 @@ BddTest().given('a confirm manage association modal', () => {
     { id: 'activity', title: 'Activity', contextType: EAssociationContextType.DECLARED_ACTIVITY },
     { id: 'trace-2', title: 'Trace 2', contextType: EAssociationContextType.TRACE },
     { id: 'experience', title: 'Experience', contextType: EAssociationContextType.DECLARED_EXPERIENCE },
-    { id: 'program', title: 'Program', contextType: EAssociationContextType.DECLARED_PROGRAM },
-    { id: 'unknown', title: 'No context' }
+    { id: 'program', title: 'Program', contextType: EAssociationContextType.DECLARED_PROGRAM }
   ]
 
   let wrapper: ReturnType<typeof mountComponent<typeof ConfirmManageAssociationModal>>
