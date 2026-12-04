@@ -192,7 +192,62 @@ export const mockedTraceDeclaredActivityAssociations: DeclaredActivityAssociatio
       description: '<h3>Objectifs</h3><ul><li>Identifier différents domaines professionnels correspondant au profil de l\'apprenant(e)</li><li>Analyser les conditions d\'accès, les environnements de travail et les perspectives d\'évolution associées à ces domaines</li><li>Utiliser ces informations pour affiner son projet professionnel</li></ul>',
     },
     subAssociations: [],
-  }
+  },
+  {
+    associationId: 'id-2-3',
+    declaredActivity: {
+      id: '3e8b1f4a-2c6d-4f9e-8a1b-6d4c2e9f7a10',
+      activityId: '9c2e7a4b-1d5f-4b8e-a3c6-7f1e2d9b4c58',
+      title: 'Construire son portfolio',
+      thematic: EActivityThematic.TRANSVERSAL,
+      status: EDeclaredActivityStatus.IN_PROGRESS,
+      summary: 'Activité transversale qui accompagne l\'apprenant(e) dans la constitution de son portfolio : rassembler ses productions, les mettre en valeur et présenter son parcours.',
+      description: '<h3>Objectifs</h3><ul><li>Rassembler les productions significatives de son parcours</li><li>Rédiger une présentation de soi</li></ul>',
+    },
+    subAssociations: [
+      {
+        associationId: 'id-2-3-1',
+        subDeclaredActivity: {
+          id: '5a1d8c3e-7b2f-4e6a-9d4c-1f8e3b7a2c65',
+          activityId: '8f4b2e6d-3a7c-4d1e-b5f9-2c6a8e1d4b37',
+          title: 'Rassembler ses productions',
+          status: EDeclaredActivityStatus.IN_PROGRESS,
+        },
+      },
+      {
+        associationId: 'id-2-3-2',
+        subDeclaredActivity: {
+          id: '6b2e9d4f-8c3a-4f7b-a1e5-3d9f4c8b2a76',
+          activityId: '1e7c3a9f-4b8d-4a2e-c6f1-5d3b9e7a1c48',
+          title: 'Rédiger une présentation de soi',
+          status: EDeclaredActivityStatus.IN_PROGRESS,
+        },
+      },
+    ],
+  },
+  {
+    associationId: undefined,
+    declaredActivity: {
+      id: '4d9c2a7e-1f6b-4c3d-8e2a-9b5f1d7c3e82',
+      activityId: '2b8e5f1a-6d3c-4e9b-a7f2-4c1d8b6e3a95',
+      title: 'Préparer un entretien',
+      thematic: EActivityThematic.FUTURE_PLANS,
+      status: EDeclaredActivityStatus.SUBSCRIBED,
+      summary: 'Activité centrée sur la préparation des entretiens de stage, d\'alternance ou d\'emploi.',
+      description: '<h3>Objectifs</h3><ul><li>Préparer sa présentation</li><li>S\'entraîner en conditions réelles</li></ul>',
+    },
+    subAssociations: [
+      {
+        associationId: 'id-2-4-1',
+        subDeclaredActivity: {
+          id: '7c3f1e5a-9d4b-4a8c-b2e6-6e1a5d9c4b17',
+          activityId: '3c9f6a2b-7e4d-4b1f-8a3c-6d2e9f5b1a04',
+          title: 'Simuler un entretien',
+          status: EDeclaredActivityStatus.SUBSCRIBED,
+        },
+      },
+    ],
+  },
 ]
 
 export const mockedTraceAssociations: AssociationsDTO = {

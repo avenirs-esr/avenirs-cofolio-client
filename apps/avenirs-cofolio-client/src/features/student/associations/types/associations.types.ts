@@ -1,6 +1,6 @@
 import type { AvAutocompleteOption, AvInteractiveProps } from '@avenirs-esr/avenirs-dsav'
 import type { IdTitle } from '@avenirs-esr/shared'
-import type { AssociationsDTO, DeclaredActivityAssociationDTO, DeclaredExperienceAssociationDTO, DeclaredProgramAssociationDTO, EAssociationContextType, SkillProgressAssociationDTO, TraceAssociationDTO } from '@avenirs-esr/shared/api/avenir-esr'
+import type { AssociationsDTO, DeclaredActivityAssociationDTO, DeclaredExperienceAssociationDTO, DeclaredProgramAssociationDTO, EAssociationContextType, SkillProgressAssociationDTO, SubDeclaredActivityAssociationDTO, TraceAssociationDTO } from '@avenirs-esr/shared/api/avenir-esr'
 import type { QueryKey } from '@tanstack/vue-query'
 import type { AssociatedActivityCardProps } from '@/features/student/associations/components/cards/AssociatedActivityCard/AssociatedActivityCard.vue'
 import type { AssociatedDeclaredExperienceCardProps } from '@/features/student/associations/components/cards/AssociatedDeclaredExperienceCard/AssociatedDeclaredExperienceCard.vue'
@@ -68,6 +68,7 @@ export interface ElementAssociation extends Association {
 export type AllAssociationsType
   = | TraceAssociationDTO
     | DeclaredActivityAssociationDTO
+    | SubDeclaredActivityAssociationDTO
     | SkillProgressAssociationDTO
     | DeclaredExperienceAssociationDTO
     | DeclaredProgramAssociationDTO
@@ -77,7 +78,7 @@ export type AllAssociationsType
  */
 export type AllCardsProps
   = | { associatedTrace: AssociatedTraceCardProps['associatedTrace'] }
-    | { declaredActivity: AssociatedActivityCardProps['declaredActivity'] }
+    | { declaredActivity: AssociatedActivityCardProps['declaredActivity'], subDeclaredActivity?: AssociatedActivityCardProps['subDeclaredActivity'] }
     | { declaredSkill: AssociatedSkillCardProps['declaredSkill'] }
     | { declaredExperience: AssociatedDeclaredExperienceCardProps['declaredExperience'] }
     | { declaredProgram: AssociatedDeclaredProgramCardProps['declaredProgram'] }

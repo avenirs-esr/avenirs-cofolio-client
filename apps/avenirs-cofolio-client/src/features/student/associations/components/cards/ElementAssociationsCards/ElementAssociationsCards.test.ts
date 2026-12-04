@@ -1,5 +1,5 @@
 import type { BaseApiException } from '@avenirs-esr/shared'
-import type { AssociationsDTO, EAssociationContextType } from '@avenirs-esr/shared/api/avenir-esr'
+import type { AssociationsDTO, DeclaredActivityAssociationDTO, EAssociationContextType } from '@avenirs-esr/shared/api/avenir-esr'
 import type { ComponentMountingOptions, VueWrapper } from '@vue/test-utils'
 import type { ElementAssociationsCardsProps } from '@/features/student/associations/components/cards/ElementAssociationsCards/ElementAssociationsCards.vue'
 import { BddTest } from '@avenirs-esr/avenirs-dsav/test-utils'
@@ -115,6 +115,10 @@ BddTest().given('an element associations cards component', () => {
 
   const getCards = () => wrapper.findAllComponents(AssociationsCardStub)
   const getHeaderLimit = () => wrapper.find('[data-testid="header-limit"]')
+  const getActivityCardsProps = () => wrapper.findAllComponents(AssociatedActivityCardStub).map(card => ({
+    declaredActivity: card.props('declaredActivity'),
+    subDeclaredActivity: card.props('subDeclaredActivity'),
+  }))
 
   const mountWith = (
     props: Partial<typeof defaultProps> = {},
@@ -304,46 +308,86 @@ BddTest().given('an element associations cards component', () => {
     })
   })
 
-  BddTest().when('the associations of a trace include a declared activity associated only through one of its sub-activities', () => {
-    const [directAssociation] = createMockedDeclaredActivityAssociations(1)
-    const associations: AssociationsDTO = {
-      ...mockedEmptyAssociations,
-      declaredActivityAssociations: [
-        directAssociation,
-        createMockedDeclaredActivityAssociationThroughSubActivity('sub-association-1'),
-      ],
+  BddTest().when('the associations of a trace include sub-activities, with and without their main activity', () => {
+    const directAssociation = createMockedDeclaredActivityAssociations(1)[0]!
+    const directAssociationWithSubActivity: DeclaredActivityAssociationDTO = {
+      ...directAssociation,
+      subAssociations: createMockedDeclaredActivityAssociationThroughSubActivity('sub-association-1').subAssociations,
     }
+    const associationThroughSubActivity = createMockedDeclaredActivityAssociationThroughSubActivity('sub-association-2')
 
-    beforeEach(() => {
-      mountWith({
-        ...traceProps,
-        associations,
-      })
-    })
-
-    BddTest().then('it should only render and count the declared activity associated itself', () => {
-      const card = getCards().find(card => card.attributes('data-testid') === 'associated-declared-activities-card')
-
-      expect(card?.props('title')).toContain('(1)')
-      expectItemCards(AssociatedActivityCardStub, 1)
-      expect(wrapper.findComponent(AssociatedActivityCardStub).props('declaredActivity')).toEqual(directAssociation.declaredActivity)
-    })
-  })
-
-  BddTest().when('the associations of a trace only include a declared activity associated through one of its sub-activities', () => {
     beforeEach(() => {
       mountWith({
         ...traceProps,
         associations: {
           ...mockedEmptyAssociations,
-          declaredActivityAssociations: [createMockedDeclaredActivityAssociationThroughSubActivity('sub-association-1')],
+          declaredActivityAssociations: [directAssociationWithSubActivity, associationThroughSubActivity],
         },
       })
     })
 
-    BddTest().then('it should display the empty state', () => {
-      expect(wrapper.findComponent(QuerySuspenseStub).props('isEmpty')).toBe(true)
-      expect(getCards()).toHaveLength(0)
+    BddTest().then('it should count the declared activity and the sub-activities', () => {
+      const card = getCards().find(card => card.attributes('data-testid') === 'associated-declared-activities-card')
+
+      expect(card?.props('title')).toContain('(3)')
+    })
+
+    BddTest().then('it should render each sub-activity right after its main activity, or alone, with its main activity', () => {
+      expect(getActivityCardsProps()).toEqual([
+        { declaredActivity: directAssociation.declaredActivity },
+        {
+          declaredActivity: directAssociation.declaredActivity,
+          subDeclaredActivity: directAssociationWithSubActivity.subAssociations[0]!.subDeclaredActivity,
+        },
+        {
+          declaredActivity: associationThroughSubActivity.declaredActivity,
+          subDeclaredActivity: associationThroughSubActivity.subAssociations[0]!.subDeclaredActivity,
+        },
+      ])
+    })
+  })
+
+  BddTest().when('the associations of a trace only include a sub-activity', () => {
+    const associationThroughSubActivity = createMockedDeclaredActivityAssociationThroughSubActivity('sub-association-1')
+
+    beforeEach(() => {
+      mountWith({
+        ...traceProps,
+        associations: {
+          ...mockedEmptyAssociations,
+          declaredActivityAssociations: [associationThroughSubActivity],
+        },
+      })
+    })
+
+    BddTest().then('it should render the sub-activity card alone', () => {
+      const card = getCards().find(card => card.attributes('data-testid') === 'associated-declared-activities-card')
+
+      expect(wrapper.findComponent(QuerySuspenseStub).props('isEmpty')).toBe(false)
+      expect(card?.props('title')).toContain('(1)')
+      expect(getActivityCardsProps()).toEqual([{
+        declaredActivity: associationThroughSubActivity.declaredActivity,
+        subDeclaredActivity: associationThroughSubActivity.subAssociations[0]!.subDeclaredActivity,
+      }])
+    })
+  })
+
+  BddTest().when('the associations change after mounting', () => {
+    beforeEach(async () => {
+      mountWith({
+        ...traceProps,
+        associations: mockedEmptyAssociations,
+      })
+      await wrapper.setProps({
+        associations: {
+          ...mockedEmptyAssociations,
+          declaredActivityAssociations: createMockedDeclaredActivityAssociations(2),
+        },
+      })
+    })
+
+    BddTest().then('it should render the cards of the new associations', () => {
+      expectItemCards(AssociatedActivityCardStub, 2)
     })
   })
 
