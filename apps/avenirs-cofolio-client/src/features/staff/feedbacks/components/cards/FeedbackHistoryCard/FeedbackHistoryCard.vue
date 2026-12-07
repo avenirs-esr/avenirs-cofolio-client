@@ -32,7 +32,7 @@ const updatedAtFormatted = computed(() => formatDateLocalized(feedback.updatedAt
   >
     <template #title="{ collapsed: isCollapsed }">
       <div class="av-col av-gap-xs">
-        <div class="av-row av-align-center av-gap-sm">
+        <div class="av-row av-align-center av-gap-sm av-wrap">
           <FeedbackIterationBadge
             :iteration="iteration"
             :max-iterations="maxIterations"

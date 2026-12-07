@@ -28,6 +28,7 @@ const sanitizedContent = computed(() =>
   >
     <template #title>
       <AvIconText
+        wrap-anywhere
         typography-class="n4"
         :icon="ICONS.ACTIVITY_PERSPECTIVE"
         icon-color="var(--dark-background-primary1)"

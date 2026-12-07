@@ -68,7 +68,7 @@ watch(isSeen, (newValue) => {
     class="writing-feedback-floating-panel"
     data-testid="writing-feedback-floating-panel"
   >
-    <div class="av-col av-gap-sm av-px-xs">
+    <div class="av-col av-gap-sm av-px-xs av-wrap-anywhere">
       <span
         v-if="isMobile"
         class="b2-bold title--mobile av-pb-sm av-separator-bottom"
