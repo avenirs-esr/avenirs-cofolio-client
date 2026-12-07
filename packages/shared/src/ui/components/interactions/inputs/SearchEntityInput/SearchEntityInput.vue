@@ -1,6 +1,6 @@
 <script lang="ts" setup>
+import Input from '#shared/ui/components/interactions/inputs/Input/Input.vue'
 import { MDI_ICONS } from '@avenirs-esr/avenirs-dsav'
-import { Input } from '@avenirs-esr/shared'
 import { debounce } from 'lodash-es'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
