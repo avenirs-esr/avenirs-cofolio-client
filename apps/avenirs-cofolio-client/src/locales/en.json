@@ -531,13 +531,6 @@
         "VIDEO": "Video file (mp4, mov, avi)"
       }
     },
-    "sort": {
-      "DATE_ASC": "Sort from oldest to newest",
-      "DATE_DESC": "Sort from newest to oldest",
-      "label": "Sort",
-      "NAME_ASC": "Sort from A to Z",
-      "NAME_DESC": "Sort from Z to A"
-    },
     "success": {
       "file": {
         "loaded": "File loaded.",

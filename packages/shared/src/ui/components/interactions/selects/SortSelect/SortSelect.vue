@@ -1,9 +1,9 @@
 <script lang="ts" setup>
 import type { SortValue } from '#shared/types/sort-criteria.types'
 import type { AvSelectOption, AvSelectProps, AvSelectSelectedOption } from '@avenirs-esr/avenirs-dsav'
+import { ESortField, ESortOrder } from '#shared/api/avenir-esr/index'
 import { formatSortValue } from '#shared/utils/http/http-params'
 import { AvSelect } from '@avenirs-esr/avenirs-dsav'
-import { ESortField, ESortOrder } from '@avenirs-esr/shared/api/avenir-esr'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -22,7 +22,7 @@ const sortOptions = computed<AvSelectOption[]>(() => [
   formatSortValue(ESortField.DATE, ESortOrder.ASC)
 ].map(value => ({
   value,
-  label: t(`global.sort.${value}`)
+  label: t(`global.components.interactions.selects.SortSelect.${value}`)
 })))
 
 const selectedSortOption = computed<AvSelectSelectedOption>({
@@ -38,7 +38,7 @@ const selectedSortOption = computed<AvSelectSelectedOption>({
 
 const avSelectProps = computed<AvSelectProps>(() => ({
   ...restProps,
-  label: t('global.sort.label'),
+  label: t('global.components.interactions.selects.SortSelect.label'),
   placeholder: '',
   options: sortOptions.value,
   labelVisible,

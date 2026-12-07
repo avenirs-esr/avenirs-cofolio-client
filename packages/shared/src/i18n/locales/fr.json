@@ -240,6 +240,15 @@
             "emptyStateMessage": "Aucun outil trouvé"
           }
         },
+        "selects": {
+          "SortSelect": {
+            "DATE_ASC": "Trier du plus ancien au plus récent",
+            "DATE_DESC": "Trier du plus récent au plus ancien",
+            "label": "Trier",
+            "NAME_ASC": "Trier de A à Z",
+            "NAME_DESC": "Trier de Z à A"
+          }
+        },
         "tabs": {
           "ToolTabs": {
             "localTools": "Outils locaux ({count})",
