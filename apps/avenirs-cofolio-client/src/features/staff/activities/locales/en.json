@@ -125,7 +125,7 @@
             "contentHeaderSubActivity": "Sub-activity content",
             "publication": {
               "ACTIVITY_TITLE": "Activity title",
-              "IMAGE": "Add an image",
+              "IMAGE": "Add a banner",
               "SUMMARY_CONTEXT": "Summary and recommended completion context(s)",
               "TARGETS": "Activity scope"
             },
@@ -262,7 +262,7 @@
             "title": "Feedback request"
           },
           "ActivityPublicationTab": {
-            "imageTitle": "Add an image",
+            "imageTitle": "Add a banner",
             "title": "Prepare publication"
           },
           "ActivityReflectionFormField": {
