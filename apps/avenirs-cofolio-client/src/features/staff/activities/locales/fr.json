@@ -125,7 +125,7 @@
             "contentHeaderSubActivity": "Contenu de la sous-activité",
             "publication": {
               "ACTIVITY_TITLE": "Titre de l'activité",
-              "IMAGE": "Ajouter une image",
+              "IMAGE": "Ajouter une bannière",
               "SUMMARY_CONTEXT": "Extrait et contexte(s) de réalisation conseillé(s)",
               "TARGETS": "Portée de l'activité"
             },
@@ -262,7 +262,7 @@
             "title": "Demande de feedback"
           },
           "ActivityPublicationTab": {
-            "imageTitle": "Ajouter une image",
+            "imageTitle": "Ajouter une bannière",
             "title": "Préparer la publication"
           },
           "ActivityReflectionFormField": {
