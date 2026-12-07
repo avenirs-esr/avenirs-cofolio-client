@@ -3,8 +3,7 @@ import type { AvSelectOption } from '@avenirs-esr/avenirs-dsav'
 import type { TraceFilter, TraceFilterFileTypesItem } from '@avenirs-esr/shared/api/avenir-esr'
 import type { FileGlobalType } from '@/common/components/interaction/selects/FileTypeMultiselect/FileTypeMultiselect.types'
 import type { DateFilter, SearchFilter } from '@/types'
-import { AvButton, AvInput, AvModal, MDI_ICONS, useAvBreakpoints } from '@avenirs-esr/avenirs-dsav'
-import { DatePeriodPicker, useModal } from '@avenirs-esr/shared'
+import { FilterEntity } from '@avenirs-esr/shared'
 import { debounce } from 'lodash-es'
 import { useI18n } from 'vue-i18n'
 import FileTypeMultiselect from '@/common/components/interaction/selects/FileTypeMultiselect/FileTypeMultiselect.vue'
@@ -17,8 +16,6 @@ const emit = defineEmits<{ (e: 'update:filters',
   payload: TraceFilter & DateFilter & SearchFilter): void }>()
 
 const { t } = useI18n()
-const { modalOpened, openModal, closeModal } = useModal()
-const { isMobile } = useAvBreakpoints()
 
 const debouncedEmit = debounce((payload: TraceFilter & DateFilter & SearchFilter) => {
   emit('update:filters', payload)
@@ -31,24 +28,14 @@ const fromDateSelected = ref<string>('')
 const toDateSelected = ref<string>('')
 const keyword = ref<string>('')
 
+const i18nKey = 'student.traces.views.StudentToolsTracesView.traceFilter'
+
 function resetAllFilters () {
   fileGlobalTypesSelected.value = []
-  fromDateSelected.value = ''
-  toDateSelected.value = ''
-  keyword.value = ''
 }
 
-function handleKeywordChange (value: string | number | null) {
-  const stringValue = value?.toString() ?? ''
-  keyword.value = stringValue
-}
-
-function handleFromDateChange (value: string) {
-  fromDateSelected.value = value
-}
-
-function handleToDateChange (value?: string) {
-  toDateSelected.value = value ?? ''
+function getEntityName (count: number) {
+  return t(`${i18nKey}.entityName.${isAssociated ? 'associated' : 'unassociated'}`, { count })
 }
 
 watch([
@@ -78,57 +65,20 @@ watch(fileGlobalTypesSelected, (newFileGlobalTypes) => {
 </script>
 
 <template>
-  <AvButton
-    v-if="isMobile"
-    :label="t('student.traces.views.StudentToolsTracesView.traceFilter.labels.filter')"
-    variant="OUTLINED"
-    :icon="MDI_ICONS.FILTER_OUTLINE"
-    @click="openModal"
-  />
-  <component
-    :is="isMobile ? AvModal : 'div'"
-    v-bind="isMobile ? {
-      opened: modalOpened,
-      closeButtonLabel: t('global.buttons.close'),
-    } : {}"
-    @close="closeModal"
+  <FilterEntity
+    v-model:search="keyword"
+    v-model:from-date="fromDateSelected"
+    v-model:to-date="toDateSelected"
+    :entity-name="getEntityName"
+    with-period
+    :period-placeholder="t('global.dates.periodPlaceholder.default')"
+    @reset-filters="resetAllFilters"
   >
-    <div class="av-row av-wrap av-gap-xs av-align-end av-px-xs">
-      <AvInput
-        :model-value="keyword"
-        :label="isAssociated ? t('student.traces.views.StudentToolsTracesView.traceFilter.labels.search.associated') : t('student.traces.views.StudentToolsTracesView.traceFilter.labels.search.unassociated')"
-        :aria-label="isAssociated ? t('student.traces.views.StudentToolsTracesView.traceFilter.labels.search.associated') : t('student.traces.views.StudentToolsTracesView.traceFilter.labels.search.unassociated')"
-        class="search-input"
-        :placeholder="isAssociated ? t('student.traces.views.StudentToolsTracesView.traceFilter.labels.search.associated') : t('student.traces.views.StudentToolsTracesView.traceFilter.labels.search.unassociated')"
-        width="var(--dimension-7xl)"
-        @update:model-value="handleKeywordChange"
-      />
-      <DatePeriodPicker
-        type="date"
-        :show-ongoing="false"
-        :start-date="fromDateSelected"
-        :end-date="toDateSelected"
-        :placeholder="t('global.dates.periodPlaceholder.default')"
-        :aria-label="t('global.dates.periodPlaceholder.default')"
-        width="var(--dimension-7xl)"
-        label-visible
-        @update:start-date="handleFromDateChange"
-        @update:end-date="handleToDateChange"
-      />
-      <FileTypeMultiselect
-        v-model="fileGlobalTypesSelected"
-        max-height="var(--dimension-7xl)"
-      />
-      <AvButton
-        :label="t('student.traces.views.StudentToolsTracesView.traceFilter.labels.reset')"
-        :icon="MDI_ICONS.REFRESH"
-        class="reset-button"
-        variant="OUTLINED"
-        size="LG"
-        @click="resetAllFilters"
-      />
-    </div>
-  </component>
+    <FileTypeMultiselect
+      v-model="fileGlobalTypesSelected"
+      max-height="var(--dimension-7xl)"
+    />
+  </FilterEntity>
 </template>
 
 <style scoped lang="scss">

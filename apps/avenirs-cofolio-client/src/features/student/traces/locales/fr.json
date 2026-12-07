@@ -229,16 +229,9 @@
           },
           "title": "Ma bibliothèque de traces",
           "traceFilter": {
-            "labels": {
-              "filter": "Filtrer les traces",
-              "fromDate": "Date de début",
-              "reset": "Réinitialiser les filtres",
-              "search": {
-                "associated": "Rechercher une trace associée",
-                "unassociated": "Rechercher une trace non associée"
-              },
-              "selected": "{count} choix",
-              "toDate": "Date de fin"
+            "entityName": {
+              "associated": "une trace associée | les traces",
+              "unassociated": "une trace non associée | les traces"
             }
           },
           "warningMessage": {
