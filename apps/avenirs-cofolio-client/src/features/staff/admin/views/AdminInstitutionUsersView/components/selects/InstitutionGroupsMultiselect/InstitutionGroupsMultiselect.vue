@@ -59,7 +59,7 @@ watch(totalElements, () => {
 </script>
 
 <template>
-  <div>
+  <div class="av-w-full av-w-unset--md">
     <QuerySuspense
       :is-loading="isPending"
       :error="error"
