@@ -206,6 +206,11 @@
               "monthYear": "MM/YYYY - MM/YYYY"
             }
           },
+          "FilterEntity": {
+            "close": "Close",
+            "filter": "Filter {entityName}",
+            "reset": "Reset filters"
+          },
           "Input": {
             "disabledPlaceholder": "Not provided",
             "limit": "{count} / {maxlength} characters (including spaces)"
