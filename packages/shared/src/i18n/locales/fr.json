@@ -155,20 +155,6 @@
           }
         },
         "inputs": {
-          "DatePeriodPicker": {
-            "clear": "Effacer la période",
-            "ongoing": "En cours",
-            "period": "Période",
-            "periodPlaceholder": {
-              "datetime-local": "JJ/MM/AAAA HH:mm - JJ/MM/AAAA HH:mm",
-              "fullDate": "JJ/MM/AAAA - JJ/MM/AAAA",
-              "monthYear": "MM/AAAA - MM/AAAA"
-            }
-          },
-          "Input": {
-            "disabledPlaceholder": "Non renseigné",
-            "limit": "{count} / {maxlength} caractères (espaces compris)"
-          },
           "AvRichTextEditor": {
             "addColumnBefore": "Ajouter une colonne avant",
             "addColumnAfter": "Ajouter une colonne après",
@@ -209,6 +195,24 @@
             "underline": "Souligné (Ctrl+U)",
             "undo": "Annuler (Ctrl+Z)",
             "unsetLink": "Supprimer le lien"
+          },
+          "DatePeriodPicker": {
+            "clear": "Effacer la période",
+            "ongoing": "En cours",
+            "period": "Période",
+            "periodPlaceholder": {
+              "datetime-local": "JJ/MM/AAAA HH:mm - JJ/MM/AAAA HH:mm",
+              "fullDate": "JJ/MM/AAAA - JJ/MM/AAAA",
+              "monthYear": "MM/AAAA - MM/AAAA"
+            }
+          },
+          "Input": {
+            "disabledPlaceholder": "Non renseigné",
+            "limit": "{count} / {maxlength} caractères (espaces compris)"
+          },
+          "SearchEntityInput": {
+            "label": "Rechercher {entityName}",
+            "placeholder": "Renseigner {entityPlaceholder}"
           },
           "ToolDescriptionTextarea": {
             "label": "Description de l'outil",
