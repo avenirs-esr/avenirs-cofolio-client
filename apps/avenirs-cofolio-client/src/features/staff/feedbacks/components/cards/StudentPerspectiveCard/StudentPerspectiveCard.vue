@@ -27,16 +27,18 @@ const sanitizedContent = computed(() =>
     data-testid="student-perspective-card"
   >
     <template #title>
-      <AvIconText
-        wrap-anywhere
-        typography-class="n4"
-        :icon="ICONS.ACTIVITY_PERSPECTIVE"
-        icon-color="var(--dark-background-primary1)"
-        :text="t('staff.feedbacks.cards.StudentPerspectiveCard.title')"
-        text-color="var(--text1)"
-        gap="var(--spacing-sm)"
-        data-testid="student-perspective-card-title"
-      />
+      <div class="av-flex-fill">
+        <AvIconText
+          wrap-anywhere
+          typography-class="n4"
+          :icon="ICONS.ACTIVITY_PERSPECTIVE"
+          icon-color="var(--dark-background-primary1)"
+          :text="t('staff.feedbacks.cards.StudentPerspectiveCard.title')"
+          text-color="var(--text1)"
+          gap="var(--spacing-sm)"
+          data-testid="student-perspective-card-title"
+        />
+      </div>
     </template>
 
     <div
