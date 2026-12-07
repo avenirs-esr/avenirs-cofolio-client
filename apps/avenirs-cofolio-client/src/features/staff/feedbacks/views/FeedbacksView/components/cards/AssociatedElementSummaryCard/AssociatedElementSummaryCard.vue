@@ -61,15 +61,18 @@ function closeDetailsDrawer () {
     data-testid="feedback-associated-elements-card"
   >
     <template #title>
-      <AvIconText
-        typography-class="n4"
-        :icon="ICONS.ASSOCIATIONS"
-        icon-color="var(--dark-background-primary1)"
-        :text="t('staff.feedbacks.cards.AssociatedElementSummaryCard.title', { count: associatedElements.length })"
-        text-color="var(--text1)"
-        gap="var(--spacing-sm)"
-        data-testid="feedback-associated-elements-card-title"
-      />
+      <div class="av-flex-fill">
+        <AvIconText
+          wrap-anywhere
+          typography-class="n4"
+          :icon="ICONS.ASSOCIATIONS"
+          icon-color="var(--dark-background-primary1)"
+          :text="t('staff.feedbacks.cards.AssociatedElementSummaryCard.title', { count: associatedElements.length })"
+          text-color="var(--text1)"
+          gap="var(--spacing-sm)"
+          data-testid="feedback-associated-elements-card-title"
+        />
+      </div>
     </template>
 
     <QuerySuspense

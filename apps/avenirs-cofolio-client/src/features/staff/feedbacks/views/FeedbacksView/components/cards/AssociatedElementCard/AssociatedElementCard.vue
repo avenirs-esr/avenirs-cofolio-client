@@ -42,7 +42,7 @@ function handleShowDetails () {
     :data-element-id="feedbackAssociatedElement.data.id"
   >
     <template #title="{ collapsed }">
-      <div class="av-row av-align-center av-gap-sm av-flex-fill ellipsis-container">
+      <div class="av-row av-align-center av-gap-sm av-flex-fill av-wrap ellipsis-container">
         <div class="badge-container">
           <AssociatedElementTypeBadge
             :associated-element-type="feedbackAssociatedElement.type"
@@ -75,7 +75,7 @@ function handleShowDetails () {
 
     <span
       v-if="isMobile"
-      class="av-text-text1 av-pb-sm av-separator-bottom"
+      class="av-text-text1 av-pb-sm av-separator-bottom av-wrap-anywhere"
     >
       {{ title }}
     </span>
