@@ -229,16 +229,9 @@
           },
           "title": "My collection of traces",
           "traceFilter": {
-            "labels": {
-              "filter": "Filter traces",
-              "fromDate": "Start date",
-              "reset": "Reset filters",
-              "search": {
-                "associated": "Search an associated trace",
-                "unassociated": "Search an unassociated trace"
-              },
-              "selected": "{count} selected",
-              "toDate": "End date"
+            "entityName": {
+              "associated": "an associated trace | traces",
+              "unassociated": "an unassociated trace | traces"
             }
           },
           "warningMessage": {
