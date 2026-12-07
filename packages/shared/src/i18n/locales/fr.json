@@ -206,6 +206,11 @@
               "monthYear": "MM/AAAA - MM/AAAA"
             }
           },
+          "FilterEntity": {
+            "close": "Fermer",
+            "filter": "Filtrer {entityName}",
+            "reset": "Réinitialiser les filtres"
+          },
           "Input": {
             "disabledPlaceholder": "Non renseigné",
             "limit": "{count} / {maxlength} caractères (espaces compris)"
