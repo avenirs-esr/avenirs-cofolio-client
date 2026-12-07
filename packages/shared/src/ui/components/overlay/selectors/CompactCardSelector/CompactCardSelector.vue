@@ -36,6 +36,7 @@ import { computed } from 'vue'
 export interface SelectableElement extends AvInteractiveProps {
   id: string
   title: string
+  icon?: string
   showSlot?: boolean
   baseElement?: unknown
   isLoading?: boolean
@@ -83,6 +84,7 @@ const selectableElements = computed(() => {
   return elements.map(element => ({
     value: element.id,
     label: element.title,
+    icon: element.icon,
     showSlot: getUnknownElementProp<boolean>(element, 'showSlot') ?? false,
     baseElement: element.baseElement,
     disabled: getUnknownElementProp<boolean>(element, 'disabled') ?? false,
@@ -108,11 +110,11 @@ const iconOptions = computed(() => ({
       border-radius="var(--radius-lg)"
       small
     >
-      <template #default="{ label, value, showSlot, baseElement }">
+      <template #default="{ label, icon: elementIcon, value, showSlot, baseElement }">
         <CompactCard
           v-bind="$attrs"
           :element="{ id: value, title: label }"
-          :icon="icon"
+          :icon="elementIcon ?? icon"
           :icon-color="iconOptions.color"
           :color="color"
           :background-color="backgroundColor"

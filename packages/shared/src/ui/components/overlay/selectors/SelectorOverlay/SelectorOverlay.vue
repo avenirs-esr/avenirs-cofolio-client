@@ -6,6 +6,7 @@ import { useI18n } from 'vue-i18n'
 
 export interface SelectorOverlayElement extends AvInteractiveProps {
   label: string
+  icon?: string
   value: string
   showSlot?: boolean
   baseElement?: unknown
@@ -83,6 +84,7 @@ function getAriaLabel (element: SelectorOverlayElement) {
       <slot
         name="default"
         :label="element.label"
+        :icon="element.icon"
         :value="element.value"
         :show-slot="element.showSlot"
         :base-element="element.baseElement"

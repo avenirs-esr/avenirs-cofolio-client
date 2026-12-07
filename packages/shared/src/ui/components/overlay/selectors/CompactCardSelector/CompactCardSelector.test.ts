@@ -117,4 +117,30 @@ BddTest().given('a compact card selector', () => {
       expect(overlay.props('selectableElements')[1]).toMatchObject({ value: '2', disabled: false })
     })
   })
+
+  BddTest().when('the component is mounted with an element having its own icon', () => {
+    const props: CompactCardSelectorProps = {
+      elements: [
+        { id: '1', title: 'Element 1', icon: MDI_ICONS.BOOKMARK_CHECK },
+        { id: '2', title: 'Element 2' }
+      ],
+      icon: MDI_ICONS.ACCOUNT_CIRCLE_OUTLINE,
+    }
+
+    beforeEach(() => {
+      wrapper = mount(CompactCardSelector, { props, global: { stubs } })
+    })
+
+    BddTest().then('it should pass the icon of each element down to the selector overlay', () => {
+      const overlay = wrapper.findComponent(SelectorOverlayStub)
+      expect(overlay.props('selectableElements')[0]).toMatchObject({ value: '1', icon: MDI_ICONS.BOOKMARK_CHECK })
+      expect(overlay.props('selectableElements')[1].icon).toBeUndefined()
+    })
+
+    BddTest().then('it should use the element icon on its card and the default icon on the others', () => {
+      const cards = wrapper.findAllComponents(CompactCardStub)
+      expect(cards[0].props('icon')).toBe(MDI_ICONS.BOOKMARK_CHECK)
+      expect(cards[1].props('icon')).toBe(MDI_ICONS.ACCOUNT_CIRCLE_OUTLINE)
+    })
+  })
 })

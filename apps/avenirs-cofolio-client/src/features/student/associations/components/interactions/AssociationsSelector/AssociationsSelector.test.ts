@@ -15,6 +15,7 @@ import {
   mockedEmptyAssociations
 } from '@/__mocks__/fixtures/student/associations.fixtures'
 import { DeclaredActivityStatusBadgeStub } from '@/common/activities/badges/DeclaredActivityStatusBadge/DeclaredActivityStatusBadge.stub'
+import { ASSOCIATION_TYPE_CHILD_ICONS } from '@/common/associations/constants/association-type.constants'
 import AssociationsSelector from '@/features/student/associations/components/interactions/AssociationsSelector/AssociationsSelector.vue'
 import { DeclaredExperienceTypeBadgeStub }
   from '@/features/student/personalCareer/components/badges/DeclaredExperienceTypeBadge/DeclaredExperienceTypeBadge.stub'
@@ -131,14 +132,35 @@ BddTest().given('an associations selector', () => {
     })
   })
 
+  BddTest().when('it is mounted with a declared activity associated along with one of its sub-activities', () => {
+    const associationThroughSubActivity = createMockedDeclaredActivityAssociationThroughSubActivity('sub-association-1')
+    const association = {
+      ...createMockedDeclaredActivityAssociation({ associationId: '1' }),
+      subAssociations: associationThroughSubActivity.subAssociations,
+    }
+
+    beforeEach(() => {
+      wrapper = mountSelector({
+        associatedContextType: EAssociationContextType.DECLARED_ACTIVITY,
+        associations: { ...mockedEmptyAssociations, declaredActivityAssociations: [association] },
+      })
+    })
+
+    BddTest().then('it should propose the declared activity followed by its sub-activity', () => {
+      expect(findSelector().props('elements')).toMatchObject([
+        { id: '1' },
+        { id: 'sub-association-1' },
+      ])
+    })
+  })
+
   BddTest().when('it is mounted with a declared activity associated only through one of its sub-activities', () => {
     const directAssociation = createMockedDeclaredActivityAssociation({ associationId: '1' })
+    const associationThroughSubActivity = createMockedDeclaredActivityAssociationThroughSubActivity('sub-association-1')
+    const subAssociation = associationThroughSubActivity.subAssociations[0]!
     const associations: AssociationsDTO = {
       ...mockedEmptyAssociations,
-      declaredActivityAssociations: [
-        directAssociation,
-        createMockedDeclaredActivityAssociationThroughSubActivity('sub-association-1'),
-      ],
+      declaredActivityAssociations: [directAssociation, associationThroughSubActivity],
     }
 
     beforeEach(() => {
@@ -148,12 +170,65 @@ BddTest().given('an associations selector', () => {
       })
     })
 
-    BddTest().then('it should only propose the declared activity associated itself', () => {
+    BddTest().then('it should propose the declared activity associated itself followed by the associated sub-activity', () => {
       expect(findSelector().props('elements')).toEqual([
-        expect.objectContaining({
+        {
           id: directAssociation.associationId,
+          title: directAssociation.declaredActivity.title,
           baseElement: directAssociation.declaredActivity,
-        })
+          showSlot: true,
+          disabled: false,
+        },
+        {
+          id: subAssociation.associationId,
+          title: subAssociation.subDeclaredActivity.title,
+          icon: ASSOCIATION_TYPE_CHILD_ICONS[EAssociationContextType.DECLARED_ACTIVITY],
+          baseElement: subAssociation.subDeclaredActivity,
+          showSlot: false,
+          disabled: false,
+        },
+      ])
+    })
+
+    BddTest().then('it should only render the status badge of the declared activity associated itself', () => {
+      const badges = wrapper.findAllComponents(DeclaredActivityStatusBadgeStub)
+
+      expect(badges).toHaveLength(1)
+      expect(badges[0].props('status')).toBe(directAssociation.declaredActivity.status)
+    })
+
+    BddTest().and('the sub-activity is selected', () => {
+      beforeEach(async () => {
+        await wrapper.findAll('[data-testid="compact-card-selector"]')[1].trigger('click')
+      })
+
+      BddTest().then('it should update the model with the sub-association id', () => {
+        expect(wrapper.emitted('update:modelValue')).toEqual([[[subAssociation.associationId]]])
+      })
+    })
+  })
+
+  BddTest().when('it is mounted with a sub-activity of a completed declared activity', () => {
+    const associationThroughSubActivity = createMockedDeclaredActivityAssociationThroughSubActivity('sub-association-1')
+    const associations: AssociationsDTO = {
+      ...mockedEmptyAssociations,
+      declaredActivityAssociations: [{
+        ...associationThroughSubActivity,
+        declaredActivity: { ...associationThroughSubActivity.declaredActivity, status: EDeclaredActivityStatus.COMPLETED },
+        subAssociations: associationThroughSubActivity.subAssociations.map(subAssociation => ({
+          ...subAssociation,
+          subDeclaredActivity: { ...subAssociation.subDeclaredActivity, status: EDeclaredActivityStatus.COMPLETED },
+        })),
+      }],
+    }
+
+    beforeEach(() => {
+      wrapper = mountSelector({ associatedContextType: EAssociationContextType.DECLARED_ACTIVITY, associations })
+    })
+
+    BddTest().then('it should disable the sub-activity', () => {
+      expect(findSelector().props('elements')).toEqual([
+        expect.objectContaining({ id: 'sub-association-1', disabled: true }),
       ])
     })
   })

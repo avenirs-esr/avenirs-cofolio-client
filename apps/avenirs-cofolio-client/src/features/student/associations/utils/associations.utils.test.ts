@@ -134,6 +134,8 @@ BddTest().given('getAssociableContextTypes', () => {
 
 BddTest().given('getElementAssociations', () => {
   const toElementAssociation = (associationId: string, { id, title }: IdTitle, contextType: EAssociationContextType): ElementAssociation => ({ associationId, id, title, contextType })
+  const toSubElementAssociations = ({ subAssociations }: DeclaredActivityAssociationDTO): ElementAssociation[] =>
+    subAssociations.map(({ associationId, subDeclaredActivity }) => toElementAssociation(associationId, subDeclaredActivity, EAssociationContextType.DECLARED_ACTIVITY))
 
   BddTest().then('it should return the associations to the elements of the given context type', () => {
     const expectedElementAssociations: Record<EAssociationContextType, ElementAssociation[]> = {
@@ -161,6 +163,26 @@ BddTest().given('getElementAssociations', () => {
 
   BddTest().then('it should return an empty list when the associations are not loaded', () => {
     expect(getElementAssociations(undefined, EAssociationContextType.DECLARED_SKILL)).toEqual([])
+  })
+
+  BddTest().when('only sub-activities of a declared activity are associated', () => {
+    BddTest().then('it should list the associated sub-activities', () => {
+      expect(getElementAssociations(associationsWithOnlySubActivities, EAssociationContextType.DECLARED_ACTIVITY))
+        .toEqual(toSubElementAssociations(associationThroughSubActivity))
+    })
+  })
+
+  BddTest().when('a declared activity and its sub-activities are associated', () => {
+    BddTest().then('it should list the declared activity followed by its sub-activities', () => {
+      expect(getElementAssociations(associationsWithMainAndSubActivities, EAssociationContextType.DECLARED_ACTIVITY)).toEqual([
+        toElementAssociation(
+          declaredActivityAssociationAndSub.associationId!,
+          declaredActivityAssociationAndSub.declaredActivity,
+          EAssociationContextType.DECLARED_ACTIVITY,
+        ),
+        ...toSubElementAssociations(declaredActivityAssociationAndSub),
+      ])
+    })
   })
 })
 
@@ -326,13 +348,21 @@ BddTest().given('a declared activity associated only through one of its sub-acti
   })
 
   BddTest().when('listing the associations', () => {
-    BddTest().then('it should only list the declared activity associated itself', () => {
-      expect(getElementAssociations(associations, EAssociationContextType.DECLARED_ACTIVITY)).toEqual([{
-        associationId: associatedDeclaredActivity.associationId,
-        id: associatedDeclaredActivity.declaredActivity.id,
-        title: associatedDeclaredActivity.declaredActivity.title,
-        contextType: EAssociationContextType.DECLARED_ACTIVITY,
-      }])
+    BddTest().then('it should list the declared activity associated itself followed by the associated sub-activity', () => {
+      expect(getElementAssociations(associations, EAssociationContextType.DECLARED_ACTIVITY)).toEqual([
+        {
+          associationId: associatedDeclaredActivity.associationId,
+          id: associatedDeclaredActivity.declaredActivity.id,
+          title: associatedDeclaredActivity.declaredActivity.title,
+          contextType: EAssociationContextType.DECLARED_ACTIVITY,
+        },
+        {
+          associationId: 'sub-activity-association',
+          id: 'sub-declared-activity',
+          title: 'Sous-activité',
+          contextType: EAssociationContextType.DECLARED_ACTIVITY,
+        },
+      ])
     })
   })
 })

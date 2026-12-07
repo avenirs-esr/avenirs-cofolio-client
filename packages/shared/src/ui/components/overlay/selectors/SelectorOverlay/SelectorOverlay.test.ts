@@ -174,4 +174,27 @@ BddTest().given('a SelectorOverlay component', () => {
       expect(anchors).toHaveLength(0)
     })
   })
+
+  BddTest().when('the selector overlay is mounted with elements having an icon', () => {
+    beforeEach(() => {
+      wrapper = mount(SelectorOverlay, {
+        props: {
+          selectableElements: [
+            { label: 'Option 1', value: 'option1', icon: 'icon-1' },
+            { label: 'Option 2', value: 'option2' },
+          ],
+        },
+        slots: {
+          default: '<template #default="{ label, icon }"><div class="custom-element" :data-icon="icon">{{ label }}</div></template>',
+        },
+      })
+    })
+
+    BddTest().then('it should pass the icon of each element to the default slot', () => {
+      const slotElements = wrapper.findAll('.custom-element')
+
+      expect(slotElements[0].attributes('data-icon')).toBe('icon-1')
+      expect(slotElements[1].attributes('data-icon')).toBeUndefined()
+    })
+  })
 })

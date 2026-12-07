@@ -126,7 +126,7 @@ const searchPlaceholder = computed(() => {
     : t(`student.associations.contextTypes.${type}.searchPlaceholder`)
 })
 
-const dissociableAssociationsCount = computed(() => countAssociations(dissociableAssociations.value))
+const dissociableAssociationsCount = computed(() => countAssociations(dissociableAssociations.value, undefined, true))
 
 const isLoading = computed(() => isSearchLoading.value || isPending.value || isTaskLoading.value)
 
