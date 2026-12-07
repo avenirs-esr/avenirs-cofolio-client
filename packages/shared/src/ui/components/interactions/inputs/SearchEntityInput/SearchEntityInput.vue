@@ -2,6 +2,7 @@
 import { MDI_ICONS } from '@avenirs-esr/avenirs-dsav'
 import { Input } from '@avenirs-esr/shared'
 import { debounce } from 'lodash-es'
+import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 export interface SearchEntityInputProps {
@@ -29,13 +30,15 @@ const debouncedUpdateModelValue = debounce((payload: string) => {
   modelValue.value = payload
 }, 350)
 
+const i18nKey = 'global.components.interactions.inputs.SearchEntityInput'
+
+const label = computed(() => t(`${i18nKey}.label`, { entityName }))
+const placeholder = computed(() => t(`${i18nKey}.placeholder`, { entityPlaceholder: entityPlaceholder ?? entityName }))
+
 function handleModelValueChange (value: string | number | null | undefined) {
   const stringValue = value?.toString() ?? ''
   debouncedUpdateModelValue(stringValue)
 }
-
-const label = computed(() => t('global.inputs.SearchEntityInput.label', { entityName }))
-const placeholder = computed(() => t('global.inputs.SearchEntityInput.placeholder', { entityPlaceholder: entityPlaceholder ?? entityName }))
 </script>
 
 <template>

@@ -1,20 +1,21 @@
+import type { SearchEntityInputProps } from '#shared/ui/components/interactions/inputs/SearchEntityInput/SearchEntityInput.vue'
 import type { VueWrapper } from '@vue/test-utils'
-import type { SearchEntityInputProps } from '@/common/components/interaction/inputs/SearchEntityInput/SearchEntityInput.vue'
+import { InputStub } from '#shared/ui/components/interactions/inputs/Input/Input.stub'
+import SearchEntityInput from '#shared/ui/components/interactions/inputs/SearchEntityInput/SearchEntityInput.vue'
 import { BddTest } from '@avenirs-esr/avenirs-dsav/test-utils'
-import { InputStub } from '@avenirs-esr/shared'
 import { mount } from '@vue/test-utils'
-import { expect } from 'vitest'
-import SearchEntityInput from '@/common/components/interaction/inputs/SearchEntityInput/SearchEntityInput.vue'
+import { beforeEach, expect, vi } from 'vitest'
 
 BddTest().given('a search entity input', () => {
   let wrapper: VueWrapper<InstanceType<typeof SearchEntityInput>>
 
   const stubs = { Input: InputStub }
 
-  const mountWith = (props: SearchEntityInputProps & { modelValue?: string }) => wrapper = mount(SearchEntityInput, {
-    props,
-    global: { stubs }
-  })
+  const mountWith = (props: SearchEntityInputProps & { modelValue?: string }) =>
+    wrapper = mount(SearchEntityInput, {
+      props,
+      global: { stubs }
+    })
 
   const getInput = () => wrapper.findComponent(InputStub)
 

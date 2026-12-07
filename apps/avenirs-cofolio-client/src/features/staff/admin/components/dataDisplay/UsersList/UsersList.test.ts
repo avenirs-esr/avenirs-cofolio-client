@@ -5,12 +5,11 @@ import type {
   UsePaginatedAffiliationsResult,
 } from '@/features/staff/admin/composables/use-paginated-affiliations/use-paginated-affiliations'
 import { BddTest } from '@avenirs-esr/avenirs-dsav/test-utils'
-import { BaseApiException, PaginationStub, QuerySuspenseStub } from '@avenirs-esr/shared'
+import { BaseApiException, PaginationStub, QuerySuspenseStub, SearchEntityInputStub } from '@avenirs-esr/shared'
 import { EGroupType, EUniverse, EUserCategory } from '@avenirs-esr/shared/api/avenir-esr'
 import { mountComponent } from '@avenirs-esr/shared/test-utils/unit'
 import { flushPromises } from '@vue/test-utils'
 import { beforeEach, expect, vi } from 'vitest'
-import { SearchEntityInputStub } from '@/common/components/interaction/inputs/SearchEntityInput/SearchEntityInput.stub'
 import { UsersOverviewListStub } from '@/features/staff/admin/components/base/UsersOverviewList/UsersOverviewList.stub'
 import UsersList from '@/features/staff/admin/components/dataDisplay/UsersList/UsersList.vue'
 import { usePaginatedAffiliations } from '@/features/staff/admin/composables/use-paginated-affiliations/use-paginated-affiliations'
