@@ -22,7 +22,7 @@ export function useDissociationState () {
   ): AvInteractiveProps {
     const disabledTooltipsKey = `student.associations.composables.useDissociationState.disabledTooltips`
 
-    const disabled = countAssociations(associations, [associatedContextType]) === 0
+    const disabled = countAssociations(associations, [associatedContextType], true) === 0
     const disabledTooltip = disabled
       ? t(`${disabledTooltipsKey}.dissociate`, {
           entityName: t(`${disabledTooltipsKey}.entityName.${associatedContextType}`)

@@ -5,6 +5,7 @@ import { mountComposable } from 'tests/utils'
 import { afterEach, beforeEach, expect } from 'vitest'
 import {
   createMockedDeclaredActivityAssociations,
+  createMockedDeclaredActivityAssociationThroughSubActivity,
   createMockedDeclaredExperienceAssociations,
   createMockedDeclaredProgramAssociations,
   createMockedDeclaredSkillAssociations,
@@ -55,6 +56,20 @@ BddTest().given('the useDissociationState composable', () => {
       BddTest().then('it should keep dissociation of another type disabled', () => {
         const otherType = cases.find(([candidate]) => candidate !== type)![0]
         expect(composable.getDissociationState(otherType, associations).disabled).toBe(true)
+      })
+    })
+  })
+
+  BddTest().when('the declared activities are associated only through their sub-activities', () => {
+    const associations: AssociationsDTO = {
+      ...mockedEmptyAssociations,
+      declaredActivityAssociations: [createMockedDeclaredActivityAssociationThroughSubActivity('sub-association-1')],
+    }
+
+    BddTest().then('it should enable the dissociation of declared activities without a tooltip', () => {
+      expect(composable.getDissociationState(EAssociationContextType.DECLARED_ACTIVITY, associations)).toEqual({
+        disabled: false,
+        disabledTooltip: undefined
       })
     })
   })

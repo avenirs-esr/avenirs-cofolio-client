@@ -8,7 +8,12 @@ import { mountComponent } from '@avenirs-esr/shared/test-utils/unit'
 import { http, HttpResponse } from 'msw'
 import { afterEach, beforeEach, expect, vi } from 'vitest'
 import { nextTick } from 'vue'
-import { createMockedDeclaredSkillAssociations, createMockedTraceAssociations, mockedEmptyAssociations } from '@/__mocks__/fixtures/student/associations.fixtures'
+import {
+  createMockedDeclaredActivityAssociationThroughSubActivity,
+  createMockedDeclaredSkillAssociations,
+  createMockedTraceAssociations,
+  mockedEmptyAssociations
+} from '@/__mocks__/fixtures/student/associations.fixtures'
 import { createAssociateHandler, createGetAssociationLimitsHandler, createGetAssociationsHandler, getAssociationsErrorHandler, unassociateErrorHandler } from '@/__mocks__/msw/handlers/student/associations.handlers'
 import { server } from '@/__mocks__/msw/server'
 import { AssociationCompactCardStub } from '@/features/student/associations/components/cards/AssociationCompactCard/AssociationCompactCard.stub'
@@ -300,6 +305,50 @@ BddTest().given('a manage association modal', () => {
     })
   })
 
+  BddTest().when('dissociation is opened from a trace associated only through a sub-activity', () => {
+    const associationThroughSubActivity = createMockedDeclaredActivityAssociationThroughSubActivity('sub-association-1')
+    const subAssociation = associationThroughSubActivity.subAssociations[0]!
+
+    beforeEach(async () => {
+      server.use(createGetAssociationsHandler({
+        ...mockedEmptyAssociations,
+        declaredActivityAssociations: [associationThroughSubActivity],
+      }))
+      mountModal({
+        mode: Action.DISSOCIATE,
+        contextType: EAssociationContextType.TRACE,
+        elementId: 'trace-1',
+      })
+      await vi.waitFor(() => expect(wrapper.findComponent(AssociationsSelectorStub).exists()).toBe(true))
+    })
+
+    BddTest().then('it should select the declared activity type and not show the empty state', () => {
+      expect(select().props('contextTypes').find(option => option.type === EAssociationContextType.DECLARED_ACTIVITY)?.disabled).toBe(false)
+      expect(select().props('modelValue')).toBe(EAssociationContextType.DECLARED_ACTIVITY)
+      expect(wrapper.findComponent(QuerySuspenseStub).props('isEmpty')).toBe(false)
+    })
+
+    BddTest().and('the user selects and confirms the sub-activity', () => {
+      beforeEach(async () => {
+        wrapper.findComponent(AssociationsSelectorStub).vm.$emit('update:modelValue', [subAssociation.associationId])
+        await nextTick()
+        modal().vm.$emit('confirm')
+        await nextTick()
+      })
+
+      BddTest().then('it should show the sub-activity in the confirmation and dissociate it without error', async () => {
+        expect(confirmModal().props('items')).toEqual([{
+          id: subAssociation.associationId,
+          title: subAssociation.subDeclaredActivity.title,
+          contextType: EAssociationContextType.DECLARED_ACTIVITY,
+        }])
+        confirmModal().vm.$emit('confirm')
+        await vi.waitFor(() => expect(wrapper.emitted('dissociated')).toEqual([[]]))
+        expect(useToasterStore().messages.some(message => message.type === 'error')).toBe(false)
+      })
+    })
+  })
+
   BddTest().when('dissociation is opened without associations', () => {
     beforeEach(async () => {
       server.use(createGetAssociationsHandler(mockedEmptyAssociations))
@@ -311,18 +360,18 @@ BddTest().given('a manage association modal', () => {
       expect(wrapper.findComponent(QuerySuspenseStub).props('isEmpty')).toBe(true)
       expect(modal().props('confirmButtonDisabled')).toBe(true)
     })
+  })
 
-    BddTest().when('the associations cannot be loaded for dissociation', () => {
-      beforeEach(async () => {
-        server.use(getAssociationsErrorHandler)
-        mountModal({ mode: Action.DISSOCIATE })
-        await vi.waitFor(() => expect(wrapper.findComponent(QuerySuspenseStub).props('error')).toBeTruthy())
-      })
+  BddTest().when('the associations cannot be loaded for dissociation', () => {
+    beforeEach(async () => {
+      server.use(getAssociationsErrorHandler)
+      mountModal({ mode: Action.DISSOCIATE })
+      await vi.waitFor(() => expect(wrapper.findComponent(QuerySuspenseStub).props('error')).toBeTruthy())
+    })
 
-      BddTest().then('it should show the loading error rather than an empty state', () => {
-        expect(wrapper.findComponent(QuerySuspenseStub).props('isEmpty')).toBe(false)
-        expect(modal().props('confirmButtonDisabled')).toBe(true)
-      })
+    BddTest().then('it should show the loading error rather than an empty state', () => {
+      expect(wrapper.findComponent(QuerySuspenseStub).props('isEmpty')).toBe(false)
+      expect(modal().props('confirmButtonDisabled')).toBe(true)
     })
   })
 })

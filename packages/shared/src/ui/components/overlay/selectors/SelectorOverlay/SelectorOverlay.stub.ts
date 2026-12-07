@@ -46,6 +46,7 @@ export const SelectorOverlayStub = defineComponent({
           name="default"
           :base-element="element.baseElement"
           :label="element.label"
+          :icon="element.icon"
           :value="element.value"
           :show-slot="element.showSlot"
         >

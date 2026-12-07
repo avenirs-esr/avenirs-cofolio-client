@@ -39,8 +39,30 @@ function getAssociatedElement (association: AssociationDTO): Association {
   return { ...association.declaredProgram, contextType: EAssociationContextType.DECLARED_PROGRAM }
 }
 
+function toElementAssociation (association: AssociationDTO & { associationId: string }): ElementAssociation {
+  const { id, title, contextType } = getAssociatedElement(association)
+  return { associationId: association.associationId, id, title, contextType }
+}
+
 /**
- * Returns the associations of an element to the elements of the given context type.
+ * Returns the associations to the sub-elements of an association: only declared activities have some.
+ */
+function getSubElementAssociations (association: AssociationDTO): ElementAssociation[] {
+  if (!('subAssociations' in association)) {
+    return []
+  }
+
+  return association.subAssociations.map(({ associationId, subDeclaredActivity }) => ({
+    associationId,
+    id: subDeclaredActivity.id,
+    title: subDeclaredActivity.title,
+    contextType: EAssociationContextType.DECLARED_ACTIVITY,
+  }))
+}
+
+/**
+ * Returns the associations of an element to the elements of the given context type,
+ * including the associations to their sub-elements, listed right after their main element.
  */
 export function getElementAssociations (
   associations: AssociationsDTO | undefined,
@@ -64,12 +86,10 @@ export function getElementAssociations (
     []
   )
 
-  return elementAssociations
-    .filter(isDirectAssociation)
-    .map((association) => {
-      const { id, title, contextType } = getAssociatedElement(association)
-      return { associationId: association.associationId, id, title, contextType }
-    })
+  return elementAssociations.flatMap(association => [
+    ...(isDirectAssociation(association) ? [toElementAssociation(association)] : []),
+    ...getSubElementAssociations(association),
+  ])
 }
 
 function countSubAssociations (association: AssociationDTO): number {
