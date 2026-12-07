@@ -1,14 +1,12 @@
 import type { VueWrapper } from '@vue/test-utils'
 import { AvButtonStub, AvModalStub, BddTest } from '@avenirs-esr/avenirs-dsav/test-utils'
-import { SearchEntityInputStub } from '@avenirs-esr/shared'
+import { formatSortValue, SearchEntityInputStub, SortSelectStub } from '@avenirs-esr/shared'
 import { EActivityThematic, EDeclaredActivityStatus, ESortField, ESortOrder } from '@avenirs-esr/shared/api/avenir-esr'
 import { mount } from '@vue/test-utils'
 import { beforeEach, expect, vi } from 'vitest'
 import { nextTick } from 'vue'
 import { ActivityThematicSelectStub } from '@/common/activities/inputs/ActivityThematicSelect/ActivityThematicSelect.stub'
 import { DeclaredActivityStatusSelectStub } from '@/common/activities/inputs/DeclaredActivityStatusSelect/DeclaredActivityStatusSelect.stub'
-import { SortSelectStub } from '@/common/components/interaction/selects/SortSelect/SortSelect.stub'
-import { formatSortValue } from '@/common/utils/http/http-params'
 import ActivityLibraryFilters from '@/features/student/activities/views/ActivitiesView/components/ActivityLibraryFilters/ActivityLibraryFilters.vue'
 
 const FILTER_LABEL = 'Filtrer les activités'
@@ -81,7 +79,7 @@ BddTest().given('an activity library filters component', () => {
   }
 
   const setSort = async (sortField: ESortField, sortOrder: ESortOrder) => {
-    getSortSelect().vm.$emit('update:selectedItem', { itemId: formatSortValue(sortField, sortOrder) })
+    getSortSelect().vm.$emit('update:modelValue', { itemId: formatSortValue(sortField, sortOrder) })
     await nextTick()
   }
 
@@ -118,7 +116,7 @@ BddTest().given('an activity library filters component', () => {
     })
 
     BddTest().then('it should sort from the most recent by default', () => {
-      expect(getSortSelect().props('selectedItem')).toEqual({
+      expect(getSortSelect().props('modelValue')).toEqual({
         itemId: formatSortValue(ESortField.DATE, ESortOrder.DESC),
       })
     })

@@ -1,14 +1,12 @@
 <script setup lang="ts">
 import type { AvSelectOption } from '@avenirs-esr/avenirs-dsav'
+import type { SortValue } from '@avenirs-esr/shared'
 import type { EExperienceType } from '@avenirs-esr/shared/api/avenir-esr'
-import type { SortValue } from '@/common/types'
 import { AvIconText } from '@avenirs-esr/avenirs-dsav'
-import { ICONS, Pagination, QuerySuspense, useBaseApiExceptionToast, useModal, usePagination } from '@avenirs-esr/shared'
+import { formatSortValue, ICONS, Pagination, parseSortValue, QuerySuspense, SortSelect, useBaseApiExceptionToast, useModal, usePagination } from '@avenirs-esr/shared'
 import { ESortField, ESortOrder, useGetDeclaredExperienceView } from '@avenirs-esr/shared/api/avenir-esr'
 import { keepPreviousData } from '@tanstack/vue-query'
 import { useI18n } from 'vue-i18n'
-import { SortSelect } from '@/common/components'
-import { formatSortValue, parseSortValue } from '@/common/utils/http/http-params'
 import DeclaredExperienceCard from '@/features/student/personalCareer/components/cards/DeclaredExperienceCard/DeclaredExperienceCard.vue'
 import AddDeclaredExperienceDrawer
   from '@/features/student/personalCareer/components/overlays/AddDeclaredExperienceDrawer/AddDeclaredExperienceDrawer.vue'
@@ -79,7 +77,7 @@ useBaseApiExceptionToast(error)
     <div class="av-row av-wrap av-gap-sm av-align-center">
       <ExperienceTypeMultiselect v-model="selectedExperienceTypes" />
       <SortSelect
-        v-model:selected-item="selectedSort"
+        v-model="selectedSort"
         data-testid="declared-experiences-sort-select"
       />
     </div>

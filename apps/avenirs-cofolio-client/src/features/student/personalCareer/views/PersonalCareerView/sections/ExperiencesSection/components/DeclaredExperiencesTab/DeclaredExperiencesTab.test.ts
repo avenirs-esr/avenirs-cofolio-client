@@ -1,14 +1,13 @@
 import type { VueWrapper } from '@vue/test-utils'
 import { PageSizes } from '@avenirs-esr/avenirs-dsav'
 import { AvIconTextStub, BddTest } from '@avenirs-esr/avenirs-dsav/test-utils'
-import { LoaderStub, PaginationStub, QuerySuspenseStub } from '@avenirs-esr/shared'
+import { LoaderStub, PaginationStub, QuerySuspenseStub, SortSelectStub } from '@avenirs-esr/shared'
 import { EExperienceType, ESortField, ESortOrder } from '@avenirs-esr/shared/api/avenir-esr'
 import { mountComponent } from '@avenirs-esr/shared/test-utils/unit'
 import { beforeEach, expect, vi } from 'vitest'
 import { countMockedDeclaredExperiencesByType } from '@/__mocks__/fixtures/student/declaredExperiences.fixtures'
 import { declaredExperiencesQueryEmptyHandler, declaredExperiencesQueryErrorHandler } from '@/__mocks__/msw/handlers/student/declaredExperiences.handlers'
 import { server } from '@/__mocks__/msw/server'
-import { SortSelectStub } from '@/common/components/interaction/selects/SortSelect/SortSelect.stub'
 import { DeclaredExperienceCardStub } from '@/features/student/personalCareer/components/cards/DeclaredExperienceCard/DeclaredExperienceCard.stub'
 import { AddDeclaredExperienceDrawerStub } from '@/features/student/personalCareer/components/overlays/AddDeclaredExperienceDrawer/AddDeclaredExperienceDrawer.stub'
 import { DeclaredExperiencesMoreActionsDropdownStub } from '@/features/student/personalCareer/views/PersonalCareerView/sections/ExperiencesSection/components/DeclaredExperiencesMoreActionsDropdown/DeclaredExperiencesMoreActionsDropdown.stub'
@@ -159,7 +158,7 @@ BddTest().given('a declared experiences tab', () => {
     BddTest().and('the user selects the date descending sort option', () => {
       beforeEach(async () => {
         const sortSelect = getSortSelect()
-        sortSelect.vm.$emit('update:selectedItem', { itemId: `${ESortField.DATE}_${ESortOrder.DESC}` })
+        sortSelect.vm.$emit('update:modelValue', { itemId: `${ESortField.DATE}_${ESortOrder.DESC}` })
 
         await vi.waitFor(() => {
           const startDates = getDeclaredExperienceCards().map(card => card.props('declaredExperience').startDate as string)
@@ -178,7 +177,7 @@ BddTest().given('a declared experiences tab', () => {
     BddTest().and('the user selects the name descending sort option', () => {
       beforeEach(async () => {
         const sortSelect = getSortSelect()
-        sortSelect.vm.$emit('update:selectedItem', { itemId: `${ESortField.NAME}_${ESortOrder.DESC}` })
+        sortSelect.vm.$emit('update:modelValue', { itemId: `${ESortField.NAME}_${ESortOrder.DESC}` })
 
         await vi.waitFor(() => {
           const titles = getDeclaredExperienceCards().map(card => card.props('declaredExperience').title as string)

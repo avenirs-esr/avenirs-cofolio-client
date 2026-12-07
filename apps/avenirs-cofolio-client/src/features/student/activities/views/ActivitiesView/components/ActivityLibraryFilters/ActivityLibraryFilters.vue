@@ -1,16 +1,14 @@
 <script setup lang="ts">
+import type { SortValue } from '@avenirs-esr/shared'
 import type { EActivityThematic } from '@avenirs-esr/shared/api/avenir-esr'
-import type { SortValue } from '@/common/types'
 import type { DeclaredActivityFilters } from '@/features/student/activities/types/declared-activities.types'
 import { AvButton, AvModal, MDI_ICONS, useAvBreakpoints } from '@avenirs-esr/avenirs-dsav'
-import { SearchEntityInput, useModal } from '@avenirs-esr/shared'
+import { formatSortValue, parseSortValue, SearchEntityInput, SortSelect, useModal } from '@avenirs-esr/shared'
 import { EDeclaredActivityStatus, ESortField, ESortOrder } from '@avenirs-esr/shared/api/avenir-esr'
 import { debounce } from 'lodash-es'
 import { useI18n } from 'vue-i18n'
 import ActivityThematicSelect from '@/common/activities/inputs/ActivityThematicSelect/ActivityThematicSelect.vue'
 import DeclaredActivityStatusSelect from '@/common/activities/inputs/DeclaredActivityStatusSelect/DeclaredActivityStatusSelect.vue'
-import { SortSelect } from '@/common/components'
-import { formatSortValue, parseSortValue } from '@/common/utils/http/http-params'
 
 const emit = defineEmits<{
   (e: 'update:filters', filters: DeclaredActivityFilters): void
@@ -102,7 +100,7 @@ watch(filters, debouncedEmit)
         label-visible
       />
 
-      <SortSelect v-model:selected-item="selectedSort" />
+      <SortSelect v-model="selectedSort" />
 
       <AvButton
         class="reset-button"
