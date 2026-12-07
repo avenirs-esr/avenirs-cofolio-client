@@ -20,7 +20,7 @@ const WIDTH_MAP: Record<string, string> = {
   value: '90%',
 }
 
-const columns: AvTableColumn<{ label: string, value: string }>[] = [
+const columns: AvTableColumn<{ id: string, label: string, value: string }>[] = [
   {
     key: 'label',
     label: t('global-alert.views.AlertDetailsView.components.dataDisplay.AlertDetailsTable.columns.label'),
