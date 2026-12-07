@@ -3,5 +3,4 @@ export { default as ProfileCard, type ProfileCardProps } from './cards/ProfileCa
 export { default as Footer } from './Footer/Footer.vue'
 export { default as AssociationBadge, type AssociationBadgeProps } from '@/common/components/badges/AssociationBadge/AssociationBadge.vue'
 export { default as EnabledDisabledStatusBadge } from '@/common/components/badges/EnabledDisabledStatusBadge/EnabledDisabledStatusBadge.vue'
-export { default as SortSelect, type SortSelectProps } from '@/common/components/interaction/selects/SortSelect/SortSelect.vue'
 export { default as DeleteOverlay, type DeleteOverlayProps } from '@/common/components/overlay/DeleteOverlay/DeleteOverlay.vue'

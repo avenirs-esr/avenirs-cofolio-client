@@ -1,12 +1,21 @@
+import type { SortValue } from '#shared/types/sort-criteria.types'
+import type { PropType } from 'vue'
+import { defineComponent } from 'vue'
+
 export const SortSelectStub = defineComponent({
   name: 'SortSelect',
-  props: ['selectedItem'],
-  emits: ['update:selectedItem'],
+  props: {
+    modelValue: {
+      type: Object as PropType<{ itemId: SortValue }>,
+      required: true
+    }
+  },
+  emits: ['update:modelValue'],
   template: `
     <div data-testid="sort-select-stub">
       <select
-        :value="selectedItem?.itemId"
-        @change="$emit('update:selectedItem', { itemId: $event.target.value })"
+        :value="modelValue?.itemId"
+        @change="$emit('update:modelValue', { itemId: $event.target.value })"
       >
         <option value="NAME_ASC">Trier de A à Z</option>
         <option value="NAME_DESC">Trier de Z à A</option>

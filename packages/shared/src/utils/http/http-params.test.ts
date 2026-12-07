@@ -1,8 +1,8 @@
-import type { SortValue } from '@/common/types'
+import type { SortValue } from '#shared/types/sort-criteria.types'
+import { ESortField, ESortOrder } from '#shared/api/avenir-esr/index'
+import { formatSortValue, parseSortValue } from '#shared/utils/http/http-params'
 import { BddTest } from '@avenirs-esr/avenirs-dsav/test-utils'
-import { ESortField, ESortOrder } from '@avenirs-esr/shared/api/avenir-esr'
 import { expect } from 'vitest'
-import { formatSortValue, parseSortValue } from '@/common/utils/http/http-params'
 
 BddTest().given('a sort value formatter and parser based on ESortField/ESortOrder', () => {
   BddTest().when('formatSortValue is called with NAME and ASC', () => {

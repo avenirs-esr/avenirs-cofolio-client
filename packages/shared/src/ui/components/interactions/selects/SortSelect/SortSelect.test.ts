@@ -1,8 +1,8 @@
 import type { VueWrapper } from '@vue/test-utils'
+import SortSelect from '#shared/ui/components/interactions/selects/SortSelect/SortSelect.vue'
 import { AvSelectStub, BddTest } from '@avenirs-esr/avenirs-dsav/test-utils'
 import { mount } from '@vue/test-utils'
 import { beforeEach, expect, vi } from 'vitest'
-import SortSelect from '@/common/components/interaction/selects/SortSelect/SortSelect.vue'
 
 BddTest().given('a sort select component', () => {
   let wrapper: VueWrapper<InstanceType<typeof SortSelect>>
@@ -13,7 +13,7 @@ BddTest().given('a sort select component', () => {
       vi.clearAllMocks()
       wrapper = mount(SortSelect, {
         props: {
-          selectedItem: { itemId: 'NAME_ASC' }
+          modelValue: { itemId: 'NAME_ASC' }
         },
         global: { stubs }
       })
@@ -56,7 +56,7 @@ BddTest().given('a sort select component', () => {
     beforeEach(() => {
       wrapper = mount(SortSelect, {
         props: {
-          selectedItem: { itemId: 'NAME_ASC' }
+          modelValue: { itemId: 'NAME_ASC' }
         },
         global: { stubs }
       })
@@ -70,7 +70,7 @@ BddTest().given('a sort select component', () => {
     })
 
     BddTest().then('it should emit the new selected item', () => {
-      expect(wrapper.emitted('update:selectedItem')?.[0]).toEqual([
+      expect(wrapper.emitted('update:modelValue')?.[0]).toEqual([
         { itemId: 'DATE_DESC' }
       ])
     })

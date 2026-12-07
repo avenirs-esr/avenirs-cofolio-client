@@ -1,16 +1,17 @@
 <script lang="ts" setup>
+import type { SortValue } from '#shared/types/sort-criteria.types'
 import type { AvSelectOption, AvSelectProps, AvSelectSelectedOption } from '@avenirs-esr/avenirs-dsav'
-import type { SortValue } from '@/common/types'
+import { formatSortValue } from '#shared/utils/http/http-params'
 import { AvSelect } from '@avenirs-esr/avenirs-dsav'
 import { ESortField, ESortOrder } from '@avenirs-esr/shared/api/avenir-esr'
+import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { formatSortValue } from '@/common/utils/http/http-params'
 
 export type SortSelectProps = Omit<AvSelectProps, 'options' | 'placeholder' | 'label' | 'selectedText'>
 
 const { labelVisible = true, ...restProps } = defineProps<SortSelectProps>()
 
-const selectedItem = defineModel<{ itemId: SortValue }>('selectedItem')
+const selectedItem = defineModel<{ itemId: SortValue }>()
 
 const { t } = useI18n()
 

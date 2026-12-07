@@ -1,5 +1,4 @@
 export * from './highlight/highlight'
-export * from './http/http-params'
 export * from './number/number'
 export * from './object/object'
 export * from './string/string'
