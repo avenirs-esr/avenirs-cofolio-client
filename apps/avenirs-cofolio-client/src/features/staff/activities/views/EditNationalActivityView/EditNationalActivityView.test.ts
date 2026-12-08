@@ -1,10 +1,10 @@
-import type { ActivityContentDTO, ActivityDraftUpdateRequest } from '@avenirs-esr/shared/api/avenir-esr'
+import type { ActivityContentDTO, ActivityDraftUpdateRequest, GroupDTO, InstitutionDTO } from '@avenirs-esr/shared/api/avenir-esr'
 import type { VueWrapper } from '@vue/test-utils'
 import type { ExposedComponentInstance } from 'tests/utils'
 import type { EditNationalActivityViewContext } from '@/features/staff/activities/views/EditNationalActivityView/EditNationalActivityViewContext'
 import { AvTabsStub, AvTabStub, BddTest } from '@avenirs-esr/avenirs-dsav/test-utils'
 import { PageTitleStub, QuerySuspenseStub, UpdateInProgressBadgeStub } from '@avenirs-esr/shared'
-import { EActivityStatus, getGetActivityContentUrl } from '@avenirs-esr/shared/api/avenir-esr'
+import { EActivityStatus, EGroupType, EInstitutionType, getGetActivityContentUrl } from '@avenirs-esr/shared/api/avenir-esr'
 import { mountComponent } from '@avenirs-esr/shared/test-utils/unit'
 import { flushPromises } from '@vue/test-utils'
 import { addDays, format, parseISO, subDays } from 'date-fns'
@@ -19,7 +19,7 @@ import {
   mockedSubActivityContent,
   mockedSubActivityContentWithPeriod,
 } from '@/__mocks__/fixtures/staffs/activities.fixtures'
-import { mockedDevStudentGroupNode, mockedPrimaryInstitutionNode, mockedProgramNode } from '@/__mocks__/fixtures/staffs/staff-scope.fixtures'
+import { mockedDevStudentGroupNode, mockedProgramNode, mockedSecondaryInstitutionNode } from '@/__mocks__/fixtures/staffs/staff-scope.fixtures'
 import { createGetActivityContentDraftHandler, createGetActivityContentErrorHandler, createUpdateActivityDraftHandler } from '@/__mocks__/msw/handlers/staffs/activities.handlers'
 import { server } from '@/__mocks__/msw/server'
 import { ROUTES } from '@/common/constants'
@@ -64,6 +64,25 @@ const OVERFLOWING_PERIOD: ActivityDraftUpdateRequest = {
   ...WITHIN_PERIOD,
   startDate: format(subDays(parseISO(DATED_ACTIVITY.startDate!), 1), 'yyyy-MM-dd')
 }
+
+const RESOLVED_INSTITUTION: InstitutionDTO = {
+  id: mockedSecondaryInstitutionNode.id,
+  name: mockedSecondaryInstitutionNode.title,
+  type: EInstitutionType.SECONDARY,
+}
+const UNRESOLVED_INSTITUTION_ID = 'unresolved-institution-id'
+
+const RESOLVED_GROUP: GroupDTO = {
+  id: mockedProgramNode.id,
+  name: mockedProgramNode.title,
+  type: EGroupType.PROGRAM,
+  institution: {
+    id: mockedSecondaryInstitutionNode.id,
+    name: mockedSecondaryInstitutionNode.title,
+  },
+  usersCount: 0,
+}
+const UNRESOLVED_GROUP_ID = 'unresolved-group-id'
 
 vi.mock('@vueuse/router', () => ({
   useRouteQuery: vi.fn((_key: string, defaultValue: string) => ref(defaultValue)),
@@ -438,7 +457,7 @@ BddTest().given('a national activity view', () => {
     })
   })
 
-  BddTest().when('the activity has targets', () => {
+  BddTest().when('the activity has targets, some of them unknown by the back-office', () => {
     let capturedPatchBody: ActivityDraftUpdateRequest | undefined
 
     beforeEach(async () => {
@@ -447,8 +466,14 @@ BddTest().given('a national activity view', () => {
       server.use(
         createGetActivityContentDraftHandler(() => ({
           ...mockedActivityContentWithEnrolledStudent1,
-          targetInstitutionIds: [mockedPrimaryInstitutionNode.id],
-          targetGroupIds: [mockedProgramNode.id],
+          targetInstitutions: {
+            resolved: [RESOLVED_INSTITUTION],
+            unresolved: [UNRESOLVED_INSTITUTION_ID],
+          },
+          targetGroups: {
+            resolved: [RESOLVED_GROUP],
+            unresolved: [UNRESOLVED_GROUP_ID],
+          },
         })),
         createUpdateActivityDraftHandler((body) => {
           capturedPatchBody = body
@@ -458,23 +483,23 @@ BddTest().given('a national activity view', () => {
       await mountView()
     })
 
-    BddTest().then('the form should be initialized with the persisted targets', () => {
-      expect(getContext(wrapper).form.getFieldValue('targetInstitutionIds')).toEqual([mockedPrimaryInstitutionNode.id])
-      expect(getContext(wrapper).form.getFieldValue('targetGroupIds')).toEqual([mockedProgramNode.id])
+    BddTest().then('the form should be initialized with the resolved targets followed by the unresolved ones', () => {
+      expect(getContext(wrapper).form.getFieldValue('targetInstitutionIds')).toEqual([RESOLVED_INSTITUTION.id, UNRESOLVED_INSTITUTION_ID])
+      expect(getContext(wrapper).form.getFieldValue('targetGroupIds')).toEqual([RESOLVED_GROUP.id, UNRESOLVED_GROUP_ID])
     })
 
     BddTest().and('the form is submitted after adding a target', () => {
       beforeEach(async () => {
         const context = getContext(wrapper)
-        context.form.setFieldValue('targetGroupIds', [mockedProgramNode.id, mockedDevStudentGroupNode.id])
+        context.form.setFieldValue('targetGroupIds', [...context.form.getFieldValue('targetGroupIds'), mockedDevStudentGroupNode.id])
         await context.form.handleSubmit()
         await flushPromises()
       })
 
-      BddTest().then('the PATCH payload should contain all the targets', () => {
+      BddTest().then('the PATCH payload should contain all the targets, the unresolved ones included', () => {
         expect(capturedPatchBody).toMatchObject({
-          targetInstitutionIds: [mockedPrimaryInstitutionNode.id],
-          targetGroupIds: [mockedProgramNode.id, mockedDevStudentGroupNode.id],
+          targetInstitutionIds: [RESOLVED_INSTITUTION.id, UNRESOLVED_INSTITUTION_ID],
+          targetGroupIds: [RESOLVED_GROUP.id, UNRESOLVED_GROUP_ID, mockedDevStudentGroupNode.id],
         })
       })
     })
