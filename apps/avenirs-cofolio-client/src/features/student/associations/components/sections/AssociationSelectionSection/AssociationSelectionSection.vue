@@ -93,8 +93,10 @@ const searchPlaceholder = computed(() => isFilterable.value
 
 function onDeleteItem (itemId: string) {
   selections.value = {
-    ...selections.value,
-    [activeContextType.value]: activeAssociations.value.filter(({ id }) => id !== itemId)
+    ...Object.fromEntries(
+      Object.entries(selections.value)
+        .map(([key, value]) => [key, value?.filter(({ id }) => id !== itemId)])
+    ),
   }
 }
 

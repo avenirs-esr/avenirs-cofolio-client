@@ -383,6 +383,70 @@ BddTest().given('an association selection section', () => {
     })
   })
 
+  BddTest().when('the user removes an element belonging to another context type', () => {
+    const firstAssociation: Association = {
+      id: 'first-association',
+      title: 'Première association',
+      contextType: firstType
+    }
+
+    const secondAssociation: Association = {
+      id: 'second-association',
+      title: 'Deuxième association',
+      contextType: secondType
+    }
+
+    beforeEach(async () => {
+      await mountWithResults({
+        selections: {
+          [firstType]: [firstAssociation],
+          [secondType]: [secondAssociation]
+        }
+      })
+
+      getLayout().vm.$emit('delete', secondAssociation.id)
+      await nextTick()
+    })
+
+    BddTest().then('it should remove the element from its context type', () => {
+      expectEmittedSelections({
+        [firstType]: [{ value: firstAssociation.id, label: firstAssociation.title }],
+        [secondType]: []
+      })
+    })
+
+    BddTest().then('it should keep the elements belonging to other context types', () => {
+      expect(getLayout().props('items')).toEqual([
+        expect.objectContaining(firstAssociation)
+      ])
+    })
+  })
+
+  BddTest().when('the user removes an element that does not exist in the selections', () => {
+    const association: Association = {
+      id: 'existing-association',
+      title: 'Association existante',
+      contextType: firstType
+    }
+
+    beforeEach(async () => {
+      await mountWithResults({
+        selections: {
+          [firstType]: [association]
+        }
+      })
+
+      getLayout().vm.$emit('delete', 'unknown-association')
+      await nextTick()
+    })
+
+    BddTest().then('it should preserve the existing selections', () => {
+      expectEmittedSelections({
+        [firstType]: [{ value: association.id, label: association.title }]
+      })
+    })
+  })
+
   BddTest().when('the user selects every selectable element', () => {
     beforeEach(async () => {
       await mountWithResults()
