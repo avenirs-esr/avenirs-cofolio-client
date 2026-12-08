@@ -116,6 +116,7 @@ watch(() => quickLinks.value?.unreadNotifications, syncNotifications)
         icon-color="var(--dark-background-primary1)"
         typography-class="n6"
         gap="var(--spacing-md)"
+        wrap-anywhere
         data-testid="notifications-popover-body-title"
       />
     </div>
@@ -172,11 +173,15 @@ watch(() => quickLinks.value?.unreadNotifications, syncNotifications)
 
 <style lang="scss" scoped>
 .notifications-popover-body {
-  width: min(30rem, 100vw);
-  height: fit-content;
-  max-height: min(49.375rem, 100svh);
+  /*
+  Each terms of this calculation are:
+  100dvw for the displayed width of the screen, 2rem for the gap of 1rem on both side of the viewport,
+  2 * var(--spacing-md) for the padding on both sides, and 2px for the popover's border on both sides.
+  */
+  width: min(30rem, 100dvw - 2rem - 2 * var(--spacing-md) - 2px);
+  min-height: 0;
 
-  &__list-wrapper {
+  &__list-wrapper{
     min-height: 0;
     flex: 1;
   }

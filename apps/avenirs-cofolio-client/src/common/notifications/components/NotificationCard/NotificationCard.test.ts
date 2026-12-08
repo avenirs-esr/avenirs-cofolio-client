@@ -5,6 +5,18 @@ import { mount, RouterLinkStub } from '@vue/test-utils'
 import { beforeEach, expect, vi } from 'vitest'
 import NotificationCard from '@/common/notifications/components/NotificationCard/NotificationCard.vue'
 
+const mockIsMobile = ref(false)
+
+vi.mock('@avenirs-esr/avenirs-dsav', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@avenirs-esr/avenirs-dsav')>()
+  return {
+    ...actual,
+    useAvBreakpoints: () => ({
+      isMobile: mockIsMobile,
+    })
+  }
+})
+
 BddTest().given('a notification card', () => {
   let wrapper: VueWrapper<InstanceType<typeof NotificationCard>>
 
@@ -19,6 +31,10 @@ BddTest().given('a notification card', () => {
     seen: true,
     createdAt: '2024-06-01T10:00:00Z'
   }
+
+  beforeEach(() => {
+    mockIsMobile.value = false
+  })
 
   BddTest().when('the component is mounted', () => {
     beforeEach(() => {
@@ -54,6 +70,25 @@ BddTest().given('a notification card', () => {
 
     BddTest().then('it should rendered the redirect icon', () => {
       expect(wrapper.find('[data-testid="notification-card-redirect-icon"]').exists()).toBe(true)
+    })
+  })
+
+  BddTest().when('the component is mounted on mobile', () => {
+    beforeEach(() => {
+      vi.clearAllMocks()
+      mockIsMobile.value = true
+      wrapper = mount(NotificationCard, {
+        props,
+        global: { stubs }
+      })
+    })
+
+    BddTest().then('it should render the bullet', () => {
+      expect(wrapper.find('[data-testid="notification-card-bullet"]').exists()).toBe(true)
+    })
+
+    BddTest().then('it should not render the icon', () => {
+      expect(wrapper.find('[data-testid="notification-card-icon"]').exists()).toBe(false)
     })
   })
 
