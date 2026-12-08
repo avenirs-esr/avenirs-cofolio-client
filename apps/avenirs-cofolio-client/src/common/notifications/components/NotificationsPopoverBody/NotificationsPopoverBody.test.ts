@@ -66,6 +66,7 @@ BddTest().given('a notifications popover body', () => {
       expect(title.exists()).toBe(true)
       expect(title.props('icon')).toBe(MDI_ICONS.NOTIFICATIONS_NONE)
       expect(title.props('text')).toBe('10 notifications non lues')
+      expect(title.props('wrapAnywhere')).toBe(true)
     })
 
     BddTest().then('it should not render the list content', () => {
@@ -107,6 +108,7 @@ BddTest().given('a notifications popover body', () => {
       expect(title.exists()).toBe(true)
       expect(title.props('icon')).toBe(MDI_ICONS.NOTIFICATIONS_NONE)
       expect(title.props('text')).toBe('Aucune notification non lue')
+      expect(title.props('wrapAnywhere')).toBe(true)
     })
 
     BddTest().then('it should not render the list content', () => {

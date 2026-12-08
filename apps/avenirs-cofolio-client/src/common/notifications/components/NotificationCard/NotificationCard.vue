@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import type { Slot } from 'vue'
 import type { RouteLocationRaw } from 'vue-router'
-import { AvIcon, MDI_ICONS, MS_ICONS } from '@avenirs-esr/avenirs-dsav'
+import { AvIcon, MDI_ICONS, MS_ICONS, useAvBreakpoints } from '@avenirs-esr/avenirs-dsav'
 import { Card, useDateUtils } from '@avenirs-esr/shared'
 import { RouterLink } from 'vue-router'
 
@@ -27,6 +27,8 @@ const emit = defineEmits<{
 defineSlots<{
   default: Slot
 }>()
+
+const { isMobile } = useAvBreakpoints()
 
 const { formatLastModified } = useDateUtils()
 
@@ -70,6 +72,7 @@ onMounted(() => {
                 data-testid="notification-card-bullet"
               />
               <AvIcon
+                v-if="!isMobile"
                 :name="MS_ICONS.CHAT_OUTLINE_ROUNDED"
                 :size="1.5"
                 color="var(--dark-background-primary1)"
@@ -79,7 +82,7 @@ onMounted(() => {
           </div>
 
           <div class="av-col av-w-full av-gap-xxxs">
-            <div class="av-row">
+            <div class="av-row av-wrap-anywhere">
               <slot />
             </div>
             <div class="av-row">
