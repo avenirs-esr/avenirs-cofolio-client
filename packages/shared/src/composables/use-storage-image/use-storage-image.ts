@@ -10,9 +10,14 @@ import { computed, onBeforeUnmount, ref, toValue, watch } from 'vue'
  *
  * @param fileId - Identifiant du fichier (valeur, ref ou getter).
  * @param defaultPicture - Type d'image par défaut à charger quand `fileId` est absent.
+ * @param scope - Portée de l'image à charger
  * @returns `url` : URL d'objet de l'image, `undefined` tant qu'aucune image n'est disponible.
  */
-export function useStorageImage (fileId: MaybeRefOrGetter<string | undefined>, defaultPicture?: 'profile' | 'cover' | 'none', scope: 'public' | 'back-office' = 'public') {
+export function useStorageImage (
+  fileId: MaybeRefOrGetter<string | undefined>,
+  defaultPicture: 'profile' | 'cover' | 'none' = 'none',
+  scope: 'public' | 'back-office' = 'public'
+) {
   const hasFile = computed(() => !!toValue(fileId))
   const isDefaultEnabled = (kind: 'profile' | 'cover') => computed(() => !hasFile.value && defaultPicture === kind)
 
