@@ -1,4 +1,15 @@
-import type { SubActivityOverviewDTO } from '@avenirs-esr/shared/api/avenir-esr'
+import type { ActivityContentDTO, SubActivityOverviewDTO } from '@avenirs-esr/shared/api/avenir-esr'
+
+export const mockedActivityContentEmptyTargets: Pick<ActivityContentDTO, 'targetInstitutions' | 'targetGroups'> = {
+  targetInstitutions: {
+    resolved: [],
+    unresolved: [],
+  },
+  targetGroups: {
+    resolved: [],
+    unresolved: [],
+  },
+}
 
 export const mockedSubActivitiesOverviewDTO: SubActivityOverviewDTO[] = [
   { id: 'sub-activity-1', title: 'Analyser la situation', publishable: true },

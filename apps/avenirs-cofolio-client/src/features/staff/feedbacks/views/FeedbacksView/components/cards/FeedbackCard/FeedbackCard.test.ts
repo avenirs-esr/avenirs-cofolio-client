@@ -4,6 +4,7 @@ import { CardStub } from '@avenirs-esr/shared'
 import { EActivityStatus, EActivityThematic, EFeedbackStatus } from '@avenirs-esr/shared/api/avenir-esr'
 import { mountComponent } from '@avenirs-esr/shared/test-utils/unit'
 import { beforeEach, expect, vi } from 'vitest'
+import { mockedActivityContentEmptyTargets } from '@/__mocks__/fixtures/shared/activities.fixtures'
 import { FeedbackIterationBadgeStub } from '@/features/staff/feedbacks/components/badges/FeedbackIterationBadge/FeedbackIterationBadge.stub'
 import { FeedbackStatusBadgeStub } from '@/features/staff/feedbacks/components/badges/FeedbackStatusBadge/FeedbackStatusBadge.stub'
 import FeedbackCard from '@/features/staff/feedbacks/views/FeedbacksView/components/cards/FeedbackCard/FeedbackCard.vue'
@@ -43,6 +44,7 @@ const feedback: FeedbackStaffListItemDTO = {
     enableReflection: false,
     traceAllowedAssociations: 0,
     rights: [],
+    ...mockedActivityContentEmptyTargets,
     subActivities: [],
     createdAt: '2025-03-15T10:00:00.000Z',
     updatedAt: '2025-03-18T14:30:00.000Z',

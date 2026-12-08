@@ -14,6 +14,7 @@ import {
 import { mountComponent } from '@avenirs-esr/shared/test-utils/unit'
 import { flushPromises } from '@vue/test-utils'
 import { beforeEach, expect, vi } from 'vitest'
+import { mockedActivityContentEmptyTargets } from '@/__mocks__/fixtures/shared/activities.fixtures'
 import {
   SectionNavigationLayoutStub,
 } from '@/common/components/layout/SectionNavigationLayout/SectionNavigationLayout.stub'
@@ -78,6 +79,7 @@ BddTest().given('a project activity layout component', () => {
       recommendedCompletionContexts: '- Première période\n- Deuxième période',
       rights: [],
       subActivities: [],
+      ...mockedActivityContentEmptyTargets,
       createdAt: '2025-01-01T10:00:00Z',
       updatedAt: '2025-01-02T10:00:00Z',
       national: false,
