@@ -48,6 +48,11 @@
         },
         "ActivityPeriodDisplay": {
           "title": "Achievement period"
+        },
+        "base": {
+          "ActivityBanner": {
+            "alt": "Decorative image of the activity"
+          }
         }
       },
       "contentSectionTypes": {
