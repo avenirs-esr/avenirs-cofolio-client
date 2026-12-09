@@ -1,9 +1,11 @@
 <script lang="ts" setup>
 import type { AvTableColumn } from '@avenirs-esr/avenirs-dsav'
-import type { ContextualAuthorizationDTO, EAuthorization, EAuthorizationEntityType } from '@avenirs-esr/shared/api/avenir-esr'
+import type { ContextualAuthorizationDTO, EAuthorization } from '@avenirs-esr/shared/api/avenir-esr'
 import { AvTable, useAvBreakpoints } from '@avenirs-esr/avenirs-dsav'
 import { Card } from '@avenirs-esr/shared'
+import { EActivityStatus, EAuthorizationEntityType } from '@avenirs-esr/shared/api/avenir-esr'
 import { useI18n } from 'vue-i18n'
+import { ROUTES } from '@/common/constants'
 import AuthorizationTypeBadge from '@/features/staff/admin/views/InstitutionUserDetailedView/components/badges/AuthorizationTypeBadge/AuthorizationTypeBadge.vue'
 import AuthorizationEntityName from '@/features/staff/admin/views/InstitutionUserDetailedView/components/base/UniversesList/AuthorizationEntityName/AuthorizationEntityName.vue'
 
@@ -55,22 +57,33 @@ const columns = computed<AvTableColumn<UserContextualAuthorizationsTableRow>[]>(
     class="av-col av-gap-sm"
     data-testid="user-permissions-cards"
   >
-    <Card
+    <RouterLink
       v-for="row in rows"
       :key="row.id"
-      radius="var(--radius-lg)"
+      :to="{
+        name: ROUTES.STAFF.ACTIVITY_CATALOG.name,
+        params: {
+          id: row.id,
+          status: row.entityType === EAuthorizationEntityType.ACTIVITY ? EActivityStatus.PUBLISHED : EActivityStatus.DRAFT,
+        },
+      }"
+      target="_blank"
+      rel="noopener noreferrer"
+      data-testid="user-permissions-card-link"
     >
-      <div class="av-col av-gap-sm">
-        <span class="b2-bold">{{ row.entityName }}</span>
-        <AuthorizationTypeBadge :type="row.authorization" />
-        <span
-          class="b2-regular"
-          data-testid="authorization-description"
-        >
-          {{ row.authorizationDescription }}
-        </span>
-      </div>
-    </Card>
+      <Card radius="var(--radius-lg)">
+        <div class="av-col av-gap-sm">
+          <AuthorizationEntityName :entity="{ id: row.id, name: row.entityName, type: row.entityType }" />
+          <AuthorizationTypeBadge :type="row.authorization" />
+          <span
+            class="b2-regular"
+            data-testid="authorization-description"
+          >
+            {{ row.authorizationDescription }}
+          </span>
+        </div>
+      </Card>
+    </RouterLink>
   </div>
   <AvTable
     v-else
@@ -98,3 +111,10 @@ const columns = computed<AvTableColumn<UserContextualAuthorizationsTableRow>[]>(
     </template>
   </AvTable>
 </template>
+
+<style lang="scss" scoped>
+:deep(.av-card:hover) {
+  border: 1px solid var(--dark-background-primary1) !important;
+  box-shadow: 0 0 0 2px var(--dark-background-primary1);
+}
+</style>

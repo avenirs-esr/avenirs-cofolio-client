@@ -3,10 +3,11 @@ import type { ContextualAuthorizationDTO, EAuthorization } from '@avenirs-esr/sh
 import type { VueWrapper } from '@vue/test-utils'
 import { AvTableStub, BddTest } from '@avenirs-esr/avenirs-dsav/test-utils'
 import { CardStub } from '@avenirs-esr/shared'
-import { EAuthorizationEntityType } from '@avenirs-esr/shared/api/avenir-esr'
+import { EActivityStatus, EAuthorizationEntityType } from '@avenirs-esr/shared/api/avenir-esr'
 import { mountComponent } from '@avenirs-esr/shared/test-utils/unit'
-import { flushPromises } from '@vue/test-utils'
+import { flushPromises, RouterLinkStub } from '@vue/test-utils'
 import { beforeEach, expect, vi } from 'vitest'
+import { ROUTES } from '@/common/constants'
 import AuthorizationTypeBadge from '@/features/staff/admin/views/InstitutionUserDetailedView/components/badges/AuthorizationTypeBadge/AuthorizationTypeBadge.vue'
 import AuthorizationEntityName from '@/features/staff/admin/views/InstitutionUserDetailedView/components/base/UniversesList/AuthorizationEntityName/AuthorizationEntityName.vue'
 import UserContextualAuthorizationsTable from '@/features/staff/admin/views/InstitutionUserDetailedView/components/dataDisplay/UserContextualAuthorizationsTable/UserContextualAuthorizationsTable.vue'
@@ -43,6 +44,7 @@ BddTest().given('a user contextual authorizations table', () => {
   const stubs = {
     AvTable: AvTableStub,
     Card: CardStub,
+    RouterLink: RouterLinkStub,
   }
 
   const mountWith = async (options: {
@@ -67,6 +69,7 @@ BddTest().given('a user contextual authorizations table', () => {
   const getAuthorizationBadges = () => wrapper.findAllComponents(AuthorizationTypeBadge)
   const getEntityNames = () => wrapper.findAllComponents(AuthorizationEntityName)
   const getDescriptions = () => wrapper.findAll('[data-testid="authorization-description"]')
+  const getCardLinks = () => wrapper.findAllComponents(RouterLinkStub)
 
   beforeEach(() => {
     vi.clearAllMocks()
@@ -200,6 +203,48 @@ BddTest().given('a user contextual authorizations table', () => {
       expect(names[0]).toContain('Activité 1')
       expect(names[1]).toContain('Activité 1')
       expect(names[2]).toContain('Activité 2')
+    })
+
+    BddTest().then('it should make each card a link to the activity opening in a new tab', () => {
+      const cardLinks = getCardLinks()
+
+      expect(cardLinks).toHaveLength(3)
+      expect(cardLinks[0].props('to')).toStrictEqual({
+        name: ROUTES.STAFF.ACTIVITY_CATALOG.name,
+        params: { id: 'activity-1', status: EActivityStatus.PUBLISHED },
+      })
+      expect(cardLinks[1].props('to')).toStrictEqual({
+        name: ROUTES.STAFF.ACTIVITY_CATALOG.name,
+        params: { id: 'activity-1', status: EActivityStatus.PUBLISHED },
+      })
+      expect(cardLinks[2].props('to')).toStrictEqual({
+        name: ROUTES.STAFF.ACTIVITY_CATALOG.name,
+        params: { id: 'activity-2', status: EActivityStatus.DRAFT },
+      })
+      expect(cardLinks.every(cardLink => cardLink.attributes('target') === '_blank')).toBe(true)
+      expect(cardLinks.every(cardLink => cardLink.attributes('rel') === 'noopener noreferrer')).toBe(true)
+    })
+
+    BddTest().then('it should render an entity name without its own navigation in each card', () => {
+      expect(getEntityNames()).toHaveLength(3)
+      expect(getEntityNames().map(entity => entity.props('entity'))).toEqual([
+        {
+          id: 'activity-1',
+          name: 'Activité 1',
+          type: EAuthorizationEntityType.ACTIVITY,
+        },
+        {
+          id: 'activity-1',
+          name: 'Activité 1',
+          type: EAuthorizationEntityType.ACTIVITY,
+        },
+        {
+          id: 'activity-2',
+          name: 'Activité 2',
+          type: EAuthorizationEntityType.ACTIVITY_DRAFT,
+        },
+      ])
+      expect(getEntityNames().every(entity => !entity.props('withNav'))).toBe(true)
     })
   })
 
