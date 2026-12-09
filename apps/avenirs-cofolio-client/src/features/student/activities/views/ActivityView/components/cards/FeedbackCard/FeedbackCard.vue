@@ -17,7 +17,7 @@ const { t } = useI18n()
 
 const i18nKey = 'student.activities.views.ActivityView.FeedbackCard'
 
-const titleLabel = computed(() => `${t(`${i18nKey}.receivedAt`)} ${format(new Date(feedback.createdAt), 'dd/MM/yyyy')}`)
+const titleLabel = computed(() => `${t(`${i18nKey}.receivedAt`)} ${format(new Date(feedback.updatedAt), 'dd/MM/yyyy')}`)
 
 const staffLabel = computed(() =>
   `${feedback.staff?.firstName?.[0]}. ${feedback.staff?.lastName} (${t(`${i18nKey}.staffRole`)})`
