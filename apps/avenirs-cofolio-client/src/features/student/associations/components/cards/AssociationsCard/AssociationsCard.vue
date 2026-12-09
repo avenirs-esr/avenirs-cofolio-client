@@ -35,7 +35,7 @@ defineProps<AssociatedDeclaredActivitiesCardProps>()
     <div
       v-if="$slots.default"
       data-testid="associations-card-container"
-      class="av-row av-wrap av-align-center av-gap-md"
+      class="av-row av-wrap av-align-center av-gap-md av-wrap-anywhere"
     >
       <slot />
     </div>

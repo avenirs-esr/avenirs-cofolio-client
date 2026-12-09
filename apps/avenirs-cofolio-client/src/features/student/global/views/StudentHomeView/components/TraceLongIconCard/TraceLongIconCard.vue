@@ -21,7 +21,7 @@ defineProps<TraceLongIconCardProps>()
     :to="{ name: ROUTES.STUDENT.TRACE.name, params: { id: trace.id } }"
     data-testid="trace-long-icon-card"
   >
-    <div class="av-row av-gap-sm">
+    <div class="av-row av-gap-sm av-wrap">
       <TraceAuthorTypeBadge :author-type="trace.authorType" />
       <TraceAiProducedBadge :ai-produced="!!trace.aiUseJustification" />
     </div>

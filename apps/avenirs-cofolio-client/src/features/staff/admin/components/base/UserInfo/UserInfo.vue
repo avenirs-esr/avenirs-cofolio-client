@@ -74,16 +74,16 @@ const routerProps = computed(() => withNav ? { to: to.value } : {})
       data-testid="default-account-icon"
     />
 
-    <div class="av-col">
+    <div class="av-col av-ellipsis-container">
       <span
-        class="name b2-bold"
+        class="name b2-bold av-ellipsis"
         data-testid="name"
       >
         {{ fullName }}
       </span>
       <span
         v-if="user.email"
-        class="b2-regular"
+        class="b2-regular av-ellipsis"
         data-testid="email"
       >
         {{ user.email }}
