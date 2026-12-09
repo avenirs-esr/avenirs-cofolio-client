@@ -18,12 +18,18 @@ export interface FilterEntityProps {
    * Add a singular form for the SearchEntityInput (e.g. 'a trace' will give 'Search a trace').
    * Add a plural form for the filter button (e.g. 'traces' will give 'Filter traces').
    */
-  entityName: (count: number) => string
+  entityName?: (count: number) => string
 
   /**
    * Placeholder text for the SearchEntityInput
    */
   entityPlaceholder?: string
+
+  /**
+   * Whether to include a search input.
+   * @default false
+   */
+  withSearch?: boolean
 
   /**
    * Whether to include a date period filter.
@@ -37,7 +43,7 @@ export interface FilterEntityProps {
   periodPlaceholder?: string
 }
 
-const { withPeriod = false } = defineProps<FilterEntityProps>()
+const { withSearch = false, withPeriod = false, entityName = undefined } = defineProps<FilterEntityProps>()
 
 const emit = defineEmits<{
   (e: 'resetFilters'): void
@@ -71,6 +77,14 @@ const i18nKey = 'global.components.interactions.inputs.FilterEntity'
 const SINGULAR = 1
 const PLURAL = 2
 
+function finalEntityName (count: number) {
+  if (entityName) {
+    return entityName(count)
+  }
+
+  return t(`${i18nKey}.entityName`, { count })
+}
+
 function resetAllFilters () {
   search.value = DEFAULT_SEARCH
   sort.value = DEFAULT_SORT
@@ -83,7 +97,7 @@ function resetAllFilters () {
 <template>
   <AvButton
     v-if="isMobile"
-    :label="t(`${i18nKey}.filter`, { entityName: entityName(PLURAL) })"
+    :label="t(`${i18nKey}.filter`, { entityName: finalEntityName(PLURAL) })"
     variant="OUTLINED"
     :icon="MDI_ICONS.FILTER_OUTLINE"
     data-testid="filter-button"
@@ -99,8 +113,9 @@ function resetAllFilters () {
   >
     <div class="av-row av-gap-sm av-wrap av-align-end">
       <SearchEntityInput
+        v-if="withSearch"
         v-model="search"
-        :entity-name="entityName(SINGULAR)"
+        :entity-name="finalEntityName(SINGULAR)"
         :entity-placeholder="entityPlaceholder"
       />
       <DatePeriodPicker

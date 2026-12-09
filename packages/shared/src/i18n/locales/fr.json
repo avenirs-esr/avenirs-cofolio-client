@@ -208,6 +208,7 @@
           },
           "FilterEntity": {
             "close": "Fermer",
+            "entityName": "un élément | les éléments",
             "filter": "Filtrer {entityName}",
             "reset": "Réinitialiser les filtres"
           },

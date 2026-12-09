@@ -101,8 +101,10 @@ BddTest().given('a trace filter container', () => {
       const filterEntity = getFilterEntity()
 
       expect(filterEntity.exists()).toBe(true)
-      expect(filterEntity.props('entityName')(1)).toBe('une trace associée')
-      expect(filterEntity.props('entityName')(2)).toBe('les traces')
+      expect(filterEntity.props('withSearch')).toBe(true)
+      expect(filterEntity.props('entityName')).toBeDefined()
+      expect(filterEntity.props('entityName')!(1)).toBe('une trace associée')
+      expect(filterEntity.props('entityName')!(2)).toBe('les traces')
     })
 
     BddTest().then('it should enable the period filter', () => {
@@ -128,9 +130,10 @@ BddTest().given('a trace filter container', () => {
 
     BddTest().then('it should configure FilterEntity with the unassociated entity name', () => {
       const filterEntity = getFilterEntity()
-
-      expect(filterEntity.props('entityName')(1)).toBe('une trace non associée')
-      expect(filterEntity.props('entityName')(2)).toBe('les traces')
+      expect(filterEntity.props('withSearch')).toBe(true)
+      expect(filterEntity.props('entityName')).toBeDefined()
+      expect(filterEntity.props('entityName')!(1)).toBe('une trace non associée')
+      expect(filterEntity.props('entityName')!(2)).toBe('les traces')
     })
   })
 

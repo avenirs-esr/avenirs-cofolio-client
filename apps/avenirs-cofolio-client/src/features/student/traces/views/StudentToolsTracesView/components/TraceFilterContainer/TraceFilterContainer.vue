@@ -70,6 +70,7 @@ watch(fileGlobalTypesSelected, (newFileGlobalTypes) => {
     v-model:from-date="fromDateSelected"
     v-model:to-date="toDateSelected"
     :entity-name="getEntityName"
+    with-search
     with-period
     :period-placeholder="t('global.dates.periodPlaceholder.default')"
     @reset-filters="resetAllFilters"
