@@ -32,7 +32,7 @@ const { isMobile } = useAvBreakpoints()
 const readonly = ref(true)
 const content = ref(perspective ?? '<p></p>')
 const sanitizedContent = computed(() => DOMPurify.sanitize(content.value))
-const charCount = ref(0)
+const charCount = ref<number>()
 
 const { mutate: mutateUpdateReflection, isPending: isPendingSave } = useUpdateReflection()
 
