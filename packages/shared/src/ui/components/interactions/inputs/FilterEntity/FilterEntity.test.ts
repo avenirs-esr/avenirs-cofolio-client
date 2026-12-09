@@ -29,6 +29,10 @@ const DEFAULT_SORT = {
   itemId: formatSortValue(ESortField.DATE, ESortOrder.DESC),
 }
 
+const UPDATED_SORT = {
+  itemId: formatSortValue(ESortField.NAME, ESortOrder.ASC),
+}
+
 const mockIsMobile = ref(false)
 
 vi.mock('@avenirs-esr/avenirs-dsav', async (importOriginal) => {
@@ -120,8 +124,8 @@ BddTest().given('a filter entity component', () => {
       expect(getDatePeriodPicker().exists()).toBe(false)
     })
 
-    BddTest().then('it should configure the default sort', () => {
-      expect(getSortSelect().props('modelValue')).toEqual(DEFAULT_SORT)
+    BddTest().then('it should not display the sort select by default', () => {
+      expect(getSortSelect().exists()).toBe(false)
     })
 
     BddTest().then('it should display the reset button', () => {
@@ -162,6 +166,10 @@ BddTest().given('a filter entity component', () => {
 
       expect(searchInput.props('entityName')).toBe(ENTITY_NAME_SINGULAR)
       expect(searchInput.props('entityPlaceholder')).toBe(ENTITY_PLACEHOLDER)
+    })
+
+    BddTest().then('it should initialize the search model with an empty value', () => {
+      expect(getSearchInput().props('modelValue')).toBe(DEFAULT_SEARCH)
     })
   })
 
@@ -226,6 +234,34 @@ BddTest().given('a filter entity component', () => {
     })
   })
 
+  BddTest().when('the sort filter is enabled', () => {
+    beforeEach(() => {
+      mountComponent({
+        props: {
+          withSort: true,
+        },
+      })
+    })
+
+    BddTest().then('it should display the sort select', () => {
+      expect(getSortSelect().exists()).toBe(true)
+    })
+
+    BddTest().then('it should initialize the sort model with the default sort', () => {
+      expect(getSortSelect().props('modelValue')).toEqual(DEFAULT_SORT)
+    })
+
+    BddTest().and('the sort is changed', () => {
+      beforeEach(async () => {
+        await setSort(ESortField.NAME, ESortOrder.ASC)
+      })
+
+      BddTest().then('it should update the sort model', () => {
+        expect(getLastEmittedSort()).toEqual([UPDATED_SORT])
+      })
+    })
+  })
+
   BddTest().when('a search term is entered', () => {
     beforeEach(async () => {
       mountComponent({
@@ -243,14 +279,16 @@ BddTest().given('a filter entity component', () => {
 
   BddTest().when('the sort is changed', () => {
     beforeEach(async () => {
-      mountComponent()
+      mountComponent({
+        props: {
+          withSort: true,
+        },
+      })
       await setSort(ESortField.NAME, ESortOrder.ASC)
     })
 
     BddTest().then('it should update the sort model', () => {
-      expect(getLastEmittedSort()).toEqual([{
-        itemId: formatSortValue(ESortField.NAME, ESortOrder.ASC),
-      }])
+      expect(getLastEmittedSort()).toEqual([UPDATED_SORT])
     })
   })
 
@@ -273,8 +311,10 @@ BddTest().given('a filter entity component', () => {
       mountComponent({
         props: {
           withSearch: true,
+          withSort: true,
         },
       })
+
       await setSearch('mathématiques')
       await setSort(ESortField.NAME, ESortOrder.ASC)
     })
@@ -304,6 +344,7 @@ BddTest().given('a filter entity component', () => {
         props: {
           withSearch: true,
           withPeriod: true,
+          withSort: true,
           periodPlaceholder: PERIOD_PLACEHOLDER,
         },
       })

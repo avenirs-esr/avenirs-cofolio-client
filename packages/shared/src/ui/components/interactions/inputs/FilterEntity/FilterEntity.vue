@@ -38,12 +38,18 @@ export interface FilterEntityProps {
   withPeriod?: boolean
 
   /**
+   * Whether to include a sort input.
+   * @default false
+   */
+  withSort?: boolean
+
+  /**
    * Placeholder text for the date period picker
    */
   periodPlaceholder?: string
 }
 
-const { withSearch = false, withPeriod = false, entityName = undefined } = defineProps<FilterEntityProps>()
+const { withSearch = false, withPeriod = false, entityName = undefined, withSort = false } = defineProps<FilterEntityProps>()
 
 const emit = defineEmits<{
   (e: 'resetFilters'): void
@@ -130,7 +136,10 @@ function resetAllFilters () {
         label-visible
       />
       <slot />
-      <SortSelect v-model="sort" />
+      <SortSelect
+        v-if="withSort"
+        v-model="sort"
+      />
       <AvButton
         :label="t(`${i18nKey}.reset`)"
         :icon="MDI_ICONS.REFRESH"

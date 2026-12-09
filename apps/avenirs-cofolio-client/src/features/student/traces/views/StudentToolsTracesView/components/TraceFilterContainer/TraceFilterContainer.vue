@@ -72,6 +72,7 @@ watch(fileGlobalTypesSelected, (newFileGlobalTypes) => {
     :entity-name="getEntityName"
     with-search
     with-period
+    with-sort
     :period-placeholder="t('global.dates.periodPlaceholder.default')"
     @reset-filters="resetAllFilters"
   >

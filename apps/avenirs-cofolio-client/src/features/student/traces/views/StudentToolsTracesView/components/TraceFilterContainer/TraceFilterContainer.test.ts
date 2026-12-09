@@ -114,6 +114,12 @@ BddTest().given('a trace filter container', () => {
       expect(filterEntity.props('periodPlaceholder')).toBe('Sélectionner une période')
     })
 
+    BddTest().then('it should enable the sort filter', () => {
+      const filterEntity = getFilterEntity()
+
+      expect(filterEntity.props('withSort')).toBe(true)
+    })
+
     BddTest().then('it should render the file type multiselect', () => {
       expect(getFileTypeMultiselect().exists()).toBe(true)
     })

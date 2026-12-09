@@ -23,6 +23,11 @@ export const FilterEntityStub = defineComponent({
       required: false,
       default: false,
     },
+    withSort: {
+      type: Boolean,
+      required: false,
+      default: false,
+    },
     periodPlaceholder: {
       type: String,
       required: false,
