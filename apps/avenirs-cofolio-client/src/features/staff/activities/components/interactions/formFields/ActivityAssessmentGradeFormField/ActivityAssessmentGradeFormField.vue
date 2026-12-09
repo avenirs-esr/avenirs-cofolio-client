@@ -11,6 +11,7 @@ import { ACTIVITY_ASSESSMENT_GRADE_MAX_DECIMALS } from '@/features/staff/activit
 
 interface ActivityAssessmentGradeFormFieldProps extends AvInteractiveProps {
   form: EditActivityForm
+  gradeEnabled?: boolean
 }
 
 defineOptions({ inheritAttrs: false })
@@ -18,7 +19,8 @@ defineOptions({ inheritAttrs: false })
 const {
   form,
   disabled = false,
-  disabledTooltip
+  disabledTooltip,
+  gradeEnabled
 } = defineProps<ActivityAssessmentGradeFormFieldProps>()
 
 const emit = defineEmits<{
@@ -34,8 +36,8 @@ const { t } = useI18n()
 const { validateAssessmentGrade } = useEditNationalActivityFormValidators()
 
 const grade = form.useStore(state => state.values.assessmentGrade)
-const isGradeEnabled = ref(grade.value !== undefined)
-const withGrade = computed(() => isGradeEnabled.value || grade.value !== undefined)
+
+const withGrade = computed(() => gradeEnabled || grade.value !== undefined)
 
 function getGradeDecimals (value: string | number): number {
   return Math.min(countDecimals(value), ACTIVITY_ASSESSMENT_GRADE_MAX_DECIMALS)
@@ -60,7 +62,6 @@ function commit (field: FieldApi, value: FieldValue) {
 }
 
 function onGradeToggle (field: FieldApi, value: boolean) {
-  isGradeEnabled.value = value
   isGradeFormatted.value = true
 
   emit('updateGradeEnabled', value)
