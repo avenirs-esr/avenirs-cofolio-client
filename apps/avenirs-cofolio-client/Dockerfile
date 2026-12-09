@@ -4,7 +4,8 @@
 #   docker build -f apps/avenirs-cofolio-client/Dockerfile .
 #
 # Vite fige ces valeurs dans le JavaScript au moment du build. Les valeurs par défaut
-# sont celles de srv-dev : l'API passe par le proxy Apache du poste (http://localhost/apim/).
+# sont celles de srv-dev : l'API est appelée en relatif (/apim/), via le proxy Apache qui
+# sert aussi le front. La même image fonctionne donc sur tous les hôtes (poste, dev, qualif, recette).
 #
 # Le build JS ne dépend pas de l'architecture : il tourne une seule fois sur celle
 # du runner ($BUILDPLATFORM), seule l'image Nginx finale existe en amd64 et arm64.
@@ -15,7 +16,7 @@ FROM --platform=$BUILDPLATFORM node:${NODE_VERSION} AS build
 ARG PNPM_VERSION=10.34.2
 ARG APP=avenirs-cofolio-client
 ARG BASE_PATH=/cofolio/
-ARG API_URL=http://localhost/apim/
+ARG API_URL=/apim/
 ARG DEMO_MODE=false
 ENV IS_DOCKER=true HUSKY=0 CI=true
 RUN npm install --global "pnpm@${PNPM_VERSION}"
