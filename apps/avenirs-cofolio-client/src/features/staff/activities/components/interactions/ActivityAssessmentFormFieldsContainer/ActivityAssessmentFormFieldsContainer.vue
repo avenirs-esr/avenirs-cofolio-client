@@ -18,7 +18,7 @@ interface ActivityAssessmentFormFieldsContainerProps extends AvInteractiveProps 
 const {
   form,
   disabled = false,
-  disabledTooltip
+  disabledTooltip,
 } = defineProps<ActivityAssessmentFormFieldsContainerProps>()
 
 const emit = defineEmits<{
@@ -28,7 +28,7 @@ const emit = defineEmits<{
 }>()
 
 const { t } = useI18n()
-const { validateAssessmentGrade, validateAssessmentOptions } = useEditNationalActivityFormValidators()
+const { validateAssessmentGrade } = useEditNationalActivityFormValidators()
 
 const comment = form.useStore(state => state.values.assessmentComment)
 const grade = form.useStore(state => state.values.assessmentGrade)
@@ -40,8 +40,8 @@ const hasOption = computed(() => comment.value || validation.value || grade.valu
 const isEnabled = ref(hasOption.value)
 const isGradeEnabled = ref(grade.value !== undefined)
 
-const enabled = computed(() => isEnabled.value || hasOption.value)
-const withGrade = computed(() => isGradeEnabled.value || grade.value !== undefined)
+const enabled = computed(() => isEnabled.value)
+const withGrade = computed(() => isGradeEnabled.value)
 
 const infoMessage = computed(() => disabled
   ? t('staff.activities.views.EditNationalActivityView.informations.disabled')
@@ -64,6 +64,7 @@ function clearErrors () {
 
 function onEnabledToggle (value: boolean) {
   isEnabled.value = value
+  emit('updateAssessmentEnabled', value)
 
   if (value) {
     return
@@ -80,11 +81,19 @@ function onEnabledToggle (value: boolean) {
   })
 }
 
+function onValidationChange () {
+  if (form.state.values.assessmentValidation) {
+    isGradeEnabled.value = false
+    form.setFieldValue('assessmentGrade', undefined)
+  }
+  emit('autosave', { assessment: toActivityAssessmentRequest(form.state.values) })
+}
+
 function onOptionChange () {
   clearOptionsError()
 
   const values = form.state.values
-  if (validateAssessmentOptions(values, withGrade.value) || validateAssessmentGrade(values.assessmentGrade, withGrade.value)) {
+  if (validateAssessmentGrade(values.assessmentGrade, withGrade.value)) {
     return
   }
 
@@ -95,7 +104,16 @@ function onOptionChange () {
 
 function onUpdateGradeEnabled (value: boolean) {
   isGradeEnabled.value = value
+
+  if (value) {
+    form.setFieldValue('assessmentValidation', false)
+  }
+  else {
+    form.setFieldValue('assessmentGrade', undefined)
+  }
+
   clearErrors()
+  onOptionChange()
 }
 
 watch(enabled, value => emit('updateAssessmentEnabled', value), { immediate: true })
@@ -136,18 +154,17 @@ watch(withGrade, value => emit('updateGradeEnabled', value), { immediate: true }
         />
 
         <ActivityAssessmentValidationFormField
-          v-if="!withGrade"
           :form
           :disabled
           :disabled-tooltip
-          @change="onOptionChange"
+          @change="onValidationChange"
         />
 
         <ActivityAssessmentGradeFormField
-          v-if="!validation"
           :form
           :disabled
           :disabled-tooltip
+          :grade-enabled="isGradeEnabled"
           @change="onOptionChange"
           @update-grade-enabled="onUpdateGradeEnabled"
         />
