@@ -40,7 +40,7 @@ const componentToRender = computed(() => to ? 'RouterLink' : 'div')
             :size="1.5"
           />
         </div>
-        <div class="av-col av-gap-xs">
+        <div class="av-col av-gap-xs av-ellipsis-container">
           <AvTooltip
             :disabled="!isTruncated"
             :content="title"

@@ -31,7 +31,7 @@ const longIconCardProps = computed(() => ({
     :data-activity-id="activity.id"
     :data-new="isNew"
   >
-    <div class="av-row av-gap-sm">
+    <div class="av-row av-gap-sm av-wrap">
       <ActivityThematicBadge :thematic="activity.thematic" />
       <DeclaredActivityStatusBadge
         v-if="activity.status"
