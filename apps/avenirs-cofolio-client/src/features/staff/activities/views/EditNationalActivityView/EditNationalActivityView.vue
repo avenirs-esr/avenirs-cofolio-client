@@ -144,7 +144,7 @@ const defaultValues: EditActivityFormData = reactive({
   links: computed(() => content.value?.links ?? []),
   isNational: computed(() => content.value?.national ?? false),
   assessmentComment: computed(() => content.value?.assessment?.comment ?? false),
-  assessmentGrade: computed(() => content.value?.assessment?.grade),
+  assessmentGrade: computed(() => content.value?.assessment?.grade ?? undefined),
   assessmentValidation: computed(() => content.value?.assessment?.validation ?? false),
   targetInstitutionIds: computed(() => content.value?.targetInstitutionIds ?? []),
   targetGroupIds: computed(() => content.value?.targetGroupIds ?? []),
@@ -413,7 +413,7 @@ function getDefaultValues (activity?: ActivityContentDTO): EditActivityFormData 
     links: activity?.links ?? [],
     isNational: activity?.national ?? false,
     assessmentComment: activity?.assessment?.comment ?? false,
-    assessmentGrade: activity?.assessment?.grade,
+    assessmentGrade: activity?.assessment?.grade ?? undefined,
     assessmentValidation: activity?.assessment?.validation ?? false,
     targetInstitutionIds: activity?.targetInstitutionIds ?? [],
     targetGroupIds: activity?.targetGroupIds ?? []

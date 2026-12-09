@@ -10,6 +10,7 @@ export const ActivityAssessmentGradeFormFieldStub = defineComponent({
       type: Object as PropType<EditActivityForm>,
       required: true,
     },
+    gradeEnabled: Boolean,
   },
   emits: ['change', 'updateGradeEnabled'],
   template: '<div data-testid="activity-assessment-grade-form-field-stub"></div>',

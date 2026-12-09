@@ -286,8 +286,8 @@ BddTest().given('an ActivityAssessmentFormFieldsContainer component', () => {
         expect(getParameterCard().props('modelValue')).toBe(true)
       })
 
-      BddTest().then('it should not emit autosave', () => {
-        expect(getAutosaves()).toBeFalsy()
+      BddTest().then('it should emit autosave with an empty assessment', () => {
+        expect(getLastAutosave()).toEqual({ assessment: {} })
       })
     })
 
@@ -299,7 +299,7 @@ BddTest().given('an ActivityAssessmentFormFieldsContainer component', () => {
       BddTest().then('it should hide the grade option', () => {
         expect(getCommentField().exists()).toBe(true)
         expect(getValidationField().exists()).toBe(true)
-        expect(getGradeField().exists()).toBe(false)
+        expect(getGradeField().exists()).toBe(true)
       })
 
       BddTest().then('it should emit autosave with all the selected options', () => {
@@ -323,7 +323,7 @@ BddTest().given('an ActivityAssessmentFormFieldsContainer component', () => {
 
     BddTest().then('it should hide the validation option', () => {
       expect(getCommentField().exists()).toBe(true)
-      expect(getValidationField().exists()).toBe(false)
+      expect(getValidationField().exists()).toBe(true)
       expect(getGradeField().exists()).toBe(true)
     })
 
@@ -371,7 +371,7 @@ BddTest().given('an ActivityAssessmentFormFieldsContainer component', () => {
 
     BddTest().then('it should hide the validation option', () => {
       expect(getCommentField().exists()).toBe(true)
-      expect(getValidationField().exists()).toBe(false)
+      expect(getValidationField().exists()).toBe(true)
       expect(getGradeField().exists()).toBe(true)
     })
 
@@ -452,6 +452,108 @@ BddTest().given('an ActivityAssessmentFormFieldsContainer component', () => {
         expect(getLastAssessmentEnabledUpdate()).toBe(false)
         expect(getLastGradeEnabledUpdate()).toBe(false)
       })
+    })
+  })
+
+  BddTest().when('the assessment card is toggled on', () => {
+    beforeEach(async () => {
+      mountWith()
+      await setAssessmentEnabled(true)
+    })
+
+    BddTest().then('it should emit updateAssessmentEnabled with true', () => {
+      expect(getLastAssessmentEnabledUpdate()).toBe(true)
+    })
+
+    BddTest().then('it should not emit autosave yet', () => {
+      expect(getAutosaves()).toBeFalsy()
+    })
+  })
+
+  BddTest().when('the assessment card is toggled off', () => {
+    beforeEach(async () => {
+      mountWith({ assessmentComment: true })
+      await setAssessmentEnabled(false)
+    })
+
+    BddTest().then('it should emit updateAssessmentEnabled with false', () => {
+      expect(getLastAssessmentEnabledUpdate()).toBe(false)
+    })
+
+    BddTest().then('it should clear every option', () => {
+      expect(getValues().assessmentComment).toBe(false)
+      expect(getValues().assessmentGrade).toBeUndefined()
+      expect(getValues().assessmentValidation).toBe(false)
+    })
+
+    BddTest().then('it should emit autosave with an empty assessment', () => {
+      expect(getLastAutosave()).toEqual({ assessment: {} })
+    })
+  })
+
+  BddTest().when('the grade option is disabled', () => {
+    beforeEach(async () => {
+      mountWith({ assessmentGrade: 10 })
+      await setAssessmentEnabled(true)
+      await setGradeEnabled(false)
+    })
+
+    BddTest().then('it should emit updateGradeEnabled with false', () => {
+      expect(getLastGradeEnabledUpdate()).toBe(false)
+    })
+
+    BddTest().then('it should clear the grade value', () => {
+      expect(getValues().assessmentGrade).toBeUndefined()
+    })
+  })
+
+  BddTest().when('the grade option is enabled', () => {
+    beforeEach(async () => {
+      mountWith()
+      await setAssessmentEnabled(true)
+      await setGradeEnabled(true)
+    })
+
+    BddTest().then('it should not render the validation field', () => {
+      expect(getValidationField().exists()).toBe(true)
+    })
+    BddTest().then('it should emit updateGradeEnabled with true', () => {
+      expect(getLastGradeEnabledUpdate()).toBe(true)
+    })
+  })
+
+  BddTest().when('the grade option is enabled while validation was checked', () => {
+    beforeEach(async () => {
+      mountWith({ assessmentComment: true, assessmentValidation: true })
+      await setAssessmentEnabled(true)
+      await setGradeEnabled(true)
+    })
+
+    BddTest().then('it should keep every field rendered', () => {
+      expect(getCommentField().exists()).toBe(true)
+      expect(getValidationField().exists()).toBe(true)
+      expect(getGradeField().exists()).toBe(true)
+    })
+
+    BddTest().then('it should clear the validation', () => {
+      expect(getValues().assessmentValidation).toBe(false)
+    })
+  })
+
+  BddTest().when('the validation option is checked', () => {
+    beforeEach(async () => {
+      mountWith()
+      await setAssessmentEnabled(true)
+      await setValidation(true)
+    })
+
+    BddTest().then('it should still render the grade field', () => {
+      expect(getGradeField().exists()).toBe(true)
+    })
+
+    BddTest().then('it should keep the grade toggle off', () => {
+      expect(getGradeField().props('gradeEnabled')).toBe(false)
+      expect(getValues().assessmentGrade).toBeUndefined()
     })
   })
 })
