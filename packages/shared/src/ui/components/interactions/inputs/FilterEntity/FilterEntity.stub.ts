@@ -7,11 +7,16 @@ export const FilterEntityStub = defineComponent({
   props: {
     entityName: {
       type: Function as PropType<(count: number) => string>,
-      required: true,
+      required: false,
     },
     entityPlaceholder: {
       type: String,
       required: false,
+    },
+    withSearch: {
+      type: Boolean,
+      required: false,
+      default: false,
     },
     withPeriod: {
       type: Boolean,

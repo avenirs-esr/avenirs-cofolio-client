@@ -18,6 +18,7 @@ const ENTITY_PLACEHOLDER = 'le nom de la trace'
 const PERIOD_PLACEHOLDER = 'Sélectionner une période'
 
 const FILTER_LABEL = `Filtrer ${ENTITY_NAME_PLURAL}`
+const DEFAULT_FILTER_LABEL = 'Filtrer les éléments'
 const RESET_LABEL = 'Réinitialiser les filtres'
 const CLOSE_LABEL = 'Fermer'
 
@@ -111,19 +112,16 @@ BddTest().given('a filter entity component', () => {
       mountComponent()
     })
 
-    BddTest().then('it should configure the search input with the singular entity name', () => {
-      const searchInput = getSearchInput()
-
-      expect(searchInput.props('entityName')).toBe(ENTITY_NAME_SINGULAR)
-      expect(searchInput.props('entityPlaceholder')).toBe(ENTITY_PLACEHOLDER)
-    })
-
-    BddTest().then('it should configure the default sort', () => {
-      expect(getSortSelect().props('modelValue')).toEqual(DEFAULT_SORT)
+    BddTest().then('it should not display the search input by default', () => {
+      expect(getSearchInput().exists()).toBe(false)
     })
 
     BddTest().then('it should not display the date period picker by default', () => {
       expect(getDatePeriodPicker().exists()).toBe(false)
+    })
+
+    BddTest().then('it should configure the default sort', () => {
+      expect(getSortSelect().props('modelValue')).toEqual(DEFAULT_SORT)
     })
 
     BddTest().then('it should display the reset button', () => {
@@ -143,6 +141,42 @@ BddTest().given('a filter entity component', () => {
     BddTest().then('it should not emit search or sort updates', () => {
       expect(getLastEmittedSearch()).toBeUndefined()
       expect(getLastEmittedSort()).toBeUndefined()
+    })
+  })
+
+  BddTest().when('the search filter is enabled', () => {
+    beforeEach(() => {
+      mountComponent({
+        props: {
+          withSearch: true,
+        },
+      })
+    })
+
+    BddTest().then('it should display the search input', () => {
+      expect(getSearchInput().exists()).toBe(true)
+    })
+
+    BddTest().then('it should configure the search input with the singular entity name', () => {
+      const searchInput = getSearchInput()
+
+      expect(searchInput.props('entityName')).toBe(ENTITY_NAME_SINGULAR)
+      expect(searchInput.props('entityPlaceholder')).toBe(ENTITY_PLACEHOLDER)
+    })
+  })
+
+  BddTest().when('no entity name is provided', () => {
+    beforeEach(() => {
+      mountComponent({
+        props: {
+          entityName: undefined,
+          withSearch: true,
+        },
+      })
+    })
+
+    BddTest().then('it should use the default translated singular entity name', () => {
+      expect(getSearchInput().props('entityName')).toBe('un élément')
     })
   })
 
@@ -194,7 +228,11 @@ BddTest().given('a filter entity component', () => {
 
   BddTest().when('a search term is entered', () => {
     beforeEach(async () => {
-      mountComponent()
+      mountComponent({
+        props: {
+          withSearch: true,
+        },
+      })
       await setSearch('mathématiques')
     })
 
@@ -232,7 +270,11 @@ BddTest().given('a filter entity component', () => {
 
   BddTest().when('search and sort filters are applied', () => {
     beforeEach(async () => {
-      mountComponent()
+      mountComponent({
+        props: {
+          withSearch: true,
+        },
+      })
       await setSearch('mathématiques')
       await setSort(ESortField.NAME, ESortOrder.ASC)
     })
@@ -260,6 +302,7 @@ BddTest().given('a filter entity component', () => {
     beforeEach(async () => {
       mountComponent({
         props: {
+          withSearch: true,
           withPeriod: true,
           periodPlaceholder: PERIOD_PLACEHOLDER,
         },
@@ -332,6 +375,21 @@ BddTest().given('a filter entity component', () => {
           expect(getModal().props('opened')).toBe(false)
         })
       })
+    })
+  })
+
+  BddTest().when('the component is mounted on mobile without an entity name', () => {
+    beforeEach(() => {
+      mockIsMobile.value = true
+      mountComponent({
+        props: {
+          entityName: undefined,
+        },
+      })
+    })
+
+    BddTest().then('it should display the filter button with the default plural entity name', () => {
+      expect(findButton('filter-button')?.props('label')).toBe(DEFAULT_FILTER_LABEL)
     })
   })
 })

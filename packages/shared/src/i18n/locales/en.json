@@ -208,6 +208,7 @@
           },
           "FilterEntity": {
             "close": "Close",
+            "entityName": "an element | elements",
             "filter": "Filter {entityName}",
             "reset": "Reset filters"
           },
