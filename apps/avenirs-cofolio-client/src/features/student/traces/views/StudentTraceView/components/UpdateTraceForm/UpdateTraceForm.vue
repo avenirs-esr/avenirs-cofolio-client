@@ -84,7 +84,7 @@ function handleFileDeleted (fileName: string) {
     <KitValorizationToggleFormField
       :form="form"
     />
-    <div class="av-row av-gap-lg av-w-full">
+    <div class="av-row--md av-col av-gap-lg av-w-full">
       <div class="av-col av-gap-lg av-flex-fill">
         <TraceNameInputFormField
           :form="form"
