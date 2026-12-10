@@ -1,0 +1,411 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: tests/student/lifeProject/declaredSkills/declaredSkills.feature.spec.js >> Student Life Project Declared Skills Page >> Add a declared skill >> Student can see the associate elements section
+- Location: .features-gen/tests/student/lifeProject/declaredSkills/declaredSkills.feature.spec.js:35:5
+
+# Error details
+
+```
+Error: expect(locator).toBeVisible() failed
+
+Locator: getByTestId('add-declared-skill-drawer').getByTestId('associate-elements-drawer-section').getByTestId('associate-elements-type-select')
+Expected: visible
+Error: strict mode violation: getByTestId('add-declared-skill-drawer').getByTestId('associate-elements-drawer-section').getByTestId('associate-elements-type-select') resolved to 2 elements:
+    1) <div data-v-6c4b497b="" class="av-select-group" data-testid="associate-elements-type-select">…</div> aka getByText('Rechercher dans :Mes traces')
+    2) <button type="button" data-tag="button" data-v-b9a2615d="" aria-expanded="false" aria-disabled="false" aria-label="Mes traces" data-testid="associate-elements-type-select" id="select-e862be37-d3e4-4b74-912a-c1afe5a87b1e" aria-controls="select-e862be37-d3e4-4b74-912a-c1afe5a87b1e-collapse" class="av-select av-justify-between av-select--selected av-button av-row av-align-center av-gap-xs av-button--lg av-button--variant-outlined av-button--theme-primary av-px-sm av-py-xs av-radius-lg">…</button> aka getByRole('button', { name: 'Mes traces', exact: true })
+
+Call log:
+  - Expect "toBeVisible" with timeout 10000ms
+  - waiting for getByTestId('add-declared-skill-drawer').getByTestId('associate-elements-drawer-section').getByTestId('associate-elements-type-select')
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=e1]:
+  - generic [ref=e2]:
+    - navigation "Accès rapide":
+      - list [ref=e3]:
+        - listitem [ref=e4]:
+          - link "Aller au contenu principal" [ref=e5] [cursor=pointer]:
+            - /url: "#main"
+            - generic [ref=e6]: Aller au contenu principal
+        - listitem [ref=e7]:
+          - link "Aller au pied de page" [ref=e8] [cursor=pointer]:
+            - /url: "#footer"
+            - generic [ref=e9]: Aller au pied de page
+    - banner [ref=e10]:
+      - generic [ref=e16]:
+        - text: "Une maintenance est prévue le 15 novembre de 18h à 20h : le service sera"
+        - strong [ref=e17]: indisponible
+        - text: pendant cette période.
+      - generic [ref=e20]:
+        - generic [ref=e21]:
+          - link "Accueil - Cofolio Apprenant" [ref=e26] [cursor=pointer]:
+            - /url: /cofolio/student
+            - img [ref=e27]
+          - button "Changer d'univers" [ref=e29] [cursor=pointer]:
+            - generic [ref=e32]: Changer d'univers
+        - generic [ref=e34]:
+          - list [ref=e37]:
+            - listitem [ref=e38]:
+              - button "Notifications" [ref=e41] [cursor=pointer]:
+                - generic [ref=e44]: Notifications
+            - listitem [ref=e45]:
+              - button "J. Moulin" [ref=e48] [cursor=pointer]:
+                - generic [ref=e51]: J. Moulin
+          - navigation [ref=e54]:
+            - button "FR" [ref=e57] [cursor=pointer]:
+              - generic [ref=e60]: FR
+      - navigation "Menu principal" [ref=e64]:
+        - list [ref=e65]:
+          - listitem [ref=e66]:
+            - link "ACCUEIL" [ref=e67] [cursor=pointer]:
+              - /url: /cofolio/student
+              - generic [ref=e70]: ACCUEIL
+          - listitem [ref=e71]:
+            - link "MES ACTIVITÉS" [ref=e72] [cursor=pointer]:
+              - /url: /cofolio/student/activities
+              - generic [ref=e75]: MES ACTIVITÉS
+          - listitem [ref=e76]:
+            - link "MES COMPÉTENCES" [ref=e77] [cursor=pointer]:
+              - /url: /cofolio/student/skills
+              - generic [ref=e80]: MES COMPÉTENCES
+          - listitem [ref=e81]:
+            - button "MON PROJET DE VIE" [ref=e82] [cursor=pointer]:
+              - generic [ref=e83]: MON PROJET DE VIE
+          - listitem [ref=e84]:
+            - button "MES OUTILS" [ref=e85] [cursor=pointer]:
+              - generic [ref=e86]: MES OUTILS
+    - main [ref=e87]:
+      - generic [ref=e88]:
+        - generic [ref=e90]:
+          - navigation "Fil d'Ariane" [ref=e91]:
+            - list [ref=e93]:
+              - listitem [ref=e94]:
+                - link "Accueil" [ref=e95] [cursor=pointer]:
+                  - /url: /cofolio/student
+              - listitem [ref=e96]:
+                - generic: Mes compétences
+          - generic [ref=e97]:
+            - heading "Mes compétences" [level=1] [ref=e99]
+            - button "Ajouter une compétence" [ref=e101] [cursor=pointer]:
+              - generic [ref=e104]: Ajouter une compétence
+        - generic [ref=e107]:
+          - generic [ref=e108]:
+            - generic [ref=e109]:
+              - generic [ref=e110]:
+                - generic [ref=e111]: "Nombre de résultats par page :"
+                - generic [ref=e112]:
+                  - button "4" [disabled] [pressed] [ref=e114]:
+                    - generic [ref=e115]: "4"
+                  - button "8" [ref=e117] [cursor=pointer]:
+                    - generic [ref=e118]: "8"
+                  - button "12" [ref=e120] [cursor=pointer]:
+                    - generic [ref=e121]: "12"
+                  - button "20" [ref=e123] [cursor=pointer]:
+                    - generic [ref=e124]: "20"
+              - generic:
+                - list
+            - navigation "Pagination haute" [ref=e126]:
+              - list [ref=e127]:
+                - listitem [ref=e128]: Page 1 sur 5
+                - listitem
+                - listitem [ref=e129]:
+                  - generic [ref=e131]:
+                    - link "Page précédente" [disabled]:
+                      - /url: "#page-1"
+                - listitem [ref=e132]:
+                  - link "Page suivante" [ref=e135] [cursor=pointer]:
+                    - /url: "#page-2"
+                - listitem
+          - generic [ref=e139]:
+            - link "Ma super compétence complémentaire 1" [ref=e140] [cursor=pointer]:
+              - /url: /cofolio/student/declared-skill/a4241586-fc06-45d3-a3be-4f7dc94e84ff
+              - generic [ref=e142]:
+                - generic [ref=e145]: Ma super compétence complémentaire 1
+                - generic [ref=e154]:
+                  - generic [ref=e155]:
+                    - status [ref=e156]:
+                      - generic [ref=e157]: Rome 4.0
+                    - status [ref=e158]:
+                      - generic [ref=e159]: Non valorisée dans mon kit
+                  - status [ref=e160]:
+                    - generic [ref=e161]: Catégorie > sous-catégorie 1
+            - link "Ma super compétence complémentaire 2" [ref=e162] [cursor=pointer]:
+              - /url: /cofolio/student/declared-skill/122b6ab9-04a3-4d6d-a9bb-52583505f22f
+              - generic [ref=e164]:
+                - generic [ref=e167]: Ma super compétence complémentaire 2
+                - generic [ref=e176]:
+                  - generic [ref=e177]:
+                    - status [ref=e178]:
+                      - generic [ref=e179]: Rome 4.0
+                    - status [ref=e180]:
+                      - generic [ref=e181]: Non valorisée dans mon kit
+                  - status [ref=e182]:
+                    - generic [ref=e183]: Catégorie > sous-catégorie 2
+            - link "Ma super compétence complémentaire 3" [ref=e184] [cursor=pointer]:
+              - /url: /cofolio/student/declared-skill/827464bd-013b-4e91-aeca-6ee534e31d3d
+              - generic [ref=e186]:
+                - generic [ref=e189]: Ma super compétence complémentaire 3
+                - generic [ref=e198]:
+                  - generic [ref=e199]:
+                    - status [ref=e200]:
+                      - generic [ref=e201]: Rome 4.0
+                    - status [ref=e202]:
+                      - generic [ref=e203]: Non valorisée dans mon kit
+                  - status [ref=e204]:
+                    - generic [ref=e205]: Catégorie > sous-catégorie 3
+            - link "Ma super compétence complémentaire 4" [ref=e206] [cursor=pointer]:
+              - /url: /cofolio/student/declared-skill/e2cdc81f-3187-406e-8905-90875f9eb4f1
+              - generic [ref=e208]:
+                - generic [ref=e211]: Ma super compétence complémentaire 4
+                - generic [ref=e220]:
+                  - generic [ref=e221]:
+                    - status [ref=e222]:
+                      - generic [ref=e223]: Rome 4.0
+                    - status [ref=e224]:
+                      - generic [ref=e225]: Non valorisée dans mon kit
+                  - status [ref=e226]:
+                    - generic [ref=e227]: Catégorie > sous-catégorie 4
+          - navigation "Pagination basse" [ref=e229]:
+            - list [ref=e230]:
+              - listitem [ref=e231]:
+                - generic [ref=e233]:
+                  - link "Première page" [disabled]:
+                    - /url: "#page-1"
+                    - generic: Première page
+              - listitem [ref=e234]:
+                - generic [ref=e236]:
+                  - link "Page précédente" [disabled]:
+                    - /url: "#page-1"
+              - listitem [ref=e237]:
+                - link "1" [ref=e238] [cursor=pointer]:
+                  - /url: "#page-1"
+              - listitem [ref=e239]:
+                - link "2" [ref=e240] [cursor=pointer]:
+                  - /url: "#page-2"
+              - listitem [ref=e241]:
+                - link "3" [ref=e242] [cursor=pointer]:
+                  - /url: "#page-3"
+                  - text: "3"
+                  - generic [ref=e243]: ...
+              - listitem [ref=e244]:
+                - link "Page suivante" [ref=e247] [cursor=pointer]:
+                  - /url: "#page-2"
+              - listitem [ref=e250]:
+                - link "Dernière page" [ref=e253] [cursor=pointer]:
+                  - /url: "#page-5"
+                  - generic [ref=e254]: Dernière page
+    - contentinfo [ref=e257]:
+      - generic [ref=e259]:
+        - generic [ref=e260]:
+          - link "Logo ANR" [ref=e261] [cursor=pointer]:
+            - /url: https://anr.fr/ProjetIA-21-DMAV-0001
+            - img "Logo ANR" [ref=e262]
+          - link "Logo France 2030" [ref=e263] [cursor=pointer]:
+            - /url: https://www.info.gouv.fr/actualite/france-2030-attractivite-de-l-excellence-universitaire-francaise-le-gouvernement-investit-pres-de
+            - img "Logo France 2030" [ref=e264]
+        - generic [ref=e265]: Ce travail a bénéficié d'une aide de l'État gérée par l'Agence Nationale de la Recherche au titre du programme d'investissements d'avenir intégré à France 2030, portant la référence ANR-21-DMAV-0001
+      - generic [ref=e266]:
+        - generic [ref=e267]:
+          - img "Logo Cofolio" [ref=e268]
+          - generic [ref=e279]: Un ePortfolio pour l'Enseignement Supérieur et la Recherche
+        - generic [ref=e280]:
+          - generic [ref=e281]:
+            - generic [ref=e282]: Informations légales
+            - list [ref=e283]:
+              - listitem [ref=e284]:
+                - 'link "Accessibilité : partiellement conforme" [ref=e285] [cursor=pointer]':
+                  - /url: /cofolio/student/accessibility
+              - listitem [ref=e286]:
+                - link "Conditions générales d'utilisation" [ref=e287] [cursor=pointer]:
+                  - /url: /cofolio/student/cgu
+              - listitem [ref=e288]:
+                - link "Données personnelles" [ref=e289] [cursor=pointer]:
+                  - /url: /cofolio/student/personal-data
+              - listitem [ref=e290]:
+                - link "Gestion des cookies" [ref=e291] [cursor=pointer]:
+                  - /url: /cofolio/student/cookies
+          - generic [ref=e292]:
+            - generic [ref=e293]: Autres sites
+            - list [ref=e294]:
+              - listitem [ref=e295]:
+                - link "Volet ESR du programme AVENIR(s) - Accueil" [ref=e296] [cursor=pointer]:
+                  - /url: https://avenirs-esr.fr/
+                  - text: avenirs-esr.fr
+          - generic [ref=e297]:
+            - generic [ref=e298]: Partenaires
+            - generic [ref=e299]:
+              - link "Volet ESR du programme AVENIR(s) - Accueil" [ref=e300] [cursor=pointer]:
+                - /url: https://avenirs-esr.fr/
+                - img "Logo Avenir(s) ESR" [ref=e301]
+              - link "Communauté d'établissements français d'enseignement supérieur pour l'innovation numérique - Accueil" [ref=e302] [cursor=pointer]:
+                - /url: https://www.esup-portail.org/
+                - img "Logo Esup Portail" [ref=e304]
+      - link "@ESUP-Portail. Tous droits réservés. - Accueil" [ref=e308] [cursor=pointer]:
+        - /url: https://www.esup-portail.org/
+        - text: "@ESUP-Portail. Tous droits réservés."
+  - dialog "Menu latéral" [ref=e309]:
+    - generic [ref=e310]:
+      - generic [ref=e312]:
+        - generic [ref=e313]: Ajouter une compétence déclarée
+        - group "Accordion group" [ref=e316]:
+          - heading "Ajouter ma compétence" [level=3] [ref=e318]:
+            - button "Ajouter ma compétence" [ref=e319] [cursor=pointer]:
+              - generic [ref=e324]: Ajouter ma compétence
+          - heading "Effectuer mes déclarations" [level=3] [ref=e326]:
+            - button "Effectuer mes déclarations" [ref=e327] [cursor=pointer]:
+              - generic [ref=e332]: Effectuer mes déclarations
+          - generic [ref=e333]:
+            - heading "Associer ma compétence" [level=3] [ref=e334]:
+              - button "Associer ma compétence" [expanded] [active] [ref=e335] [cursor=pointer]:
+                - generic [ref=e340]: Associer ma compétence
+            - region "Associer ma compétence" [ref=e341]:
+              - generic [ref=e344]:
+                - generic [ref=e345]:
+                  - generic [ref=e346]:
+                    - generic [ref=e348]:
+                      - generic [ref=e349]: "Rechercher dans :"
+                      - button "Mes traces" [ref=e350] [cursor=pointer]:
+                        - generic [ref=e351]: Mes traces
+                    - generic [ref=e353]:
+                      - generic [ref=e354]: "De type :"
+                      - button "Mes traces non associées" [ref=e355] [cursor=pointer]:
+                        - generic [ref=e356]: Mes traces non associées
+                  - textbox [ref=e364]:
+                    - /placeholder: Rechercher une trace non associée...
+                - generic [ref=e367]: Mes éléments sélectionnés (0)
+      - generic [ref=e372]:
+        - button "Annuler" [ref=e373] [cursor=pointer]:
+          - generic [ref=e376]: Annuler
+        - button "Enregistrer" [disabled] [ref=e379]:
+          - generic [ref=e382]: Enregistrer
+```
+
+# Test source
+
+```ts
+  1   | import type { test } from '@e2e/framework/shared/fixtures/fixtures'
+  2   | import type { Page } from '@playwright/test'
+  3   | import { BasePage } from '@e2e/framework/shared/base/BasePage'
+  4   | import { clickOnElement } from '@e2e/framework/shared/utils/click'
+  5   | import { waitForPageLoad } from '@e2e/framework/shared/utils/waits'
+  6   | import { expect } from '@playwright/test'
+  7   | import { Fixture, Then, When, } from 'playwright-bdd/decorators'
+  8   | 
+  9   | export
+  10  | @Fixture<typeof test>('studentProjectDeclaredSkillsTabsPage')
+  11  | class StudentProjectDeclaredSkillsTabsPage extends BasePage {
+  12  |   constructor (public page: Page) {
+  13  |     super(page)
+  14  |   }
+  15  | 
+  16  |   getAddDeclaredSkillButton () {
+  17  |     return this.page.getByTestId('add-declared-skill-button')
+  18  |   }
+  19  | 
+  20  |   getAddDeclaredSkillDrawer () {
+  21  |     return this.page.getByTestId('add-declared-skill-drawer')
+  22  |   }
+  23  | 
+  24  |   getAssociateAccordionTrigger () {
+  25  |     return this.getAddDeclaredSkillDrawer().getByTestId('associate-accordion').getByTestId('av-accordion-trigger')
+  26  |   }
+  27  | 
+  28  |   getAssociateElementsDrawerSection () {
+  29  |     return this.getAddDeclaredSkillDrawer().getByTestId('associate-elements-drawer-section')
+  30  |   }
+  31  | 
+  32  |   getAssociateElementsTypeSelect () {
+  33  |     return this.getAssociateElementsDrawerSection().getByTestId('associate-elements-type-select')
+  34  |   }
+  35  | 
+  36  |   getAssociateElementsTypeSelectOptions () {
+  37  |     return this.getAssociateElementsTypeSelect().getByRole('option')
+  38  |   }
+  39  | 
+  40  |   verifyAssociateElementsTypeSelectOptionsContains (expectedOption: string) {
+  41  |     return this.getAssociateElementsTypeSelectOptions().filter({ hasText: expectedOption }).first().isVisible()
+  42  |   }
+  43  | 
+  44  |   getDeclaredSkillsContainer () {
+  45  |     return this.page.getByTestId('skills-container')
+  46  |   }
+  47  | 
+  48  |   getDeclaredSkillCards () {
+  49  |     return this.getDeclaredSkillsContainer().getByTestId('student-detailed-skill-card')
+  50  |   }
+  51  | 
+  52  |   getFirstDeclaredSkillCard () {
+  53  |     return this.getDeclaredSkillCards().first()
+  54  |   }
+  55  | 
+  56  |   getDeleteAssociationsModal () {
+  57  |     return this.page.getByTestId(/^dissociate-.*-modal$/)
+  58  |   }
+  59  | 
+  60  |   @Then('the add declared skill button is visible')
+  61  |   async verifyAddDeclaredSkillButtonVisible () {
+  62  |     await this.getAddDeclaredSkillButton().isVisible()
+  63  |   }
+  64  | 
+  65  |   @When('the student clicks the add declared skill button')
+  66  |   async clickAddDeclaredSkillButton () {
+  67  |     await clickOnElement(this.getAddDeclaredSkillButton())
+  68  |     await waitForPageLoad(this.page)
+  69  |   }
+  70  | 
+  71  |   @Then('the add declared skill drawer is visible')
+  72  |   async verifyAddDeclaredSkillDrawerVisible () {
+  73  |     await this.getAddDeclaredSkillDrawer().isVisible()
+  74  |   }
+  75  | 
+  76  |   @When('the student clicks the associate accordion')
+  77  |   async clickAssociateAccordion () {
+  78  |     const associateAccordionTrigger = this.getAssociateAccordionTrigger()
+  79  |     const isExpanded = await associateAccordionTrigger.getAttribute('aria-expanded')
+  80  | 
+  81  |     if (isExpanded !== 'true') {
+  82  |       await clickOnElement(associateAccordionTrigger)
+  83  |     }
+  84  | 
+  85  |     await expect(associateAccordionTrigger).toHaveAttribute('aria-expanded', 'true')
+  86  |   }
+  87  | 
+  88  |   @Then('the associate elements drawer section is visible')
+  89  |   async verifyAssociateElementsDrawerSectionVisible () {
+  90  |     await expect(this.getAssociateElementsDrawerSection()).toBeVisible()
+  91  |   }
+  92  | 
+  93  |   @Then('the associate elements type select is visible')
+  94  |   async verifyAssociateElementsTypeSelectVisible () {
+> 95  |     await expect(this.getAssociateElementsTypeSelect()).toBeVisible()
+      |                                                         ^ Error: expect(locator).toBeVisible() failed
+  96  |   }
+  97  | 
+  98  |   @Then('the associate elements type select contains activities options')
+  99  |   async verifyAssociateElementsTypeSelectContainsActivitiesOptions () {
+  100 |     expect(this.verifyAssociateElementsTypeSelectOptionsContains('activities')).toBeTruthy()
+  101 |   }
+  102 | 
+  103 |   @Then('the declared skills are loaded')
+  104 |   async verifyDeclaredSkillsLoaded () {
+  105 |     await this.getFirstDeclaredSkillCard().isVisible()
+  106 |   }
+  107 | 
+  108 |   @When('the student clicks the first declared skill')
+  109 |   async clickFirstDeclaredSkill () {
+  110 |     await this.getDeclaredSkillCards().first().click()
+  111 |     await waitForPageLoad(this.page)
+  112 |   }
+  113 | }
+  114 | 
+```
