@@ -71,7 +71,7 @@ const typesOptions = computed<AvSelectItem[]>(() => [
     :selected-text="t('global.selects.FileTypeMultiselect.selected', { count: typesSelected.length })"
     dense
     width="14.875rem"
-    height="2.5rem"
+    height="var(--dimension-xl)"
     :collapse-max-height="maxHeight"
     multiple
     data-testid="file-type-multiselect"

@@ -57,6 +57,7 @@ const avSelectProps = computed<AvSelectProps>(() => ({
   placeholder: t(`global.activities.inputs.ActivityThematicSelect.placeholder.${restProps.multiple ? 'multiple' : 'single'}`),
   options: options.value,
   width: 'var(--dimension-7xl)',
+  height: 'var(--dimension-xl)'
 }))
 </script>
 

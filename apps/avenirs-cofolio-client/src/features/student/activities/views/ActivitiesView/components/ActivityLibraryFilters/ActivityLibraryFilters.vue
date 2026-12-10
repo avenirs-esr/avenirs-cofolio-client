@@ -2,8 +2,7 @@
 import type { SortValue } from '@avenirs-esr/shared'
 import type { EActivityThematic } from '@avenirs-esr/shared/api/avenir-esr'
 import type { DeclaredActivityFilters } from '@/features/student/activities/types/declared-activities.types'
-import { AvButton, AvModal, MDI_ICONS, useAvBreakpoints } from '@avenirs-esr/avenirs-dsav'
-import { formatSortValue, parseSortValue, SearchEntityInput, SortSelect, useModal } from '@avenirs-esr/shared'
+import { FilterEntity, formatSortValue, parseSortValue } from '@avenirs-esr/shared'
 import { EDeclaredActivityStatus, ESortField, ESortOrder } from '@avenirs-esr/shared/api/avenir-esr'
 import { debounce } from 'lodash-es'
 import { useI18n } from 'vue-i18n'
@@ -15,8 +14,6 @@ const emit = defineEmits<{
 }>()
 
 const { t } = useI18n()
-const { modalOpened, openModal, closeModal } = useModal()
-const { isMobile } = useAvBreakpoints()
 
 const FILTERABLE_STATUSES = Object.values(EDeclaredActivityStatus)
   .filter(status => status !== EDeclaredActivityStatus.CONSULTED)
@@ -43,6 +40,8 @@ const statuses = computed(() => {
   )
 })
 
+const i18nKey = 'student.activities.views.ActivitiesView.ActivityLibraryTab.ActivityLibraryFilters'
+
 const filters = computed<DeclaredActivityFilters>(() => ({
   keyword: keyword.value || undefined,
   thematics: thematics.value,
@@ -55,73 +54,37 @@ const debouncedEmit = debounce((payload: DeclaredActivityFilters) => {
 }, 350)
 
 function resetAllFilters () {
-  keyword.value = ''
   selectedThematics.value = []
   selectedStatuses.value = []
+}
+
+function getEntityName (count: number) {
+  return t(`${i18nKey}.entityName`, { count })
 }
 
 watch(filters, debouncedEmit)
 </script>
 
 <template>
-  <AvButton
-    v-if="isMobile"
-    :label="t('student.activities.views.ActivitiesView.ActivityLibraryTab.ActivityLibraryFilters.filter')"
-    :icon="MDI_ICONS.FILTER_OUTLINE"
-    variant="OUTLINED"
-    data-testid="activity-library-filters-mobile-open-button"
-    @click="openModal"
-  />
-
-  <component
-    :is="isMobile ? AvModal : 'div'"
-    v-bind="isMobile ? {
-      opened: modalOpened,
-      closeButtonLabel: t('global.buttons.close'),
-    } : {}"
-    @close="closeModal"
+  <FilterEntity
+    v-model:search="keyword"
+    v-model:sort="selectedSort"
+    :entity-name="getEntityName"
+    :entity-placeholder="t(`${i18nKey}.entityPlaceholder`)"
+    with-search
+    with-sort
+    @reset-filters="resetAllFilters"
   >
-    <div class="av-row av-wrap av-gap-xs av-align-end av-px-xs">
-      <SearchEntityInput
-        v-model="keyword"
-        :entity-name="t('student.activities.views.ActivitiesView.ActivityLibraryTab.ActivityLibraryFilters.search.entityName')"
-        :entity-placeholder="t('student.activities.views.ActivitiesView.ActivityLibraryTab.ActivityLibraryFilters.search.entityPlaceholder')"
-      />
+    <ActivityThematicSelect
+      v-model="selectedThematics"
+      label-visible
+      multiple
+    />
 
-      <ActivityThematicSelect
-        v-model="selectedThematics"
-        label-visible
-        multiple
-      />
-
-      <DeclaredActivityStatusSelect
-        v-model="selectedStatuses"
-        :statuses="FILTERABLE_STATUSES"
-        label-visible
-      />
-
-      <SortSelect v-model="selectedSort" />
-
-      <AvButton
-        class="reset-button"
-        :label="t('student.activities.views.ActivitiesView.ActivityLibraryTab.ActivityLibraryFilters.reset')"
-        :icon="MDI_ICONS.REFRESH"
-        variant="OUTLINED"
-        size="LG"
-        data-testid="activity-library-filters-reset-button"
-        @click="resetAllFilters"
-      />
-    </div>
-  </component>
+    <DeclaredActivityStatusSelect
+      v-model="selectedStatuses"
+      :statuses="FILTERABLE_STATUSES"
+      label-visible
+    />
+  </FilterEntity>
 </template>
-
-<style scoped lang="scss">
-:deep(input) {
-  line-height: unset !important;
-  height: var(--dimension-xl);
-}
-
-.reset-button {
-  height: var(--dimension-xl);
-}
-</style>

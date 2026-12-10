@@ -1,9 +1,11 @@
+import type { AvSelectOption } from '@avenirs-esr/avenirs-dsav'
 import type { VueWrapper } from '@vue/test-utils'
 import { PageSizes } from '@avenirs-esr/avenirs-dsav'
 import { AvIconTextStub, BddTest } from '@avenirs-esr/avenirs-dsav/test-utils'
-import { LoaderStub, PaginationStub, QuerySuspenseStub, SortSelectStub } from '@avenirs-esr/shared'
+import { FilterEntityStub, formatSortValue, PaginationStub, QuerySuspenseStub } from '@avenirs-esr/shared'
 import { EExperienceType, ESortField, ESortOrder } from '@avenirs-esr/shared/api/avenir-esr'
 import { mountComponent } from '@avenirs-esr/shared/test-utils/unit'
+import { flushPromises } from '@vue/test-utils'
 import { beforeEach, expect, vi } from 'vitest'
 import { countMockedDeclaredExperiencesByType } from '@/__mocks__/fixtures/student/declaredExperiences.fixtures'
 import { declaredExperiencesQueryEmptyHandler, declaredExperiencesQueryErrorHandler } from '@/__mocks__/msw/handlers/student/declaredExperiences.handlers'
@@ -12,6 +14,7 @@ import { DeclaredExperienceCardStub } from '@/features/student/personalCareer/co
 import { AddDeclaredExperienceDrawerStub } from '@/features/student/personalCareer/components/overlays/AddDeclaredExperienceDrawer/AddDeclaredExperienceDrawer.stub'
 import { DeclaredExperiencesMoreActionsDropdownStub } from '@/features/student/personalCareer/views/PersonalCareerView/sections/ExperiencesSection/components/DeclaredExperiencesMoreActionsDropdown/DeclaredExperiencesMoreActionsDropdown.stub'
 import DeclaredExperiencesTab from '@/features/student/personalCareer/views/PersonalCareerView/sections/ExperiencesSection/components/DeclaredExperiencesTab/DeclaredExperiencesTab.vue'
+import { DeleteDeclaredExperiencesModalStub } from '@/features/student/personalCareer/views/PersonalCareerView/sections/ExperiencesSection/components/DeleteDeclaredExperiencesModal/DeleteDeclaredExperiencesModal.stub'
 import { ExperienceTypeMultiselectStub } from '@/features/student/personalCareer/views/PersonalCareerView/sections/ExperiencesSection/components/ExperienceTypeMultiselect/ExperienceTypeMultiselect.stub'
 
 const mockOnUpdateCurrentPage = vi.fn()
@@ -19,6 +22,7 @@ const mockOnUpdatePageSize = vi.fn()
 
 vi.mock('@avenirs-esr/shared', async (importOriginal) => {
   const actual = await importOriginal<typeof import('@avenirs-esr/shared')>()
+
   return {
     ...actual,
     useBaseApiExceptionToast: vi.fn(),
@@ -26,8 +30,8 @@ vi.mock('@avenirs-esr/shared', async (importOriginal) => {
       currentPage: ref(0),
       pageSizeSelected: ref(PageSizes.FOUR),
       onUpdateCurrentPage: mockOnUpdateCurrentPage,
-      onUpdatePageSize: mockOnUpdatePageSize
-    }))
+      onUpdatePageSize: mockOnUpdatePageSize,
+    })),
   }
 })
 
@@ -37,9 +41,16 @@ vi.mock('@/features/student/personalCareer/stores/personalCareer.store', () => (
   usePersonalCareerStore: vi.fn(() => ({
     declaredExperiencesCurrentPage: ref(0),
     declaredExperiencesPageSizeSelected: ref(PageSizes.FOUR),
-    displayAddDeclaredExperienceDrawer: mockDisplayAddDeclaredExperienceDrawer
-  }))
+    displayAddDeclaredExperienceDrawer: mockDisplayAddDeclaredExperienceDrawer,
+  })),
 }))
+
+interface DeclaredExperiencesTabRefs {
+  selectedExperienceTypes: AvSelectOption[]
+  selectedSort: {
+    itemId: string
+  }
+}
 
 BddTest().given('a declared experiences tab', () => {
   let wrapper: VueWrapper<InstanceType<typeof DeclaredExperiencesTab>>
@@ -47,72 +58,100 @@ BddTest().given('a declared experiences tab', () => {
   const stubs = {
     DeclaredExperienceCard: DeclaredExperienceCardStub,
     Pagination: PaginationStub,
-    Loader: LoaderStub,
     AddDeclaredExperienceDrawer: AddDeclaredExperienceDrawerStub,
     DeclaredExperiencesMoreActionsDropdown: DeclaredExperiencesMoreActionsDropdownStub,
     AvIconText: AvIconTextStub,
     QuerySuspense: QuerySuspenseStub,
+    FilterEntity: FilterEntityStub,
     ExperienceTypeMultiselect: ExperienceTypeMultiselectStub,
-    SortSelect: SortSelectStub
+    DeleteDeclaredExperiencesModal: DeleteDeclaredExperiencesModalStub,
   }
 
+  const mountDeclaredExperiencesTab = async () => {
+    wrapper = mountComponent(DeclaredExperiencesTab, {
+      global: { stubs },
+    })
+
+    await flushPromises()
+  }
+
+  const getFilterEntity = () => wrapper.findComponent(FilterEntityStub)
   const getPagination = () => wrapper.findComponent(PaginationStub)
   const getAvIconText = () => wrapper.findComponent(AvIconTextStub)
   const getDeclaredExperiencesMoreActionsDropdown = () =>
     wrapper.findComponent(DeclaredExperiencesMoreActionsDropdownStub)
   const getExperienceTypeMultiselect = () => wrapper.findComponent(ExperienceTypeMultiselectStub)
-  const getSortSelect = () => wrapper.findComponent(SortSelectStub)
   const getDeclaredExperienceCards = () => wrapper.findAllComponents(DeclaredExperienceCardStub)
   const getQuerySuspenseEmpty = () => wrapper.findComponent(QuerySuspenseStub)
     .find('[data-testid="query-suspense-empty"]')
-  const getLoader = () => wrapper.findComponent(LoaderStub)
 
-  beforeEach(async () => {
+  const getComponentRefs = () => wrapper.vm as unknown as DeclaredExperiencesTabRefs
+
+  const setExperienceTypes = async (experienceTypes: AvSelectOption[]) => {
+    getExperienceTypeMultiselect().vm.$emit('update:modelValue', experienceTypes)
+    await flushPromises()
+  }
+
+  const setSort = async (sortField: ESortField, sortOrder: ESortOrder) => {
+    getFilterEntity().vm.$emit('update:sort', {
+      itemId: formatSortValue(sortField, sortOrder),
+    })
+
+    await flushPromises()
+  }
+
+  beforeEach(() => {
     vi.clearAllMocks()
-    wrapper = mountComponent(DeclaredExperiencesTab, {
-      global: { stubs }
-    })
-    await vi.waitFor(() => {
-      expect(getPagination().exists()).toBe(true)
-    })
   })
 
   BddTest().when('the component is mounted', () => {
+    beforeEach(async () => {
+      await mountDeclaredExperiencesTab()
+    })
+
     BddTest().then('it should render the component', () => {
       expect(wrapper.exists()).toBe(true)
     })
 
     BddTest().then('it should have the correct layout classes', () => {
-      const container = wrapper.find('.av-col.av-gap-md')
-      expect(container.exists()).toBe(true)
+      expect(wrapper.find('.av-col.av-gap-md').exists()).toBe(true)
     })
 
     BddTest().then('it should render the AvIconText component', () => {
       expect(getAvIconText().exists()).toBe(true)
     })
 
-    BddTest().then('it should render the pagination component', () => {
-      expect(getPagination().exists()).toBe(true)
-    })
-
     BddTest().then('it should render the more actions dropdown', () => {
       expect(getDeclaredExperiencesMoreActionsDropdown().exists()).toBe(true)
     })
 
-    BddTest().then('it should render the experience type multiselect component', () => {
+    BddTest().then('it should configure FilterEntity with the declared experience entity name', () => {
+      const filterEntity = getFilterEntity()
+
+      expect(filterEntity.exists()).toBe(true)
+      expect(filterEntity.props('withSort')).toBe(true)
+      expect(filterEntity.props('entityName')).toBeDefined()
+      expect(filterEntity.props('entityName')!(1)).toBe('une expérience')
+    })
+
+    BddTest().then('it should render the experience type multiselect', () => {
       expect(getExperienceTypeMultiselect().exists()).toBe(true)
     })
 
-    BddTest().then('it should render the sort select component', () => {
-      expect(getSortSelect().exists()).toBe(true)
+    BddTest().then('it should configure the default sort', () => {
+      expect(getComponentRefs().selectedSort).toEqual({
+        itemId: formatSortValue(ESortField.DATE, ESortOrder.DESC),
+      })
     })
   })
 
   BddTest().when('declared experiences data is loaded', () => {
     beforeEach(async () => {
+      await mountDeclaredExperiencesTab()
+
       await vi.waitFor(() => {
-        const cards = getDeclaredExperienceCards()
-        expect(cards.length).toBeGreaterThan(0)
+        expect(getPagination().exists()).toBe(true)
+        expect(getDeclaredExperienceCards().length).toBeGreaterThan(0)
       })
     })
 
@@ -122,82 +161,131 @@ BddTest().given('a declared experiences tab', () => {
 
     BddTest().then('it should render cards with layout and spacing classes', () => {
       const cardsLayout = wrapper.find('[data-testid="cards-layout"]')
+
       expect(cardsLayout.classes()).toContain('av-col')
       expect(cardsLayout.classes()).toContain('av-gap-lg')
     })
 
-    BddTest().then('it should not display the loader', () => {
-      expect(getLoader().exists()).toBe(false)
-    })
-
     const multiselectScenario = [
-      { value: EExperienceType.PROFESSIONAL, label: 'Expérience professionnelle', expectedCount: countMockedDeclaredExperiencesByType(EExperienceType.PROFESSIONAL) },
-      { value: EExperienceType.PERSONAL, label: 'Expérience personnelle', expectedCount: countMockedDeclaredExperiencesByType(EExperienceType.PERSONAL) },
-      { value: EExperienceType.VOLUNTEER, label: 'Engagement et/ou bénévolat', expectedCount: countMockedDeclaredExperiencesByType(EExperienceType.VOLUNTEER) }
+      {
+        value: EExperienceType.PROFESSIONAL,
+        label: 'Expérience professionnelle',
+        expectedCount: countMockedDeclaredExperiencesByType(EExperienceType.PROFESSIONAL),
+      },
+      {
+        value: EExperienceType.PERSONAL,
+        label: 'Expérience personnelle',
+        expectedCount: countMockedDeclaredExperiencesByType(EExperienceType.PERSONAL),
+      },
+      {
+        value: EExperienceType.VOLUNTEER,
+        label: 'Engagement et/ou bénévolat',
+        expectedCount: countMockedDeclaredExperiencesByType(EExperienceType.VOLUNTEER),
+      },
     ]
 
     multiselectScenario.forEach(({ value, label, expectedCount }) => {
       BddTest().and(`the user selects the ${label} experience type`, () => {
         beforeEach(async () => {
-          const multiselect = getExperienceTypeMultiselect()
-          multiselect.vm.$emit('update:modelValue', [{ value, label }])
+          await setExperienceTypes([{ value, label }])
 
           await vi.waitFor(() => {
             expect(getPagination().props('pageInfo')?.totalElements).toBe(expectedCount)
           })
         })
 
+        BddTest().then('it should update the selected experience types', () => {
+          expect(getComponentRefs().selectedExperienceTypes).toEqual([{ value, label }])
+        })
+
         BddTest().then('it should filter declared experience cards based on the selected experience type', () => {
           const cards = getDeclaredExperienceCards()
+
           expect(cards.length).toBeGreaterThan(0)
-          expect(cards.every(card => card.props('declaredExperience').experienceType === value)).toBe(true)
+          expect(cards.every(card =>
+            card.props('declaredExperience').experienceType === value,
+          )).toBe(true)
         })
       })
     })
 
     BddTest().and('the user selects the date descending sort option', () => {
       beforeEach(async () => {
-        const sortSelect = getSortSelect()
-        sortSelect.vm.$emit('update:modelValue', { itemId: `${ESortField.DATE}_${ESortOrder.DESC}` })
+        await setSort(ESortField.DATE, ESortOrder.DESC)
 
         await vi.waitFor(() => {
-          const startDates = getDeclaredExperienceCards().map(card => card.props('declaredExperience').startDate as string)
-          const sortedDescending = [...startDates].sort((a, b) => b.localeCompare(a))
-          expect(startDates).toEqual(sortedDescending)
+          const startDates = getDeclaredExperienceCards().map(
+            card => card.props('declaredExperience').startDate as string,
+          )
+
+          expect(startDates).toEqual([...startDates].sort((a, b) => b.localeCompare(a)))
         })
       })
 
       BddTest().then('it should sort declared experience cards by start date descending', () => {
-        const startDates = getDeclaredExperienceCards().map(card => card.props('declaredExperience').startDate as string)
-        const sortedDescending = [...startDates].sort((a, b) => b.localeCompare(a))
-        expect(startDates).toEqual(sortedDescending)
+        const startDates = getDeclaredExperienceCards().map(
+          card => card.props('declaredExperience').startDate as string,
+        )
+
+        expect(startDates).toEqual([...startDates].sort((a, b) => b.localeCompare(a)))
       })
     })
 
     BddTest().and('the user selects the name descending sort option', () => {
       beforeEach(async () => {
-        const sortSelect = getSortSelect()
-        sortSelect.vm.$emit('update:modelValue', { itemId: `${ESortField.NAME}_${ESortOrder.DESC}` })
+        await setSort(ESortField.NAME, ESortOrder.DESC)
 
         await vi.waitFor(() => {
-          const titles = getDeclaredExperienceCards().map(card => card.props('declaredExperience').title as string)
-          const sortedDescending = [...titles].sort((a, b) => b.localeCompare(a))
-          expect(titles).toEqual(sortedDescending)
+          const titles = getDeclaredExperienceCards().map(
+            card => card.props('declaredExperience').title as string,
+          )
+
+          expect(titles).toEqual([...titles].sort((a, b) => b.localeCompare(a)))
         })
       })
 
       BddTest().then('it should sort declared experience cards by title descending', () => {
-        const titles = getDeclaredExperienceCards().map(card => card.props('declaredExperience').title as string)
-        const sortedDescending = [...titles].sort((a, b) => b.localeCompare(a))
-        expect(titles).toEqual(sortedDescending)
+        const titles = getDeclaredExperienceCards().map(
+          card => card.props('declaredExperience').title as string,
+        )
+
+        expect(titles).toEqual([...titles].sort((a, b) => b.localeCompare(a)))
+      })
+    })
+
+    BddTest().and('the reset filters event is emitted by FilterEntity', () => {
+      beforeEach(async () => {
+        await setExperienceTypes([
+          {
+            value: EExperienceType.PROFESSIONAL,
+            label: 'Expérience professionnelle',
+          },
+        ])
+
+        getFilterEntity().vm.$emit('resetFilters')
+        await flushPromises()
+      })
+
+      BddTest().then('it should reset the selected experience types', () => {
+        expect(getComponentRefs().selectedExperienceTypes).toEqual([])
+      })
+
+      BddTest().then('it should display experiences of all types again', async () => {
+        await vi.waitFor(() => {
+          expect(getPagination().props('pageInfo')?.totalElements)
+            .toBeGreaterThan(countMockedDeclaredExperiencesByType(EExperienceType.PROFESSIONAL))
+        })
       })
     })
   })
 
   BddTest().when('the add action is triggered', () => {
     beforeEach(async () => {
-      const dropdown = getDeclaredExperiencesMoreActionsDropdown()
-      await dropdown.find('[data-testid="add"]').trigger('click')
+      await mountDeclaredExperiencesTab()
+
+      await getDeclaredExperiencesMoreActionsDropdown()
+        .find('[data-testid="add"]')
+        .trigger('click')
     })
 
     BddTest().then('it should call the displayAddDeclaredExperienceDrawer action', () => {
@@ -205,30 +293,44 @@ BddTest().given('a declared experiences tab', () => {
     })
   })
 
+  BddTest().when('the delete action is triggered', () => {
+    beforeEach(async () => {
+      await mountDeclaredExperiencesTab()
+
+      await vi.waitFor(() => {
+        expect(getPagination().exists()).toBe(true)
+      })
+
+      await getDeclaredExperiencesMoreActionsDropdown().vm.$emit('delete')
+    })
+
+    BddTest().then('it should open the delete modal', () => {
+      const modal = wrapper.findComponent(DeleteDeclaredExperiencesModalStub)
+
+      expect(modal.exists()).toBe(true)
+      expect(modal.props('opened')).toBe(true)
+    })
+  })
+
   BddTest().when('there are no declared experiences', () => {
     beforeEach(async () => {
       server.use(declaredExperiencesQueryEmptyHandler)
-      wrapper = mountComponent(DeclaredExperiencesTab, {
-        global: { stubs }
-      })
+      await mountDeclaredExperiencesTab()
+
       await vi.waitFor(() => {
-        const emptyState = getQuerySuspenseEmpty()
-        expect(emptyState.exists()).toBe(true)
+        expect(getQuerySuspenseEmpty().exists()).toBe(true)
       })
     })
 
     BddTest().then('it should display the empty state message', () => {
       const emptyState = getQuerySuspenseEmpty()
+
       expect(emptyState.exists()).toBe(true)
       expect(emptyState.text().length).toBeGreaterThan(0)
     })
 
     BddTest().then('it should not render declared experience cards', () => {
       expect(getDeclaredExperienceCards()).toHaveLength(0)
-    })
-
-    BddTest().then('it should not display the loader', () => {
-      expect(getLoader().exists()).toBe(false)
     })
 
     BddTest().then('it should not render the pagination component', () => {
@@ -239,11 +341,10 @@ BddTest().given('a declared experiences tab', () => {
   BddTest().when('the query fails with an error', () => {
     beforeEach(async () => {
       server.use(declaredExperiencesQueryErrorHandler)
-      wrapper = mountComponent(DeclaredExperiencesTab, {
-        global: { stubs }
-      })
+      await mountDeclaredExperiencesTab()
+
       await vi.waitFor(() => {
-        expect(getLoader().exists()).toBe(false)
+        expect(getPagination().exists()).toBe(false)
       })
     })
 
@@ -251,12 +352,12 @@ BddTest().given('a declared experiences tab', () => {
       expect(getDeclaredExperienceCards()).toHaveLength(0)
     })
 
-    BddTest().then('it should not display the loader after error', () => {
-      expect(getLoader().exists()).toBe(false)
-    })
-
     BddTest().then('it should not display the empty state', () => {
       expect(getQuerySuspenseEmpty().exists()).toBe(false)
+    })
+
+    BddTest().then('it should not render the pagination component', () => {
+      expect(getPagination().exists()).toBe(false)
     })
   })
 })

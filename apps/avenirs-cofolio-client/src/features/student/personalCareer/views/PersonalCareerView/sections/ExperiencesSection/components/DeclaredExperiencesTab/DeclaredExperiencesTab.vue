@@ -3,7 +3,17 @@ import type { AvSelectOption } from '@avenirs-esr/avenirs-dsav'
 import type { SortValue } from '@avenirs-esr/shared'
 import type { EExperienceType } from '@avenirs-esr/shared/api/avenir-esr'
 import { AvIconText } from '@avenirs-esr/avenirs-dsav'
-import { formatSortValue, ICONS, Pagination, parseSortValue, QuerySuspense, SortSelect, useBaseApiExceptionToast, useModal, usePagination } from '@avenirs-esr/shared'
+import {
+  FilterEntity,
+  formatSortValue,
+  ICONS,
+  Pagination,
+  parseSortValue,
+  QuerySuspense,
+  useBaseApiExceptionToast,
+  useModal,
+  usePagination
+} from '@avenirs-esr/shared'
 import { ESortField, ESortOrder, useGetDeclaredExperienceView } from '@avenirs-esr/shared/api/avenir-esr'
 import { keepPreviousData } from '@tanstack/vue-query'
 import { useI18n } from 'vue-i18n'
@@ -29,6 +39,8 @@ const {
   toRef(personalCareerStore, 'declaredExperiencesPageSizeSelected')
 )
 
+const { modalOpened, openModal, closeModal } = useModal()
+
 const selectedExperienceTypes = ref<AvSelectOption[]>([])
 const experienceTypes = computed<EExperienceType[]>(() =>
   selectedExperienceTypes.value.map(option => option.value as EExperienceType)
@@ -52,11 +64,19 @@ const { data, error, isFetching } = useGetDeclaredExperienceView(params, { query
 const declaredExperiences = computed(() => data.value?.data || [])
 const pageInfo = computed(() => data.value?.page)
 
-const { modalOpened, openModal, closeModal } = useModal()
+const i18nKey = 'student.personalCareer.views.PersonalCareerView.ExperiencesSection.DeclaredExperiencesTab'
 
-const titleWithCount = computed(() => t('student.personalCareer.views.PersonalCareerView.ExperiencesSection.DeclaredExperiencesTab.title').concat(` (${pageInfo.value?.totalElements ?? 0})`))
+const titleWithCount = computed(() => t(`${i18nKey}.title`).concat(` (${pageInfo.value?.totalElements ?? 0})`))
 
 useBaseApiExceptionToast(error)
+
+function resetFilters () {
+  selectedExperienceTypes.value = []
+}
+
+function getEntityName (count: number) {
+  return t(`${i18nKey}.entityName`, { count })
+}
 </script>
 
 <template>
@@ -75,18 +95,21 @@ useBaseApiExceptionToast(error)
     </div>
 
     <div class="av-row av-wrap av-gap-sm av-align-center">
-      <ExperienceTypeMultiselect v-model="selectedExperienceTypes" />
-      <SortSelect
-        v-model="selectedSort"
-        data-testid="declared-experiences-sort-select"
-      />
+      <FilterEntity
+        v-model:sort="selectedSort"
+        :entity-name="getEntityName"
+        with-sort
+        @reset-filters="resetFilters"
+      >
+        <ExperienceTypeMultiselect v-model="selectedExperienceTypes" />
+      </FilterEntity>
     </div>
 
     <QuerySuspense
       :error="error"
       :is-loading="isFetching"
       :is-empty="declaredExperiences.length === 0"
-      :empty-state-message="t('student.personalCareer.views.PersonalCareerView.ExperiencesSection.DeclaredExperiencesTab.emptyState')"
+      :empty-state-message="t(`${i18nKey}.emptyState`)"
     >
       <Pagination
         v-if="pageInfo"
