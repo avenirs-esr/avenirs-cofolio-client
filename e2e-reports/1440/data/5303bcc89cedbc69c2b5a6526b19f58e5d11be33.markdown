@@ -134,168 +134,168 @@ Call log:
                       - listitem
                   - generic [ref=e154]:
                     - link "Créativité Je suis capable de trouver des solutions originales et innovantes aux problèmes" [ref=e155] [cursor=pointer]:
-                      - /url: /cofolio/student/project/build-project/self-knowledge/STRENGTHS?elementId=249c530e-2d18-498a-a79c-e7d6bcbc2bce
+                      - /url: /cofolio/student/project/build-project/self-knowledge/STRENGTHS?elementId=27ba495d-5707-4797-8a52-607ca53968c6
                       - generic [ref=e157]:
                         - generic [ref=e160]: Créativité
                         - generic [ref=e168]: Je suis capable de trouver des solutions originales et innovantes aux problèmes
                     - link "Esprit d'équipe Je travaille efficacement avec les autres et favorise la collaboration" [ref=e169] [cursor=pointer]:
-                      - /url: /cofolio/student/project/build-project/self-knowledge/STRENGTHS?elementId=ad9cd802-a4e8-416c-9933-0356734e0a37
+                      - /url: /cofolio/student/project/build-project/self-knowledge/STRENGTHS?elementId=b02f3c8b-7617-45ff-9760-f2c636606738
                       - generic [ref=e171]:
                         - generic [ref=e174]: Esprit d'équipe
                         - generic [ref=e182]: Je travaille efficacement avec les autres et favorise la collaboration
-                    - link "Leadership Je sais prendre des initiatives et guider une équipe vers ses objectifs ⭐ ⭐ 2/5" [ref=e183] [cursor=pointer]:
-                      - /url: /cofolio/student/project/build-project/self-knowledge/STRENGTHS?elementId=58885b0b-2bc7-4e70-868e-4ad56803c661
+                    - link "Leadership Je sais prendre des initiatives et guider une équipe vers ses objectifs" [ref=e183] [cursor=pointer]:
+                      - /url: /cofolio/student/project/build-project/self-knowledge/STRENGTHS?elementId=e3f991dd-7fa2-41fd-97be-932177b4b100
                       - generic [ref=e185]:
                         - generic [ref=e188]: Leadership
-                        - generic [ref=e192]:
-                          - generic [ref=e196]: Je sais prendre des initiatives et guider une équipe vers ses objectifs
-                          - generic [ref=e199]:
-                            - generic [ref=e200]: ⭐
-                            - generic [ref=e201]: ⭐
-                            - generic [ref=e202]: 2/5
-                    - link "Persévérance Je continue mes efforts même face aux difficultés ⭐ ⭐ ⭐ 3/5" [ref=e203] [cursor=pointer]:
-                      - /url: /cofolio/student/project/build-project/self-knowledge/STRENGTHS?elementId=c05f784d-b564-4151-b33d-14cda2bdc7d1
-                      - generic [ref=e205]:
-                        - generic [ref=e208]: Persévérance
-                        - generic [ref=e212]:
-                          - generic [ref=e216]: Je continue mes efforts même face aux difficultés
-                          - generic [ref=e219]:
-                            - generic [ref=e220]: ⭐
-                            - generic [ref=e221]: ⭐
-                            - generic [ref=e222]: ⭐
-                            - generic [ref=e223]: 3/5
-                    - link "Communication Je m'exprime clairement et j'écoute activement les autres" [ref=e224] [cursor=pointer]:
-                      - /url: /cofolio/student/project/build-project/self-knowledge/STRENGTHS?elementId=a29b6770-6a18-4f40-8658-e0cfcf538449
-                      - generic [ref=e226]:
-                        - generic [ref=e229]: Communication
-                        - generic [ref=e237]: Je m'exprime clairement et j'écoute activement les autres
-                    - link "Adaptabilité Je m'ajuste facilement aux changements et aux nouvelles situations" [ref=e238] [cursor=pointer]:
-                      - /url: /cofolio/student/project/build-project/self-knowledge/STRENGTHS?elementId=4f4ca7fe-d1e3-404f-bbcc-e4e17182edc5
-                      - generic [ref=e240]:
-                        - generic [ref=e243]: Adaptabilité
-                        - generic [ref=e251]: Je m'ajuste facilement aux changements et aux nouvelles situations
-            - generic [ref=e252]:
-              - generic [ref=e253]:
-                - generic [ref=e254]:
-                  - generic [ref=e258]: Mes valeurs (10)
-                  - button "Gérer mes éléments" [ref=e262] [cursor=pointer]:
-                    - generic [ref=e265]: Gérer mes éléments
-                - button "Réduire" [expanded] [ref=e268] [cursor=pointer]
-              - generic [ref=e272]:
-                - generic [ref=e273]: Préciser ce qui est important pour moi et ce qui guide mes décisions au quotidien.
-                - generic [ref=e275]:
-                  - navigation [ref=e276]:
-                    - list [ref=e277]:
-                      - listitem [ref=e278]: Page 1 sur 2
+                        - generic [ref=e196]: Je sais prendre des initiatives et guider une équipe vers ses objectifs
+                    - link "Persévérance Je continue mes efforts même face aux difficultés ⭐ ⭐ ⭐ 3/5" [ref=e197] [cursor=pointer]:
+                      - /url: /cofolio/student/project/build-project/self-knowledge/STRENGTHS?elementId=efe6ea4c-4817-4485-bd25-080d334dc0f0
+                      - generic [ref=e199]:
+                        - generic [ref=e202]: Persévérance
+                        - generic [ref=e206]:
+                          - generic [ref=e210]: Je continue mes efforts même face aux difficultés
+                          - generic [ref=e213]:
+                            - generic [ref=e214]: ⭐
+                            - generic [ref=e215]: ⭐
+                            - generic [ref=e216]: ⭐
+                            - generic [ref=e217]: 3/5
+                    - link "Communication Je m'exprime clairement et j'écoute activement les autres" [ref=e218] [cursor=pointer]:
+                      - /url: /cofolio/student/project/build-project/self-knowledge/STRENGTHS?elementId=8ae4fdc0-d913-4d98-a597-a37340f56f6a
+                      - generic [ref=e220]:
+                        - generic [ref=e223]: Communication
+                        - generic [ref=e231]: Je m'exprime clairement et j'écoute activement les autres
+                    - link "Adaptabilité Je m'ajuste facilement aux changements et aux nouvelles situations" [ref=e232] [cursor=pointer]:
+                      - /url: /cofolio/student/project/build-project/self-knowledge/STRENGTHS?elementId=c2eadf32-1099-41c7-a45c-d2e2cc3b6473
+                      - generic [ref=e234]:
+                        - generic [ref=e237]: Adaptabilité
+                        - generic [ref=e245]: Je m'ajuste facilement aux changements et aux nouvelles situations
+            - generic [ref=e246]:
+              - generic [ref=e247]:
+                - generic [ref=e248]:
+                  - generic [ref=e252]: Mes valeurs (10)
+                  - button "Gérer mes éléments" [ref=e256] [cursor=pointer]:
+                    - generic [ref=e259]: Gérer mes éléments
+                - button "Réduire" [expanded] [ref=e262] [cursor=pointer]
+              - generic [ref=e266]:
+                - generic [ref=e267]: Préciser ce qui est important pour moi et ce qui guide mes décisions au quotidien.
+                - generic [ref=e269]:
+                  - navigation [ref=e270]:
+                    - list [ref=e271]:
+                      - listitem [ref=e272]: Page 1 sur 2
                       - listitem
-                      - listitem [ref=e279]:
-                        - generic [ref=e281]:
+                      - listitem [ref=e273]:
+                        - generic [ref=e275]:
                           - link "Page précédente" [disabled]:
                             - /url: "#page-1"
-                      - listitem [ref=e282]:
-                        - link "Page suivante" [ref=e285] [cursor=pointer]:
+                      - listitem [ref=e276]:
+                        - link "Page suivante" [ref=e279] [cursor=pointer]:
                           - /url: "#page-2"
                       - listitem
-                  - generic [ref=e288]:
-                    - link "Respect Traiter les autres avec considération et dignité" [ref=e289] [cursor=pointer]:
-                      - /url: /cofolio/student/project/build-project/self-knowledge/VALUES?elementId=97891b97-2689-4614-8844-a8263547fffa
-                      - generic [ref=e291]:
-                        - generic [ref=e294]: Respect
-                        - generic [ref=e302]: Traiter les autres avec considération et dignité
-                    - link "Honnêteté Agir avec intégrité et transparence dans toutes mes interactions" [ref=e303] [cursor=pointer]:
-                      - /url: /cofolio/student/project/build-project/self-knowledge/VALUES?elementId=3b26dca4-e4fe-477b-a847-a71963b97efc
-                      - generic [ref=e305]:
-                        - generic [ref=e308]: Honnêteté
-                        - generic [ref=e316]: Agir avec intégrité et transparence dans toutes mes interactions
-                    - link "Solidarité Soutenir et aider les autres dans le besoin" [ref=e317] [cursor=pointer]:
-                      - /url: /cofolio/student/project/build-project/self-knowledge/VALUES?elementId=21fd1628-e7a8-49e9-a61e-381fb9531374
-                      - generic [ref=e319]:
-                        - generic [ref=e322]: Solidarité
-                        - generic [ref=e330]: Soutenir et aider les autres dans le besoin
-                    - link "Justice Promouvoir l'équité et l'égalité des chances pour tous" [ref=e331] [cursor=pointer]:
-                      - /url: /cofolio/student/project/build-project/self-knowledge/VALUES?elementId=7c91310a-a2e5-4585-af55-6c1ffbfcb221
-                      - generic [ref=e333]:
-                        - generic [ref=e336]: Justice
-                        - generic [ref=e344]: Promouvoir l'équité et l'égalité des chances pour tous
-                    - link "Liberté Respecter l'autonomie et les choix de chacun" [ref=e345] [cursor=pointer]:
-                      - /url: /cofolio/student/project/build-project/self-knowledge/VALUES?elementId=34a6fc4c-c2b9-4a3f-9c56-ed343ce46cf1
-                      - generic [ref=e347]:
-                        - generic [ref=e350]: Liberté
-                        - generic [ref=e358]: Respecter l'autonomie et les choix de chacun
-                    - link "Engagement M'investir pleinement dans mes projets et responsabilités" [ref=e359] [cursor=pointer]:
-                      - /url: /cofolio/student/project/build-project/self-knowledge/VALUES?elementId=c9807c47-d82d-4233-9cd9-492c353f5060
-                      - generic [ref=e361]:
-                        - generic [ref=e364]: Engagement
-                        - generic [ref=e372]: M'investir pleinement dans mes projets et responsabilités
-            - generic [ref=e373]:
-              - generic [ref=e374]:
-                - generic [ref=e375]:
-                  - generic [ref=e379]: Mes envies (10)
-                  - button "Gérer mes éléments" [ref=e383] [cursor=pointer]:
-                    - generic [ref=e386]: Gérer mes éléments
-                - button "Réduire" [expanded] [ref=e389] [cursor=pointer]
-              - generic [ref=e393]:
-                - generic [ref=e394]: Clarifier ce que j'ai envie d'explorer, d'apprendre ou de vivre à court et moyen terme.
-                - generic [ref=e396]:
-                  - navigation [ref=e397]:
-                    - list [ref=e398]:
-                      - listitem [ref=e399]: Page 1 sur 2
+                  - generic [ref=e282]:
+                    - link "Respect Traiter les autres avec considération et dignité ⭐ ⭐ ⭐ 3/5" [ref=e283] [cursor=pointer]:
+                      - /url: /cofolio/student/project/build-project/self-knowledge/VALUES?elementId=2f41908f-cb30-4536-b107-1dba43d65950
+                      - generic [ref=e285]:
+                        - generic [ref=e288]: Respect
+                        - generic [ref=e292]:
+                          - generic [ref=e296]: Traiter les autres avec considération et dignité
+                          - generic [ref=e299]:
+                            - generic [ref=e300]: ⭐
+                            - generic [ref=e301]: ⭐
+                            - generic [ref=e302]: ⭐
+                            - generic [ref=e303]: 3/5
+                    - link "Honnêteté Agir avec intégrité et transparence dans toutes mes interactions" [ref=e304] [cursor=pointer]:
+                      - /url: /cofolio/student/project/build-project/self-knowledge/VALUES?elementId=56ee818a-b6e4-4250-b1f7-c13a41bf16c6
+                      - generic [ref=e306]:
+                        - generic [ref=e309]: Honnêteté
+                        - generic [ref=e317]: Agir avec intégrité et transparence dans toutes mes interactions
+                    - link "Solidarité Soutenir et aider les autres dans le besoin" [ref=e318] [cursor=pointer]:
+                      - /url: /cofolio/student/project/build-project/self-knowledge/VALUES?elementId=8b59c993-d864-41a1-8a56-cf1b892bf80a
+                      - generic [ref=e320]:
+                        - generic [ref=e323]: Solidarité
+                        - generic [ref=e331]: Soutenir et aider les autres dans le besoin
+                    - link "Justice Promouvoir l'équité et l'égalité des chances pour tous" [ref=e332] [cursor=pointer]:
+                      - /url: /cofolio/student/project/build-project/self-knowledge/VALUES?elementId=537e75e2-d095-4ffe-ba2e-033051a20782
+                      - generic [ref=e334]:
+                        - generic [ref=e337]: Justice
+                        - generic [ref=e345]: Promouvoir l'équité et l'égalité des chances pour tous
+                    - link "Liberté Respecter l'autonomie et les choix de chacun ⭐ ⭐ ⭐ ⭐ 4/5" [ref=e346] [cursor=pointer]:
+                      - /url: /cofolio/student/project/build-project/self-knowledge/VALUES?elementId=6ff4a705-363f-40cb-9ee7-6407c1f03c59
+                      - generic [ref=e348]:
+                        - generic [ref=e351]: Liberté
+                        - generic [ref=e355]:
+                          - generic [ref=e359]: Respecter l'autonomie et les choix de chacun
+                          - generic [ref=e362]:
+                            - generic [ref=e363]: ⭐
+                            - generic [ref=e364]: ⭐
+                            - generic [ref=e365]: ⭐
+                            - generic [ref=e366]: ⭐
+                            - generic [ref=e367]: 4/5
+                    - link "Engagement M'investir pleinement dans mes projets et responsabilités ⭐ ⭐ 2/5" [ref=e368] [cursor=pointer]:
+                      - /url: /cofolio/student/project/build-project/self-knowledge/VALUES?elementId=0608c41d-e81d-4ff6-a72d-9ce113b85f3c
+                      - generic [ref=e370]:
+                        - generic [ref=e373]: Engagement
+                        - generic [ref=e377]:
+                          - generic [ref=e381]: M'investir pleinement dans mes projets et responsabilités
+                          - generic [ref=e384]:
+                            - generic [ref=e385]: ⭐
+                            - generic [ref=e386]: ⭐
+                            - generic [ref=e387]: 2/5
+            - generic [ref=e388]:
+              - generic [ref=e389]:
+                - generic [ref=e390]:
+                  - generic [ref=e394]: Mes envies (10)
+                  - button "Gérer mes éléments" [ref=e398] [cursor=pointer]:
+                    - generic [ref=e401]: Gérer mes éléments
+                - button "Réduire" [expanded] [ref=e404] [cursor=pointer]
+              - generic [ref=e408]:
+                - generic [ref=e409]: Clarifier ce que j'ai envie d'explorer, d'apprendre ou de vivre à court et moyen terme.
+                - generic [ref=e411]:
+                  - navigation [ref=e412]:
+                    - list [ref=e413]:
+                      - listitem [ref=e414]: Page 1 sur 2
                       - listitem
-                      - listitem [ref=e400]:
-                        - generic [ref=e402]:
+                      - listitem [ref=e415]:
+                        - generic [ref=e417]:
                           - link "Page précédente" [disabled]:
                             - /url: "#page-1"
-                      - listitem [ref=e403]:
-                        - link "Page suivante" [ref=e406] [cursor=pointer]:
+                      - listitem [ref=e418]:
+                        - link "Page suivante" [ref=e421] [cursor=pointer]:
                           - /url: "#page-2"
                       - listitem
-                  - generic [ref=e409]:
-                    - link "Développer mes compétences techniques Approfondir mes connaissances dans mon domaine d'expertise ⭐ ⭐ ⭐ ⭐ 4/5" [ref=e410] [cursor=pointer]:
-                      - /url: /cofolio/student/project/build-project/self-knowledge/ASPIRATIONS?elementId=e26877b8-7142-4248-8c3e-6772e42b6a87
-                      - generic [ref=e412]:
-                        - generic [ref=e415]: Développer mes compétences techniques
-                        - generic [ref=e419]:
-                          - generic [ref=e423]: Approfondir mes connaissances dans mon domaine d'expertise
-                          - generic [ref=e426]:
-                            - generic [ref=e427]: ⭐
-                            - generic [ref=e428]: ⭐
-                            - generic [ref=e429]: ⭐
-                            - generic [ref=e430]: ⭐
-                            - generic [ref=e431]: 4/5
-                    - link "Manager une équipe Acquérir de l'expérience en gestion et leadership" [ref=e432] [cursor=pointer]:
-                      - /url: /cofolio/student/project/build-project/self-knowledge/ASPIRATIONS?elementId=ed502834-43b0-40d6-b263-272235f23e6f
-                      - generic [ref=e434]:
-                        - generic [ref=e437]: Manager une équipe
-                        - generic [ref=e445]: Acquérir de l'expérience en gestion et leadership
-                    - link "Voyager à l'étranger Découvrir de nouvelles cultures et élargir mes horizons ⭐ ⭐ ⭐ ⭐ ⭐ 5/5" [ref=e446] [cursor=pointer]:
-                      - /url: /cofolio/student/project/build-project/self-knowledge/ASPIRATIONS?elementId=9e0d9808-9c5a-4e46-9eb2-c9623e32aebf
-                      - generic [ref=e448]:
-                        - generic [ref=e451]: Voyager à l'étranger
-                        - generic [ref=e455]:
-                          - generic [ref=e459]: Découvrir de nouvelles cultures et élargir mes horizons
-                          - generic [ref=e462]:
-                            - generic [ref=e463]: ⭐
-                            - generic [ref=e464]: ⭐
-                            - generic [ref=e465]: ⭐
-                            - generic [ref=e466]: ⭐
-                            - generic [ref=e467]: ⭐
-                            - generic [ref=e468]: 5/5
-                    - link "Créer mon entreprise Développer un projet entrepreneurial qui me passionne ⭐ 1/5" [ref=e469] [cursor=pointer]:
-                      - /url: /cofolio/student/project/build-project/self-knowledge/ASPIRATIONS?elementId=b4a5c7a6-5e8f-4cbe-854f-88bd3d157190
-                      - generic [ref=e471]:
-                        - generic [ref=e474]: Créer mon entreprise
-                        - generic [ref=e478]:
-                          - generic [ref=e482]: Développer un projet entrepreneurial qui me passionne
-                          - generic [ref=e485]:
-                            - generic [ref=e486]: ⭐
-                            - generic [ref=e487]: 1/5
+                  - generic [ref=e424]:
+                    - link "Développer mes compétences techniques Approfondir mes connaissances dans mon domaine d'expertise" [ref=e425] [cursor=pointer]:
+                      - /url: /cofolio/student/project/build-project/self-knowledge/ASPIRATIONS?elementId=e209e3da-c15e-46a0-9bbd-9f0c79680a11
+                      - generic [ref=e427]:
+                        - generic [ref=e430]: Développer mes compétences techniques
+                        - generic [ref=e438]: Approfondir mes connaissances dans mon domaine d'expertise
+                    - link "Manager une équipe Acquérir de l'expérience en gestion et leadership ⭐ ⭐ ⭐ 3/5" [ref=e439] [cursor=pointer]:
+                      - /url: /cofolio/student/project/build-project/self-knowledge/ASPIRATIONS?elementId=89890ce4-e52c-4f0d-a825-89d880f1b6ca
+                      - generic [ref=e441]:
+                        - generic [ref=e444]: Manager une équipe
+                        - generic [ref=e448]:
+                          - generic [ref=e452]: Acquérir de l'expérience en gestion et leadership
+                          - generic [ref=e455]:
+                            - generic [ref=e456]: ⭐
+                            - generic [ref=e457]: ⭐
+                            - generic [ref=e458]: ⭐
+                            - generic [ref=e459]: 3/5
+                    - link "Voyager à l'étranger Découvrir de nouvelles cultures et élargir mes horizons" [ref=e460] [cursor=pointer]:
+                      - /url: /cofolio/student/project/build-project/self-knowledge/ASPIRATIONS?elementId=9eeb360c-ad7e-4b18-96ef-72b1cc5c2852
+                      - generic [ref=e462]:
+                        - generic [ref=e465]: Voyager à l'étranger
+                        - generic [ref=e473]: Découvrir de nouvelles cultures et élargir mes horizons
+                    - link "Créer mon entreprise Développer un projet entrepreneurial qui me passionne" [ref=e474] [cursor=pointer]:
+                      - /url: /cofolio/student/project/build-project/self-knowledge/ASPIRATIONS?elementId=46efc463-765d-4111-883d-7cb14572201f
+                      - generic [ref=e476]:
+                        - generic [ref=e479]: Créer mon entreprise
+                        - generic [ref=e487]: Développer un projet entrepreneurial qui me passionne
                     - link "Continuer mes études Poursuivre ma formation académique dans un domaine qui m'intéresse" [ref=e488] [cursor=pointer]:
-                      - /url: /cofolio/student/project/build-project/self-knowledge/ASPIRATIONS?elementId=76e7a032-0a85-4429-9ecf-ad87ee864eeb
+                      - /url: /cofolio/student/project/build-project/self-knowledge/ASPIRATIONS?elementId=39664e4d-9eea-454c-b8f5-88c65dd751df
                       - generic [ref=e490]:
                         - generic [ref=e493]: Continuer mes études
                         - generic [ref=e501]: Poursuivre ma formation académique dans un domaine qui m'intéresse
                     - link "Contribuer à des projets sociaux M'engager dans des initiatives à impact positif" [ref=e502] [cursor=pointer]:
-                      - /url: /cofolio/student/project/build-project/self-knowledge/ASPIRATIONS?elementId=a63e3496-9341-4054-9511-fb7e79c3ba79
+                      - /url: /cofolio/student/project/build-project/self-knowledge/ASPIRATIONS?elementId=bbc930e0-f712-4911-ac0d-e52b8977b11a
                       - generic [ref=e504]:
                         - generic [ref=e507]: Contribuer à des projets sociaux
                         - generic [ref=e515]: M'engager dans des initiatives à impact positif
