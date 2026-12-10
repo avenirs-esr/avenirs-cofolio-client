@@ -79,8 +79,8 @@ const filesToBeDeleted = computed(() => resourcesToBeDeleted.value.filter(isActi
 const linksToBeDeleted = computed(() => resourcesToBeDeleted.value.filter(isActivityResourceLink))
 
 function onResourceAdded (payload: AddActivityResourceFormData) {
-  if (isActivityResourceFileType(payload) && payload.file) {
-    localFiles.value = [...localFiles.value, payload.file]
+  if (isActivityResourceFileType(payload) && payload.files.length > 0) {
+    localFiles.value = [...localFiles.value, ...payload.files]
   }
   else if (isActivityResourceLinkType(payload)) {
     localLinks.value = [...localLinks.value, payload.link]

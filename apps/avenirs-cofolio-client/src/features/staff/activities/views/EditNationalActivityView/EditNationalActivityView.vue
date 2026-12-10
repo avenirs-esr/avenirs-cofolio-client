@@ -8,9 +8,9 @@ import {
   EActivityStatus,
   invalidateGetActivityContent,
   invalidateGetActivityPresentation,
-  useAddDraftFile,
+  useAddDraftFiles,
   useDeleteDraftBanner,
-  useDeleteDraftFile,
+  useDeleteDraftFiles,
   useGetActivityContent,
   useGetActivityPresentation,
   useUpdateActivityDraft,
@@ -169,9 +169,9 @@ const defaultValues: EditActivityFormData = reactive({
 })
 
 const { mutateAsync: uploadBannerMutation } = useUploadDraftBanner()
-const { mutateAsync: uploadResourceFileMutation } = useAddDraftFile()
+const { mutateAsync: uploadResourceFilesMutation } = useAddDraftFiles()
 const { mutateAsync: deleteBannerMutation } = useDeleteDraftBanner()
-const { mutateAsync: deleteResourceFileMutation } = useDeleteDraftFile()
+const { mutateAsync: deleteResourceFilesMutation } = useDeleteDraftFiles()
 const { mutateAsync: updateActivity } = useUpdateActivityDraft()
 
 const isExecutionPeriodEnabled = ref(false)
@@ -303,13 +303,18 @@ async function saveBanner (action: EditActivityFormDataBannerAction) {
   }
 }
 
-async function saveResourceFiles (newFiles: File[], removedFiles: FileDTO[]) {
-  for (const file of newFiles) {
-    await uploadResourceFileMutation({ activityDraftId: id, data: { file } })
-  }
-  for (const file of removedFiles) {
-    await deleteResourceFileMutation({ activityDraftId: id, fileId: file.id })
-  }
+async function uploadFiles (files: File[]) {
+  await uploadResourceFilesMutation({
+    activityDraftId: id,
+    data: { files },
+  })
+}
+
+async function deleteFiles (fileIds: string[]) {
+  await deleteResourceFilesMutation({
+    activityDraftId: id,
+    params: { ids: fileIds },
+  })
 }
 
 async function saveActivity (data: ActivityDraftUpdateRequest) {
@@ -333,8 +338,12 @@ async function save (data?: ActivityDraftUpdateRequest) {
   const newFiles = files.filter(localFile => !defaultValues.files.some(remoteFile => !isDifferentFile(localFile, remoteFile))) as File[]
   const removedFiles = defaultValues.files.filter(remoteFile => !files.some(localFile => !isDifferentFile(remoteFile, localFile))) as FileDTO[]
 
-  if (newFiles.length > 0 || removedFiles.length > 0) {
-    promises.push(saveResourceFiles(newFiles, removedFiles))
+  if (newFiles.length > 0) {
+    promises.push(uploadFiles(newFiles))
+  }
+
+  if (removedFiles.length > 0) {
+    promises.push(deleteFiles(removedFiles.map(file => file.id)))
   }
 
   if (activityData) {

@@ -40,11 +40,7 @@ export class EditActivityResources {
   }
 
   private getAddResourceModalFileUploadContainer () {
-    return this.getAddResourceModal().getByTestId('add-activity-resource-file-upload-container')
-  }
-
-  private getAddResourceModalFileNameInput () {
-    return this.getAddResourceModal().getByTestId('add-activity-resource-name-input')
+    return this.getAddResourceModal().getByTestId('add-activity-resource-files-upload-container')
   }
 
   private getAddResourceModalLinkInput () {
@@ -85,12 +81,10 @@ export class EditActivityResources {
 
   async verifyAddResourceModalFileFormVisible () {
     await expect(this.getAddResourceModalFileUploadContainer()).toBeVisible()
-    await expect(this.getAddResourceModalFileNameInput()).toBeVisible()
   }
 
   async verifyAddResourceModalFileFormHidden () {
     await expect(this.getAddResourceModalFileUploadContainer()).not.toBeVisible()
-    await expect(this.getAddResourceModalFileNameInput()).not.toBeVisible()
   }
 
   async verifyAddResourceModalLinkFormVisible () {

@@ -23,6 +23,13 @@ export function getOptionalBooleanSearchParam (url: URL, name: string): boolean 
   return value === null ? undefined : value === 'true'
 }
 
+export function notBlankServerError (message: string): HttpResponse<{ error: string, code: string }> {
+  return HttpResponse.json(
+    { error: message, code: ErrorCodes.NOT_BLANK },
+    { status: HttpStatusCode.BAD_REQUEST }
+  )
+}
+
 export function internalServerError (): HttpResponse<JsonBodyType> {
   return HttpResponse.json(
     { message: 'Internal Server Error', code: ErrorCodes.SERVER },

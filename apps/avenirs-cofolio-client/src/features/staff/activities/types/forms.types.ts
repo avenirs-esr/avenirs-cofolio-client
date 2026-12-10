@@ -41,8 +41,7 @@ export type EditActivityAssessmentFormData = Pick<EditActivityFormData, 'assessm
 
 export interface AddActivityResourceFileFormData {
   resourceType: ActivityResourceType.FILE
-  file: File | null
-  resourceName: string
+  files: File[]
 }
 
 export interface AddActivityResourceLinkFormData {
