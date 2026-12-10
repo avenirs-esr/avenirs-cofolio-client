@@ -19,6 +19,7 @@ export const ACTIVITY_RESOURCE_LINK_MAX_LENGTH = LINK_MAX_LENGTH
 export const ACTIVITY_RESOURCE_MAX_FILE_SIZE = 10 * 1024 * 1024
 export const ACTIVITY_RESOURCE_ACCEPTED_FILE_TYPES = [
   'application/pdf',
+  '.pdf',
   'application/msword',
   '.doc',
   'application/vnd.openxmlformats-officedocument.wordprocessingml.document',

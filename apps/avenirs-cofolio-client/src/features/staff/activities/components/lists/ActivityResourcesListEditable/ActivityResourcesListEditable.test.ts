@@ -99,8 +99,11 @@ BddTest().given('an editable activity resources list', () => {
   })
 
   BddTest().when('the add resource modal emits added with a file', () => {
-    const file = new File(['content'], 'new-document.pdf', { type: 'application/pdf' })
-
+    const files = [
+      new File(['content'], 'new-document.pdf', {
+        type: 'application/pdf',
+      }),
+    ]
     beforeEach(async () => {
       wrapper = mountComponent(ActivityResourcesListEditable, {
         props: { activityId: 'activity-id', files, links },
@@ -109,7 +112,7 @@ BddTest().given('an editable activity resources list', () => {
 
       getAddModal().vm.$emit('added', {
         resourceType: ActivityResourceType.FILE,
-        file,
+        files,
       })
     })
 
@@ -117,7 +120,7 @@ BddTest().given('an editable activity resources list', () => {
       expect(wrapper.emitted('add')).toEqual([
         [{
           resourceType: ActivityResourceType.FILE,
-          file,
+          files,
         }],
       ])
     })

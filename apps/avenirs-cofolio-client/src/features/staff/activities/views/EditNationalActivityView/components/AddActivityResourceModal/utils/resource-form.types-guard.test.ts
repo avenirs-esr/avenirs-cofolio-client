@@ -7,8 +7,7 @@ BddTest().given('activity resource form type guards', () => {
   BddTest().when('the form data is a file type', () => {
     const fileData: AddActivityResourceFileFormData = {
       resourceType: ActivityResourceType.FILE,
-      file: new File(['content'], 'guide.pdf', { type: 'application/pdf' }),
-      resourceName: 'guide',
+      files: [new File (['content'], 'guide.pdf', { type: 'application/pdf' })],
     }
 
     BddTest().then('isActivityResourceFileType should return true', () => {

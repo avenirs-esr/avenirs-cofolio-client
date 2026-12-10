@@ -4,6 +4,7 @@ import {
 
   EActivityStatus,
   EErrorCode,
+  getAddDraftFilesUrl,
   getAddDraftFileUrl,
   getCreateActivityDraftUrl,
   getCreateDraftFromActivityUrl,
@@ -12,6 +13,7 @@ import {
   getDeleteActivityDefinitivelyUrl,
   getDeleteActivityDraftUrl,
   getDeleteDraftBannerUrl,
+  getDeleteDraftFilesUrl,
   getDeleteDraftFileUrl,
   getDeleteSubActivityDraftUrl,
   getDuplicateActivityUrl,
@@ -35,6 +37,7 @@ import {
   createEmptyPaginatedDatasetResponse,
   internalServerError,
   isEmptyDataSetRequest,
+  notBlankServerError,
   successJsonResponse
 } from '@avenirs-esr/shared/test-utils/msw'
 import { delay, http, HttpResponse } from 'msw'
@@ -56,7 +59,8 @@ import {
   mockedActivityDashboard,
   mockedActivityDraftCreationResponse,
   mockedActivityDraftUpdateResponse,
-  mockedInactiveStudents
+  mockedInactiveStudents,
+  mockedUploadedActivityDocuments
 } from '@/__mocks__/fixtures/staffs/activities.fixtures'
 import { mockedStaffProfileOverview } from '@/__mocks__/fixtures/staffs/user.fixtures'
 import { mockedActivityDetail } from '@/__mocks__/fixtures/student/activities.fixtures'
@@ -230,6 +234,52 @@ export const publishActivityDraftErrorHandler = http.post(`*${getPublishActivity
     { message: 'Erreur interne du serveur', code: ErrorCodes.SERVER },
     { status: HttpStatusCode.INTERNAL_SERVER_ERROR, headers: { 'Content-Type': 'application/json' } }
   )
+})
+
+const addDraftFilesHandler = http.post(`*${getAddDraftFilesUrl(':activityDraftId')}`, async ({ params, request }) => {
+  const activityId = params.activityDraftId as string | undefined
+
+  if (!activityId) {
+    return notBlankServerError('Activity ID is required')
+  }
+
+  const formData = await request.formData()
+  const files = formData.getAll('files') as File[]
+
+  if (!files.length) {
+    return HttpResponse.json(
+      { error: 'File is required', code: ErrorCodes.NOT_BLANK },
+      { status: HttpStatusCode.BAD_REQUEST }
+    )
+  }
+
+  if (files.some(file => file.name === 'INVALID_FILE_NAME')) {
+    return HttpResponse.json(
+      {
+        code: EErrorCode.UNKNOWN_FILE_TYPE,
+        message: 'Unknown file type',
+      },
+      { status: HttpStatusCode.UNSUPPORTED_MEDIA_TYPE }
+    )
+  }
+
+  return successJsonResponse({ ...mockedUploadedActivityDocuments })
+})
+
+const deleteDraftFilesHandler = http.delete(`*${getDeleteDraftFilesUrl(':activityDraftId', { ids: [] })}`, async ({ params, request }) => {
+  const activityId = params.activityDraftId as string | undefined
+  const url = new URL(request.url)
+  const ids = url.searchParams.getAll('fileIds')
+
+  if (!activityId) {
+    return notBlankServerError('Activity ID is required')
+  }
+
+  if (!ids.length) {
+    return notBlankServerError('File IDs are required')
+  }
+
+  return new HttpResponse(null, { status: HttpStatusCode.NO_CONTENT })
 })
 
 export const publishActivityDraftHandler = http.post(`*${getPublishActivityDraftUrl(':activityDraftId')}`, ({ params }) => {
@@ -638,5 +688,7 @@ export const staffsActivitiesHandlers = [
       authorizations.map(({ staffId, rights }) => ({ staff: { id: staffId, firstName: '', lastName: '' }, rights })),
       { status: HttpStatusCode.OK, headers: { 'Content-Type': 'application/json' } }
     )
-  })
+  }),
+  addDraftFilesHandler,
+  deleteDraftFilesHandler
 ]

@@ -499,6 +499,33 @@ export function createMockedPagedResponseStaffCandidateDTO (
   }
 }
 
+export const mockedUploadedActivityDocuments: FileDTO[] = [
+  {
+    id: 'activity-attachment-1',
+    fileName: 'rapport-activite.pdf',
+    fileType: EFileType.PDF,
+    fileSize: 2048,
+    url: 'https://example.com/rapport-activite.pdf',
+    uploadedAt: '2026-01-02T10:00:00Z',
+  },
+  {
+    id: 'activity-attachment-2',
+    fileName: 'resume-activite.pdf',
+    fileType: EFileType.PDF,
+    fileSize: 1024,
+    url: 'https://example.com/resume-activite.pdf',
+    uploadedAt: '2026-01-02T10:05:00Z',
+  },
+  {
+    id: 'activity-attachment-3',
+    fileName: 'annexe.pdf',
+    fileType: EFileType.PDF,
+    fileSize: 4096,
+    url: 'https://example.com/annexe.pdf',
+    uploadedAt: '2026-01-02T10:10:00Z',
+  },
+]
+
 export function getMockedActivityDashboard (
   uniqueStudentViews: number,
   enrolledStudents: number,

@@ -5,17 +5,14 @@ import { useFormValidators } from '@avenirs-esr/shared'
 import { useForm } from '@tanstack/vue-form'
 import { useI18n } from 'vue-i18n'
 import { useFileValidation } from '@/common/composables/use-file-validation/use-file-validation'
-import { getFileExtension, renameFile, stripExtension } from '@/common/utils/file/file'
 import {
   ACTIVITY_RESOURCE_ACCEPTED_FILE_TYPES,
   ACTIVITY_RESOURCE_LINK_MAX_LENGTH,
-  ACTIVITY_RESOURCE_MAX_FILE_SIZE,
-  ACTIVITY_RESOURCE_NAME_MAX_LENGTH
+  ACTIVITY_RESOURCE_MAX_FILE_SIZE
 } from '@/features/staff/activities/config'
 import { ActivityResourceType } from '@/features/staff/activities/types/resource.types'
-import AddActivityResourceFileUploadFormField from '@/features/staff/activities/views/EditNationalActivityView/components/AddActivityResourceModal/components/AddActivityResourceFileUploadFormField/AddActivityResourceFileUploadFormField.vue'
+import AddActivityResourceFilesUploadFormField from '@/features/staff/activities/views/EditNationalActivityView/components/AddActivityResourceModal/components/AddActivityResourceFilesUploadFormField/AddActivityResourceFilesUploadFormField.vue'
 import AddActivityResourceLinkInputFormField from '@/features/staff/activities/views/EditNationalActivityView/components/AddActivityResourceModal/components/AddActivityResourceLinkInputFormField/AddActivityResourceLinkInputFormField.vue'
-import AddActivityResourceNameInputFormField from '@/features/staff/activities/views/EditNationalActivityView/components/AddActivityResourceModal/components/AddActivityResourceNameInputFormField/AddActivityResourceNameInputFormField.vue'
 import AddActivityResourceTypeSelectFormField from '@/features/staff/activities/views/EditNationalActivityView/components/AddActivityResourceModal/components/AddActivityResourceTypeSelectFormField/AddActivityResourceTypeSelectFormField.vue'
 import { isActivityResourceFileType, isActivityResourceLinkType } from '@/features/staff/activities/views/EditNationalActivityView/components/AddActivityResourceModal/utils/resource-form.types-guard'
 
@@ -31,7 +28,7 @@ const emit = defineEmits<{
 }>()
 
 const { t } = useI18n()
-const { validateRequired, validateMaxLength, validateLink } = useFormValidators()
+const { validateMaxLength, validateLink } = useFormValidators()
 const { validateFile } = useFileValidation({
   acceptedFileTypes: [...ACTIVITY_RESOURCE_ACCEPTED_FILE_TYPES],
   maxSizeConfig: ACTIVITY_RESOURCE_MAX_FILE_SIZE,
@@ -40,35 +37,23 @@ const { validateFile } = useFileValidation({
 
 function getDefaultValues (resourceType: ActivityResourceType = ActivityResourceType.FILE): AddActivityResourceFormData {
   return resourceType === ActivityResourceType.FILE
-    ? { resourceType: ActivityResourceType.FILE, file: null, resourceName: '' }
+    ? { resourceType: ActivityResourceType.FILE, files: [] }
     : { resourceType: ActivityResourceType.LINK, link: '' }
+}
+
+function validateFiles (files: File[]): (string | undefined)[] {
+  return files.map(file => validateFile(file))
 }
 
 function buildValidators (value: AddActivityResourceFormData) {
   return {
     fields: {
-      file: isActivityResourceFileType(value) ? validateFile(value.file) : undefined,
+      file: isActivityResourceFileType(value) ? validateFiles(value.files) : undefined,
       link: isActivityResourceLinkType(value)
         ? validateLink(value.link, true) ?? validateMaxLength(value.link, ACTIVITY_RESOURCE_LINK_MAX_LENGTH)
         : undefined,
-      resourceName: isActivityResourceFileType(value)
-        ? validateRequired(value.resourceName) ?? validateMaxLength(value.resourceName, ACTIVITY_RESOURCE_NAME_MAX_LENGTH)
-        : undefined
     }
   }
-}
-
-function applyResourceName (value: AddActivityResourceFormData): AddActivityResourceFormData {
-  if (!isActivityResourceFileType(value) || !value.file) {
-    return value
-  }
-
-  const customName = `${value.resourceName}${getFileExtension(value.file.name)}`
-  if (customName === value.file.name) {
-    return value
-  }
-
-  return { ...value, file: renameFile(value.file, customName) }
 }
 
 const form = useForm({
@@ -77,8 +62,8 @@ const form = useForm({
     onChange: ({ value }: { value: AddActivityResourceFormData }) => buildValidators(value),
     onSubmit: ({ value }: { value: AddActivityResourceFormData }) => buildValidators(value)
   },
-  onSubmit: ({ value }: { value: AddActivityResourceFormData }) => {
-    emit('added', applyResourceName(value))
+  onSubmit: () => {
+    emit('added', form.state.values)
     onClose()
   }
 })
@@ -90,18 +75,6 @@ const selectedType = computed(() => resourceTypeField.state.value.value)
 
 function onTypeChange (nextType: ActivityResourceType) {
   form.reset(getDefaultValues(nextType))
-}
-
-function onFileSelected (file: File) {
-  if (!form.getFieldValue('resourceName')) {
-    form.setFieldValue('resourceName', stripExtension(file.name))
-  }
-}
-
-function onFileDeleted (fileName: string) {
-  if (form.getFieldValue('resourceName') === stripExtension(fileName)) {
-    form.setFieldValue('resourceName', '')
-  }
 }
 
 function onClose () {
@@ -138,12 +111,9 @@ function onClose () {
       />
 
       <template v-if="selectedType === ActivityResourceType.FILE">
-        <AddActivityResourceFileUploadFormField
+        <AddActivityResourceFilesUploadFormField
           :form="form"
-          @file-selected="onFileSelected"
-          @file-deleted="onFileDeleted"
         />
-        <AddActivityResourceNameInputFormField :form="form" />
       </template>
 
       <AddActivityResourceLinkInputFormField
