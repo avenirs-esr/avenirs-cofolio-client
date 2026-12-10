@@ -111,29 +111,39 @@ BddTest().given('a filter entity component', () => {
     mockIsMobile.value = false
   })
 
-  BddTest().when('the component is mounted on desktop', () => {
+  BddTest().when('no filter is enabled and no additional filter is provided', () => {
     beforeEach(() => {
       mountComponent()
     })
 
-    BddTest().then('it should not display the search input by default', () => {
+    BddTest().then('it should not render the component content', () => {
+      expect(wrapper.findComponent(AvButtonStub).exists()).toBe(false)
+      expect(wrapper.find('div').exists()).toBe(false)
+    })
+  })
+
+  BddTest().when('the component is mounted on desktop with no filter enabled', () => {
+    beforeEach(() => {
+      mountComponent()
+    })
+
+    BddTest().then('it should not display the search input', () => {
       expect(getSearchInput().exists()).toBe(false)
     })
 
-    BddTest().then('it should not display the date period picker by default', () => {
+    BddTest().then('it should not display the date period picker', () => {
       expect(getDatePeriodPicker().exists()).toBe(false)
     })
 
-    BddTest().then('it should not display the sort select by default', () => {
+    BddTest().then('it should not display the sort select', () => {
       expect(getSortSelect().exists()).toBe(false)
     })
 
-    BddTest().then('it should display the reset button', () => {
-      expect(findButton('reset-button')?.exists()).toBe(true)
-      expect(findButton('reset-button')?.props('label')).toBe(RESET_LABEL)
+    BddTest().then('it should not display the reset button', () => {
+      expect(findButton('reset-button')).toBeUndefined()
     })
 
-    BddTest().then('it should display the filters without the mobile button nor the modal', () => {
+    BddTest().then('it should not display the mobile button nor the modal', () => {
       expect(findButton('filter-button')).toBeUndefined()
       expect(getModal().exists()).toBe(false)
     })
@@ -269,6 +279,7 @@ BddTest().given('a filter entity component', () => {
           withSearch: true,
         },
       })
+
       await setSearch('mathématiques')
     })
 
@@ -284,6 +295,7 @@ BddTest().given('a filter entity component', () => {
           withSort: true,
         },
       })
+
       await setSort(ESortField.NAME, ESortOrder.ASC)
     })
 
@@ -303,6 +315,11 @@ BddTest().given('a filter entity component', () => {
 
     BddTest().then('it should render the additional filters', () => {
       expect(wrapper.find('[data-testid="additional-filter"]').exists()).toBe(true)
+    })
+
+    BddTest().then('it should display the reset button', () => {
+      expect(findButton('reset-button')?.exists()).toBe(true)
+      expect(findButton('reset-button')?.props('label')).toBe(RESET_LABEL)
     })
   })
 
@@ -381,10 +398,14 @@ BddTest().given('a filter entity component', () => {
     })
   })
 
-  BddTest().when('the component is mounted on mobile', () => {
+  BddTest().when('the component is mounted on mobile with an enabled filter', () => {
     beforeEach(() => {
       mockIsMobile.value = true
-      mountComponent()
+      mountComponent({
+        props: {
+          withSearch: true,
+        },
+      })
     })
 
     BddTest().then('it should display the filter button with the plural entity name', () => {
@@ -395,6 +416,10 @@ BddTest().given('a filter entity component', () => {
     BddTest().then('it should display the filters in a closed modal', () => {
       expect(getModal().props('opened')).toBe(false)
       expect(getModal().props('closeButtonLabel')).toBe(CLOSE_LABEL)
+    })
+
+    BddTest().then('it should display the reset button inside the modal', () => {
+      expect(findButton('reset-button')?.exists()).toBe(true)
     })
 
     BddTest().and('the filter button is clicked', () => {
@@ -425,12 +450,28 @@ BddTest().given('a filter entity component', () => {
       mountComponent({
         props: {
           entityName: undefined,
+          withSearch: true,
         },
       })
     })
 
     BddTest().then('it should display the filter button with the default plural entity name', () => {
       expect(findButton('filter-button')?.props('label')).toBe(DEFAULT_FILTER_LABEL)
+    })
+  })
+
+  BddTest().when('the component is mounted on mobile without any enabled filter', () => {
+    beforeEach(() => {
+      mockIsMobile.value = true
+      mountComponent()
+    })
+
+    BddTest().then('it should not display the filter button', () => {
+      expect(findButton('filter-button')).toBeUndefined()
+    })
+
+    BddTest().then('it should not display the modal', () => {
+      expect(getModal().exists()).toBe(false)
     })
   })
 })

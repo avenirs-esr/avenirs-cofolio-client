@@ -220,6 +220,7 @@
             },
             "DeclaredExperiencesTab": {
               "emptyState": "Aucune expérience déclarée pour le moment. Cliquez sur le bouton \"Ajouter\" dans le menu Plus d'actions pour déclarer votre première expérience\u00A0!",
+              "entityName": "une expérience | les expériences",
               "title": "Mes expériences déclarées"
             },
             "DeleteDeclaredExperiencesModal": {

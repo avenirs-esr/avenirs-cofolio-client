@@ -81,12 +81,8 @@
           },
           "ActivityLibraryTab": {
             "ActivityLibraryFilters": {
-              "filter": "Filter activities",
-              "reset": "Reset filters",
-              "search": {
-                "entityName": "an activity",
-                "entityPlaceholder": "the title"
-              }
+              "entityName": "an activity | activities",
+              "entityPlaceholder": "the title"
             },
             "emptyState": "No ongoing or completed registration, go explore all available activities",
             "tabTitle": "My activity library | My activity library ({count}) | My activity library ({count})"

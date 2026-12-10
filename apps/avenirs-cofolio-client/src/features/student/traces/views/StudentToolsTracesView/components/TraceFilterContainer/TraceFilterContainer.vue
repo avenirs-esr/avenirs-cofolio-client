@@ -82,14 +82,3 @@ watch(fileGlobalTypesSelected, (newFileGlobalTypes) => {
     />
   </FilterEntity>
 </template>
-
-<style scoped lang="scss">
-:deep(input) {
-  line-height: unset !important;
-  height: var(--dimension-xl);
-}
-
-.reset-button {
-  height: var(--dimension-xl);
-}
-</style>

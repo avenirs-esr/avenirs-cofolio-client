@@ -1,104 +1,108 @@
 import type { VueWrapper } from '@vue/test-utils'
-import { AvButtonStub, AvModalStub, BddTest } from '@avenirs-esr/avenirs-dsav/test-utils'
-import { formatSortValue, SearchEntityInputStub, SortSelectStub } from '@avenirs-esr/shared'
+import { BddTest } from '@avenirs-esr/avenirs-dsav/test-utils'
+import { FilterEntityStub } from '@avenirs-esr/shared'
 import { EActivityThematic, EDeclaredActivityStatus, ESortField, ESortOrder } from '@avenirs-esr/shared/api/avenir-esr'
-import { mount } from '@vue/test-utils'
+import { mountComponent } from '@avenirs-esr/shared/test-utils/unit'
+import { flushPromises } from '@vue/test-utils'
 import { beforeEach, expect, vi } from 'vitest'
-import { nextTick } from 'vue'
 import { ActivityThematicSelectStub } from '@/common/activities/inputs/ActivityThematicSelect/ActivityThematicSelect.stub'
 import { DeclaredActivityStatusSelectStub } from '@/common/activities/inputs/DeclaredActivityStatusSelect/DeclaredActivityStatusSelect.stub'
 import ActivityLibraryFilters from '@/features/student/activities/views/ActivitiesView/components/ActivityLibraryFilters/ActivityLibraryFilters.vue'
 
-const FILTER_LABEL = 'Filtrer les activités'
-const RESET_LABEL = 'Réinitialiser les filtres'
 const SEARCH_ENTITY_NAME = 'une activité'
 const SEARCH_ENTITY_PLACEHOLDER = 'l\'intitulé'
 
-const MOBILE_OPEN_BUTTON_TEST_ID = 'activity-library-filters-mobile-open-button'
-const RESET_BUTTON_TEST_ID = 'activity-library-filters-reset-button'
-
-const DEFAULT_SORT = {
-  sortField: ESortField.DATE,
-  sortOrder: ESortOrder.DESC,
-}
-
-const mockIsMobile = ref(false)
-
-vi.mock('@avenirs-esr/avenirs-dsav', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('@avenirs-esr/avenirs-dsav')>()
-  return {
-    ...actual,
-    useAvBreakpoints: () => ({
-      isMobile: mockIsMobile,
-    })
-  }
-})
-
 vi.mock('lodash-es', () => ({
-  debounce: (fn: unknown) => fn
+  debounce: (fn: (...args: unknown[]) => void) => fn,
 }))
+
+interface ActivityLibraryFiltersRefs {
+  keyword: string
+  selectedThematics: EActivityThematic[]
+  selectedStatuses: EDeclaredActivityStatus[]
+  selectedSort: {
+    itemId: string
+  }
+}
 
 BddTest().given('an activity library filters component', () => {
   let wrapper: VueWrapper<InstanceType<typeof ActivityLibraryFilters>>
 
   const stubs = {
     ActivityThematicSelect: ActivityThematicSelectStub,
-    AvButton: AvButtonStub,
-    AvModal: AvModalStub,
     DeclaredActivityStatusSelect: DeclaredActivityStatusSelectStub,
-    SearchEntityInput: SearchEntityInputStub,
-    SortSelect: SortSelectStub,
+    FilterEntity: FilterEntityStub,
   }
 
-  const mountComponent = () => {
-    wrapper = mount(ActivityLibraryFilters, { global: { stubs } })
+  const mountActivityLibraryFilters = async () => {
+    wrapper = mountComponent(ActivityLibraryFilters, {
+      global: { stubs },
+    })
+
+    await flushPromises()
   }
 
-  const getSearchInput = () => wrapper.findComponent(SearchEntityInputStub)
+  const getFilterEntity = () => wrapper.findComponent(FilterEntityStub)
   const getThematicSelect = () => wrapper.findComponent(ActivityThematicSelectStub)
   const getStatusSelect = () => wrapper.findComponent(DeclaredActivityStatusSelectStub)
-  const getSortSelect = () => wrapper.findComponent(SortSelectStub)
-  const getModal = () => wrapper.findComponent(AvModalStub)
 
-  const findButton = (testId: string) => wrapper.findAllComponents(AvButtonStub).find(button => button.attributes('data-testid') === testId)
-  const getLastEmittedFilters = () => wrapper.emitted('update:filters')?.at(-1)
+  const getComponentRefs = () => wrapper.vm as unknown as ActivityLibraryFiltersRefs
 
-  const setKeyword = async (keyword: string) => {
-    getSearchInput().vm.$emit('update:modelValue', keyword)
-    await nextTick()
+  const getLastEmittedFilters = () => {
+    const emitted = wrapper.emitted('update:filters')
+    return emitted?.at(-1)?.[0]
+  }
+
+  const setSearch = async (keyword: string) => {
+    getFilterEntity().vm.$emit('update:search', keyword)
+    await flushPromises()
   }
 
   const setThematics = async (thematics: EActivityThematic[]) => {
     getThematicSelect().vm.$emit('update:modelValue', thematics)
-    await nextTick()
+    await flushPromises()
   }
 
   const setStatuses = async (statuses: EDeclaredActivityStatus[]) => {
     getStatusSelect().vm.$emit('update:modelValue', statuses)
-    await nextTick()
+    await flushPromises()
   }
 
-  const setSort = async (sortField: ESortField, sortOrder: ESortOrder) => {
-    getSortSelect().vm.$emit('update:modelValue', { itemId: formatSortValue(sortField, sortOrder) })
-    await nextTick()
+  const setSort = async (itemId: string) => {
+    getFilterEntity().vm.$emit('update:sort', { itemId })
+    await flushPromises()
   }
 
   beforeEach(() => {
-    mockIsMobile.value = false
+    vi.clearAllMocks()
   })
 
-  BddTest().when('the component is mounted on desktop', () => {
-    beforeEach(() => {
-      mountComponent()
+  BddTest().when('the component is mounted', () => {
+    beforeEach(async () => {
+      await mountActivityLibraryFilters()
     })
 
-    BddTest().then('it should configure the search input', () => {
-      const searchInput = getSearchInput()
-      expect(searchInput.props('entityName')).toBe(SEARCH_ENTITY_NAME)
-      expect(searchInput.props('entityPlaceholder')).toBe(SEARCH_ENTITY_PLACEHOLDER)
+    BddTest().then('it should configure FilterEntity with the activity entity name', () => {
+      const filterEntity = getFilterEntity()
+
+      expect(filterEntity.exists()).toBe(true)
+      expect(filterEntity.props('withSearch')).toBe(true)
+      expect(filterEntity.props('entityName')).toBeDefined()
+      expect(filterEntity.props('entityName')!(1)).toBe(SEARCH_ENTITY_NAME)
+      expect(filterEntity.props('entityPlaceholder')).toBe(SEARCH_ENTITY_PLACEHOLDER)
     })
 
-    BddTest().then('it should display the thematic and status select labels', () => {
+    BddTest().then('it should enable sorting', () => {
+      expect(getFilterEntity().props('withSort')).toBe(true)
+    })
+
+    BddTest().then('it should configure the default sort', () => {
+      expect(getComponentRefs().selectedSort).toEqual({
+        itemId: `${ESortField.DATE}_${ESortOrder.DESC}`,
+      })
+    })
+
+    BddTest().then('it should display the thematic and status selects with their labels', () => {
       expect(getThematicSelect().props('labelVisible')).toBe(true)
       expect(getStatusSelect().props('labelVisible')).toBe(true)
     })
@@ -107,150 +111,160 @@ BddTest().given('an activity library filters component', () => {
       expect(getThematicSelect().props('multiple')).toBe(true)
     })
 
-    BddTest().then('it should only offer the realization statuses', () => {
-      const statusesSelect = getStatusSelect()
-      const filtrableStatuses = Object.values(EDeclaredActivityStatus)
-        .filter(status => status !== EDeclaredActivityStatus.CONSULTED)
-
-      expect(statusesSelect.props('statuses')).toEqual(filtrableStatuses)
+    BddTest().then('it should only offer statuses other than consulted', () => {
+      expect(getStatusSelect().props('statuses')).toEqual(
+        Object.values(EDeclaredActivityStatus)
+          .filter(status => status !== EDeclaredActivityStatus.CONSULTED),
+      )
     })
 
-    BddTest().then('it should sort from the most recent by default', () => {
-      expect(getSortSelect().props('modelValue')).toEqual({
-        itemId: formatSortValue(ESortField.DATE, ESortOrder.DESC),
-      })
-    })
-
-    BddTest().then('it should display the reset button', () => {
-      expect(findButton(RESET_BUTTON_TEST_ID)?.props('label')).toBe(RESET_LABEL)
-    })
-
-    BddTest().then('it should display the filters without the open button nor the modal', () => {
-      expect(findButton(MOBILE_OPEN_BUTTON_TEST_ID)).toBeUndefined()
-      expect(getModal().exists()).toBe(false)
-    })
-
-    BddTest().then('it should not emit filters', () => {
+    BddTest().then('it should not emit filters on mount', () => {
       expect(wrapper.emitted('update:filters')).toBeUndefined()
     })
   })
 
-  BddTest().when('a keyword is typed', () => {
+  BddTest().when('a keyword is entered', () => {
     beforeEach(async () => {
-      mountComponent()
-      await setKeyword('maths')
+      await mountActivityLibraryFilters()
+      await setSearch('maths')
     })
 
-    BddTest().then('it should emit the filters with the keyword', () => {
-      expect(getLastEmittedFilters()).toEqual([{
+    BddTest().then('it should update the keyword ref', () => {
+      expect(getComponentRefs().keyword).toBe('maths')
+    })
+
+    BddTest().then('it should emit the keyword filter with the default sort', () => {
+      expect(getLastEmittedFilters()).toEqual({
         keyword: 'maths',
-        ...DEFAULT_SORT
-      }])
+        sortField: ESortField.DATE,
+        sortOrder: ESortOrder.DESC,
+      })
     })
   })
 
   BddTest().when('several thematics are selected', () => {
     beforeEach(async () => {
-      mountComponent()
-      await setThematics([EActivityThematic.SELF_KNOWLEDGE, EActivityThematic.FUTURE_PLANS])
+      await mountActivityLibraryFilters()
+      await setThematics([
+        EActivityThematic.SELF_KNOWLEDGE,
+        EActivityThematic.FUTURE_PLANS,
+      ])
     })
 
-    BddTest().then('it should emit the filters with the selected thematics', () => {
-      expect(getLastEmittedFilters()).toEqual([{
-        thematics: [EActivityThematic.SELF_KNOWLEDGE, EActivityThematic.FUTURE_PLANS],
-        ...DEFAULT_SORT
-      }])
+    BddTest().then('it should update the selected thematics ref', () => {
+      expect(getComponentRefs().selectedThematics).toEqual([
+        EActivityThematic.SELF_KNOWLEDGE,
+        EActivityThematic.FUTURE_PLANS,
+      ])
+    })
+
+    BddTest().then('it should emit the selected thematics', () => {
+      expect(getLastEmittedFilters()).toEqual({
+        thematics: [
+          EActivityThematic.SELF_KNOWLEDGE,
+          EActivityThematic.FUTURE_PLANS,
+        ],
+        sortField: ESortField.DATE,
+        sortOrder: ESortOrder.DESC,
+      })
     })
   })
 
-  BddTest().when('several statuses are selected, including the submitted for assessment', () => {
+  BddTest().when('several statuses are selected, including submitted for assessment', () => {
     beforeEach(async () => {
-      mountComponent()
-      await setStatuses([EDeclaredActivityStatus.IN_PROGRESS, EDeclaredActivityStatus.SUBMITTED_FOR_ASSESSMENT])
+      await mountActivityLibraryFilters()
+      await setStatuses([
+        EDeclaredActivityStatus.IN_PROGRESS,
+        EDeclaredActivityStatus.SUBMITTED_FOR_ASSESSMENT,
+      ])
     })
 
-    BddTest().then('it should emit the consulted status along with the submitted for assessment', () => {
-      expect(getLastEmittedFilters()).toEqual([{
-        statuses: [EDeclaredActivityStatus.IN_PROGRESS, EDeclaredActivityStatus.SUBMITTED_FOR_ASSESSMENT, EDeclaredActivityStatus.CONSULTED],
-        ...DEFAULT_SORT
-      }])
+    BddTest().then('it should update the selected statuses ref', () => {
+      expect(getComponentRefs().selectedStatuses).toEqual([
+        EDeclaredActivityStatus.IN_PROGRESS,
+        EDeclaredActivityStatus.SUBMITTED_FOR_ASSESSMENT,
+      ])
+    })
+
+    BddTest().then('it should include consulted alongside submitted for assessment', () => {
+      expect(getLastEmittedFilters()).toEqual({
+        statuses: [
+          EDeclaredActivityStatus.IN_PROGRESS,
+          EDeclaredActivityStatus.SUBMITTED_FOR_ASSESSMENT,
+          EDeclaredActivityStatus.CONSULTED,
+        ],
+        sortField: ESortField.DATE,
+        sortOrder: ESortOrder.DESC,
+      })
     })
   })
 
   BddTest().when('the sort is changed', () => {
     beforeEach(async () => {
-      mountComponent()
-      await setSort(ESortField.NAME, ESortOrder.ASC)
+      await mountActivityLibraryFilters()
+      await setSort(`${ESortField.NAME}_${ESortOrder.ASC}`)
     })
 
-    BddTest().then('it should emit the filters with the selected sort', () => {
-      expect(getLastEmittedFilters()).toEqual([{
+    BddTest().then('it should update the selected sort ref', () => {
+      expect(getComponentRefs().selectedSort).toEqual({
+        itemId: `${ESortField.NAME}_${ESortOrder.ASC}`,
+      })
+    })
+
+    BddTest().then('it should emit the selected sort', () => {
+      expect(getLastEmittedFilters()).toEqual({
         sortField: ESortField.NAME,
-        sortOrder: ESortOrder.ASC
-      }])
+        sortOrder: ESortOrder.ASC,
+      })
     })
   })
 
-  BddTest().when('filters and sort are applied', () => {
+  BddTest().when('all filters are applied', () => {
     beforeEach(async () => {
-      mountComponent()
-      await setKeyword('maths')
+      await mountActivityLibraryFilters()
+
+      await setSearch('maths')
       await setThematics([EActivityThematic.SELF_KNOWLEDGE])
       await setStatuses([EDeclaredActivityStatus.IN_PROGRESS])
-      await setSort(ESortField.NAME, ESortOrder.ASC)
+      await setSort(`${ESortField.NAME}_${ESortOrder.ASC}`)
     })
 
-    BddTest().and('the reset button is clicked', () => {
+    BddTest().then('it should emit all filters together', () => {
+      expect(getLastEmittedFilters()).toEqual({
+        keyword: 'maths',
+        thematics: [EActivityThematic.SELF_KNOWLEDGE],
+        statuses: [EDeclaredActivityStatus.IN_PROGRESS],
+        sortField: ESortField.NAME,
+        sortOrder: ESortOrder.ASC,
+      })
+    })
+
+    BddTest().and('the reset filters event is emitted by FilterEntity', () => {
       beforeEach(async () => {
-        await findButton(RESET_BUTTON_TEST_ID)?.trigger('click')
+        getFilterEntity().vm.$emit('resetFilters')
+        await flushPromises()
       })
 
-      BddTest().then('it should clear the search and the selections', () => {
-        expect(getSearchInput().props('modelValue')).toBe('')
-        expect(getThematicSelect().props('modelValue')).toEqual([])
-        expect(getStatusSelect().props('modelValue')).toEqual([])
+      BddTest().then('it should reset the selected thematics and statuses', () => {
+        expect(getComponentRefs().selectedThematics).toEqual([])
+        expect(getComponentRefs().selectedStatuses).toEqual([])
       })
 
-      BddTest().then('it should emit the filters with the current sort only', () => {
-        expect(getLastEmittedFilters()).toEqual([{
-          sortField: ESortField.NAME,
-          sortOrder: ESortOrder.ASC
-        }])
-      })
-    })
-  })
-
-  BddTest().when('the component is mounted on mobile', () => {
-    beforeEach(() => {
-      mockIsMobile.value = true
-      mountComponent()
-    })
-
-    BddTest().then('it should display the open button', () => {
-      expect(findButton(MOBILE_OPEN_BUTTON_TEST_ID)?.props('label')).toBe(FILTER_LABEL)
-    })
-
-    BddTest().then('it should display the filters in a closed modal', () => {
-      expect(getModal().props('opened')).toBe(false)
-    })
-
-    BddTest().and('the open button is clicked', () => {
-      beforeEach(async () => {
-        await findButton(MOBILE_OPEN_BUTTON_TEST_ID)?.trigger('click')
+      BddTest().then('it should preserve the keyword', () => {
+        expect(getComponentRefs().keyword).toBe('maths')
       })
 
-      BddTest().then('it should open the modal', () => {
-        expect(getModal().props('opened')).toBe(true)
-      })
-
-      BddTest().and('the modal is closed', () => {
-        beforeEach(async () => {
-          getModal().vm.$emit('close')
-          await nextTick()
+      BddTest().then('it should preserve the selected sort', () => {
+        expect(getComponentRefs().selectedSort).toEqual({
+          itemId: `${ESortField.NAME}_${ESortOrder.ASC}`,
         })
+      })
 
-        BddTest().then('it should close the modal', () => {
-          expect(getModal().props('opened')).toBe(false)
+      BddTest().then('it should emit the filters without thematics and statuses', () => {
+        expect(getLastEmittedFilters()).toEqual({
+          keyword: 'maths',
+          sortField: ESortField.NAME,
+          sortOrder: ESortOrder.ASC,
         })
       })
     })

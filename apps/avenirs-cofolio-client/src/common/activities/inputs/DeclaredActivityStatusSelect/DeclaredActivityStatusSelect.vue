@@ -55,6 +55,7 @@ const avSelectProps = computed<AvSelectProps>(() => ({
   options: options.value,
   width: 'var(--dimension-7xl)',
   multiple: true,
+  height: 'var(--dimension-xl)'
 }))
 </script>
 

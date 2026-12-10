@@ -43,6 +43,8 @@ const avSelectProps = computed<AvSelectProps>(() => ({
   options: sortOptions.value,
   labelVisible,
   selectedText: selectedSortOption.value.label,
+  width: 'var(--dimension-8xl)',
+  height: 'var(--dimension-xl)'
 }))
 </script>
 
@@ -50,7 +52,6 @@ const avSelectProps = computed<AvSelectProps>(() => ({
   <AvSelect
     v-bind="avSelectProps"
     v-model="selectedSortOption"
-    width="var(--dimension-8xl)"
     required
   />
 </template>
