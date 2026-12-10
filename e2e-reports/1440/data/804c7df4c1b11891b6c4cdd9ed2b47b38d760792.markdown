@@ -1,0 +1,512 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: tests/student/lifeProject/selfKnowledge/selfKnowledge.mobile.feature.spec.js >> Student Project Self-Knowledge Main Section Page >> Update Profile Drawer >> Student can open the update profile drawer
+- Location: .features-gen/tests/student/lifeProject/selfKnowledge/selfKnowledge.mobile.feature.spec.js:29:5
+
+# Error details
+
+```
+Test timeout of 30000ms exceeded.
+```
+
+```
+Error: locator.click: Test timeout of 30000ms exceeded.
+Call log:
+  - waiting for getByTestId('display-update-profile-drawer-button')
+    - locator resolved to <button type="button" data-tag="button" data-v-b9a2615d="" aria-disabled="false" aria-label="Modifier mon profil" data-testid="display-update-profile-drawer-button" class="av-button av-row av-align-center av-gap-xs av-button--md av-button--variant-outlined av-button--theme-primary av-px-xs av-py-xxs av-radius-md">…</button>
+  - attempting click action
+    2 × waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <div data-v-8cef07b2="" data-v-f1e9d758-s="" class="label-container av-row av-gap-xs av-align-center">…</div> from <div data-v-51e14fe1="" data-v-39ea5ccf="" class="av-col av-gap-xxs av-select">…</div> subtree intercepts pointer events
+    - retrying click action
+    - waiting 20ms
+    2 × waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <div data-v-8cef07b2="" data-v-f1e9d758-s="" class="label-container av-row av-gap-xs av-align-center">…</div> from <div data-v-51e14fe1="" data-v-39ea5ccf="" class="av-col av-gap-xxs av-select">…</div> subtree intercepts pointer events
+    - retrying click action
+      - waiting 100ms
+    50 × waiting for element to be visible, enabled and stable
+       - element is visible, enabled and stable
+       - scrolling into view if needed
+       - done scrolling
+       - <div data-v-8cef07b2="" data-v-f1e9d758-s="" class="label-container av-row av-gap-xs av-align-center">…</div> from <div data-v-51e14fe1="" data-v-39ea5ccf="" class="av-col av-gap-xxs av-select">…</div> subtree intercepts pointer events
+     - retrying click action
+       - waiting 500ms
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=e2]:
+  - navigation "Accès rapide":
+    - list [ref=e3]:
+      - listitem [ref=e4]:
+        - link "Aller au contenu principal" [ref=e5] [cursor=pointer]:
+          - /url: "#main"
+          - generic [ref=e6]: Aller au contenu principal
+      - listitem [ref=e7]:
+        - link "Aller au pied de page" [ref=e8] [cursor=pointer]:
+          - /url: "#footer"
+          - generic [ref=e9]: Aller au pied de page
+  - banner [ref=e10]:
+    - generic [ref=e16]:
+      - text: "Une maintenance est prévue le 15 novembre de 18h à 20h : le service sera"
+      - strong [ref=e17]: indisponible
+      - text: pendant cette période.
+    - generic [ref=e21]:
+      - generic [ref=e22]:
+        - link "Accueil - Cofolio Apprenant" [ref=e26] [cursor=pointer]:
+          - /url: /cofolio/student
+          - img [ref=e27]
+        - button "Menu" [ref=e32] [cursor=pointer]
+      - button "Changer d'univers" [ref=e35] [cursor=pointer]:
+        - generic [ref=e38]: Changer d'univers
+  - main [ref=e39]:
+    - generic [ref=e40]:
+      - generic [ref=e42]:
+        - navigation "Fil d'Ariane" [ref=e43]:
+          - button "Voir le fil d'Ariane" [ref=e44] [cursor=pointer]:
+            - generic [ref=e45]: Voir le fil d'Ariane
+        - heading "Bâtir mon projet" [level=1] [ref=e48]
+      - generic [ref=e50]:
+        - generic [ref=e52]:
+          - generic [ref=e53]: Accéder à
+          - button "Me connaître" [expanded] [ref=e54] [cursor=pointer]:
+            - generic [ref=e55]: Me connaître
+          - generic [ref=e56]:
+            - paragraph [ref=e57]: Utilisez la tabulation (ou les touches flèches) pour naviguer dans la liste des suggestions
+            - list [ref=e58]:
+              - listitem [ref=e59]:
+                - generic [ref=e64]:
+                  - radio "Ma carte mentale" [ref=e65] [cursor=pointer]
+                  - generic [ref=e72] [cursor=pointer]: Ma carte mentale
+              - listitem [ref=e73]:
+                - generic [ref=e78]:
+                  - radio "Me connaître" [checked] [active] [ref=e79] [cursor=pointer]
+                  - generic [ref=e86] [cursor=pointer]: Me connaître
+        - generic [ref=e88]:
+          - generic [ref=e89]:
+            - generic [ref=e93]: Me connaître
+            - button "Modifier mon profil" [ref=e95] [cursor=pointer]:
+              - generic [ref=e98]: Modifier mon profil
+          - generic [ref=e99]:
+            - generic [ref=e101]:
+              - img "Bannière du profil" [ref=e102]
+              - img "Photo de profil" [ref=e104]
+            - generic [ref=e107]:
+              - generic [ref=e108]: Jeanne Moulin
+              - generic [ref=e109]: Je suis étudiante en chimie et écologie. Passionnée par l'innovation durable, je souhaite utiliser la science pour protéger l'environnement et bâtir un avenir plus respectueux de la planète.
+          - button "Gérer mes catégories" [ref=e113] [cursor=pointer]:
+            - generic [ref=e116]: Gérer mes catégories
+          - generic [ref=e117]:
+            - generic [ref=e118]:
+              - generic [ref=e119]:
+                - generic [ref=e120]:
+                  - generic [ref=e124]: Mes points forts (10)
+                  - button "Gérer mes éléments" [ref=e128] [cursor=pointer]:
+                    - generic [ref=e131]: Gérer mes éléments
+                - button "Réduire" [expanded] [ref=e134] [cursor=pointer]
+              - generic [ref=e138]:
+                - generic [ref=e139]: Identifier et valoriser mes qualités, talents et réussites marquantes.
+                - generic [ref=e141]:
+                  - navigation [ref=e142]:
+                    - list [ref=e143]:
+                      - listitem [ref=e144]: Page 1 sur 2
+                      - listitem
+                      - listitem [ref=e145]:
+                        - generic [ref=e147]:
+                          - link "Page précédente" [disabled]:
+                            - /url: "#page-1"
+                      - listitem [ref=e148]:
+                        - link "Page suivante" [ref=e151] [cursor=pointer]:
+                          - /url: "#page-2"
+                      - listitem
+                  - generic [ref=e154]:
+                    - link "Créativité Je suis capable de trouver des solutions originales et innovantes aux problèmes ⭐ 1/5" [ref=e155] [cursor=pointer]:
+                      - /url: /cofolio/student/project/build-project/self-knowledge/STRENGTHS?elementId=881e22a7-a1de-4087-a178-a3b53fe8de36
+                      - generic [ref=e157]:
+                        - generic [ref=e160]: Créativité
+                        - generic [ref=e164]:
+                          - generic [ref=e168]: Je suis capable de trouver des solutions originales et innovantes aux problèmes
+                          - generic [ref=e171]:
+                            - generic [ref=e172]: ⭐
+                            - generic [ref=e173]: 1/5
+                    - link "Esprit d'équipe Je travaille efficacement avec les autres et favorise la collaboration" [ref=e174] [cursor=pointer]:
+                      - /url: /cofolio/student/project/build-project/self-knowledge/STRENGTHS?elementId=2e5ea87f-1824-4da9-b172-cefe0f7045f5
+                      - generic [ref=e176]:
+                        - generic [ref=e179]: Esprit d'équipe
+                        - generic [ref=e187]: Je travaille efficacement avec les autres et favorise la collaboration
+                    - link "Leadership Je sais prendre des initiatives et guider une équipe vers ses objectifs" [ref=e188] [cursor=pointer]:
+                      - /url: /cofolio/student/project/build-project/self-knowledge/STRENGTHS?elementId=fe7fd8e2-933b-4caa-8eca-c80fdc5440b3
+                      - generic [ref=e190]:
+                        - generic [ref=e193]: Leadership
+                        - generic [ref=e201]: Je sais prendre des initiatives et guider une équipe vers ses objectifs
+                    - link "Persévérance Je continue mes efforts même face aux difficultés" [ref=e202] [cursor=pointer]:
+                      - /url: /cofolio/student/project/build-project/self-knowledge/STRENGTHS?elementId=387198af-9f27-44c4-97d9-a6faf358b131
+                      - generic [ref=e204]:
+                        - generic [ref=e207]: Persévérance
+                        - generic [ref=e215]: Je continue mes efforts même face aux difficultés
+                    - link "Communication Je m'exprime clairement et j'écoute activement les autres" [ref=e216] [cursor=pointer]:
+                      - /url: /cofolio/student/project/build-project/self-knowledge/STRENGTHS?elementId=d587a537-1808-43c4-8682-b5a75307bbe9
+                      - generic [ref=e218]:
+                        - generic [ref=e221]: Communication
+                        - generic [ref=e229]: Je m'exprime clairement et j'écoute activement les autres
+                    - link "Adaptabilité Je m'ajuste facilement aux changements et aux nouvelles situations" [ref=e230] [cursor=pointer]:
+                      - /url: /cofolio/student/project/build-project/self-knowledge/STRENGTHS?elementId=04134aac-1da6-4979-a238-d26f86bdd559
+                      - generic [ref=e232]:
+                        - generic [ref=e235]: Adaptabilité
+                        - generic [ref=e243]: Je m'ajuste facilement aux changements et aux nouvelles situations
+            - generic [ref=e244]:
+              - generic [ref=e245]:
+                - generic [ref=e246]:
+                  - generic [ref=e250]: Mes valeurs (10)
+                  - button "Gérer mes éléments" [ref=e254] [cursor=pointer]:
+                    - generic [ref=e257]: Gérer mes éléments
+                - button "Réduire" [expanded] [ref=e260] [cursor=pointer]
+              - generic [ref=e264]:
+                - generic [ref=e265]: Préciser ce qui est important pour moi et ce qui guide mes décisions au quotidien.
+                - generic [ref=e267]:
+                  - navigation [ref=e268]:
+                    - list [ref=e269]:
+                      - listitem [ref=e270]: Page 1 sur 2
+                      - listitem
+                      - listitem [ref=e271]:
+                        - generic [ref=e273]:
+                          - link "Page précédente" [disabled]:
+                            - /url: "#page-1"
+                      - listitem [ref=e274]:
+                        - link "Page suivante" [ref=e277] [cursor=pointer]:
+                          - /url: "#page-2"
+                      - listitem
+                  - generic [ref=e280]:
+                    - link "Respect Traiter les autres avec considération et dignité" [ref=e281] [cursor=pointer]:
+                      - /url: /cofolio/student/project/build-project/self-knowledge/VALUES?elementId=4cdcfa23-5129-4772-aa05-1db0e8b46f7b
+                      - generic [ref=e283]:
+                        - generic [ref=e286]: Respect
+                        - generic [ref=e294]: Traiter les autres avec considération et dignité
+                    - link "Honnêteté Agir avec intégrité et transparence dans toutes mes interactions" [ref=e295] [cursor=pointer]:
+                      - /url: /cofolio/student/project/build-project/self-knowledge/VALUES?elementId=67568a2e-ee9c-4507-a26e-5b434443b6cd
+                      - generic [ref=e297]:
+                        - generic [ref=e300]: Honnêteté
+                        - generic [ref=e308]: Agir avec intégrité et transparence dans toutes mes interactions
+                    - link "Solidarité Soutenir et aider les autres dans le besoin" [ref=e309] [cursor=pointer]:
+                      - /url: /cofolio/student/project/build-project/self-knowledge/VALUES?elementId=98d46d3e-6b53-4289-b9a6-662f336d5ce3
+                      - generic [ref=e311]:
+                        - generic [ref=e314]: Solidarité
+                        - generic [ref=e322]: Soutenir et aider les autres dans le besoin
+                    - link "Justice Promouvoir l'équité et l'égalité des chances pour tous ⭐ ⭐ 2/5" [ref=e323] [cursor=pointer]:
+                      - /url: /cofolio/student/project/build-project/self-knowledge/VALUES?elementId=7d0c8451-25d4-44ef-b45d-2a7d345ecd21
+                      - generic [ref=e325]:
+                        - generic [ref=e328]: Justice
+                        - generic [ref=e332]:
+                          - generic [ref=e336]: Promouvoir l'équité et l'égalité des chances pour tous
+                          - generic [ref=e339]:
+                            - generic [ref=e340]: ⭐
+                            - generic [ref=e341]: ⭐
+                            - generic [ref=e342]: 2/5
+                    - link "Liberté Respecter l'autonomie et les choix de chacun ⭐ 1/5" [ref=e343] [cursor=pointer]:
+                      - /url: /cofolio/student/project/build-project/self-knowledge/VALUES?elementId=2a5c0465-2428-40ec-ab7d-e4359b468870
+                      - generic [ref=e345]:
+                        - generic [ref=e348]: Liberté
+                        - generic [ref=e352]:
+                          - generic [ref=e356]: Respecter l'autonomie et les choix de chacun
+                          - generic [ref=e359]:
+                            - generic [ref=e360]: ⭐
+                            - generic [ref=e361]: 1/5
+                    - link "Engagement M'investir pleinement dans mes projets et responsabilités" [ref=e362] [cursor=pointer]:
+                      - /url: /cofolio/student/project/build-project/self-knowledge/VALUES?elementId=7eb62768-a0a0-42a4-9150-4edc3c1be758
+                      - generic [ref=e364]:
+                        - generic [ref=e367]: Engagement
+                        - generic [ref=e375]: M'investir pleinement dans mes projets et responsabilités
+            - generic [ref=e376]:
+              - generic [ref=e377]:
+                - generic [ref=e378]:
+                  - generic [ref=e382]: Mes envies (10)
+                  - button "Gérer mes éléments" [ref=e386] [cursor=pointer]:
+                    - generic [ref=e389]: Gérer mes éléments
+                - button "Réduire" [expanded] [ref=e392] [cursor=pointer]
+              - generic [ref=e396]:
+                - generic [ref=e397]: Clarifier ce que j'ai envie d'explorer, d'apprendre ou de vivre à court et moyen terme.
+                - generic [ref=e399]:
+                  - navigation [ref=e400]:
+                    - list [ref=e401]:
+                      - listitem [ref=e402]: Page 1 sur 2
+                      - listitem
+                      - listitem [ref=e403]:
+                        - generic [ref=e405]:
+                          - link "Page précédente" [disabled]:
+                            - /url: "#page-1"
+                      - listitem [ref=e406]:
+                        - link "Page suivante" [ref=e409] [cursor=pointer]:
+                          - /url: "#page-2"
+                      - listitem
+                  - generic [ref=e412]:
+                    - link "Développer mes compétences techniques Approfondir mes connaissances dans mon domaine d'expertise" [ref=e413] [cursor=pointer]:
+                      - /url: /cofolio/student/project/build-project/self-knowledge/ASPIRATIONS?elementId=6942f901-2c7c-4793-b5a5-a6b925a59846
+                      - generic [ref=e415]:
+                        - generic [ref=e418]: Développer mes compétences techniques
+                        - generic [ref=e426]: Approfondir mes connaissances dans mon domaine d'expertise
+                    - link "Manager une équipe Acquérir de l'expérience en gestion et leadership ⭐ ⭐ 2/5" [ref=e427] [cursor=pointer]:
+                      - /url: /cofolio/student/project/build-project/self-knowledge/ASPIRATIONS?elementId=9225b6f4-9751-4c87-b87f-65496a5acd15
+                      - generic [ref=e429]:
+                        - generic [ref=e432]: Manager une équipe
+                        - generic [ref=e436]:
+                          - generic [ref=e440]: Acquérir de l'expérience en gestion et leadership
+                          - generic [ref=e443]:
+                            - generic [ref=e444]: ⭐
+                            - generic [ref=e445]: ⭐
+                            - generic [ref=e446]: 2/5
+                    - link "Voyager à l'étranger Découvrir de nouvelles cultures et élargir mes horizons" [ref=e447] [cursor=pointer]:
+                      - /url: /cofolio/student/project/build-project/self-knowledge/ASPIRATIONS?elementId=90dda3d8-3d17-43d9-87be-2744c97a8b33
+                      - generic [ref=e449]:
+                        - generic [ref=e452]: Voyager à l'étranger
+                        - generic [ref=e460]: Découvrir de nouvelles cultures et élargir mes horizons
+                    - link "Créer mon entreprise Développer un projet entrepreneurial qui me passionne" [ref=e461] [cursor=pointer]:
+                      - /url: /cofolio/student/project/build-project/self-knowledge/ASPIRATIONS?elementId=0240cbb6-dd3e-420b-802b-48676fa36d84
+                      - generic [ref=e463]:
+                        - generic [ref=e466]: Créer mon entreprise
+                        - generic [ref=e474]: Développer un projet entrepreneurial qui me passionne
+                    - link "Continuer mes études Poursuivre ma formation académique dans un domaine qui m'intéresse ⭐ ⭐ ⭐ ⭐ 4/5" [ref=e475] [cursor=pointer]:
+                      - /url: /cofolio/student/project/build-project/self-knowledge/ASPIRATIONS?elementId=1b253480-77f4-41e1-b86a-0360905bcd84
+                      - generic [ref=e477]:
+                        - generic [ref=e480]: Continuer mes études
+                        - generic [ref=e484]:
+                          - generic [ref=e488]: Poursuivre ma formation académique dans un domaine qui m'intéresse
+                          - generic [ref=e491]:
+                            - generic [ref=e492]: ⭐
+                            - generic [ref=e493]: ⭐
+                            - generic [ref=e494]: ⭐
+                            - generic [ref=e495]: ⭐
+                            - generic [ref=e496]: 4/5
+                    - link "Contribuer à des projets sociaux M'engager dans des initiatives à impact positif" [ref=e497] [cursor=pointer]:
+                      - /url: /cofolio/student/project/build-project/self-knowledge/ASPIRATIONS?elementId=55de6f15-e7c8-434d-ac79-9c2a99031fbc
+                      - generic [ref=e499]:
+                        - generic [ref=e502]: Contribuer à des projets sociaux
+                        - generic [ref=e510]: M'engager dans des initiatives à impact positif
+  - contentinfo [ref=e511]:
+    - generic [ref=e513]:
+      - generic [ref=e514]:
+        - link "Logo ANR" [ref=e515] [cursor=pointer]:
+          - /url: https://anr.fr/ProjetIA-21-DMAV-0001
+          - img "Logo ANR" [ref=e516]
+        - link "Logo France 2030" [ref=e517] [cursor=pointer]:
+          - /url: https://www.info.gouv.fr/actualite/france-2030-attractivite-de-l-excellence-universitaire-francaise-le-gouvernement-investit-pres-de
+          - img "Logo France 2030" [ref=e518]
+      - generic [ref=e519]: Ce travail a bénéficié d'une aide de l'État gérée par l'Agence Nationale de la Recherche au titre du programme d'investissements d'avenir intégré à France 2030, portant la référence ANR-21-DMAV-0001
+    - generic [ref=e520]:
+      - generic [ref=e521]:
+        - img "Logo Cofolio" [ref=e522]
+        - generic [ref=e533]: Un ePortfolio pour l'Enseignement Supérieur et la Recherche
+      - generic [ref=e534]:
+        - generic [ref=e535]:
+          - generic [ref=e536]: Informations légales
+          - list [ref=e537]:
+            - listitem [ref=e538]:
+              - 'link "Accessibilité : partiellement conforme" [ref=e539] [cursor=pointer]':
+                - /url: /cofolio/student/accessibility
+            - listitem [ref=e540]:
+              - link "Conditions générales d'utilisation" [ref=e541] [cursor=pointer]:
+                - /url: /cofolio/student/cgu
+            - listitem [ref=e542]:
+              - link "Données personnelles" [ref=e543] [cursor=pointer]:
+                - /url: /cofolio/student/personal-data
+            - listitem [ref=e544]:
+              - link "Gestion des cookies" [ref=e545] [cursor=pointer]:
+                - /url: /cofolio/student/cookies
+        - generic [ref=e546]:
+          - generic [ref=e547]: Autres sites
+          - list [ref=e548]:
+            - listitem [ref=e549]:
+              - link "Volet ESR du programme AVENIR(s) - Accueil" [ref=e550] [cursor=pointer]:
+                - /url: https://avenirs-esr.fr/
+                - text: avenirs-esr.fr
+        - generic [ref=e551]:
+          - generic [ref=e552]: Partenaires
+          - generic [ref=e553]:
+            - link "Volet ESR du programme AVENIR(s) - Accueil" [ref=e554] [cursor=pointer]:
+              - /url: https://avenirs-esr.fr/
+              - img "Logo Avenir(s) ESR" [ref=e555]
+            - link "Communauté d'établissements français d'enseignement supérieur pour l'innovation numérique - Accueil" [ref=e556] [cursor=pointer]:
+              - /url: https://www.esup-portail.org/
+              - img "Logo Esup Portail" [ref=e558]
+    - link "@ESUP-Portail. Tous droits réservés. - Accueil" [ref=e562] [cursor=pointer]:
+      - /url: https://www.esup-portail.org/
+      - text: "@ESUP-Portail. Tous droits réservés."
+```
+
+# Test source
+
+```ts
+  1   | import type { test } from '@e2e/framework/shared/fixtures/fixtures'
+  2   | import type { Locator, Page } from '@playwright/test'
+  3   | import { BasePage } from '@e2e/framework/shared/base/BasePage'
+  4   | import { ProfileCard } from '@e2e/framework/shared/componentObjects/ProfileCard'
+  5   | import { STUDENT_ROUTES } from '@e2e/framework/shared/constants/routes'
+  6   | import { t } from '@e2e/framework/shared/utils/i18n'
+  7   | import { waitForPageLoad } from '@e2e/framework/shared/utils/waits'
+  8   | import { expect } from '@playwright/test'
+  9   | import { Fixture, Given, Then, When } from 'playwright-bdd/decorators'
+  10  | 
+  11  | export
+  12  | @Fixture<typeof test>('studentBuildProjectSelfKnowledgePage')
+  13  | class StudentBuildProjectSelfKnowledgePage extends BasePage {
+  14  |   constructor (public page: Page) {
+  15  |     super(page)
+  16  |   }
+  17  | 
+  18  |   private collapse (): Locator {
+  19  |     return this.page.getByTestId('av-select-collapse')
+  20  |   }
+  21  | 
+  22  |   getSectionNavigationSideNavigation () {
+  23  |     return this.page.getByTestId('section-navigation-side-navigation')
+  24  |   }
+  25  | 
+  26  |   getSectionNavigationSelectNavigation () {
+  27  |     return this.page.getByTestId('section-navigation-select-navigation')
+  28  |   }
+  29  | 
+  30  |   getSelfKnowledgeSideNavigationItem () {
+  31  |     return this.page.getByTestId('collapsed-menu-SELF_KNOWLEDGE')
+  32  |       .or(this.page.getByTestId('expanded-menu-SELF_KNOWLEDGE'))
+  33  |   }
+  34  | 
+  35  |   async navigateToSelfKnowledgeSection () {
+  36  |     const sideNavigation = this.getSectionNavigationSideNavigation()
+  37  | 
+  38  |     if (await sideNavigation.isVisible().catch(() => false)) {
+  39  |       await this.getSelfKnowledgeSideNavigationItem().click()
+  40  |       return
+  41  |     }
+  42  | 
+  43  |     const select = this.getSectionNavigationSelectNavigation()
+  44  | 
+  45  |     await expect(select).toBeVisible()
+  46  |     await select.click()
+  47  | 
+  48  |     const collapse = this.collapse()
+  49  |     await expect(collapse).toBeVisible()
+  50  | 
+  51  |     const thematicLabel = collapse
+  52  |       .locator('.av-row > span.av-text-text2')
+  53  |       .getByText('Me connaître', { exact: true })
+  54  | 
+  55  |     await expect(thematicLabel).toBeVisible()
+  56  |     await thematicLabel.click()
+  57  |   }
+  58  | 
+  59  |   getUpdateProfileDrawer () {
+  60  |     return this.page.getByTestId('update-profile-drawer').locator('.av-drawer')
+  61  |   }
+  62  | 
+  63  |   getDisplayUpdateProfileDrawerButton () {
+  64  |     return this.page.getByTestId('display-update-profile-drawer-button')
+  65  |   }
+  66  | 
+  67  |   getProfileCard () {
+  68  |     return new ProfileCard(this.page.getByTestId('profile-card'))
+  69  |   }
+  70  | 
+  71  |   getSectionTitle () {
+  72  |     return this.page.getByTestId('self-knowledge-section-title')
+  73  |   }
+  74  | 
+  75  |   @Given('the student opens the project self knowledge main section page')
+  76  |   async goto () {
+  77  |     await this.page.goto(STUDENT_ROUTES.PROJECT.BUILD_PROJECT.SELF_KNOWLEDGE)
+  78  |     await waitForPageLoad(this.page)
+  79  | 
+  80  |     await this.navigateToSelfKnowledgeSection()
+  81  |     await waitForPageLoad(this.page)
+  82  |   }
+  83  | 
+  84  |   @Then('the student project self knowledge main section page is displayed')
+  85  |   async verifyPageLoaded () {
+  86  |     await expect(this.page).toHaveURL(STUDENT_ROUTES.PROJECT.BUILD_PROJECT.SELF_KNOWLEDGE)
+  87  |   }
+  88  | 
+  89  |   @Then('the self-knowledge section title is displayed')
+  90  |   async verifySectionTitle () {
+  91  |     await expect(this.getSectionTitle()).toBeVisible()
+  92  |     await expect(this.getSectionTitle()).toHaveText(
+  93  |       t('student.selfKnowledge.SelfKnowledgeMainSection.title'),
+  94  |     )
+  95  |   }
+  96  | 
+  97  |   @When('the user clicks the display update profile drawer button')
+  98  |   async clickDisplayUpdateProfileDrawerButton () {
+> 99  |     await this.getDisplayUpdateProfileDrawerButton().click()
+      |                                                      ^ Error: locator.click: Test timeout of 30000ms exceeded.
+  100 |     await expect(this.getUpdateProfileDrawer()).toBeVisible()
+  101 |   }
+  102 | 
+  103 |   @Then('the update profile drawer is opened in the project self knowledge main section page')
+  104 |   async verifyUpdateProfileDrawerOpened () {
+  105 |     await expect(this.getUpdateProfileDrawer()).toBeVisible()
+  106 |   }
+  107 | 
+  108 |   @When('the user clicks the exit button on the update profile drawer')
+  109 |   async closeDrawer () {
+  110 |     const updateProfileDrawer = this.getUpdateProfileDrawer()
+  111 |     const exitButton = updateProfileDrawer.locator('.av-cancel-confirm-buttons-container button').first()
+  112 |     await exitButton.click()
+  113 |   }
+  114 | 
+  115 |   @Then('the update profile drawer is closed in the project self knowledge main section page')
+  116 |   async verifyUpdateProfileDrawerClosed () {
+  117 |     await expect(this.getUpdateProfileDrawer()).toBeHidden()
+  118 |   }
+  119 | 
+  120 |   @Then('the self-knowledge profile card is visible')
+  121 |   async verifyProfileCardVisible () {
+  122 |     await this.getProfileCard().isVisible()
+  123 |   }
+  124 | 
+  125 |   @Then('all profile content is readable on mobile')
+  126 |   async verifyProfileCardContent () {
+  127 |     await this.getProfileCard().verifyCardContent()
+  128 |   }
+  129 | 
+  130 |   @Then('the self-knowledge profile card banner is visible')
+  131 |   async verifyProfileCardBannerVisible () {
+  132 |     await this.getProfileCard().verifyProfileBanner()
+  133 |   }
+  134 | 
+  135 |   @Then('the self-knowledge profile card picture is visible')
+  136 |   async verifyProfileCardPictureVisible () {
+  137 |     await this.getProfileCard().verifyProfilePicture()
+  138 |   }
+  139 | 
+  140 |   @Then('the self-knowledge profile card name is visible')
+  141 |   async verifyProfileCardNameVisible () {
+  142 |     await this.getProfileCard().verifyFullName()
+  143 |   }
+  144 | 
+  145 |   @Then('the self-knowledge profile card bio is visible')
+  146 |   async verifyProfileCardBioVisible () {
+  147 |     await this.getProfileCard().verifyBio()
+  148 |   }
+  149 | 
+  150 |   @Then('the profile card spans full width')
+  151 |   async verifyProfileCardFullWidth () {
+  152 |     await this.verifyLocatorIsFullWidth(this.getProfileCard().getRoot())
+  153 |   }
+  154 | 
+  155 |   @Then('the update profile drawer card spans full width')
+  156 |   async verifyUpdateProfileDrawerFullWidth () {
+  157 |     await this.verifyLocatorIsFullWidth(this.getUpdateProfileDrawer())
+  158 |   }
+  159 | }
+  160 | 
+```
