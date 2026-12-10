@@ -5,9 +5,10 @@ import { isActivityResourceFileType, isActivityResourceLinkType } from '@/featur
 
 BddTest().given('activity resource form type guards', () => {
   BddTest().when('the form data is a file type', () => {
+    const files = [new File (['content'], 'guide.pdf', { type: 'application/pdf' })]
     const fileData: AddActivityResourceFileFormData = {
       resourceType: ActivityResourceType.FILE,
-      file: new File(['content'], 'guide.pdf', { type: 'application/pdf' }),
+      files,
       resourceName: 'guide',
     }
 

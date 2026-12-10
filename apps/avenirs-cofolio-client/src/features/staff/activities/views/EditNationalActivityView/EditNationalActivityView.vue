@@ -8,9 +8,9 @@ import {
   EActivityStatus,
   invalidateGetActivityContent,
   invalidateGetActivityPresentation,
-  useAddDraftFile,
+  useAddDraftFiles,
   useDeleteDraftBanner,
-  useDeleteDraftFile,
+  useDeleteDraftFiles,
   useGetActivityContent,
   useGetActivityPresentation,
   useUpdateActivityDraft,
@@ -151,9 +151,9 @@ const defaultValues: EditActivityFormData = reactive({
 })
 
 const { mutateAsync: uploadBannerMutation } = useUploadDraftBanner()
-const { mutateAsync: uploadResourceFileMutation } = useAddDraftFile()
+const { mutateAsync: uploadResourceFilesMutation } = useAddDraftFiles()
 const { mutateAsync: deleteBannerMutation } = useDeleteDraftBanner()
-const { mutateAsync: deleteResourceFileMutation } = useDeleteDraftFile()
+const { mutateAsync: deleteResourceFilesMutation } = useDeleteDraftFiles()
 const { mutateAsync: updateActivity } = useUpdateActivityDraft()
 
 const isExecutionPeriodEnabled = ref(false)
@@ -286,12 +286,25 @@ async function saveBanner (action: EditActivityFormDataBannerAction) {
 }
 
 async function saveResourceFiles (newFiles: File[], removedFiles: FileDTO[]) {
-  for (const file of newFiles) {
-    await uploadResourceFileMutation({ activityDraftId: id, data: { file } })
+  const promises: Promise<unknown>[] = []
+  if (newFiles.length > 0) {
+    promises.push(
+      uploadResourceFilesMutation({
+        activityDraftId: id,
+        data: { files: newFiles }
+      })
+    )
   }
-  for (const file of removedFiles) {
-    await deleteResourceFileMutation({ activityDraftId: id, fileId: file.id })
+  if (removedFiles.length > 0) {
+    promises.push(
+      deleteResourceFilesMutation({
+        activityDraftId: id,
+        params: { ids: removedFiles.map(file => file.id) },
+      }),
+    )
   }
+
+  await Promise.all(promises)
 }
 
 async function saveActivity (data: ActivityDraftUpdateRequest) {

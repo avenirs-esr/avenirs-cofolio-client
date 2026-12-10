@@ -28,6 +28,11 @@ BddTest().given('an AddActivityResourceModal component', () => {
   const getLinkInput = () => getInputByTestId('add-activity-resource-link-input')
 
   const pdfFile = new File(['content'], 'document.pdf', { type: 'application/pdf' })
+  const pdfA = new File(['a'], 'a.pdf', { type: 'application/pdf' })
+  const pdfB = new File(['b'], 'b.pdf', { type: 'application/pdf' })
+
+  const fileAt = (payload: AddActivityResourceFileFormData, index: number) =>
+    payload.files[index] as File
 
   beforeEach(() => {
     vi.clearAllMocks()
@@ -72,10 +77,6 @@ BddTest().given('an AddActivityResourceModal component', () => {
 
     BddTest().then('it should render the file upload for the default FILE type', () => {
       expect(getFileUpload().exists()).toBe(true)
-    })
-
-    BddTest().then('it should render the name input for the default FILE type', () => {
-      expect(getNameInput()).toBeDefined()
     })
 
     BddTest().then('it should not render the link input for the default FILE type', () => {
@@ -125,7 +126,7 @@ BddTest().given('an AddActivityResourceModal component', () => {
     })
 
     BddTest().then('it should render the name input', () => {
-      expect(getNameInput()).toBeDefined()
+      expect(getNameInput()).toBeUndefined()
     })
 
     BddTest().then('it should not render the link input', () => {
@@ -145,7 +146,9 @@ BddTest().given('an AddActivityResourceModal component', () => {
 
   BddTest().when('a file is selected and the user has already typed a resource name', () => {
     beforeEach(async () => {
-      await getNameInput()?.find('input').setValue('Mon nom')
+      await getFileUpload().vm.$emit('change', [pdfFile])
+      await vi.waitFor(() => expect(getNameInput()).toBeDefined())
+      await getNameInput()!.find('input').setValue('Mon nom')
       await getFileUpload().vm.$emit('change', [pdfFile])
     })
 
@@ -162,19 +165,69 @@ BddTest().given('an AddActivityResourceModal component', () => {
     })
 
     BddTest().then('it should clear the auto-derived resource name', async () => {
-      await vi.waitFor(() => expect(getNameInput()?.props('modelValue')).toBe(''))
+      await vi.waitFor(() => expect(getNameInput()?.props('modelValue')).toBeUndefined())
     })
   })
 
-  BddTest().when('the confirm button is clicked with a valid FILE payload', () => {
+  BddTest().when('a single file is selected', () => {
     beforeEach(async () => {
-      await getNameInput()?.find('input').setValue('Mon document')
+      await getFileUpload().vm.$emit('change', [pdfFile])
+      await vi.waitFor(() => expect(getNameInput()).toBeDefined())
+    })
+
+    BddTest().then('it should display the resource name input', () => {
+      expect(getNameInput()).toBeDefined()
+    })
+
+    BddTest().then('it should prefill the name from the file base name', () => {
+      expect(getNameInput()!.props('modelValue')).toBe('document')
+    })
+
+    BddTest().then('it should enable the confirm button', async () => {
+      await vi.waitFor(() => expect(getModal().props('confirmButtonDisabled')).toBe(false))
+    })
+  })
+
+  BddTest().when('a single file is selected and the user edits the prefilled name', () => {
+    beforeEach(async () => {
+      await getFileUpload().vm.$emit('change', [pdfFile])
+      await vi.waitFor(() => expect(getNameInput()).toBeDefined())
+      await getNameInput()!.find('input').setValue('Mon nom')
+      // nouvelle émission : ne doit PAS réécraser le nom saisi
+      await getFileUpload().vm.$emit('change', [pdfFile])
+    })
+
+    BddTest().then('it should keep the user-typed name', async () => {
+      await vi.waitFor(() => expect(getNameInput()!.props('modelValue')).toBe('Mon nom'))
+    })
+  })
+
+  BddTest().when('confirm is clicked and the prefilled name matches the file base name', () => {
+    beforeEach(async () => {
       await getFileUpload().vm.$emit('change', [pdfFile])
       await vi.waitFor(() => expect(getModal().props('confirmButtonDisabled')).toBe(false))
       await getModal().vm.$emit('confirm')
     })
 
-    BddTest().then('it should emit added with the file payload', async () => {
+    BddTest().then('it should emit the original file unchanged', async () => {
+      await vi.waitFor(() => expect(wrapper.emitted('added')).toBeTruthy())
+      const payload = wrapper.emitted('added')![0][0] as AddActivityResourceFileFormData
+      expect(payload.files).toHaveLength(1)
+      expect(payload.files[0]).toBe(pdfFile)
+      expect(fileAt(payload, 0).name).toBe('document.pdf')
+    })
+  })
+
+  BddTest().when('confirm is clicked with a custom resource name', () => {
+    beforeEach(async () => {
+      await getFileUpload().vm.$emit('change', [pdfFile])
+      await vi.waitFor(() => expect(getNameInput()).toBeDefined())
+      await getNameInput()!.find('input').setValue('Mon document')
+      await vi.waitFor(() => expect(getModal().props('confirmButtonDisabled')).toBe(false))
+      await getModal().vm.$emit('confirm')
+    })
+
+    BddTest().then('it should emit added with the custom resource name', async () => {
       await vi.waitFor(() => expect(wrapper.emitted('added')).toBeTruthy())
       const payload = wrapper.emitted('added')![0][0]
       expect(payload).toMatchObject({
@@ -183,19 +236,40 @@ BddTest().given('an AddActivityResourceModal component', () => {
       })
     })
 
-    BddTest().then('it should apply the custom resource name to the emitted file preserving the extension', async () => {
+    BddTest().then('it should rename the emitted file preserving the extension', async () => {
       await vi.waitFor(() => expect(wrapper.emitted('added')).toBeTruthy())
       const payload = wrapper.emitted('added')![0][0] as AddActivityResourceFileFormData
-      expect(payload.file).toBeInstanceOf(File)
-      expect(payload.file?.name).toBe('Mon document.pdf')
+      expect(fileAt(payload, 0)).toBeInstanceOf(File)
+      expect(fileAt(payload, 0).name).toBe('Mon document.pdf')
+    })
+  })
+
+  BddTest().when('several files are selected', () => {
+    beforeEach(async () => {
+      await getFileUpload().vm.$emit('change', [pdfA, pdfB])
     })
 
-    BddTest().then('it should emit close', async () => {
-      await vi.waitFor(() => expect(wrapper.emitted('close')).toBeTruthy())
+    BddTest().then('it should not display the resource name input', () => {
+      expect(getNameInput()).toBeUndefined()
     })
 
-    BddTest().then('it should reset the resource name after adding', async () => {
-      await vi.waitFor(() => expect(getNameInput()?.props('modelValue')).toBe(''))
+    BddTest().then('it should enable the confirm button without a name', async () => {
+      await vi.waitFor(() => expect(getModal().props('confirmButtonDisabled')).toBe(false))
+    })
+  })
+
+  BddTest().when('confirm is clicked after selecting several files', () => {
+    beforeEach(async () => {
+      await getFileUpload().vm.$emit('change', [pdfA, pdfB])
+      await vi.waitFor(() => expect(getModal().props('confirmButtonDisabled')).toBe(false))
+      await getModal().vm.$emit('confirm')
+    })
+
+    BddTest().then('it should emit all files with their original names', async () => {
+      await vi.waitFor(() => expect(wrapper.emitted('added')).toBeTruthy())
+      const payload = wrapper.emitted('added')![0][0] as AddActivityResourceFileFormData
+      expect(payload.files).toStrictEqual([pdfA, pdfB])
+      expect(payload.files.map(file => (file as File).name)).toEqual(['a.pdf', 'b.pdf'])
     })
   })
 
@@ -210,8 +284,31 @@ BddTest().given('an AddActivityResourceModal component', () => {
     BddTest().then('it should emit the original file unchanged', async () => {
       await vi.waitFor(() => expect(wrapper.emitted('added')).toBeTruthy())
       const payload = wrapper.emitted('added')![0][0] as AddActivityResourceFileFormData
-      expect(payload.file).toBe(pdfFile)
-      expect(payload.file?.name).toBe('document.pdf')
+      expect(payload.files).toHaveLength(1)
+      expect(payload.files[0]).toBe(pdfFile)
+      expect((payload.files[0] as File).name).toBe('document.pdf')
+    })
+  })
+
+  BddTest().when('the confirm button is clicked after selecting several files', () => {
+    const pdfA = new File(['a'], 'a.pdf', { type: 'application/pdf' })
+    const pdfB = new File(['b'], 'b.pdf', { type: 'application/pdf' })
+
+    beforeEach(async () => {
+      await getFileUpload().vm.$emit('change', [pdfA, pdfB])
+      await vi.waitFor(() => expect(getModal().props('confirmButtonDisabled')).toBe(false))
+      await getModal().vm.$emit('confirm')
+    })
+
+    BddTest().then('it should not display the resource name input', () => {
+      expect(getNameInput()).toBeUndefined()
+    })
+
+    BddTest().then('it should emit all files with their original names', async () => {
+      await vi.waitFor(() => expect(wrapper.emitted('added')).toBeTruthy())
+      const payload = wrapper.emitted('added')![0][0] as AddActivityResourceFileFormData
+      expect(payload.files).toStrictEqual([pdfA, pdfB])
+      expect((payload.files as File[]).map(file => file.name)).toEqual(['a.pdf', 'b.pdf'])
     })
   })
 

@@ -1,10 +1,19 @@
 import type { Page } from '@playwright/test'
+import { Buffer } from 'node:buffer'
 import { clickOnElement } from '@e2e/framework/shared/utils/click'
 import { t } from '@e2e/framework/shared/utils/i18n'
 import { expect } from '@playwright/test'
 
 export class EditActivityResources {
   constructor (private page: Page) {}
+
+  private mimeFromName (name: string): string {
+    const ext = name.split('.').pop()?.toLowerCase()
+    switch (ext) {
+      case 'pdf': return 'application/pdf'
+      default: return 'application/octet-stream'
+    }
+  }
 
   private getResourcesList () {
     return this.page.getByTestId('activity-resources-list-editable')
@@ -29,6 +38,10 @@ export class EditActivityResources {
 
   private getAddResourceModalTypeSelect () {
     return this.getAddResourceModal().getByTestId('add-activity-resource-type-select')
+  }
+
+  private getAddResourceModalFileInput () {
+    return this.getAddResourceModal().locator('input[type="file"]')
   }
 
   private getAddResourceModalTypeOption (type: 'file' | 'link') {
@@ -83,14 +96,35 @@ export class EditActivityResources {
     await this.getAddResourceModalTypeOption(type).click({ position: { x: 2, y: 2 } })
   }
 
+  async uploadAddResourceModalFiles (fileNames: string | string[]) {
+    const names = Array.isArray(fileNames) ? fileNames : [fileNames]
+    const payload = names.map(name => ({
+      name,
+      mimeType: this.mimeFromName(name),
+      buffer: Buffer.from('%PDF-1.4\n%%EOF'),
+    }))
+
+    const [fileChooser] = await Promise.all([
+      this.page.waitForEvent('filechooser'),
+      this.getAddResourceModalFileUploadContainer().click(),
+    ])
+    await fileChooser.setFiles(payload)
+  }
+
   async verifyAddResourceModalFileFormVisible () {
     await expect(this.getAddResourceModalFileUploadContainer()).toBeVisible()
+  }
+
+  async verifyResourceNameInputVisible () {
     await expect(this.getAddResourceModalFileNameInput()).toBeVisible()
+  }
+
+  async verifyResourceNameInputHidden () {
+    await expect(this.getAddResourceModalFileNameInput()).not.toBeVisible()
   }
 
   async verifyAddResourceModalFileFormHidden () {
     await expect(this.getAddResourceModalFileUploadContainer()).not.toBeVisible()
-    await expect(this.getAddResourceModalFileNameInput()).not.toBeVisible()
   }
 
   async verifyAddResourceModalLinkFormVisible () {
