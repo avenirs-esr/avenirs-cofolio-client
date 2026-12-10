@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import type { AvTagPickerOption } from '@avenirs-esr/avenirs-dsav'
 import type { GetActivitiesViewParams } from '@avenirs-esr/shared/api/avenir-esr'
-import { AvIconText, AvTagPicker, MDI_ICONS, PageSizes } from '@avenirs-esr/avenirs-dsav'
+import { AvIconText, AvTagPicker, MDI_ICONS, PageSizes, useAvBreakpoints } from '@avenirs-esr/avenirs-dsav'
 import { Loader, Pagination, QuerySuspense, usePagination } from '@avenirs-esr/shared'
 import { EActivityThematic, useGetActivitiesView } from '@avenirs-esr/shared/api/avenir-esr'
 import { keepPreviousData } from '@tanstack/vue-query'
@@ -12,6 +12,7 @@ import ActivityCard from '@/features/student/activities/views/ActivitiesView/com
 
 const { t } = useI18n()
 const activitiesStore = useActivitiesStore()
+const { isMobile } = useAvBreakpoints()
 
 const {
   currentPage,
@@ -67,6 +68,7 @@ const filterOptions: AvTagPickerOption[] = [
         <AvTagPicker
           class="av-w-full av-wrap"
           :options="filterOptions"
+          :flex-fill="!isMobile"
           :handle-select-change="onSelectThematic"
         />
       </div>
