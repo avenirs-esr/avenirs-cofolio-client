@@ -1,47 +1,16 @@
 import type { GroupOverviewDTO } from '@avenirs-esr/shared/api/avenir-esr'
 import type { VueWrapper } from '@vue/test-utils'
 import type { UserInfoType } from '@/features/staff/admin/types/users.types'
-import { AvTooltipStub, BddTest } from '@avenirs-esr/avenirs-dsav/test-utils'
+import { BddTest } from '@avenirs-esr/avenirs-dsav/test-utils'
 import { CardStub } from '@avenirs-esr/shared'
 import { EGroupType, EUserCategory } from '@avenirs-esr/shared/api/avenir-esr'
 import { mountComponent } from '@avenirs-esr/shared/test-utils/unit'
 import { RouterLinkStub } from '@vue/test-utils'
-import { beforeEach, expect, vi } from 'vitest'
-import { ROUTES } from '@/common/constants'
+import { beforeEach, expect } from 'vitest'
 import { UserCategoryBadgeStub } from '@/features/staff/admin/components/badges/UserCategoryBadge/UserCategoryBadge.stub'
+import { GroupNameStub } from '@/features/staff/admin/components/base/GroupName/GroupName.stub'
 import { UserInfoStub } from '@/features/staff/admin/components/base/UserInfo/UserInfo.stub'
 import UsersOverviewCard from '@/features/staff/admin/components/cards/UsersOverviewCard/UsersOverviewCard.vue'
-
-const mockIsStaffAdminGroupsRoute = ref(false)
-const mockIsTruncated = ref(false)
-
-vi.mock('@avenirs-esr/avenirs-dsav', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('@avenirs-esr/avenirs-dsav')>()
-
-  return {
-    ...actual,
-    useTextTruncation: () => ({ isTruncated: mockIsTruncated }),
-  }
-})
-
-vi.mock('@/common/composables/use-identify-route/use-identitfy-route', () => ({
-  useIdentifyRoute: () => ({
-    isStaffAdminGroupsRoute: mockIsStaffAdminGroupsRoute,
-  }),
-}))
-
-const mockRoute = {
-  params: { id: 'group-123' },
-}
-
-vi.mock('vue-router', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('vue-router')>()
-
-  return {
-    ...actual,
-    useRoute: () => mockRoute,
-  }
-})
 
 BddTest().given('a users overview card', () => {
   let wrapper: VueWrapper<InstanceType<typeof UsersOverviewCard>>
@@ -66,10 +35,10 @@ BddTest().given('a users overview card', () => {
   const mockCategories: EUserCategory[] = [EUserCategory.STAFF, EUserCategory.STUDENT]
 
   const stubs = {
-    AvTooltip: AvTooltipStub,
     RouterLink: RouterLinkStub,
     Card: CardStub,
     UserInfo: UserInfoStub,
+    GroupName: GroupNameStub,
     UserCategoryBadge: UserCategoryBadgeStub,
   }
 
@@ -98,53 +67,30 @@ BddTest().given('a users overview card', () => {
   const getFormations = () => wrapper.find('[data-testid="formations"]')
   const getGroups = () => wrapper.find('[data-testid="groups"]')
   const getCategories = () => wrapper.find('[data-testid="categories"]')
-  const getTooltips = () => wrapper.findAllComponents(AvTooltipStub)
-
-  beforeEach(() => {
-    mockIsStaffAdminGroupsRoute.value = false
-    mockIsTruncated.value = false
-  })
 
   BddTest().when('the component is rendered on user list route without formations and groups', () => {
     beforeEach(async () => {
       await mountWith()
     })
 
-    BddTest().then('it should render the user information', () => {
+    BddTest().then('it should render the user information with navigation', () => {
       expect(getUserInfo().exists()).toBe(true)
       expect(getUserInfo().props('user')).toEqual(mockUser)
+      expect(getUserInfo().props('withNav')).toBe(true)
     })
 
     BddTest().then('it should expose the user id on the card', () => {
       expect(getCard().attributes('data-user-id')).toBe(mockUser.id)
     })
 
-    BddTest().then('it should link to the user detail page', () => {
-      expect(getRouterLink().props('to')).toStrictEqual({
-        name: ROUTES.STAFF.ADMIN.USER.name,
-        params: { id: mockUser.id },
-      })
+    BddTest().then('it should not make the whole card a link', () => {
+      expect(getRouterLink().exists()).toBe(false)
     })
 
     BddTest().then('it should not render formations, groups or categories', () => {
       expect(getFormations().exists()).toBe(false)
       expect(getGroups().exists()).toBe(false)
       expect(getCategories().exists()).toBe(false)
-      expect(getTooltips()).toHaveLength(0)
-    })
-  })
-
-  BddTest().when('the component is rendered on group route', () => {
-    beforeEach(async () => {
-      mockIsStaffAdminGroupsRoute.value = true
-      await mountWith()
-    })
-
-    BddTest().then('it should link to the group user detail page', () => {
-      expect(getRouterLink().props('to')).toStrictEqual({
-        name: ROUTES.STAFF.ADMIN.GROUP.USER.name,
-        params: { userId: mockUser.id, groupId: 'group-123' },
-      })
     })
   })
 
@@ -153,22 +99,30 @@ BddTest().given('a users overview card', () => {
       await mountWith({ formations: mockFormations, groups: mockGroups })
     })
 
-    BddTest().then('it should display formations with label and joined names', () => {
-      expect(getFormations().exists()).toBe(true)
-      expect(getFormations().text()).toContain('Master Informatique, Licence Pro')
+    BddTest().then('it should display formations with label and a navigable name per formation', () => {
+      expect(getFormations().text()).toContain('Formations')
+
+      const formationNames = getFormations().findAllComponents(GroupNameStub)
+      expect(formationNames).toHaveLength(mockFormations.length)
+      expect(formationNames[0].props('group')).toStrictEqual(mockFormations[0])
+      expect(formationNames[0].props('withNav')).toBe(true)
+      expect(formationNames[1].props('group')).toStrictEqual(mockFormations[1])
+      expect(formationNames[1].props('withNav')).toBe(true)
     })
 
-    BddTest().then('it should display groups with label and joined names', () => {
-      expect(getGroups().exists()).toBe(true)
-      expect(getGroups().text()).toContain('Groupe A, Groupe B')
+    BddTest().then('it should display groups with label and a navigable name per group', () => {
+      expect(getGroups().text()).toContain('Groupes')
+
+      const groupNames = getGroups().findAllComponents(GroupNameStub)
+      expect(groupNames).toHaveLength(mockGroups.length)
+      expect(groupNames[0].props('group')).toStrictEqual(mockGroups[0])
+      expect(groupNames[0].props('withNav')).toBe(true)
+      expect(groupNames[1].props('group')).toStrictEqual(mockGroups[1])
+      expect(groupNames[1].props('withNav')).toBe(true)
     })
 
-    BddTest().then('it should disable the tooltips when text is not truncated', () => {
-      expect(getTooltips()).toHaveLength(2)
-      expect(getTooltips()[0].props('content')).toBe('Master Informatique, Licence Pro')
-      expect(getTooltips()[0].props('disabled')).toBe(true)
-      expect(getTooltips()[1].props('content')).toBe('Groupe A, Groupe B')
-      expect(getTooltips()[1].props('disabled')).toBe(true)
+    BddTest().then('it should not make the whole card a link', () => {
+      expect(getRouterLink().exists()).toBe(false)
     })
   })
 
@@ -182,19 +136,6 @@ BddTest().given('a users overview card', () => {
       expect(badges).toHaveLength(2)
       expect(badges[0].props('category')).toBe(EUserCategory.STAFF)
       expect(badges[1].props('category')).toBe(EUserCategory.STUDENT)
-    })
-  })
-
-  BddTest().when('the text is truncated', () => {
-    beforeEach(async () => {
-      mockIsTruncated.value = true
-      await mountWith({ formations: mockFormations, groups: mockGroups })
-    })
-
-    BddTest().then('it should enable the tooltips', () => {
-      expect(getTooltips()).toHaveLength(2)
-      expect(getTooltips()[0].props('disabled')).toBe(false)
-      expect(getTooltips()[1].props('disabled')).toBe(false)
     })
   })
 })
