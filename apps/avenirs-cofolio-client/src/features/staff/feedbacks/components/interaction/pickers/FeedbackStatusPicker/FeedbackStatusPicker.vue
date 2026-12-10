@@ -53,6 +53,7 @@ const filterOptions = computed<AvTagPickerOption[]>(() => [
     data-testid="feedback-status-picker"
     class="av-w-full av-wrap"
     :options="filterOptions"
+    flex-fill
     :handle-select-change="handleSelectChange"
   />
 </template>

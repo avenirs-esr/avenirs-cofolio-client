@@ -76,9 +76,6 @@ class StudentBuildProjectSelfKnowledgePage extends BasePage {
   async goto () {
     await this.page.goto(STUDENT_ROUTES.PROJECT.BUILD_PROJECT.SELF_KNOWLEDGE)
     await waitForPageLoad(this.page)
-
-    await this.navigateToSelfKnowledgeSection()
-    await waitForPageLoad(this.page)
   }
 
   @Then('the student project self knowledge main section page is displayed')

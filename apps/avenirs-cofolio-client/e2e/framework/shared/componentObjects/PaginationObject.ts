@@ -53,7 +53,7 @@ export class PaginationObject extends BaseObject {
   }
 
   async getCurrentPageSize (): Promise<number> {
-    const text = await this.root.locator('.av-tag--selected').textContent()
+    const text = await this.root.locator('.av-tag[aria-pressed="true"]').textContent()
     return Number.parseInt(text?.trim() ?? '12')
   }
 

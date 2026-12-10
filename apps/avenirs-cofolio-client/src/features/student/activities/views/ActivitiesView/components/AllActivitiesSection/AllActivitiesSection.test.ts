@@ -8,6 +8,18 @@ import { server } from '@/__mocks__/msw/server'
 import { ActivityCardStub } from '@/features/student/activities/views/ActivitiesView/components/ActivityCard/ActivityCard.stub'
 import AllActivitiesSection from '@/features/student/activities/views/ActivitiesView/components/AllActivitiesSection/AllActivitiesSection.vue'
 
+const mockIsMobile = ref(false)
+
+vi.mock('@avenirs-esr/avenirs-dsav', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@avenirs-esr/avenirs-dsav')>()
+  return {
+    ...actual,
+    useAvBreakpoints: () => ({
+      isMobile: mockIsMobile,
+    })
+  }
+})
+
 BddTest().given('an all activities section', () => {
   let wrapper: VueWrapper<InstanceType<typeof AllActivitiesSection>>
 
