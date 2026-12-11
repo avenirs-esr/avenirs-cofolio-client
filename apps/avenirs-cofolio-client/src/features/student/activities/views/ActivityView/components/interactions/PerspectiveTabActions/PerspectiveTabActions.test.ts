@@ -361,4 +361,34 @@ BddTest().given('a perspective tab actions', () => {
       expect(requestFeedback.props('disabledTooltip')).toBe('Vous avez atteint le nombre maximum de demandes de feedback pour cette activité')
     })
   })
+
+  BddTest().when('the component is mounted with an activity that allows no feedback', () => {
+    const mockedWithoutFeedbackAllowed: DeclaredActivityDetailsDTO = {
+      ...mockedDeclaredActivityDetails,
+      status: EDeclaredActivityStatus.IN_PROGRESS,
+      activity: {
+        ...mockedDeclaredActivityDetails.activity,
+        feedbackAllowedIterations: 0,
+      },
+      feedbacks: [],
+    }
+
+    beforeEach(() => {
+      wrapper = mountComponent(PerspectiveTabActions, {
+        props: { declaredActivityDetails: mockedWithoutFeedbackAllowed },
+        global: { stubs },
+      })
+    })
+
+    BddTest().then('it should not render RequestFeedback', () => {
+      expect(wrapper.findComponent(RequestFeedbackStub).exists()).toBe(false)
+    })
+
+    BddTest().then('it should render the actions hint with no-feedback type', () => {
+      const hint = wrapper.find('[data-testid="actions-hint"]')
+      expect(hint.exists()).toBe(true)
+      expect(hint.attributes('data-type')).toBe('no-feedback')
+      expect(hint.text()).toContain('Aucun feedback n\'est paramétré pour cette activité')
+    })
+  })
 })

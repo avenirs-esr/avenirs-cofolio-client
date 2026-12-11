@@ -203,6 +203,7 @@
             "assessmentPending": "Your activity has been submitted for assessment. Evaluator feedback is pending.",
             "error": "An error occurred while requesting feedback. Please try again later.",
             "feedbackPending": "Your request is being processed",
+            "noFeedback": "No feedback is set for this activity",
             "maximumFeedbackReached": "You have reached the maximum number of requests allowed",
             "success": "Your activity has been successfully submitted. You will be notified when your referent advisor has responded.",
             "updatableFeedback": "Feedback request sent on {date}. You can update your request, this does not constitute a new iteration."
