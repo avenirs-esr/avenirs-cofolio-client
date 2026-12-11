@@ -3,7 +3,7 @@ import type { BaseApiException } from '@avenirs-esr/shared'
 import type { FeedbackStaffListItemDTO, PagedResponseFeedbackStaffListItemDTO, PageInfoDTO } from '@avenirs-esr/shared/api/avenir-esr'
 import type { UseQueryOptions, UseQueryReturnType } from '@tanstack/vue-query'
 import type { ComputedRef, MaybeRef, Ref } from 'vue'
-import { usePagination } from '@avenirs-esr/shared'
+import { usePagination, useSyncTotalPageCount } from '@avenirs-esr/shared'
 import { EFeedbackStatus } from '@avenirs-esr/shared/api/avenir-esr'
 import { keepPreviousData } from '@tanstack/vue-query'
 
@@ -31,7 +31,9 @@ export interface UsePaginatedStaffFeedbacksResult {
 }
 
 export function usePaginatedStaffFeedbacks ({ currentPageRef, pageSizeRef, selectedActivityIdRef, selectedStatusRef, fetchFn }: UsePaginatedStaffFeedbacksParams): UsePaginatedStaffFeedbacksResult {
-  const { currentPage, pageSizeSelected, onUpdateCurrentPage, onUpdatePageSize } = usePagination(currentPageRef, pageSizeRef)
+  const totalPageCountRef = ref<number>(0)
+
+  const { currentPage, pageSizeSelected, onUpdateCurrentPage, onUpdatePageSize } = usePagination(currentPageRef, pageSizeRef, totalPageCountRef)
 
   const statuses = computed(() => {
     if (!selectedStatusRef || selectedStatusRef.value === 'ALL') {
@@ -54,6 +56,8 @@ export function usePaginatedStaffFeedbacks ({ currentPageRef, pageSizeRef, selec
 
   const feedbacks = computed(() => data.value?.data ?? [])
   const pageInfo = computed(() => data.value?.page)
+
+  useSyncTotalPageCount(pageInfo, totalPageCountRef)
 
   return {
     feedbacks,
