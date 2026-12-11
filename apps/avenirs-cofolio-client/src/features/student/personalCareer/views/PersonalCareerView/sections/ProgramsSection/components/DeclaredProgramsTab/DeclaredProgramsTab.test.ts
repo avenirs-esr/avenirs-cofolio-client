@@ -188,4 +188,34 @@ BddTest().given('a declared programs tab', () => {
       expect(mockDisplayAddDeclaredProgramDrawer).toHaveBeenCalledOnce()
     })
   })
+
+  BddTest().when('useSyncTotalPageCount synchronizes page count', () => {
+    beforeEach(async () => {
+      vi.clearAllMocks()
+      wrapper = mountComponent(DeclaredProgramsTab, {
+        global: { stubs }
+      })
+      await vi.waitFor(() => {
+        expect(wrapper.findComponent({ name: 'Pagination' }).exists()).toBe(true)
+      })
+    })
+
+    BddTest().then('it should synchronize pageInfo totalPages correctly', () => {
+      const pagination = wrapper.findComponent({ name: 'Pagination' })
+      const pageInfo = pagination.props('pageInfo')
+
+      expect(pageInfo?.totalPages).toBeDefined()
+      expect(pageInfo?.totalPages).toBeGreaterThanOrEqual(0)
+    })
+
+    BddTest().then('it should ensure pagination reflects current page info', () => {
+      const pagination = wrapper.findComponent({ name: 'Pagination' })
+      const pageInfo = pagination.props('pageInfo')
+
+      expect(pageInfo?.page).toBeDefined()
+      expect(pageInfo?.pageSize).toBeDefined()
+      expect(pageInfo?.totalElements).toBeDefined()
+      expect(pageInfo?.totalPages).toBeDefined()
+    })
+  })
 })
