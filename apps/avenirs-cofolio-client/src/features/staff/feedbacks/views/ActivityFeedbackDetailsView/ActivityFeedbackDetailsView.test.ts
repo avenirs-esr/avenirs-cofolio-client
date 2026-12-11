@@ -4,6 +4,7 @@ import { PageTitleStub, QuerySuspenseStub } from '@avenirs-esr/shared'
 import { mountComponent } from '@avenirs-esr/shared/test-utils/unit'
 import { flushPromises } from '@vue/test-utils'
 import { beforeEach, expect } from 'vitest'
+import { mockedFeedbackDetailsWithAssociations } from '@/__mocks__/fixtures/staffs/feedbacks.fixtures'
 import { ActivityDetailsDrawerStub } from '@/common/activities/components/ActivityDetailsDrawer/ActivityDetailsDrawer.stub'
 import { ROUTES } from '@/common/constants/route-names'
 import { StudentPerspectiveCardStub } from '@/features/staff/feedbacks/components/cards/StudentPerspectiveCard/StudentPerspectiveCard.stub'
@@ -103,7 +104,7 @@ BddTest().given('an activity feedback details view', () => {
     })
 
     BddTest().then('it should render query suspense wrappers', () => {
-      expect(wrapper.findAllComponents(QuerySuspenseStub)).toHaveLength(3)
+      expect(wrapper.findAllComponents(QuerySuspenseStub)).toHaveLength(4)
     })
 
     BddTest().then('it should render the learner select', () => {
@@ -130,10 +131,12 @@ BddTest().given('an activity feedback details view', () => {
       expect(wrapper.findComponent(AssociatedElementSummaryCardStub).exists()).toBe(true)
     })
 
-    BddTest().then('it should pass the selected feedback id to the associated element summary card', () => {
+    BddTest().then('it should pass the feedback activity and associations to the associated element summary card', () => {
       const associatedElementSummaryCard = wrapper.findComponent(AssociatedElementSummaryCardStub)
 
-      expect(associatedElementSummaryCard.props('feedbackId')).toBe('feedback-1')
+      expect(associatedElementSummaryCard.props('activityTitle')).toBe(mockedFeedbackDetailsWithAssociations.activity.title)
+      expect(associatedElementSummaryCard.props('associations')).toEqual(mockedFeedbackDetailsWithAssociations.associations)
+      expect(associatedElementSummaryCard.props('subActivities')).toEqual(mockedFeedbackDetailsWithAssociations.activity.subActivities)
     })
 
     BddTest().then('it should render the write feedback floating panel', () => {
@@ -176,7 +179,7 @@ BddTest().given('an activity feedback details view', () => {
     })
 
     BddTest().then('it should render query suspense wrappers', () => {
-      expect(wrapper.findAllComponents(QuerySuspenseStub)).toHaveLength(3)
+      expect(wrapper.findAllComponents(QuerySuspenseStub)).toHaveLength(4)
     })
 
     BddTest().then('it should render the learner select with empty feedbacks', () => {

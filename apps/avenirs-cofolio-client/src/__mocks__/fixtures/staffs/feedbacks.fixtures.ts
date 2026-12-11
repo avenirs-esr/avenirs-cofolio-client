@@ -122,7 +122,8 @@ export const mockedFeedbackDetailsWithAssociations: FeedbackDetailsDTO = {
   associations: {
     traces: [mockedTraceDetailedWithFile],
     skillProgresses: [createMockedSkillProgressDetailsDTO('declared-skill-feedback')],
-    declaredExperiences: [declaredExperienceViewDTOFixture]
+    declaredExperiences: [declaredExperienceViewDTOFixture],
+    subAssociations: []
   },
   attachments: [],
   createdAt: '2024-01-15T10:00:00Z',
@@ -135,7 +136,8 @@ export const mockedFeedbackDetailsWithoutAssociations: FeedbackDetailsDTO = {
   associations: {
     traces: [],
     skillProgresses: [],
-    declaredExperiences: []
+    declaredExperiences: [],
+    subAssociations: []
   }
 }
 

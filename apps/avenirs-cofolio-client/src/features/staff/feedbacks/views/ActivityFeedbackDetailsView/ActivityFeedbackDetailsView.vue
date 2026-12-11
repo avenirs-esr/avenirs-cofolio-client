@@ -117,10 +117,17 @@ const trailingLinks = computed(() => [{ text: pageSubTitle.value }])
       />
     </QuerySuspense>
 
-    <AssociatedElementSummaryCard
-      v-if="selectedFeedbackId"
-      :feedback-id="selectedFeedbackId"
-    />
+    <QuerySuspense
+      :is-loading="isFeedbackDetailsLoading"
+      :error="feedbackDetailsError"
+    >
+      <AssociatedElementSummaryCard
+        v-if="feedback"
+        :activity-title="activityTitle"
+        :associations="feedback.associations"
+        :sub-activities="feedback.activity.subActivities"
+      />
+    </QuerySuspense>
   </div>
 
   <FeedbackManagementFloatingPanel

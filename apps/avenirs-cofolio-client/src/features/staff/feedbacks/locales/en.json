@@ -14,7 +14,9 @@
       },
       "cards": {
         "AssociatedElementSummaryCard": {
-          "emptyState": "No elements associated with this feedback found",
+          "activityTitle": "Activity \"{title}\" ({count})",
+          "emptyState": "No associated element",
+          "subActivityTitle": "Sub-activity {position} - {title} ({count})",
           "title": "Summary of associated elements ({count})"
         },
         "FeedbackHistoryCard": {
