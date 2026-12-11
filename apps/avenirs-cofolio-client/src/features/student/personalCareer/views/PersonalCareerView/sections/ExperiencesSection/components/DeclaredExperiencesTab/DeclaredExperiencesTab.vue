@@ -4,6 +4,7 @@ import type { SortValue } from '@avenirs-esr/shared'
 import type { EExperienceType } from '@avenirs-esr/shared/api/avenir-esr'
 import { AvIconText } from '@avenirs-esr/avenirs-dsav'
 import {
+  Entity,
   FilterEntity,
   formatSortValue,
   ICONS,
@@ -73,10 +74,6 @@ useBaseApiExceptionToast(error)
 function resetFilters () {
   selectedExperienceTypes.value = []
 }
-
-function getEntityName (count: number) {
-  return t(`${i18nKey}.entityName`, { count })
-}
 </script>
 
 <template>
@@ -97,7 +94,7 @@ function getEntityName (count: number) {
     <div class="av-row av-wrap av-gap-sm av-align-center">
       <FilterEntity
         v-model:sort="selectedSort"
-        :entity-name="getEntityName"
+        :entity="Entity.DECLARED_EXPERIENCE"
         with-sort
         @reset-filters="resetFilters"
       >

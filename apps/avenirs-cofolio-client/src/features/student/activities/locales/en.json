@@ -80,10 +80,6 @@
             "unsubscribeDisabledTooltip": "You cannot unsubscribe because you are not registered for any activity"
           },
           "ActivityLibraryTab": {
-            "ActivityLibraryFilters": {
-              "entityName": "an activity | activities",
-              "entityPlaceholder": "the title"
-            },
             "emptyState": "No ongoing or completed registration, go explore all available activities",
             "tabTitle": "My activity library | My activity library ({count}) | My activity library ({count})"
           },

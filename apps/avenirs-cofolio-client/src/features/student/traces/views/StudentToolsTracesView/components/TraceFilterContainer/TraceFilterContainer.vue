@@ -3,9 +3,8 @@ import type { AvSelectOption } from '@avenirs-esr/avenirs-dsav'
 import type { TraceFilter, TraceFilterFileTypesItem } from '@avenirs-esr/shared/api/avenir-esr'
 import type { FileGlobalType } from '@/common/components/interaction/selects/FileTypeMultiselect/FileTypeMultiselect.types'
 import type { DateFilter, SearchFilter } from '@/types'
-import { FilterEntity } from '@avenirs-esr/shared'
+import { Entity, FilterEntity } from '@avenirs-esr/shared'
 import { debounce } from 'lodash-es'
-import { useI18n } from 'vue-i18n'
 import FileTypeMultiselect from '@/common/components/interaction/selects/FileTypeMultiselect/FileTypeMultiselect.vue'
 import { TraceType } from '@/features/student/traces/types/traces.types'
 import { computeTraceFilterFileTypesFromGlobals } from '@/features/student/traces/views/StudentToolsTracesView/components/TraceFilterContainer/utils'
@@ -14,8 +13,6 @@ const { isAssociated } = defineProps<{ isAssociated: boolean }>()
 
 const emit = defineEmits<{ (e: 'update:filters',
   payload: TraceFilter & DateFilter & SearchFilter): void }>()
-
-const { t } = useI18n()
 
 const debouncedEmit = debounce((payload: TraceFilter & DateFilter & SearchFilter) => {
   emit('update:filters', payload)
@@ -28,14 +25,10 @@ const fromDateSelected = ref<string>('')
 const toDateSelected = ref<string>('')
 const keyword = ref<string>('')
 
-const i18nKey = 'student.traces.views.StudentToolsTracesView.traceFilter'
+const entity = computed(() => isAssociated ? Entity.TRACE_ASSOCIATED : Entity.TRACE_UNASSOCIATED)
 
 function resetAllFilters () {
   fileGlobalTypesSelected.value = []
-}
-
-function getEntityName (count: number) {
-  return t(`${i18nKey}.entityName.${isAssociated ? 'associated' : 'unassociated'}`, { count })
 }
 
 watch([
@@ -69,11 +62,10 @@ watch(fileGlobalTypesSelected, (newFileGlobalTypes) => {
     v-model:search="keyword"
     v-model:from-date="fromDateSelected"
     v-model:to-date="toDateSelected"
-    :entity-name="getEntityName"
+    :entity="entity"
     with-search
     with-period
     with-sort
-    :period-placeholder="t('global.dates.periodPlaceholder.default')"
     @reset-filters="resetAllFilters"
   >
     <FileTypeMultiselect

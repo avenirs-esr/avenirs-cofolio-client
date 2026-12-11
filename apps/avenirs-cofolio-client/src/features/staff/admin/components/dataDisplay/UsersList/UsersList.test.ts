@@ -5,7 +5,7 @@ import type {
   UsePaginatedAffiliationsResult,
 } from '@/features/staff/admin/composables/use-paginated-affiliations/use-paginated-affiliations'
 import { BddTest } from '@avenirs-esr/avenirs-dsav/test-utils'
-import { BaseApiException, PaginationStub, QuerySuspenseStub, SearchEntityInputStub } from '@avenirs-esr/shared'
+import { BaseApiException, Entity, FilterEntityStub, PaginationStub, QuerySuspenseStub } from '@avenirs-esr/shared'
 import { EGroupType, EUniverse, EUserCategory } from '@avenirs-esr/shared/api/avenir-esr'
 import { mountComponent } from '@avenirs-esr/shared/test-utils/unit'
 import { flushPromises } from '@vue/test-utils'
@@ -15,6 +15,7 @@ import UsersList from '@/features/staff/admin/components/dataDisplay/UsersList/U
 import { usePaginatedAffiliations } from '@/features/staff/admin/composables/use-paginated-affiliations/use-paginated-affiliations'
 
 const mockError = new BaseApiException('error')
+
 const mockUsers: ExternalUserAffiliationOverviewDTO[] = [{
   id: 'user-1',
   firstName: 'ALICE',
@@ -81,7 +82,7 @@ BddTest().given('a users list', () => {
     QuerySuspense: QuerySuspenseStub,
     Pagination: PaginationStub,
     UsersOverviewList: UsersOverviewListStub,
-    SearchEntityInput: SearchEntityInputStub,
+    FilterEntity: FilterEntityStub,
   }
 
   const mountWith = async ({
@@ -119,7 +120,7 @@ BddTest().given('a users list', () => {
   const getQuerySuspense = () => wrapper.findComponent(QuerySuspenseStub)
   const getPagination = () => wrapper.findComponent(PaginationStub)
   const getUsersOverviewList = () => wrapper.findComponent(UsersOverviewListStub)
-  const getSearchEntityInput = () => wrapper.findComponent(SearchEntityInputStub)
+  const getFilterEntity = () => wrapper.findComponent(FilterEntityStub)
 
   beforeEach(async () => {
     mockUsersCurrentPage.value = 0
@@ -128,8 +129,11 @@ BddTest().given('a users list', () => {
   })
 
   BddTest().when('the component is rendered', () => {
-    BddTest().then('it should render the search input', () => {
-      expect(getSearchEntityInput().exists()).toBe(true)
+    BddTest().then('it should render FilterEntity with the expected configuration', () => {
+      expect(getFilterEntity().exists()).toBe(true)
+      expect(getFilterEntity().props('search')).toBeUndefined()
+      expect(getFilterEntity().props('entity')).toBe(Entity.INSTITUTION_USER)
+      expect(getFilterEntity().props('withSearch')).toBe(true)
     })
 
     BddTest().then('it should pass the users state to QuerySuspense', () => {
@@ -191,25 +195,26 @@ BddTest().given('a users list', () => {
     })
   })
 
-  BddTest().when('the user enters a keyword in the search input', () => {
+  BddTest().when('the user enters a keyword in FilterEntity', () => {
     beforeEach(async () => {
+      mockUsersCurrentPage.value = 2
       await mountWith()
-      getSearchEntityInput().vm.$emit('update:modelValue', 'alice')
+
+      const params = mockUsePaginatedAffiliations.mock.calls[0][0]
+      params.keywordRef.value = 'alice'
+
       await flushPromises()
     })
 
     BddTest().then('it should pass the keyword to the paginated composable', () => {
-      const lastCallIndex = mockUsePaginatedAffiliations.mock.calls.length - 1
-      const params = mockUsePaginatedAffiliations.mock.calls[lastCallIndex][0]
+      const params = mockUsePaginatedAffiliations.mock.calls[0][0]
 
       expect(params.keywordRef.value).toBe('alice')
     })
   })
 
   BddTest().when('the component receives search filters', () => {
-    const categories = ['STUDENT'] as unknown as NonNullable<
-      UsePaginatedAffiliationsParams['categoriesRef'] extends { value: infer T } ? T : never
-    >
+    const categories = [EUserCategory.STUDENT]
     const institutionIds = ['institution-1']
     const groupIds = ['group-1']
 
@@ -254,7 +259,7 @@ BddTest().given('a users list', () => {
       )
     })
 
-    BddTest().then('it should pass only the user column without width to UsersOverviewList', () => {
+    BddTest().then('it should pass the expected columns to UsersOverviewList', () => {
       expect(getUsersOverviewList().props('columns')).toStrictEqual([
         { key: 'user', label: 'Utilisateur(rice)s', width: '80%' },
         { key: 'categories', label: 'Rôles', width: '20%' },
@@ -334,6 +339,14 @@ BddTest().given('a users list', () => {
 
     BddTest().then('it should pass the loading state to QuerySuspense', () => {
       expect(getQuerySuspense().props('isLoading')).toBe(true)
+    })
+  })
+
+  BddTest().when('the user resets the filters', () => {
+    BddTest().then('it should emit resetFilters', async () => {
+      await getFilterEntity().vm.$emit('resetFilters')
+
+      expect(wrapper.emitted('resetFilters')).toHaveLength(1)
     })
   })
 })

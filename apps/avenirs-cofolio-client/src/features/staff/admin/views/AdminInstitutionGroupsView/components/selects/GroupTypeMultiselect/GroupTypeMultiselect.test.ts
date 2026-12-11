@@ -54,7 +54,7 @@ BddTest().given('a GroupTypeMultiselect component', () => {
         multiple: true,
         dense: true,
         width: 'var(--dimension-7xl)',
-        height: '2.5rem',
+        height: 'var(--dimension-xl)',
         label: expect.any(String),
         placeholder: expect.any(String)
       })

@@ -28,6 +28,13 @@ const typesOptions = computed<AvSelectItem[]>(() => [
 watch(typesSelectedRef, (newVal) => {
   typesSelected.value = newVal.map(option => option.value as EGroupType)
 }, { immediate: true })
+
+watch(typesSelected, (newVal) => {
+  typesSelectedRef.value = newVal.map(value => ({
+    value,
+    label: getGroupTypeConfig(value).label.value
+  }))
+})
 </script>
 
 <template>
@@ -39,7 +46,7 @@ watch(typesSelectedRef, (newVal) => {
     :placeholder="t('staff.admin.views.AdminInstitutionGroupsView.components.selects.GroupTypeMultiselect.placeholder')"
     dense
     width="var(--dimension-7xl)"
-    height="2.5rem"
+    height="var(--dimension-xl)"
     multiple
     data-testid="group-type-multiselect"
   />

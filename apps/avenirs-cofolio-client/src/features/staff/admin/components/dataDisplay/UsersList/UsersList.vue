@@ -3,7 +3,7 @@ import type { AvTableColumn } from '@avenirs-esr/avenirs-dsav'
 import type { EUserCategory } from '@avenirs-esr/shared/api/avenir-esr'
 import type { UsersListRow } from '@/features/staff/admin/components/dataDisplay/UsersList/UsersList.types'
 import type { UsePaginatedAffiliationsParams } from '@/features/staff/admin/composables/use-paginated-affiliations/use-paginated-affiliations'
-import { Pagination, QuerySuspense, SearchEntityInput } from '@avenirs-esr/shared'
+import { Entity, FilterEntity, Pagination, QuerySuspense } from '@avenirs-esr/shared'
 import { EGroupType } from '@avenirs-esr/shared/api/avenir-esr'
 import { useI18n } from 'vue-i18n'
 import UsersOverviewList from '@/features/staff/admin/components/base/UsersOverviewList/UsersOverviewList.vue'
@@ -18,6 +18,10 @@ export interface UsersListProps {
 }
 
 const props = defineProps<UsersListProps>()
+
+const emit = defineEmits<{
+  (e: 'resetFilters'): void
+}>()
 
 const { t } = useI18n()
 const staffAdminUsersStore = useStaffAdminUsersStore()
@@ -83,6 +87,10 @@ const columns = computed<AvTableColumn<UsersListRow>[]>(() => {
   }))
 })
 
+function resetFilters () {
+  emit('resetFilters')
+}
+
 watch([userInfoSearch, toRef(props, 'groupIds')], () => {
   staffAdminUsersStore.usersCurrentPage = 0
 })
@@ -90,12 +98,14 @@ watch([userInfoSearch, toRef(props, 'groupIds')], () => {
 
 <template>
   <div class="av-row av-wrap av-align-center av-gap-md">
-    <SearchEntityInput
-      v-model="userInfoSearch"
-      :entity-name="t('staff.admin.views.AdminInstitutionUsersView.components.inputs.SearchEntityInput.entityName')"
-      :entity-placeholder="t('staff.admin.views.AdminInstitutionUsersView.components.inputs.SearchEntityInput.entityPlaceholder')"
-    />
-    <slot />
+    <FilterEntity
+      v-model:search="userInfoSearch"
+      :entity="Entity.INSTITUTION_USER"
+      with-search
+      @reset-filters="resetFilters"
+    >
+      <slot />
+    </FilterEntity>
   </div>
   <QuerySuspense
     :is-loading="isFetching"

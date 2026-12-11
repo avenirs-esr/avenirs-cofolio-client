@@ -74,12 +74,6 @@
         },
         "AdminInstitutionUsersView": {
           "components": {
-            "inputs": {
-              "SearchEntityInput": {
-                "entityName": "a member",
-                "entityPlaceholder": "a name, first name or email"
-              }
-            },
             "selects": {
               "InstitutionGroupsMultiselect": {
                 "label": "Filter by groups",

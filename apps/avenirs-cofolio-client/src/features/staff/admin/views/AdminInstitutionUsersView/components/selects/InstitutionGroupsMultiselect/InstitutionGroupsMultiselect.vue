@@ -56,6 +56,11 @@ watch(totalElements, () => {
     pageSizeRef.value = totalElements.value
   }
 })
+
+watch(selectedGroups, (newValue) => {
+  selectedOptions.value = newValue
+    .map(value => ({ value, label: groups.value.find(group => group.id === value)?.name ?? '' }))
+})
 </script>
 
 <template>

@@ -45,6 +45,7 @@ BddTest().given('an institution group detailed view', () => {
   const getGroupsList = () => wrapper.findComponent(GroupsListStub)
   const getUsersList = () => wrapper.findComponent(UsersListStub)
   const getUserCategoriesMultiselect = () => wrapper.findComponent(UserCategoriesMultiselectStub)
+
   const selectCategories = (categories: EUserCategory[]) =>
     getUserCategoriesMultiselect().vm.$emit('update:modelValue', categories)
 
@@ -122,6 +123,26 @@ BddTest().given('an institution group detailed view', () => {
 
       BddTest().then('the users list should receive the selected categories', () => {
         expect(getUsersList().props('categories')).toEqual(selectedCategories)
+      })
+    })
+
+    BddTest().and('the user resets the filters', () => {
+      const selectedCategories = [EUserCategory.STAFF, EUserCategory.STUDENT]
+
+      beforeEach(async () => {
+        selectCategories(selectedCategories)
+        await flushPromises()
+
+        getUsersList().vm.$emit('resetFilters')
+        await flushPromises()
+      })
+
+      BddTest().then('the users list should receive an empty list of categories', () => {
+        expect(getUsersList().props('categories')).toEqual([])
+      })
+
+      BddTest().then('the user categories multiselect should be reset', () => {
+        expect(getUserCategoriesMultiselect().props('modelValue')).toEqual([])
       })
     })
   })

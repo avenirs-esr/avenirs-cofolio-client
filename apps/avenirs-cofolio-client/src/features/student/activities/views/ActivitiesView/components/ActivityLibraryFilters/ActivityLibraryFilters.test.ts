@@ -1,6 +1,6 @@
 import type { VueWrapper } from '@vue/test-utils'
 import { BddTest } from '@avenirs-esr/avenirs-dsav/test-utils'
-import { FilterEntityStub } from '@avenirs-esr/shared'
+import { Entity, FilterEntityStub } from '@avenirs-esr/shared'
 import { EActivityThematic, EDeclaredActivityStatus, ESortField, ESortOrder } from '@avenirs-esr/shared/api/avenir-esr'
 import { mountComponent } from '@avenirs-esr/shared/test-utils/unit'
 import { flushPromises } from '@vue/test-utils'
@@ -8,9 +8,6 @@ import { beforeEach, expect, vi } from 'vitest'
 import { ActivityThematicSelectStub } from '@/common/activities/inputs/ActivityThematicSelect/ActivityThematicSelect.stub'
 import { DeclaredActivityStatusSelectStub } from '@/common/activities/inputs/DeclaredActivityStatusSelect/DeclaredActivityStatusSelect.stub'
 import ActivityLibraryFilters from '@/features/student/activities/views/ActivitiesView/components/ActivityLibraryFilters/ActivityLibraryFilters.vue'
-
-const SEARCH_ENTITY_NAME = 'une activité'
-const SEARCH_ENTITY_PLACEHOLDER = 'l\'intitulé'
 
 vi.mock('lodash-es', () => ({
   debounce: (fn: (...args: unknown[]) => void) => fn,
@@ -82,17 +79,10 @@ BddTest().given('an activity library filters component', () => {
       await mountActivityLibraryFilters()
     })
 
-    BddTest().then('it should configure FilterEntity with the activity entity name', () => {
-      const filterEntity = getFilterEntity()
-
-      expect(filterEntity.exists()).toBe(true)
-      expect(filterEntity.props('withSearch')).toBe(true)
-      expect(filterEntity.props('entityName')).toBeDefined()
-      expect(filterEntity.props('entityName')!(1)).toBe(SEARCH_ENTITY_NAME)
-      expect(filterEntity.props('entityPlaceholder')).toBe(SEARCH_ENTITY_PLACEHOLDER)
-    })
-
-    BddTest().then('it should enable sorting', () => {
+    BddTest().then('it should configure FilterEntity with the declared activity entity', () => {
+      expect(getFilterEntity().exists()).toBe(true)
+      expect(getFilterEntity().props('entity')).toBe(Entity.DECLARED_ACTIVITY)
+      expect(getFilterEntity().props('withSearch')).toBe(true)
       expect(getFilterEntity().props('withSort')).toBe(true)
     })
 

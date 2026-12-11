@@ -1,17 +1,14 @@
 import type { SortValue } from '#shared/types/sort-criteria.types'
 import type { PropType } from 'vue'
+import { Entity } from '#shared/ui/components/interactions/inputs/FilterEntity/FilterEntity.types'
 import { defineComponent } from 'vue'
 
 export const FilterEntityStub = defineComponent({
   name: 'FilterEntity',
   props: {
-    entityName: {
-      type: Function as PropType<(count: number) => string>,
-      required: false,
-    },
-    entityPlaceholder: {
-      type: String,
-      required: false,
+    entity: {
+      type: String as PropType<Entity>,
+      default: Entity.ELEMENT,
     },
     withSearch: {
       type: Boolean,

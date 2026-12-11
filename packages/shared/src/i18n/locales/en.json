@@ -208,8 +208,26 @@
           },
           "FilterEntity": {
             "close": "Close",
-            "entityName": "an element | elements",
+            "entityName": {
+              "DECLARED_ACTIVITY": "an activity | activities",
+              "DECLARED_EXPERIENCE": "an experience | experiences",
+              "ELEMENT": "an element | elements",
+              "INSTITUTION_GROUP": "a group",
+              "INSTITUTION_USER": "a member",
+              "TRACE_ASSOCIATED": "an associated trace | associated traces",
+              "TRACE_UNASSOCIATED": "an unassociated trace | unassociated traces"
+            },
+            "entityPlaceholder": {
+              "DECLARED_ACTIVITY": "the title",
+              "DECLARED_EXPERIENCE": "an experience | experiences",
+              "ELEMENT": "an element | elements",
+              "INSTITUTION_GROUP": "a group name",
+              "INSTITUTION_USER": "a name, first name or email",
+              "TRACE_ASSOCIATED": "an associated trace | associated traces",
+              "TRACE_UNASSOCIATED": "an unassociated trace | unassociated traces"
+            },
             "filter": "Filter {entityName}",
+            "periodPlaceholder": "Select a period",
             "reset": "Reset filters"
           },
           "Input": {

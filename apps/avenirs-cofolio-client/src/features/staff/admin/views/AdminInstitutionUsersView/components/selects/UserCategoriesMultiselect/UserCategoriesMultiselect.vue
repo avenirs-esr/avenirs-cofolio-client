@@ -37,6 +37,11 @@ function updateSelectedOptions (event: AvSelectModelValue) {
   selectedCategories.value = (Array.isArray(event) ? event : [event])
     .map(option => option?.value as EUserCategory)
 }
+
+watch(selectedCategories, (newValue) => {
+  selectedOptions.value = newValue
+    .map(value => ({ value, label: getUserCategoryConfig(value).label.value }))
+})
 </script>
 
 <template>

@@ -2,18 +2,15 @@
 import type { SortValue } from '@avenirs-esr/shared'
 import type { EActivityThematic } from '@avenirs-esr/shared/api/avenir-esr'
 import type { DeclaredActivityFilters } from '@/features/student/activities/types/declared-activities.types'
-import { FilterEntity, formatSortValue, parseSortValue } from '@avenirs-esr/shared'
+import { Entity, FilterEntity, formatSortValue, parseSortValue } from '@avenirs-esr/shared'
 import { EDeclaredActivityStatus, ESortField, ESortOrder } from '@avenirs-esr/shared/api/avenir-esr'
 import { debounce } from 'lodash-es'
-import { useI18n } from 'vue-i18n'
 import ActivityThematicSelect from '@/common/activities/inputs/ActivityThematicSelect/ActivityThematicSelect.vue'
 import DeclaredActivityStatusSelect from '@/common/activities/inputs/DeclaredActivityStatusSelect/DeclaredActivityStatusSelect.vue'
 
 const emit = defineEmits<{
   (e: 'update:filters', filters: DeclaredActivityFilters): void
 }>()
-
-const { t } = useI18n()
 
 const FILTERABLE_STATUSES = Object.values(EDeclaredActivityStatus)
   .filter(status => status !== EDeclaredActivityStatus.CONSULTED)
@@ -40,8 +37,6 @@ const statuses = computed(() => {
   )
 })
 
-const i18nKey = 'student.activities.views.ActivitiesView.ActivityLibraryTab.ActivityLibraryFilters'
-
 const filters = computed<DeclaredActivityFilters>(() => ({
   keyword: keyword.value || undefined,
   thematics: thematics.value,
@@ -58,10 +53,6 @@ function resetAllFilters () {
   selectedStatuses.value = []
 }
 
-function getEntityName (count: number) {
-  return t(`${i18nKey}.entityName`, { count })
-}
-
 watch(filters, debouncedEmit)
 </script>
 
@@ -69,8 +60,7 @@ watch(filters, debouncedEmit)
   <FilterEntity
     v-model:search="keyword"
     v-model:sort="selectedSort"
-    :entity-name="getEntityName"
-    :entity-placeholder="t(`${i18nKey}.entityPlaceholder`)"
+    :entity="Entity.DECLARED_ACTIVITY"
     with-search
     with-sort
     @reset-filters="resetAllFilters"
