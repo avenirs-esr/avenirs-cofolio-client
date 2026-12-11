@@ -128,6 +128,24 @@ const remoteFiles = computed(() => {
 })
 const subActivities = computed(() => content.value?.subActivities ?? [])
 
+function getTargetInstitutionIds (activity?: ActivityContentDTO): string[] {
+  return activity
+    ? [
+        ...activity.targetInstitutions.resolved.map(({ id }) => id),
+        ...activity.targetInstitutions.unresolved
+      ]
+    : []
+}
+
+function getTargetGroupIds (activity?: ActivityContentDTO): string[] {
+  return activity
+    ? [
+        ...activity.targetGroups.resolved.map(({ id }) => id),
+        ...activity.targetGroups.unresolved
+      ]
+    : []
+}
+
 const defaultValues: EditActivityFormData = reactive({
   title: computed(() => content.value?.title ?? ''),
   thematic: computed(() => content.value?.thematic),
@@ -146,8 +164,8 @@ const defaultValues: EditActivityFormData = reactive({
   assessmentComment: computed(() => content.value?.assessment?.comment ?? false),
   assessmentGrade: computed(() => content.value?.assessment?.grade),
   assessmentValidation: computed(() => content.value?.assessment?.validation ?? false),
-  targetInstitutionIds: computed(() => content.value?.targetInstitutionIds ?? []),
-  targetGroupIds: computed(() => content.value?.targetGroupIds ?? []),
+  targetInstitutionIds: computed(() => getTargetInstitutionIds(content.value)),
+  targetGroupIds: computed(() => getTargetGroupIds(content.value)),
 })
 
 const { mutateAsync: uploadBannerMutation } = useUploadDraftBanner()
@@ -415,8 +433,8 @@ function getDefaultValues (activity?: ActivityContentDTO): EditActivityFormData 
     assessmentComment: activity?.assessment?.comment ?? false,
     assessmentGrade: activity?.assessment?.grade,
     assessmentValidation: activity?.assessment?.validation ?? false,
-    targetInstitutionIds: activity?.targetInstitutionIds ?? [],
-    targetGroupIds: activity?.targetGroupIds ?? []
+    targetInstitutionIds: getTargetInstitutionIds(activity),
+    targetGroupIds: getTargetGroupIds(activity),
   }
 }
 

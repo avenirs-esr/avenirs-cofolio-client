@@ -9085,19 +9085,11 @@
               "type": "string"
             }
           },
-          "targetInstitutionIds": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "format": "uuid"
-            }
+          "targetInstitutions": {
+            "$ref": "#/components/schemas/InstitutionsResolutionDTO"
           },
-          "targetGroupIds": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "format": "uuid"
-            }
+          "targetGroups": {
+            "$ref": "#/components/schemas/GroupsResolutionDTO"
           },
           "national": {
             "type": "boolean"
@@ -9134,6 +9126,8 @@
           "rights",
           "subActivities",
           "summary",
+          "targetGroups",
+          "targetInstitutions",
           "title",
           "traceAllowedAssociations",
           "updatedAt"
@@ -10366,6 +10360,28 @@
           "id",
           "name",
           "type"
+        ]
+      },
+      "GroupsResolutionDTO": {
+        "type": "object",
+        "properties": {
+          "resolved": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GroupDTO"
+            }
+          },
+          "unresolved": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        },
+        "required": [
+          "resolved",
+          "unresolved"
         ]
       },
       "InstitutionReferenceDTO": {
@@ -12476,6 +12492,28 @@
           "id",
           "name",
           "type"
+        ]
+      },
+      "InstitutionsResolutionDTO": {
+        "type": "object",
+        "properties": {
+          "resolved": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/InstitutionDTO"
+            }
+          },
+          "unresolved": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        },
+        "required": [
+          "resolved",
+          "unresolved"
         ]
       },
       "GroupOverviewDTO": {
