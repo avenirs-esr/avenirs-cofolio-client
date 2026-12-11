@@ -2,7 +2,7 @@ import type { PageSizes } from '@avenirs-esr/avenirs-dsav'
 import type { BaseApiException } from '@avenirs-esr/shared'
 import type { ContextualAuthorizationDTO, EAuthorizationEntityType, PageInfoDTO } from '@avenirs-esr/shared/api/avenir-esr'
 import type { ComputedRef, Ref } from 'vue'
-import { usePagination } from '@avenirs-esr/shared'
+import { usePagination, useSyncTotalPageCount } from '@avenirs-esr/shared'
 import { useGetExternalUserAuthorizations } from '@avenirs-esr/shared/api/avenir-esr'
 import { keepPreviousData } from '@tanstack/vue-query'
 
@@ -31,7 +31,9 @@ export function usePaginatedUserContextualAuthorizations ({
   userIdRef,
   enabledRef,
 }: UsePaginatedUserContextualAuthorizationsParams): UsePaginatedUserContextualAuthorizationsResult {
-  const { currentPage, pageSizeSelected, onUpdateCurrentPage, onUpdatePageSize } = usePagination(currentPageRef, pageSizeRef)
+  const totalPageCountRef = ref<number>(0)
+
+  const { currentPage, pageSizeSelected, onUpdateCurrentPage, onUpdatePageSize } = usePagination(currentPageRef, pageSizeRef, totalPageCountRef)
 
   const params = computed(() => ({
     page: currentPage.value,
@@ -45,6 +47,8 @@ export function usePaginatedUserContextualAuthorizations ({
 
   const authorizations = computed(() => data.value?.data ?? [])
   const pageInfo = computed(() => data.value?.page)
+
+  useSyncTotalPageCount(pageInfo, totalPageCountRef)
 
   return {
     authorizations,

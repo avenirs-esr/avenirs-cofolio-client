@@ -2,7 +2,7 @@
 import type { GetDeclaredActivitiesViewParams } from '@avenirs-esr/shared/api/avenir-esr'
 import type { DeclaredActivityFilters } from '@/features/student/activities/types/declared-activities.types'
 import { AvIconText, RI_ICONS } from '@avenirs-esr/avenirs-dsav'
-import { Pagination, QuerySuspense, useModal, usePagination } from '@avenirs-esr/shared'
+import { Pagination, QuerySuspense, useModal, usePagination, useSyncTotalPageCount } from '@avenirs-esr/shared'
 import { useGetDeclaredActivitiesView } from '@avenirs-esr/shared/api/avenir-esr'
 import { keepPreviousData } from '@tanstack/vue-query'
 import { useI18n } from 'vue-i18n'
@@ -16,13 +16,16 @@ import UnsubscribeActivitiesModal from '@/features/student/activities/views/Acti
 const { t } = useI18n()
 const { modalOpened, openModal, closeModal } = useModal()
 const activitiesStore = useActivitiesStore()
+
+const totalPageCountRef = ref<number>(0)
+
 const {
   currentPage,
   pageSizeSelected,
   onUpdateCurrentPage,
   onUpdatePageSize,
   resetCurrentPage,
-} = usePagination(toRef(activitiesStore, 'currentPage'), toRef(activitiesStore, 'pageSizeSelected'))
+} = usePagination(toRef(activitiesStore, 'currentPage'), toRef(activitiesStore, 'pageSizeSelected'), totalPageCountRef)
 
 const filters = ref<DeclaredActivityFilters>({})
 
@@ -46,6 +49,8 @@ function onUpdateFilters (newFilters: DeclaredActivityFilters) {
   filters.value = newFilters
   resetCurrentPage()
 }
+
+useSyncTotalPageCount(pageInfo, totalPageCountRef)
 </script>
 
 <template>

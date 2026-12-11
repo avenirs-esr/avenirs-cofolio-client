@@ -1,16 +1,19 @@
 <script setup lang="ts">
-import { Pagination, QuerySuspense, useBaseApiExceptionToast, usePagination } from '@avenirs-esr/shared'
+import { Pagination, QuerySuspense, useBaseApiExceptionToast, usePagination, useSyncTotalPageCount } from '@avenirs-esr/shared'
 import { useGetSkillProgresses } from '@avenirs-esr/shared/api/avenir-esr'
 import { useDeclaredSkillsStore } from '@/features/student/declaredSkills'
 import StudentDetailedDeclaredSkillCard from '@/features/student/skills/views/StudentProjectSkillsView/components/SkillsViewOtherTab/components/StudentDetailedDeclaredSkillCard/StudentDetailedDeclaredSkillCard.vue'
 
 const declaredSkillsStore = useDeclaredSkillsStore()
+
+const totalPageCountRef = ref<number>(0)
+
 const {
   currentPage,
   pageSizeSelected,
   onUpdateCurrentPage,
   onUpdatePageSize
-} = usePagination(toRef(declaredSkillsStore, 'currentPage'), toRef(declaredSkillsStore, 'pageSizeSelected'))
+} = usePagination(toRef(declaredSkillsStore, 'currentPage'), toRef(declaredSkillsStore, 'pageSizeSelected'), totalPageCountRef)
 
 const params = computed(() => ({
   page: currentPage.value,
@@ -20,7 +23,9 @@ const params = computed(() => ({
 const { data, error, isPending } = useGetSkillProgresses(params)
 const skills = computed(() => data.value?.data ?? [])
 const pageInfo = computed(() => data.value?.page)
+
 useBaseApiExceptionToast(error)
+useSyncTotalPageCount(pageInfo, totalPageCountRef)
 </script>
 
 <template>

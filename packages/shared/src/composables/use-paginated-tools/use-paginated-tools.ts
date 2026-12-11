@@ -2,10 +2,11 @@ import type { GetAvailableToolsParams, GetLocalToolsParams, GetNationalToolsPara
 import type { BaseApiException } from '#shared/exceptions'
 import type { ComputedRef, Ref } from 'vue'
 import { EToolType, useGetAvailableTools, useGetLocalTools, useGetNationalTools } from '#shared/api/avenir-esr'
+import { useSyncTotalPageCount } from '#shared/composables/index'
 import { usePagination } from '#shared/composables/use-pagination/use-pagination'
 import { PageSizes } from '@avenirs-esr/avenirs-dsav'
 import { keepPreviousData } from '@tanstack/vue-query'
-import { computed, toRef } from 'vue'
+import { computed, ref, toRef } from 'vue'
 
 export interface UsePaginatedToolsParams {
   currentPageRef: Ref<number>
@@ -31,12 +32,14 @@ export function usePaginatedTools ({
   previewModeRef,
   enabledRef,
 }: UsePaginatedToolsParams): UsePaginatedToolsResult {
+  const totalPageCountRef = ref<number>(0)
+
   const {
     currentPage,
     pageSizeSelected,
     onUpdateCurrentPage,
     onUpdatePageSize
-  } = usePagination(currentPageRef, pageSizeRef ?? toRef(PageSizes.TWELVE))
+  } = usePagination(currentPageRef, pageSizeRef ?? toRef(PageSizes.TWELVE), totalPageCountRef)
 
   const isNational = computed(() => typeRef.value === EToolType.NATIONAL)
 
@@ -121,6 +124,8 @@ export function usePaginatedTools ({
     }
     return isNational.value ? nationalError.value : localError.value
   })
+
+  useSyncTotalPageCount(pageInfo, totalPageCountRef)
 
   return {
     tools,

@@ -3,7 +3,7 @@ import type { BaseApiException } from '@avenirs-esr/shared'
 import type { ActivityStaffOverviewDTO, PagedResponseActivityStaffOverviewDTO, PageInfoDTO } from '@avenirs-esr/shared/api/avenir-esr'
 import type { UseQueryOptions, UseQueryReturnType } from '@tanstack/vue-query'
 import type { ComputedRef, MaybeRef, Ref } from 'vue'
-import { usePagination } from '@avenirs-esr/shared'
+import { usePagination, useSyncTotalPageCount } from '@avenirs-esr/shared'
 import { keepPreviousData } from '@tanstack/vue-query'
 
 type FetchFn = (
@@ -28,13 +28,17 @@ export interface UsePaginatedStaffActivitiesResult {
 }
 
 export function usePaginatedStaffActivities ({ currentPageRef, pageSizeRef, fetchFn }: UsePaginatedStaffActivitiesParams): UsePaginatedStaffActivitiesResult {
-  const { currentPage, pageSizeSelected, onUpdateCurrentPage, onUpdatePageSize } = usePagination(currentPageRef, pageSizeRef)
+  const totalPageCountRef = ref<number>(0)
+
+  const { currentPage, pageSizeSelected, onUpdateCurrentPage, onUpdatePageSize } = usePagination(currentPageRef, pageSizeRef, totalPageCountRef)
 
   const params = computed(() => ({ page: currentPage.value, pageSize: pageSizeSelected.value }))
   const { data, error, isFetching } = fetchFn(params, { query: { placeholderData: keepPreviousData } })
 
   const activities = computed(() => data.value?.data ?? [])
   const pageInfo = computed(() => data.value?.page)
+
+  useSyncTotalPageCount(pageInfo, totalPageCountRef)
 
   return {
     activities,
