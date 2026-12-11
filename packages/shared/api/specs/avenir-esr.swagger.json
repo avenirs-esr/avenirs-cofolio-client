@@ -8444,8 +8444,8 @@
             ]
           },
           "mainActivityId": {
-            "format": "uuid",
-            "type": "string"
+            "type": "string",
+            "format": "uuid"
           },
           "mainActivityTitle": {
             "type": "string"
@@ -8669,10 +8669,10 @@
             "$ref": "#/components/schemas/DeclaredActivityViewDTO"
           },
           "subAssociations": {
+            "type": "array",
             "items": {
               "$ref": "#/components/schemas/SubDeclaredActivityAssociationDTO"
-            },
-            "type": "array"
+            }
           }
         },
         "required": [
@@ -8809,6 +8809,68 @@
           "skillProgress"
         ]
       },
+      "SubDeclaredActivityAssociationDTO": {
+        "type": "object",
+        "properties": {
+          "associationId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "subDeclaredActivity": {
+            "$ref": "#/components/schemas/SubDeclaredActivityViewDTO"
+          }
+        },
+        "required": [
+          "associationId",
+          "subDeclaredActivity"
+        ]
+      },
+      "SubDeclaredActivityViewDTO": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "activityId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "title": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "optionalStartDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "optionalEndDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "status": {
+            "type": "string",
+            "$ref": "#/components/schemas/EDeclaredActivityStatus",
+            "enum": [
+              "SUBSCRIBED",
+              "IN_PROGRESS",
+              "SUBMITTED_FOR_FEEDBACK",
+              "SUBMITTED_FOR_ASSESSMENT",
+              "CONSULTED",
+              "COMPLETED",
+              "UNSUBSCRIBED"
+            ]
+          }
+        },
+        "required": [
+          "activityId",
+          "id",
+          "status",
+          "title"
+        ]
+      },
       "TraceAssociationDTO": {
         "type": "object",
         "properties": {
@@ -8886,84 +8948,6 @@
           "endDate",
           "startDate"
         ]
-      },
-      "SubDeclaredActivityAssociationDTO": {
-        "properties": {
-          "associationId": {
-            "format": "uuid",
-            "type": "string"
-          },
-          "subDeclaredActivity": {
-            "$ref": "#/components/schemas/SubDeclaredActivityViewDTO"
-          }
-        },
-        "required": [
-          "associationId",
-          "subDeclaredActivity"
-        ],
-        "type": "object"
-      },
-      "SubDeclaredActivityDetailsDTO": {
-        "properties": {
-          "activity": {
-            "$ref": "#/components/schemas/ActivityContentDTO"
-          },
-          "id": {
-            "format": "uuid",
-            "type": "string"
-          }
-        },
-        "required": [
-          "activity",
-          "id"
-        ],
-        "type": "object"
-      },
-      "SubDeclaredActivityViewDTO": {
-        "properties": {
-          "activityId": {
-            "format": "uuid",
-            "type": "string"
-          },
-          "description": {
-            "type": "string"
-          },
-          "id": {
-            "format": "uuid",
-            "type": "string"
-          },
-          "optionalEndDate": {
-            "format": "date",
-            "type": "string"
-          },
-          "optionalStartDate": {
-            "format": "date",
-            "type": "string"
-          },
-          "status": {
-            "$ref": "#/components/schemas/EDeclaredActivityStatus",
-            "enum": [
-              "SUBSCRIBED",
-              "IN_PROGRESS",
-              "SUBMITTED_FOR_FEEDBACK",
-              "SUBMITTED_FOR_ASSESSMENT",
-              "CONSULTED",
-              "COMPLETED",
-              "UNSUBSCRIBED"
-            ],
-            "type": "string"
-          },
-          "title": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "activityId",
-          "id",
-          "status",
-          "title"
-        ],
-        "type": "object"
       },
       "SubscribeDeclaredActivityRequest": {
         "type": "object",
@@ -9159,11 +9143,18 @@
             "items": {
               "$ref": "#/components/schemas/DeclaredExperienceViewDTO"
             }
+          },
+          "subAssociations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SubActivityAssociationsDTO"
+            }
           }
         },
         "required": [
           "declaredExperiences",
           "skillProgresses",
+          "subAssociations",
           "traces"
         ]
       },
@@ -9330,6 +9321,39 @@
           "type",
           "updatedAt",
           "valorized"
+        ]
+      },
+      "SubActivityAssociationsDTO": {
+        "type": "object",
+        "properties": {
+          "subActivityId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "traces": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TraceDetailDTO"
+            }
+          },
+          "skillProgresses": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SkillProgressDetailsDTO"
+            }
+          },
+          "declaredExperiences": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DeclaredExperienceViewDTO"
+            }
+          }
+        },
+        "required": [
+          "declaredExperiences",
+          "skillProgresses",
+          "subActivityId",
+          "traces"
         ]
       },
       "SubActivityOverviewDTO": {
@@ -10011,10 +10035,10 @@
             "type": "string"
           },
           "children": {
+            "type": "array",
             "items": {
               "$ref": "#/components/schemas/AssociationSearchResultDTO"
-            },
-            "type": "array"
+            }
           }
         },
         "required": [
@@ -10248,6 +10272,22 @@
             "$ref": "#/components/schemas/UserInfoDTO"
           }
         }
+      },
+      "SubDeclaredActivityDetailsDTO": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "activity": {
+            "$ref": "#/components/schemas/ActivityContentDTO"
+          }
+        },
+        "required": [
+          "activity",
+          "id"
+        ]
       },
       "FeedbackStaffListItemDTO": {
         "type": "object",
@@ -11271,8 +11311,11 @@
           "FILE_STORAGE_ERROR",
           "CONFIGURATION_ERROR",
           "KIT_DOWNLOAD_MEDIA_FAILED",
+          "SECURITY_SERVICE_ERROR",
+          "ADMIN_ROLE_GRANT_FAILED",
           "DEPENDENCY_CHECK_TIMEOUT",
           "DEPENDENCY_CHECK_FAILED",
+          "INSTITUTION_NOT_PRIMARY",
           "WRONG_CLASS_TYPE",
           "UNKNOWN_FILE_TYPE",
           "INVALID_TRACE_TYPE",
