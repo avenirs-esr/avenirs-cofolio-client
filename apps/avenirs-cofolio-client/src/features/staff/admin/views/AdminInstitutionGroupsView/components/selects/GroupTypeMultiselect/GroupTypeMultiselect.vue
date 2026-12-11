@@ -8,7 +8,6 @@ import { useGroupTypeConfig } from '@/features/staff/admin/composables/use-group
 const { t } = useI18n()
 
 const typesSelected = defineModel<EGroupType[]>({ default: () => [] })
-const typesSelectedRef = ref<AvSelectSelectedOption[]>([])
 
 const { getGroupTypeConfig } = useGroupTypeConfig()
 
@@ -18,6 +17,7 @@ const typesOptions = computed<AvSelectItem[]>(() => [
   EGroupType.STUDENT_GROUP
 ].map((type) => {
   const { label, icon } = getGroupTypeConfig(type)
+
   return {
     value: type,
     label: label.value,
@@ -25,15 +25,14 @@ const typesOptions = computed<AvSelectItem[]>(() => [
   }
 }))
 
-watch(typesSelectedRef, (newVal) => {
-  typesSelected.value = newVal.map(option => option.value as EGroupType)
-}, { immediate: true })
-
-watch(typesSelected, (newVal) => {
-  typesSelectedRef.value = newVal.map(value => ({
+const typesSelectedRef = computed<AvSelectSelectedOption[]>({
+  get: () => typesSelected.value.map(value => ({
     value,
     label: getGroupTypeConfig(value).label.value
-  }))
+  })),
+  set: (newVal) => {
+    typesSelected.value = newVal.map(option => option.value as EGroupType)
+  }
 })
 </script>
 

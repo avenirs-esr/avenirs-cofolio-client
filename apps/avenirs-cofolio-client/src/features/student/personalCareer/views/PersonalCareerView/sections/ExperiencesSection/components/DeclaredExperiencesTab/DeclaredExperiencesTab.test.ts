@@ -1,4 +1,3 @@
-import type { AvSelectOption } from '@avenirs-esr/avenirs-dsav'
 import type { VueWrapper } from '@vue/test-utils'
 import { PageSizes } from '@avenirs-esr/avenirs-dsav'
 import { AvIconTextStub, BddTest } from '@avenirs-esr/avenirs-dsav/test-utils'
@@ -45,13 +44,6 @@ vi.mock('@/features/student/personalCareer/stores/personalCareer.store', () => (
   })),
 }))
 
-interface DeclaredExperiencesTabRefs {
-  selectedExperienceTypes: AvSelectOption[]
-  selectedSort: {
-    itemId: string
-  }
-}
-
 BddTest().given('a declared experiences tab', () => {
   let wrapper: VueWrapper<InstanceType<typeof DeclaredExperiencesTab>>
 
@@ -85,9 +77,13 @@ BddTest().given('a declared experiences tab', () => {
   const getQuerySuspenseEmpty = () => wrapper.findComponent(QuerySuspenseStub)
     .find('[data-testid="query-suspense-empty"]')
 
-  const getComponentRefs = () => wrapper.vm as unknown as DeclaredExperiencesTabRefs
+  const getSelectedExperienceTypes = () =>
+    getExperienceTypeMultiselect().props('modelValue')
 
-  const setExperienceTypes = async (experienceTypes: AvSelectOption[]) => {
+  const getSelectedSort = () =>
+    getFilterEntity().props('sort')
+
+  const setExperienceTypes = async (experienceTypes: EExperienceType[]) => {
     getExperienceTypeMultiselect().vm.$emit('update:modelValue', experienceTypes)
     await flushPromises()
   }
@@ -138,7 +134,7 @@ BddTest().given('a declared experiences tab', () => {
     })
 
     BddTest().then('it should configure the default sort', () => {
-      expect(getComponentRefs().selectedSort).toEqual({
+      expect(getSelectedSort()).toEqual({
         itemId: formatSortValue(ESortField.DATE, ESortOrder.DESC),
       })
     })
@@ -186,7 +182,7 @@ BddTest().given('a declared experiences tab', () => {
     multiselectScenario.forEach(({ value, label, expectedCount }) => {
       BddTest().and(`the user selects the ${label} experience type`, () => {
         beforeEach(async () => {
-          await setExperienceTypes([{ value, label }])
+          await setExperienceTypes([value])
 
           await vi.waitFor(() => {
             expect(getPagination().props('pageInfo')?.totalElements).toBe(expectedCount)
@@ -194,7 +190,7 @@ BddTest().given('a declared experiences tab', () => {
         })
 
         BddTest().then('it should update the selected experience types', () => {
-          expect(getComponentRefs().selectedExperienceTypes).toEqual([{ value, label }])
+          expect(getSelectedExperienceTypes()).toEqual([value])
         })
 
         BddTest().then('it should filter declared experience cards based on the selected experience type', () => {
@@ -254,19 +250,14 @@ BddTest().given('a declared experiences tab', () => {
 
     BddTest().and('the reset filters event is emitted by FilterEntity', () => {
       beforeEach(async () => {
-        await setExperienceTypes([
-          {
-            value: EExperienceType.PROFESSIONAL,
-            label: 'Expérience professionnelle',
-          },
-        ])
+        await setExperienceTypes([EExperienceType.PROFESSIONAL])
 
         getFilterEntity().vm.$emit('resetFilters')
         await flushPromises()
       })
 
       BddTest().then('it should reset the selected experience types', () => {
-        expect(getComponentRefs().selectedExperienceTypes).toEqual([])
+        expect(getSelectedExperienceTypes()).toEqual([])
       })
 
       BddTest().then('it should display experiences of all types again', async () => {

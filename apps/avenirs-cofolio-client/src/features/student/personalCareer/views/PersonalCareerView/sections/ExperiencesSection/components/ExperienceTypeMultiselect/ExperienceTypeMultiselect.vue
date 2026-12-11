@@ -10,7 +10,9 @@ defineProps<{ maxHeight?: string }>()
 
 const { t } = useI18n()
 
-const typesSelected = defineModel<AvSelectOption[]>({ default: () => [] })
+const typesSelected = defineModel<EExperienceType[]>({ default: () => [] })
+
+const typesOptionsSelected = ref<AvSelectOption[]>([])
 
 const typesOptions: AvSelectOption[] = [
   EExperienceType.PROFESSIONAL,
@@ -23,17 +25,21 @@ const typesOptions: AvSelectOption[] = [
 
 useWatchQueryParam('type', (newValue) => {
   if (newValue === ProBasedExperienceType.PROFESSIONAL) {
-    typesSelected.value = [typesOptions[0]]
+    typesOptionsSelected.value = [typesOptions[0]]
   }
   else if (newValue === ProBasedExperienceType.OTHER) {
-    typesSelected.value = [typesOptions[1], typesOptions[2]]
+    typesOptionsSelected.value = [typesOptions[1], typesOptions[2]]
   }
 })
+
+watch(typesOptionsSelected, (newValue) => {
+  typesSelected.value = newValue.map(option => option.value as EExperienceType)
+}, { immediate: true })
 </script>
 
 <template>
   <AvSelect
-    v-model="typesSelected"
+    v-model="typesOptionsSelected"
     class="experience-type-multiselect"
     :options="typesOptions"
     :label="t('student.personalCareer.views.PersonalCareerView.ExperiencesSection.ExperienceTypeMultiselect.label')"

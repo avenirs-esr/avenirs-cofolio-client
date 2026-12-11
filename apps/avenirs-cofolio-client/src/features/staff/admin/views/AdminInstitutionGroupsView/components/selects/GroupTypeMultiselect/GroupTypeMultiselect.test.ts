@@ -88,7 +88,16 @@ BddTest().given('a GroupTypeMultiselect component', () => {
     })
 
     BddTest().then('it should initialize the selected options from the model', () => {
-      expect(getMultiselect().props('modelValue')).toEqual([])
+      expect(getMultiselect().props('modelValue')).toEqual([
+        {
+          value: EGroupType.PROGRAM,
+          label: 'Formation'
+        },
+        {
+          value: EGroupType.PROGRAM_OPTION,
+          label: 'Option de formation'
+        }
+      ])
     })
   })
 })

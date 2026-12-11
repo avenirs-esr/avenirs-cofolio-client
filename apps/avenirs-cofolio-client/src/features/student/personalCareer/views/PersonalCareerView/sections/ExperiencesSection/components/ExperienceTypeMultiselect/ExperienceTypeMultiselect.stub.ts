@@ -1,8 +1,11 @@
+import type { EExperienceType } from '@avenirs-esr/shared/api/avenir-esr'
+import type { PropType } from 'vue'
+
 export const ExperienceTypeMultiselectStub = defineComponent({
   name: 'ExperienceTypeMultiselect',
   props: {
     modelValue: {
-      type: Array,
+      type: Array as PropType<EExperienceType[]>,
       default: () => []
     }
   },

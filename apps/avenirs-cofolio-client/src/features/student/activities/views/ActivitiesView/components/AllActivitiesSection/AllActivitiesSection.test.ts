@@ -31,8 +31,11 @@ BddTest().given('an all activities section', () => {
     Loader: LoaderStub,
   }
 
+  const getAvTagPicker = () => wrapper.findComponent(AvTagPickerStub)
+
   beforeEach(() => {
     vi.clearAllMocks()
+    mockIsMobile.value = false
     wrapper = mountComponent(AllActivitiesSection, { global: { stubs } })
   })
 
@@ -50,9 +53,10 @@ BddTest().given('an all activities section', () => {
       expect(title.props('text')).toContain('Toutes les activités')
     })
 
-    BddTest().then('it should render filter tags', () => {
-      const filters = wrapper.findComponent(AvTagPickerStub)
+    BddTest().then('it should render filter tags with flexFill', () => {
+      const filters = getAvTagPicker()
       expect(filters.exists()).toBe(true)
+      expect(filters.props('flexFill')).toBe(true)
     })
 
     BddTest().then('it should render the pagination', () => {
@@ -82,6 +86,20 @@ BddTest().given('an all activities section', () => {
 
     BddTest().then('it should not render activity cards', () => {
       expect(wrapper.findAllComponents(ActivityCardStub)).toHaveLength(0)
+    })
+  })
+
+  BddTest().when('the component is mounted on mobile', () => {
+    beforeEach(async () => {
+      vi.clearAllMocks()
+      mockIsMobile.value = true
+      wrapper = mountComponent(AllActivitiesSection, { global: { stubs } })
+    })
+
+    BddTest().then('it should render filter tags without flexFill', () => {
+      const filters = getAvTagPicker()
+      expect(filters.exists()).toBe(true)
+      expect(filters.props('flexFill')).toBe(false)
     })
   })
 })
