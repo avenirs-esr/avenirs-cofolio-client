@@ -245,6 +245,28 @@ class StaffEditNationalActivityPage extends BasePage {
     await this.resources().verifyAddResourceModalFileFormVisible()
   }
 
+  @When('the staff uploads the file {string} in the add resource modal')
+  async uploadFileInAddResourceModal (fileName: string) {
+    await this.resources().uploadAddResourceModalFiles(fileName)
+  }
+
+  @When('the staff uploads the files {string} in the add resource modal')
+  async uploadFilesInAddResourceModal (fileNames: string) {
+    await this.resources().uploadAddResourceModalFiles(
+      fileNames.split(',').map(n => n.trim()),
+    )
+  }
+
+  @Then('the add resource modal resource name input is visible')
+  async verifyResourceNameInputVisible () {
+    await this.resources().verifyResourceNameInputVisible()
+  }
+
+  @Then('the add resource modal resource name input is hidden')
+  async verifyResourceNameInputHidden () {
+    await this.resources().verifyResourceNameInputHidden()
+  }
+
   @Then('the add resource modal file form is hidden')
   async verifyAddResourceModalFileFormHidden () {
     await this.resources().verifyAddResourceModalFileFormHidden()

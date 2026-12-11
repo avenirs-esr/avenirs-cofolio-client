@@ -16,10 +16,10 @@ const FILE_SIZE_VALUE = '10 Mo max'
 const FILE_UPLOAD_DESCRIPTION = 'ou glisser et déposer ici'
 const FILE_UPLOAD_TITLE = 'Ajouter un fichier'
 
-const TestWrapper = createFormFieldTestWrapper<AddActivityResourceFileFormData, 'file'>({
+const TestWrapper = createFormFieldTestWrapper<AddActivityResourceFileFormData, 'files'>({
   formFieldComponent: AddActivityResourceFileUploadFormField,
-  fieldName: 'file',
-  defaultValue: null,
+  fieldName: 'files',
+  defaultValue: [],
 })
 
 BddTest().given('an AddActivityResourceFileUploadFormField component', () => {
@@ -56,6 +56,9 @@ BddTest().given('an AddActivityResourceFileUploadFormField component', () => {
     expect(getFileUploadFormats().text()).toBe(expectedFormat)
   }
 
+  const pdfA = new File(['a'], 'a.pdf', { type: 'application/pdf' })
+  const pdfB = new File(['b'], 'b.pdf', { type: 'application/pdf' })
+
   beforeEach(() => {
     mountWith()
   })
@@ -66,7 +69,11 @@ BddTest().given('an AddActivityResourceFileUploadFormField component', () => {
     })
 
     BddTest().then('it should have a null initial model value', () => {
-      expectFileUploadModelValue(null)
+      expectFileUploadModelValue([])
+    })
+
+    BddTest().then('it should enable multiple selection', () => {
+      expect(getFileUpload().props('enableMultiple')).toBe(true)
     })
 
     BddTest().then('it should pass the accepted file types', () => {
@@ -88,6 +95,22 @@ BddTest().given('an AddActivityResourceFileUploadFormField component', () => {
     })
   })
 
+  BddTest().when('the user selects several files via the change event', () => {
+    beforeEach(async () => {
+      await getFileUpload().vm.$emit('change', [pdfA, pdfB])
+    })
+
+    BddTest().then('it should update the field value with all selected files', async () => {
+      await vi.waitFor(() => {
+        expectFileUploadModelValue([pdfA, pdfB])
+      })
+    })
+
+    BddTest().then('it should emit fileSelected with the selected files array', () => {
+      expect(getFormField().emitted('fileSelected')).toEqual([[[pdfA, pdfB]]])
+    })
+  })
+
   BddTest().when('the user selects a file via the change event', () => {
     const pdfFile = new File(['content'], 'document.pdf', {
       type: 'application/pdf',
@@ -104,7 +127,7 @@ BddTest().given('an AddActivityResourceFileUploadFormField component', () => {
     })
 
     BddTest().then('it should emit fileSelected with the selected file', () => {
-      expect(getFormField().emitted('fileSelected')).toEqual([[pdfFile]])
+      expect(getFormField().emitted('fileSelected')).toEqual([[[pdfFile]]])
     })
   })
 
@@ -114,7 +137,7 @@ BddTest().given('an AddActivityResourceFileUploadFormField component', () => {
     })
 
     BddTest().then('it should keep the field value null', () => {
-      expectFileUploadModelValue(null)
+      expectFileUploadModelValue([])
     })
 
     BddTest().then('it should not emit fileSelected', () => {
@@ -138,6 +161,26 @@ BddTest().given('an AddActivityResourceFileUploadFormField component', () => {
     })
   })
 
+  BddTest().when('several files were selected and one is removed via update:modelValue', () => {
+    beforeEach(async () => {
+      await getFileUpload().vm.$emit('change', [pdfA, pdfB])
+      await vi.waitFor(() => {
+        expectFileUploadModelValue([pdfA, pdfB])
+      })
+      await getFileUpload().vm.$emit('update:modelValue', [pdfA])
+    })
+
+    BddTest().then('it should keep only the remaining files', async () => {
+      await vi.waitFor(() => {
+        expectFileUploadModelValue([pdfA])
+      })
+    })
+
+    BddTest().then('it should emit fileDeleted with the removed file name', () => {
+      expect(getFormField().emitted('fileDeleted')).toEqual([[pdfB.name]])
+    })
+  })
+
   BddTest().when('a file was selected and then removed via update:modelValue', () => {
     const pdfFile = new File(['content'], 'document.pdf', {
       type: 'application/pdf',
@@ -155,12 +198,32 @@ BddTest().given('an AddActivityResourceFileUploadFormField component', () => {
 
     BddTest().then('it should clear the field value', async () => {
       await vi.waitFor(() => {
-        expectFileUploadModelValue(null)
+        expectFileUploadModelValue([])
       })
     })
 
     BddTest().then('it should emit fileDeleted with the previous file name', () => {
       expect(getFormField().emitted('fileDeleted')).toEqual([[pdfFile.name]])
+    })
+  })
+
+  BddTest().when('all files are removed via update:modelValue null', () => {
+    beforeEach(async () => {
+      await getFileUpload().vm.$emit('change', [pdfA, pdfB])
+      await vi.waitFor(() => {
+        expectFileUploadModelValue([pdfA, pdfB])
+      })
+      await getFileUpload().vm.$emit('update:modelValue', null)
+    })
+
+    BddTest().then('it should clear the field value', async () => {
+      await vi.waitFor(() => {
+        expectFileUploadModelValue([])
+      })
+    })
+
+    BddTest().then('it should emit fileDeleted for each removed file', () => {
+      expect(getFormField().emitted('fileDeleted')).toEqual([[pdfA.name], [pdfB.name]])
     })
   })
 

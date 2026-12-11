@@ -261,19 +261,21 @@ BddTest().given('an ActivityContentTab component', () => {
   })
 
   BddTest().when('ActivityResourcesListEditable emits add with a file', () => {
-    const file = new File(['content'], 'document.pdf', {
-      type: 'application/pdf',
-    })
+    const files = [
+      new File(['content'], 'document.pdf', {
+        type: 'application/pdf',
+      }),
+    ]
 
     beforeEach(() => {
       getResourcesList().vm.$emit('add', {
         resourceType: ActivityResourceType.FILE,
-        file,
+        files,
       })
     })
 
     BddTest().then('it should update the form files', () => {
-      expect(getResourcesList().props('files')).toContain(file)
+      expect(getResourcesList().props('files')).toEqual(files)
     })
   })
 
@@ -287,6 +289,28 @@ BddTest().given('an ActivityContentTab component', () => {
 
     BddTest().then('it should update the form links', () => {
       expect(getResourcesList().props('links')).toContain('https://avenir-esr.fr')
+    })
+  })
+
+  BddTest().when('ActivityResourcesListEditable emits add with multiple files', () => {
+    const files = [
+      new File(['content A'], 'document-a.pdf', {
+        type: 'application/pdf',
+      }),
+      new File(['content B'], 'document-b.pdf', {
+        type: 'application/pdf',
+      }),
+    ]
+
+    beforeEach(() => {
+      getResourcesList().vm.$emit('add', {
+        resourceType: ActivityResourceType.FILE,
+        files,
+      })
+    })
+
+    BddTest().then('it should update the form with all selected files', () => {
+      expect(getResourcesList().props('files')).toEqual(files)
     })
   })
 

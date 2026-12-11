@@ -251,8 +251,13 @@ Feature: Staff Edit National Activity Page
     @high @dataset-full @activity-resources-managment @add-activity-resources
     Scenario: Adding a file resource to the activity by default
       When the staff clicks on the add resource button
+      And the staff selects "file" as the resource type in the add resource modal
       Then the add resource modal file form is visible
-      And the add resource modal link form is hidden
+      And the add resource modal resource name input is hidden
+
+      When the staff uploads the file "test_07_fiche_technique.pdf" in the add resource modal
+      Then the add resource modal resource name input is visible
+
     
     @high @dataset-full @activity-resources-managment @add-activity-resources
     Scenario: The staff can select the link type for adding a link resource to the activity

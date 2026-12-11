@@ -75,8 +75,8 @@ const isSubActivity = computed(() => !!activity.mainActivityId)
 function addResource (payload: AddActivityResourceFormData) {
   let newLinks: string[] | undefined
 
-  if (isActivityResourceFileType(payload) && payload.file) {
-    form.setFieldValue('files', [...form.getFieldValue('files'), payload.file])
+  if (isActivityResourceFileType(payload) && payload.files) {
+    form.setFieldValue('files', [...form.getFieldValue('files'), ...payload.files])
   }
   else if (isActivityResourceLinkType(payload)) {
     newLinks = [...form.getFieldValue('links'), payload.link]

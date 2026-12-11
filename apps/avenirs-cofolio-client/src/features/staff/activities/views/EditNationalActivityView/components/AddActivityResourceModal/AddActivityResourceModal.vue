@@ -1,11 +1,12 @@
 <script setup lang="ts">
+import type { FileDTO } from '@avenirs-esr/shared/api/avenir-esr'
 import type { AddActivityResourceFormData } from '@/features/staff/activities/types/forms.types'
 import { AvModal } from '@avenirs-esr/avenirs-dsav'
 import { useFormValidators } from '@avenirs-esr/shared'
 import { useForm } from '@tanstack/vue-form'
 import { useI18n } from 'vue-i18n'
 import { useFileValidation } from '@/common/composables/use-file-validation/use-file-validation'
-import { getFileExtension, renameFile, stripExtension } from '@/common/utils/file/file'
+import { getFileExtension, isFile, renameFile, stripExtension } from '@/common/utils/file/file'
 import {
   ACTIVITY_RESOURCE_ACCEPTED_FILE_TYPES,
   ACTIVITY_RESOURCE_LINK_MAX_LENGTH,
@@ -40,18 +41,22 @@ const { validateFile } = useFileValidation({
 
 function getDefaultValues (resourceType: ActivityResourceType = ActivityResourceType.FILE): AddActivityResourceFormData {
   return resourceType === ActivityResourceType.FILE
-    ? { resourceType: ActivityResourceType.FILE, file: null, resourceName: '' }
+    ? { resourceType: ActivityResourceType.FILE, files: [], resourceName: '' }
     : { resourceType: ActivityResourceType.LINK, link: '' }
+}
+
+function validateFiles (files: (File | FileDTO)[]): string | undefined {
+  return files.filter(isFile).map(file => validateFile(file)).find(Boolean) ?? undefined
 }
 
 function buildValidators (value: AddActivityResourceFormData) {
   return {
     fields: {
-      file: isActivityResourceFileType(value) ? validateFile(value.file) : undefined,
+      file: isActivityResourceFileType(value) ? validateFiles(value.files) : undefined,
       link: isActivityResourceLinkType(value)
         ? validateLink(value.link, true) ?? validateMaxLength(value.link, ACTIVITY_RESOURCE_LINK_MAX_LENGTH)
         : undefined,
-      resourceName: isActivityResourceFileType(value)
+      resourceName: isActivityResourceFileType(value) && value.files.length === 1
         ? validateRequired(value.resourceName) ?? validateMaxLength(value.resourceName, ACTIVITY_RESOURCE_NAME_MAX_LENGTH)
         : undefined
     }
@@ -59,16 +64,22 @@ function buildValidators (value: AddActivityResourceFormData) {
 }
 
 function applyResourceName (value: AddActivityResourceFormData): AddActivityResourceFormData {
-  if (!isActivityResourceFileType(value) || !value.file) {
+  if (!isActivityResourceFileType(value) || value.files.length !== 1) {
     return value
   }
 
-  const customName = `${value.resourceName}${getFileExtension(value.file.name)}`
-  if (customName === value.file.name) {
+  const [file] = value.files
+
+  if (!isFile(file)) {
     return value
   }
 
-  return { ...value, file: renameFile(value.file, customName) }
+  const customName = `${value.resourceName}${getFileExtension(file.name)}`
+  if (customName === file.name) {
+    return value
+  }
+
+  return { ...value, files: [renameFile(file, customName)] }
 }
 
 const form = useForm({
@@ -87,14 +98,16 @@ const isFormValid = computed(() => form.useStore(s => s.isValid && !s.isValidati
 
 const resourceTypeField = form.useField({ name: 'resourceType' })
 const selectedType = computed(() => resourceTypeField.state.value.value)
-
+const selectedFileCount = form.useStore(state =>
+  state.values.resourceType === ActivityResourceType.FILE ? state.values.files.length : 0,
+)
 function onTypeChange (nextType: ActivityResourceType) {
   form.reset(getDefaultValues(nextType))
 }
 
-function onFileSelected (file: File) {
-  if (!form.getFieldValue('resourceName')) {
-    form.setFieldValue('resourceName', stripExtension(file.name))
+function onFileSelected (files: File[]) {
+  if (files.length === 1 && !form.getFieldValue('resourceName')) {
+    form.setFieldValue('resourceName', stripExtension(files[0].name))
   }
 }
 
@@ -143,7 +156,10 @@ function onClose () {
           @file-selected="onFileSelected"
           @file-deleted="onFileDeleted"
         />
-        <AddActivityResourceNameInputFormField :form="form" />
+        <AddActivityResourceNameInputFormField
+          v-if="selectedFileCount === 1"
+          :form="form"
+        />
       </template>
 
       <AddActivityResourceLinkInputFormField
