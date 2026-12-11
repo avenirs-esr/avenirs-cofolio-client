@@ -33,6 +33,7 @@ const remainingFeedbacks = computed(() => computeRemainingFeedbacks(declaredActi
 
 const isDeclaredActivityInProgress = computed(() => declaredActivityDetails.status === EDeclaredActivityStatus.IN_PROGRESS)
 const isDeclaredActivitySubmitted = computed(() => declaredActivityDetails.status === EDeclaredActivityStatus.SUBMITTED_FOR_FEEDBACK)
+const isDeclaredActivityWaitingForFeedback = computed(() => declaredActivityDetails.activity.feedbackAllowedIterations !== 0)
 
 const hasAssessment = computed(() => isAssessmentEnabled(declaredActivityDetails.activity))
 const isSubmittedForAssessment = computed(() => isDeclaredActivitySubmittedForAssessment(declaredActivityDetails.status))
@@ -81,6 +82,13 @@ const actionsHintInfo = computed(() => {
     return {
       text: t('student.activities.views.ActivityView.PerspectiveTabActions.feedbackPending'),
       type: 'feedback-pending',
+    }
+  }
+
+  if (!isDeclaredActivityWaitingForFeedback.value) {
+    return {
+      text: t('student.activities.views.ActivityView.PerspectiveTabActions.noFeedback'),
+      type: 'no-feedback',
     }
   }
 
@@ -146,7 +154,7 @@ function requestFeedback () {
       data-testid="perspective-tab-actions"
     >
       <RequestFeedback
-        v-if="isDeclaredActivityInProgress || isDeclaredActivitySubmitted"
+        v-if="(isDeclaredActivityInProgress || isDeclaredActivitySubmitted) && isDeclaredActivityWaitingForFeedback"
         :feedback-created-at="lastFeedback?.createdAt"
         :feedback-status="lastFeedback?.status "
         :disabled="isRequestFeedbackDisabled"
