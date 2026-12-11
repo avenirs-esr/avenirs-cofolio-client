@@ -143,7 +143,7 @@ watch(isDirty, (newValue) => {
       v-memo="[isFormValid, isFeedbackEmpty, isDirty, isSaving, isPending, isLoading]"
       class="av-row--sm av-col av-justify-end"
     >
-      <div class="av-row av-gap-sm av-p-md av-justify-end">
+      <div class="av-row av-gap-sm av-p-md av-justify-end av-wrap">
         <AvButton
           :label="t('global.buttons.exit')"
           :icon="MDI_ICONS.CLOSE_CIRCLE_OUTLINE"
@@ -162,8 +162,6 @@ watch(isDirty, (newValue) => {
           data-testid="save-button"
           @click="form.handleSubmit"
         />
-      </div>
-      <div class="av-row av-justify-end av-pr-md">
         <AvButton
           :label="confirmLabel"
           :icon="MS_ICONS.SEND_OUTLINE_ROUNDED"
