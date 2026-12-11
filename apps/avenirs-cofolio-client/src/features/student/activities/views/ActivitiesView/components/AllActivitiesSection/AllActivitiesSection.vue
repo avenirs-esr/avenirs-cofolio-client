@@ -2,7 +2,7 @@
 import type { AvTagPickerOption } from '@avenirs-esr/avenirs-dsav'
 import type { GetActivitiesViewParams } from '@avenirs-esr/shared/api/avenir-esr'
 import { AvIconText, AvTagPicker, MDI_ICONS, PageSizes, useAvBreakpoints } from '@avenirs-esr/avenirs-dsav'
-import { Loader, Pagination, QuerySuspense, usePagination } from '@avenirs-esr/shared'
+import { Loader, Pagination, QuerySuspense, usePagination, useSyncTotalPageCount } from '@avenirs-esr/shared'
 import { EActivityThematic, useGetActivitiesView } from '@avenirs-esr/shared/api/avenir-esr'
 import { keepPreviousData } from '@tanstack/vue-query'
 import { useI18n } from 'vue-i18n'
@@ -14,11 +14,13 @@ const { t } = useI18n()
 const activitiesStore = useActivitiesStore()
 const { isMobile } = useAvBreakpoints()
 
+const totalPageCountRef = ref<number>(0)
+
 const {
   currentPage,
   onUpdateCurrentPage,
   onUpdatePageSize
-} = usePagination(toRef(activitiesStore, 'currentPage'), toRef(PageSizes.TWELVE))
+} = usePagination(toRef(activitiesStore, 'currentPage'), toRef(PageSizes.TWELVE), totalPageCountRef)
 
 const selectedThematic = ref<EActivityThematic | undefined>(EActivityThematic.SELF_KNOWLEDGE)
 
@@ -49,6 +51,8 @@ const filterOptions: AvTagPickerOption[] = [
     value: 'all'
   }
 ]
+
+useSyncTotalPageCount(pageInfo, totalPageCountRef)
 </script>
 
 <template>

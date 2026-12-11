@@ -12,7 +12,8 @@ import {
   QuerySuspense,
   useBaseApiExceptionToast,
   useModal,
-  usePagination
+  usePagination,
+  useSyncTotalPageCount
 } from '@avenirs-esr/shared'
 import { ESortField, ESortOrder, useGetDeclaredExperienceView } from '@avenirs-esr/shared/api/avenir-esr'
 import { keepPreviousData } from '@tanstack/vue-query'
@@ -29,6 +30,8 @@ import ExperienceTypeMultiselect from '@/features/student/personalCareer/views/P
 const { t } = useI18n()
 const personalCareerStore = usePersonalCareerStore()
 
+const totalPageCountRef = ref<number>(0)
+
 const {
   currentPage,
   pageSizeSelected,
@@ -36,7 +39,8 @@ const {
   onUpdatePageSize
 } = usePagination(
   toRef(personalCareerStore, 'declaredExperiencesCurrentPage'),
-  toRef(personalCareerStore, 'declaredExperiencesPageSizeSelected')
+  toRef(personalCareerStore, 'declaredExperiencesPageSizeSelected'),
+  totalPageCountRef
 )
 
 const { modalOpened, openModal, closeModal } = useModal()
@@ -65,11 +69,12 @@ const i18nKey = 'student.personalCareer.views.PersonalCareerView.ExperiencesSect
 
 const titleWithCount = computed(() => t(`${i18nKey}.title`, { count: pageInfo.value?.totalElements ?? 0 }))
 
-useBaseApiExceptionToast(error)
-
 function resetFilters () {
   experienceTypes.value = []
 }
+
+useBaseApiExceptionToast(error)
+useSyncTotalPageCount(pageInfo, totalPageCountRef)
 </script>
 
 <template>

@@ -7,7 +7,7 @@ import type {
   PageInfoDTO
 } from '@avenirs-esr/shared/api/avenir-esr'
 import type { ComputedRef, Ref } from 'vue'
-import { usePagination } from '@avenirs-esr/shared'
+import { usePagination, useSyncTotalPageCount } from '@avenirs-esr/shared'
 import { useGetDeclaredActivitiesToAssess } from '@avenirs-esr/shared/api/avenir-esr'
 import { keepPreviousData } from '@tanstack/vue-query'
 
@@ -32,7 +32,9 @@ export function usePaginatedStaffAssessments ({
   currentPageRef,
   pageSizeRef,
 }: UsePaginatedStaffAssessmentsParams): UsePaginatedStaffAssessmentsResult {
-  const { currentPage, pageSizeSelected, onUpdateCurrentPage, onUpdatePageSize } = usePagination(currentPageRef, pageSizeRef)
+  const totalPageCountRef = ref<number>(0)
+
+  const { currentPage, pageSizeSelected, onUpdateCurrentPage, onUpdatePageSize } = usePagination(currentPageRef, pageSizeRef, totalPageCountRef)
 
   const params: ComputedRef<GetDeclaredActivitiesToAssessParams> = computed(() => ({
     statuses: statusesRef.value,
@@ -47,6 +49,7 @@ export function usePaginatedStaffAssessments ({
   const assessments = computed(() => data.value?.data ?? [])
   const pageInfo = computed(() => data.value?.page)
 
+  useSyncTotalPageCount(pageInfo, totalPageCountRef)
   return {
     assessments,
     pageInfo,

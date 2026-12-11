@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { TracesSummaryDTO } from '@avenirs-esr/shared/api/avenir-esr'
-import { Pagination, useBaseApiExceptionToast, usePagination } from '@avenirs-esr/shared'
+import { Pagination, useBaseApiExceptionToast, usePagination, useSyncTotalPageCount } from '@avenirs-esr/shared'
 import { useTracesView } from '@avenirs-esr/shared/api/avenir-esr'
 import { useI18n } from 'vue-i18n'
 import { useTraceFilters } from '@/features/student/traces/composables/use-trace-filters/use-trace-filters'
@@ -41,12 +41,7 @@ const traces = computed(() => data.value?.data ?? [])
 const pageInfo = computed(() => data.value?.page)
 
 useBaseApiExceptionToast(error)
-
-watch(pageInfo, (info) => {
-  if (info) {
-    tracesStore.unassociatedTotalPages = info.totalPages
-  }
-})
+useSyncTotalPageCount(pageInfo, toRef(tracesStore, 'unassociatedTotalPages'))
 
 watch(
   [
