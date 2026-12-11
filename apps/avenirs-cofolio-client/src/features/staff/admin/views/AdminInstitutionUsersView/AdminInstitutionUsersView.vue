@@ -11,6 +11,11 @@ const { t } = useI18n()
 const selectedCategories = ref<EUserCategory[]>([])
 
 const selectedGroups = ref<string[]>([])
+
+function resetFilters () {
+  selectedCategories.value = []
+  selectedGroups.value = []
+}
 </script>
 
 <template>
@@ -20,6 +25,7 @@ const selectedGroups = ref<string[]>([])
     <UsersList
       :categories="selectedCategories"
       :group-ids="selectedGroups"
+      @reset-filters="resetFilters"
     >
       <InstitutionGroupsMultiselect v-model="selectedGroups" />
       <UserCategoriesMultiselect v-model="selectedCategories" />

@@ -53,6 +53,7 @@ export { DatePeriodPickerStub } from '#shared/ui/components/interactions/inputs/
 export type { DatePeriodPickerProps } from '#shared/ui/components/interactions/inputs/DatePeriodPicker/DatePeriodPicker.vue'
 export { default as DatePeriodPicker } from '#shared/ui/components/interactions/inputs/DatePeriodPicker/DatePeriodPicker.vue'
 export { FilterEntityStub } from '#shared/ui/components/interactions/inputs/FilterEntity/FilterEntity.stub'
+export { Entity } from '#shared/ui/components/interactions/inputs/FilterEntity/FilterEntity.types'
 export { default as FilterEntity } from '#shared/ui/components/interactions/inputs/FilterEntity/FilterEntity.vue'
 export type { FilterEntityProps } from '#shared/ui/components/interactions/inputs/FilterEntity/FilterEntity.vue'
 export { InputStub } from '#shared/ui/components/interactions/inputs/Input/Input.stub'

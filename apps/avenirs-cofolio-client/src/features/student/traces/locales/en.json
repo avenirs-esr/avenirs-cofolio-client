@@ -228,12 +228,6 @@
             "searchLabel": "Search for a trace"
           },
           "title": "My collection of traces",
-          "traceFilter": {
-            "entityName": {
-              "associated": "an associated trace | traces",
-              "unassociated": "an unassociated trace | traces"
-            }
-          },
           "warningMessage": {
             "delete": {
               "days": "tomorrow | in the coming {daysWarning} days.",

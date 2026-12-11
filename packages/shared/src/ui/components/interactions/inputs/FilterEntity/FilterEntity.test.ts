@@ -2,6 +2,7 @@ import type { VueWrapper } from '@vue/test-utils'
 import { ESortField, ESortOrder } from '#shared/api/avenir-esr/index'
 import {
   DatePeriodPickerStub,
+  Entity,
   formatSortValue,
   SearchEntityInputStub,
   SortSelectStub,
@@ -12,13 +13,8 @@ import { mount } from '@vue/test-utils'
 import { beforeEach, expect, vi } from 'vitest'
 import { nextTick, ref } from 'vue'
 
-const ENTITY_NAME_SINGULAR = 'une trace'
-const ENTITY_NAME_PLURAL = 'les traces'
-const ENTITY_PLACEHOLDER = 'le nom de la trace'
 const PERIOD_PLACEHOLDER = 'Sélectionner une période'
 
-const FILTER_LABEL = `Filtrer ${ENTITY_NAME_PLURAL}`
-const DEFAULT_FILTER_LABEL = 'Filtrer les éléments'
 const RESET_LABEL = 'Réinitialiser les filtres'
 const CLOSE_LABEL = 'Fermer'
 
@@ -46,12 +42,53 @@ vi.mock('@avenirs-esr/avenirs-dsav', async (importOriginal) => {
   }
 })
 
+const entityLabelScenarios = [
+  {
+    entity: Entity.DECLARED_ACTIVITY,
+    singular: 'une activité',
+    plural: 'les activités',
+    placeholder: 'l\'intitulé',
+  },
+  {
+    entity: Entity.DECLARED_EXPERIENCE,
+    singular: 'une expérience',
+    plural: 'les expériences',
+    placeholder: 'une expérience',
+  },
+  {
+    entity: Entity.ELEMENT,
+    singular: 'un élément',
+    plural: 'les éléments',
+    placeholder: 'un élément',
+  },
+  {
+    entity: Entity.INSTITUTION_GROUP,
+    singular: 'un groupe',
+    plural: 'un groupe',
+    placeholder: 'un nom de groupe',
+  },
+  {
+    entity: Entity.INSTITUTION_USER,
+    singular: 'un(e) membre',
+    plural: 'un(e) membre',
+    placeholder: 'un nom, prénom ou email',
+  },
+  {
+    entity: Entity.TRACE_ASSOCIATED,
+    singular: 'une trace associée',
+    plural: 'les traces associées',
+    placeholder: 'une trace associée',
+  },
+  {
+    entity: Entity.TRACE_UNASSOCIATED,
+    singular: 'une trace non associée',
+    plural: 'les traces non associées',
+    placeholder: 'une trace non associée',
+  },
+]
+
 BddTest().given('a filter entity component', () => {
   let wrapper: VueWrapper<InstanceType<typeof FilterEntity>>
-
-  const entityName = (count: number) => count === 1
-    ? ENTITY_NAME_SINGULAR
-    : ENTITY_NAME_PLURAL
 
   const stubs = {
     AvButton: AvButtonStub,
@@ -66,11 +103,7 @@ BddTest().given('a filter entity component', () => {
     slots?: Record<string, string>
   } = {}) => {
     wrapper = mount(FilterEntity, {
-      props: {
-        entityName,
-        entityPlaceholder: ENTITY_PLACEHOLDER,
-        ...options.props,
-      },
+      props: options.props,
       slots: options.slots,
       global: { stubs },
     })
@@ -158,43 +191,66 @@ BddTest().given('a filter entity component', () => {
     })
   })
 
-  BddTest().when('the search filter is enabled', () => {
-    beforeEach(() => {
-      mountComponent({
-        props: {
-          withSearch: true,
-        },
+  BddTest().when('an entity is provided', () => {
+    entityLabelScenarios.forEach(({ entity, singular, plural, placeholder }) => {
+      BddTest().and(`the entity is ${entity}`, () => {
+        beforeEach(() => {
+          mountComponent({
+            props: {
+              entity,
+              withSearch: true,
+            },
+          })
+        })
+
+        BddTest().then('it should display the search input', () => {
+          expect(getSearchInput().exists()).toBe(true)
+        })
+
+        BddTest().then('it should configure the singular entity name', () => {
+          expect(getSearchInput().props('entityName')).toBe(singular)
+        })
+
+        BddTest().then('it should configure the entity placeholder', () => {
+          expect(getSearchInput().props('entityPlaceholder')).toBe(placeholder)
+        })
+
+        BddTest().then('it should initialize the search model with an empty value', () => {
+          expect(getSearchInput().props('modelValue')).toBe(DEFAULT_SEARCH)
+        })
+
+        BddTest().and('the component is mounted on mobile', () => {
+          beforeEach(() => {
+            mockIsMobile.value = true
+
+            mountComponent({
+              props: {
+                entity,
+                withSearch: true,
+              },
+            })
+          })
+
+          BddTest().then('it should display the filter button with the plural entity name', () => {
+            expect(findButton('filter-button')?.props('label')).toBe(`Filtrer ${plural}`)
+          })
+        })
       })
-    })
-
-    BddTest().then('it should display the search input', () => {
-      expect(getSearchInput().exists()).toBe(true)
-    })
-
-    BddTest().then('it should configure the search input with the singular entity name', () => {
-      const searchInput = getSearchInput()
-
-      expect(searchInput.props('entityName')).toBe(ENTITY_NAME_SINGULAR)
-      expect(searchInput.props('entityPlaceholder')).toBe(ENTITY_PLACEHOLDER)
-    })
-
-    BddTest().then('it should initialize the search model with an empty value', () => {
-      expect(getSearchInput().props('modelValue')).toBe(DEFAULT_SEARCH)
     })
   })
 
-  BddTest().when('no entity name is provided', () => {
+  BddTest().when('no entity is provided', () => {
     beforeEach(() => {
       mountComponent({
         props: {
-          entityName: undefined,
           withSearch: true,
         },
       })
     })
 
-    BddTest().then('it should use the default translated singular entity name', () => {
+    BddTest().then('it should use ELEMENT as the default entity', () => {
       expect(getSearchInput().props('entityName')).toBe('un élément')
+      expect(getSearchInput().props('entityPlaceholder')).toBe('un élément')
     })
   })
 
@@ -408,9 +464,8 @@ BddTest().given('a filter entity component', () => {
       })
     })
 
-    BddTest().then('it should display the filter button with the plural entity name', () => {
-      expect(findButton('filter-button')?.exists()).toBe(true)
-      expect(findButton('filter-button')?.props('label')).toBe(FILTER_LABEL)
+    BddTest().then('it should display the filter button with the default entity name', () => {
+      expect(findButton('filter-button')?.props('label')).toBe('Filtrer les éléments')
     })
 
     BddTest().then('it should display the filters in a closed modal', () => {
@@ -441,22 +496,6 @@ BddTest().given('a filter entity component', () => {
           expect(getModal().props('opened')).toBe(false)
         })
       })
-    })
-  })
-
-  BddTest().when('the component is mounted on mobile without an entity name', () => {
-    beforeEach(() => {
-      mockIsMobile.value = true
-      mountComponent({
-        props: {
-          entityName: undefined,
-          withSearch: true,
-        },
-      })
-    })
-
-    BddTest().then('it should display the filter button with the default plural entity name', () => {
-      expect(findButton('filter-button')?.props('label')).toBe(DEFAULT_FILTER_LABEL)
     })
   })
 

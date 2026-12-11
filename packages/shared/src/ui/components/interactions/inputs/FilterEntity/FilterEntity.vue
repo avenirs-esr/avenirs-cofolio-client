@@ -4,6 +4,7 @@ import type { Slot } from 'vue'
 import { ESortField, ESortOrder } from '#shared/api/avenir-esr/index'
 import { useModal } from '#shared/composables/use-modal/use-modal'
 import DatePeriodPicker from '#shared/ui/components/interactions/inputs/DatePeriodPicker/DatePeriodPicker.vue'
+import { Entity } from '#shared/ui/components/interactions/inputs/FilterEntity/FilterEntity.types'
 import SearchEntityInput from '#shared/ui/components/interactions/inputs/SearchEntityInput/SearchEntityInput.vue'
 import SortSelect from '#shared/ui/components/interactions/selects/SortSelect/SortSelect.vue'
 import { formatSortValue } from '#shared/utils/http/http-params'
@@ -13,18 +14,10 @@ import { useI18n } from 'vue-i18n'
 
 export interface FilterEntityProps {
   /**
-   * Name of the entity being filtered.
-   * @param count The number of entities to determine singular or plural form.
-   * @returns The localized name of the entity based on the count.
-   * Add a singular form for the SearchEntityInput (e.g. 'a trace' will give 'Search a trace').
-   * Add a plural form for the filter button (e.g. 'traces' will give 'Filter traces').
+   * The type of entity being filtered.
+   * @default ELEMENT
    */
-  entityName?: (count: number) => string
-
-  /**
-   * Placeholder text for the SearchEntityInput
-   */
-  entityPlaceholder?: string
+  entity?: Entity
 
   /**
    * Whether to include a search input.
@@ -46,11 +39,13 @@ export interface FilterEntityProps {
 
   /**
    * Placeholder text for the date period picker
+   * @fallback EN - 'Select a period'
+   * @fallback FR - 'Sélectionner une période'
    */
   periodPlaceholder?: string
 }
 
-const { withSearch = false, withPeriod = false, entityName = undefined, withSort = false } = defineProps<FilterEntityProps>()
+const { entity = Entity.ELEMENT, withSearch = false, withPeriod = false, withSort = false, periodPlaceholder } = defineProps<FilterEntityProps>()
 
 const emit = defineEmits<{
   (e: 'resetFilters'): void
@@ -86,12 +81,12 @@ const i18nKey = 'global.components.interactions.inputs.FilterEntity'
 const SINGULAR = 1
 const PLURAL = 2
 
-function finalEntityName (count: number) {
-  if (entityName) {
-    return entityName(count)
-  }
+function entityName (count: number) {
+  return t(`${i18nKey}.entityName.${entity}`, { count })
+}
 
-  return t(`${i18nKey}.entityName`, { count })
+function finalPeriodPlaceholder () {
+  return periodPlaceholder ?? t(`${i18nKey}.periodPlaceholder`)
 }
 
 function resetAllFilters () {
@@ -107,7 +102,7 @@ function resetAllFilters () {
   <template v-if="show">
     <AvButton
       v-if="isMobile"
-      :label="t(`${i18nKey}.filter`, { entityName: finalEntityName(PLURAL) })"
+      :label="t(`${i18nKey}.filter`, { entityName: entityName(PLURAL) })"
       variant="OUTLINED"
       :icon="MDI_ICONS.FILTER_OUTLINE"
       data-testid="filter-button"
@@ -125,8 +120,8 @@ function resetAllFilters () {
         <SearchEntityInput
           v-if="withSearch"
           v-model="search"
-          :entity-name="finalEntityName(SINGULAR)"
-          :entity-placeholder="entityPlaceholder"
+          :entity-name="entityName(SINGULAR)"
+          :entity-placeholder="t(`${i18nKey}.entityPlaceholder.${entity}`)"
         />
         <DatePeriodPicker
           v-if="withPeriod"
@@ -134,8 +129,8 @@ function resetAllFilters () {
           v-model:end-date="toDate"
           type="date"
           :show-ongoing="false"
-          :placeholder="periodPlaceholder"
-          :aria-label="periodPlaceholder"
+          :placeholder="finalPeriodPlaceholder()"
+          :aria-label="finalPeriodPlaceholder()"
           width="var(--dimension-7xl)"
           label-visible
         />

@@ -2,7 +2,7 @@ import type { AvSelectOption } from '@avenirs-esr/avenirs-dsav'
 import type { VueWrapper } from '@vue/test-utils'
 import { PageSizes } from '@avenirs-esr/avenirs-dsav'
 import { AvIconTextStub, BddTest } from '@avenirs-esr/avenirs-dsav/test-utils'
-import { FilterEntityStub, formatSortValue, PaginationStub, QuerySuspenseStub } from '@avenirs-esr/shared'
+import { Entity, FilterEntityStub, formatSortValue, PaginationStub, QuerySuspenseStub } from '@avenirs-esr/shared'
 import { EExperienceType, ESortField, ESortOrder } from '@avenirs-esr/shared/api/avenir-esr'
 import { mountComponent } from '@avenirs-esr/shared/test-utils/unit'
 import { flushPromises } from '@vue/test-utils'
@@ -125,13 +125,12 @@ BddTest().given('a declared experiences tab', () => {
       expect(getDeclaredExperiencesMoreActionsDropdown().exists()).toBe(true)
     })
 
-    BddTest().then('it should configure FilterEntity with the declared experience entity name', () => {
+    BddTest().then('it should configure FilterEntity with the declared experience entity', () => {
       const filterEntity = getFilterEntity()
 
       expect(filterEntity.exists()).toBe(true)
+      expect(filterEntity.props('entity')).toBe(Entity.DECLARED_EXPERIENCE)
       expect(filterEntity.props('withSort')).toBe(true)
-      expect(filterEntity.props('entityName')).toBeDefined()
-      expect(filterEntity.props('entityName')!(1)).toBe('une expérience')
     })
 
     BddTest().then('it should render the experience type multiselect', () => {

@@ -93,10 +93,10 @@ BddTest().given('an institution groups multiselect', () => {
       const select = getAvSelect()
       const option = select.props('options')![0]
 
-      await select.vm.$emit('update:modelValue', option)
+      await select.vm.$emit('update:modelValue', [option])
       await flushPromises()
 
-      expect(wrapper.findComponent(AvSelectStub).props('modelValue')).toEqual(option)
+      expect(wrapper.findComponent(AvSelectStub).props('modelValue')).toEqual([option])
     })
 
     BddTest().then('it should clear the selected groups model when the selection is empty', async () => {

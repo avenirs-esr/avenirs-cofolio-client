@@ -26,6 +26,10 @@ const { data: subGroups } = useGetSubGroupsOfGroup(groupId, { query: { enabled: 
 const subGroupsCount = computed(() => subGroups.value?.length ?? 0)
 
 const trailingLinks = computed(() => [{ text: group.value?.name ?? '' }])
+
+function resetFilters () {
+  selectedCategories.value = []
+}
 </script>
 
 <template>
@@ -62,6 +66,7 @@ const trailingLinks = computed(() => [{ text: group.value?.name ?? '' }])
           :group-ids="[groupId]"
           :categories="selectedCategories"
           group-users-mode
+          @reset-filters="resetFilters"
         >
           <UserCategoriesMultiselect v-model="selectedCategories" />
         </UsersList>

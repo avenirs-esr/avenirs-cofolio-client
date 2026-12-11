@@ -22,5 +22,6 @@ export const UsersListStub = defineComponent({
       default: false,
     },
   },
+  emits: ['resetFilters'],
   template: '<div data-testid="users-list-stub"><slot /></div>',
 })
