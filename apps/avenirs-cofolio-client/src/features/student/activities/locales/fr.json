@@ -203,7 +203,7 @@
             "assessmentPending": "Votre activité a été transmise pour évaluation. Le retour de l'évaluateur(rice) est en attente.",
             "error": "Une erreur est survenue lors de la demande de feedback. Veuillez réessayer plus tard.",
             "feedbackPending": "Votre demande est en cours de traitement",
-            "maximumFeedbackReached": "Vous avez atteint le nombre maximal de demande autorisé",
+            "maximumFeedbackReached": "Vous avez atteint le nombre maximal de demandes autorisées",
             "success": "Votre activité a été soumise avec succès. Vous serez notifié lorsque que votre conseiller référent vous aura répondu.",
             "updatableFeedback": "Demande de feedback envoyée le {date}. Vous pouvez mettre à jour votre demande, ceci ne constitue pas une nouvelle itération."
           },
