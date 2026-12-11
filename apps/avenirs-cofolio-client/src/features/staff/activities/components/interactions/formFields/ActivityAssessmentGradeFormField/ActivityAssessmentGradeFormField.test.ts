@@ -47,6 +47,7 @@ BddTest().given('an ActivityAssessmentGradeFormField component', () => {
   const getGradeStep = () => getGradeInput().vm.$attrs.step
   const getChanges = () => getFormField().emitted('change')
   const getGradeEnabledUpdates = () => getFormField().emitted('updateGradeEnabled')
+  const getLastGradeEnabledUpdate = () => getFormField().emitted('updateGradeEnabled')?.at(-1)?.[0]
 
   const expectGradeError = async (expected: boolean = true) => {
     await vi.waitFor(() => {
@@ -194,7 +195,7 @@ BddTest().given('an ActivityAssessmentGradeFormField component', () => {
 
   BddTest().when('the grade option is enabled', () => {
     beforeEach(async () => {
-      mountWith()
+      mountWith(undefined, { gradeEnabled: true })
       await setGradeEnabled(true)
     })
 
@@ -253,7 +254,7 @@ BddTest().given('an ActivityAssessmentGradeFormField component', () => {
 
   BddTest().when('a grade is typed', () => {
     beforeEach(async () => {
-      mountWith()
+      mountWith(undefined, { gradeEnabled: true })
       await setGradeEnabled(true)
       await typeGradeValue('12.5')
     })
@@ -323,7 +324,7 @@ BddTest().given('an ActivityAssessmentGradeFormField component', () => {
 
   BddTest().when('the grade is cleared while the grade option is selected', () => {
     beforeEach(async () => {
-      mountWith(20)
+      mountWith(20, { gradeEnabled: true })
       await typeGradeValue('', 'deleteContentBackward')
     })
 
@@ -366,7 +367,7 @@ BddTest().given('an ActivityAssessmentGradeFormField component', () => {
 
   BddTest().when('an unparsable value is typed', () => {
     beforeEach(async () => {
-      mountWith(20)
+      mountWith(20, { gradeEnabled: true })
       await typeGradeValue('abc')
     })
 
@@ -376,6 +377,28 @@ BddTest().given('an ActivityAssessmentGradeFormField component', () => {
 
     BddTest().then('it should show an error on the grade input', async () => {
       await expectGradeError()
+    })
+  })
+
+  BddTest().when('the toggle is switched on', () => {
+    beforeEach(async () => {
+      mountWith()
+      await setGradeEnabled(true)
+    })
+
+    BddTest().then('it should emit updateGradeEnabled with true', () => {
+      expect(getLastGradeEnabledUpdate()).toBe(true)
+    })
+  })
+
+  BddTest().when('the toggle is switched off', () => {
+    beforeEach(async () => {
+      mountWith(20, { gradeEnabled: true })
+      await setGradeEnabled(false)
+    })
+
+    BddTest().then('it should emit updateGradeEnabled with false', () => {
+      expect(getLastGradeEnabledUpdate()).toBe(false)
     })
   })
 })
