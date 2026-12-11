@@ -22,7 +22,8 @@ export const mockedAssessmentDetailsWithAssociations: DeclaredActivityAssessment
   associations: {
     traces: [mockedTraceDetailedWithFile],
     skillProgresses: [createMockedSkillProgressDetailsDTO('declared-skill-assessment')],
-    declaredExperiences: [declaredExperienceViewDTOFixture]
+    declaredExperiences: [declaredExperienceViewDTOFixture],
+    subAssociations: []
   },
   submittedAt: '2024-01-15T12:00:00Z',
   status: EActivityAssessmentStatus.OPENED,
@@ -40,7 +41,8 @@ export const mockedAssessmentDetailsWithoutAssociations: DeclaredActivityAssessm
   associations: {
     traces: [],
     skillProgresses: [],
-    declaredExperiences: []
+    declaredExperiences: [],
+    subAssociations: []
   }
 }
 
