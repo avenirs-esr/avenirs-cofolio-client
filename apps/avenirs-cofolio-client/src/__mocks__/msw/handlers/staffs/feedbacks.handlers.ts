@@ -21,6 +21,7 @@ import {
   mockedFeedbackDetailsSubmitted,
   mockedFeedbackDetailsWithAssociations,
   mockedFeedbackDetailsWithoutAssociations,
+  mockedFeedbackDetailsWithSubAssociations,
   mockedFeedbackHistory,
   mockedUploadedFeedbackAttachment
 } from '@/__mocks__/fixtures/staffs/feedbacks.fixtures'
@@ -58,6 +59,13 @@ export const getFeedbackDetailsWithAssociationsHandler = http.get(
 
     if (params.feedbackId === mockedFeedbackDetailsWithoutAssociations.id) {
       return HttpResponse.json<FeedbackDetailsDTO>(mockedFeedbackDetailsWithoutAssociations, {
+        status: HttpStatusCode.OK,
+        headers: { 'Content-Type': 'application/json' },
+      })
+    }
+
+    if (params.feedbackId === mockedFeedbackDetailsWithSubAssociations.id) {
+      return HttpResponse.json<FeedbackDetailsDTO>(mockedFeedbackDetailsWithSubAssociations, {
         status: HttpStatusCode.OK,
         headers: { 'Content-Type': 'application/json' },
       })

@@ -1,6 +1,6 @@
 import type { FeedbackDashboardDTO, FeedbackDetailsDTO, FeedbackOverviewDTO, FeedbackStaffListItemDTO, FileDTO, PagedResponseFeedbackStaffListItemDTO, PageInfoDTO, UserInfoDTO } from '@avenirs-esr/shared/api/avenir-esr'
 import { EFeedbackStatus, EFileType } from '@avenirs-esr/shared/api/avenir-esr'
-import { mockedActivityContentWithEnrolledStudent1, mockedActivityContentWithEnrolledStudent2, mockedActivityContentWithEnrolledStudent3, mockedActivityContentWithEnrolledStudent4 } from '@/__mocks__/fixtures/staffs/activities.fixtures'
+import { mockedActivityContentWithEnrolledStudent1, mockedActivityContentWithEnrolledStudent2, mockedActivityContentWithEnrolledStudent3, mockedActivityContentWithEnrolledStudent4, mockedActivityContentWithSubActivitiesAndEnrolledStudents } from '@/__mocks__/fixtures/staffs/activities.fixtures'
 import { declaredExperienceViewDTOFixture } from '@/__mocks__/fixtures/student'
 import { createMockedSkillProgressDetailsDTO } from '@/__mocks__/fixtures/student/skills.fixtures'
 import { mockedTraceDetailedWithFile } from '@/__mocks__/fixtures/student/traces.fixtures'
@@ -122,7 +122,8 @@ export const mockedFeedbackDetailsWithAssociations: FeedbackDetailsDTO = {
   associations: {
     traces: [mockedTraceDetailedWithFile],
     skillProgresses: [createMockedSkillProgressDetailsDTO('declared-skill-feedback')],
-    declaredExperiences: [declaredExperienceViewDTOFixture]
+    declaredExperiences: [declaredExperienceViewDTOFixture],
+    subAssociations: []
   },
   attachments: [],
   createdAt: '2024-01-15T10:00:00Z',
@@ -135,8 +136,28 @@ export const mockedFeedbackDetailsWithoutAssociations: FeedbackDetailsDTO = {
   associations: {
     traces: [],
     skillProgresses: [],
-    declaredExperiences: []
+    declaredExperiences: [],
+    subAssociations: []
   }
+}
+
+const mockedSubActivityTrace = { ...mockedTraceDetailedWithFile, id: 'sub-activity-trace' }
+
+export const mockedFeedbackDetailsWithSubAssociations: FeedbackDetailsDTO = {
+  ...mockedFeedbackDetailsWithAssociations,
+  id: 'feedback-with-sub-associations',
+  activity: mockedActivityContentWithSubActivitiesAndEnrolledStudents,
+  associations: {
+    ...mockedFeedbackDetailsWithAssociations.associations,
+    subAssociations: [
+      {
+        subActivityId: mockedActivityContentWithSubActivitiesAndEnrolledStudents.subActivities[0].id,
+        traces: [mockedSubActivityTrace],
+        skillProgresses: [],
+        declaredExperiences: [],
+      },
+    ],
+  },
 }
 
 export const mockedFeedbackDetailsSubmitted: FeedbackDetailsDTO = {
