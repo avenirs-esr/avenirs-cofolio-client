@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { AvIconText } from '@avenirs-esr/avenirs-dsav'
-import { ICONS, Pagination, QuerySuspense, useBaseApiExceptionToast, useModal, usePagination } from '@avenirs-esr/shared'
+import { ICONS, Pagination, QuerySuspense, useBaseApiExceptionToast, useModal, usePagination, useSyncTotalPageCount } from '@avenirs-esr/shared'
 import { useGetDeclaredPrograms } from '@avenirs-esr/shared/api/avenir-esr'
 import { keepPreviousData } from '@tanstack/vue-query'
 import { useI18n } from 'vue-i18n'
@@ -15,6 +15,8 @@ const { t } = useI18n()
 const personalCareerStore = usePersonalCareerStore()
 const { displayAddDeclaredProgramDrawer } = personalCareerStore
 
+const totalPageCountRef = ref<number>(0)
+
 const {
   currentPage,
   pageSizeSelected,
@@ -22,7 +24,8 @@ const {
   onUpdatePageSize
 } = usePagination(
   toRef(personalCareerStore, 'declaredProgramsCurrentPage'),
-  toRef(personalCareerStore, 'declaredProgramsPageSizeSelected')
+  toRef(personalCareerStore, 'declaredProgramsPageSizeSelected'),
+  totalPageCountRef
 )
 
 const params = computed(() => ({
@@ -39,6 +42,7 @@ const { modalOpened, openModal, closeModal } = useModal()
 const titleWithCount = computed(() => t('student.personalCareer.views.PersonalCareerView.ProgramsSection.DeclaredProgramsTab.title').concat(` (${pageInfo.value?.totalElements ?? 0})`))
 
 useBaseApiExceptionToast(error)
+useSyncTotalPageCount(pageInfo, totalPageCountRef)
 </script>
 
 <template>

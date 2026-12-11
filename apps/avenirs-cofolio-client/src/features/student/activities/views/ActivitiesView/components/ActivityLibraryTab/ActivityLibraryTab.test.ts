@@ -27,6 +27,7 @@ let paginationMock: ReturnType<typeof createUsePaginationMock>
 
 vi.mock('@avenirs-esr/shared', async (importOriginal) => {
   const actual = await importOriginal<typeof import('@avenirs-esr/shared')>()
+
   return {
     ...actual,
     usePagination: vi.fn(() => paginationMock),
@@ -49,7 +50,7 @@ BddTest().given('an activity library tab', () => {
 
   const mountWith = () => {
     wrapper = mountComponent(ActivityLibraryTab, {
-      global: { stubs }
+      global: { stubs },
     })
   }
 
@@ -107,11 +108,16 @@ BddTest().given('an activity library tab', () => {
     BddTest().then('it should render the filters', () => {
       expect(getFilters().exists()).toBe(true)
     })
+
+    BddTest().then('it should render the query suspense', () => {
+      expect(getQuerySuspense().exists()).toBe(true)
+    })
   })
 
   BddTest().when('the component is mounted with loaded data', () => {
     beforeEach(async () => {
       mountWith()
+
       await vi.waitFor(() => {
         expect(getCards().length).toBeGreaterThan(0)
       })
@@ -127,6 +133,14 @@ BddTest().given('an activity library tab', () => {
 
     BddTest().then('it should not render the error message', () => {
       expect(getErrorMessage().exists()).toBe(false)
+    })
+
+    BddTest().then('it should pass the page info to the pagination', () => {
+      expect(getPagination().props('pageInfo')).toBeDefined()
+    })
+
+    BddTest().then('it should pass the selected page size to the pagination', () => {
+      expect(getPagination().props('pageSizeSelected')).toBe(paginationMock.pageSizeSelected.value)
     })
 
     BddTest().and('another page is requested', () => {
@@ -173,6 +187,10 @@ BddTest().given('an activity library tab', () => {
       BddTest().then('it should render the no result message', () => {
         expect(getQuerySuspense().props('emptyStateMessage')).toBe(NO_RESULT_MESSAGE)
       })
+
+      BddTest().then('it should not render activity cards', () => {
+        expect(getCards()).toHaveLength(0)
+      })
     })
   })
 
@@ -186,12 +204,21 @@ BddTest().given('an activity library tab', () => {
     BddTest().then('it should render the empty state message', () => {
       expect(getQuerySuspense().props('emptyStateMessage')).toBe(EMPTY_STATE_MESSAGE)
     })
+
+    BddTest().then('it should not render the pagination', () => {
+      expect(getPagination().exists()).toBe(false)
+    })
+
+    BddTest().then('it should not render activity cards', () => {
+      expect(getCards()).toHaveLength(0)
+    })
   })
 
   BddTest().when('there is a server error', () => {
     beforeEach(async () => {
       server.use(libraryActivitiesErrorHandler)
       mountWith()
+
       await vi.waitFor(() => {
         expect(getErrorMessage().exists()).toBe(true)
       })
@@ -201,8 +228,16 @@ BddTest().given('an activity library tab', () => {
       expect(getErrorMessage().exists()).toBe(true)
     })
 
+    BddTest().then('it should pass the error to the error message component', () => {
+      expect(getErrorMessage().props('error')).toBeDefined()
+    })
+
     BddTest().then('it should not render activity cards', () => {
       expect(getCards()).toHaveLength(0)
+    })
+
+    BddTest().then('it should not render the pagination', () => {
+      expect(getPagination().exists()).toBe(false)
     })
   })
 })

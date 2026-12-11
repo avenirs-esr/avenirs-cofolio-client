@@ -2,7 +2,7 @@ import { PageSizes } from '@avenirs-esr/avenirs-dsav'
 import { BddTest } from '@avenirs-esr/avenirs-dsav/test-utils'
 import { EGroupType } from '@avenirs-esr/shared/api/avenir-esr'
 import { mountComposable } from 'tests/utils'
-import { expect } from 'vitest'
+import { beforeEach, expect, vi } from 'vitest'
 import { nextTick } from 'vue'
 import { usePaginatedStaffAdminGroups } from '@/features/staff/admin/composables/use-paginated-staff-admin-groups/use-paginated-staff-admin-groups'
 
@@ -11,17 +11,19 @@ function mountUsePaginatedStaffAdminGroups ({
   pageSize = PageSizes.TWELVE,
   keyword = undefined,
   types = undefined,
+  enabled = true,
 }: {
   currentPage?: number
   pageSize?: PageSizes
   keyword?: string
   types?: EGroupType[]
+  enabled?: boolean
 } = {}) {
   const currentPageRef = ref(currentPage)
   const pageSizeRef = ref(pageSize)
   const keywordRef = ref<string | undefined>(keyword)
   const typesRef = ref<EGroupType[] | undefined>(types)
-  const enabledRef = ref(true)
+  const enabledRef = ref(enabled)
 
   const { result } = mountComposable(() => usePaginatedStaffAdminGroups({
     currentPageRef,
@@ -61,6 +63,14 @@ BddTest().given('a usePaginatedStaffAdminGroups composable', () => {
         expect(result.pageInfo.value).toBeDefined()
       })
     })
+
+    BddTest().then('it should return the fetching state', () => {
+      expect(result.isFetching).toBeDefined()
+    })
+
+    BddTest().then('it should expose the error state', () => {
+      expect(result.error).toBeDefined()
+    })
   })
 
   BddTest().when('the current page changes', () => {
@@ -88,6 +98,31 @@ BddTest().given('a usePaginatedStaffAdminGroups composable', () => {
       result.onUpdatePageSize(PageSizes.EIGHT)
 
       expect(result.pageSizeSelected.value).toBe(PageSizes.EIGHT)
+      expect(result.pageSizeRef.value).toBe(PageSizes.EIGHT)
+    })
+
+    BddTest().then('it should reset the current page to 0', async () => {
+      result.onUpdateCurrentPage(2)
+      result.onUpdatePageSize(PageSizes.EIGHT)
+
+      await nextTick()
+
+      expect(result.currentPageRef.value).toBe(0)
+    })
+  })
+
+  BddTest().when('the keyword changes', () => {
+    let result: ReturnType<typeof mountUsePaginatedStaffAdminGroups>
+
+    beforeEach(() => {
+      result = mountUsePaginatedStaffAdminGroups()
+    })
+
+    BddTest().then('it should accept the new keyword', async () => {
+      result.keywordRef.value = 'developers'
+      await nextTick()
+
+      expect(result.keywordRef.value).toBe('developers')
     })
   })
 
@@ -110,12 +145,62 @@ BddTest().given('a usePaginatedStaffAdminGroups composable', () => {
     let result: ReturnType<typeof mountUsePaginatedStaffAdminGroups>
 
     beforeEach(() => {
-      result = mountUsePaginatedStaffAdminGroups()
-      result.enabledRef.value = false
+      result = mountUsePaginatedStaffAdminGroups({ enabled: false })
     })
 
     BddTest().then('it should not fetch data', () => {
-      expect(result.enabledRef.value).toBe(false)
+      expect(result.groups.value).toEqual([])
+      expect(result.pageInfo.value).toBeUndefined()
+      expect(result.isFetching.value).toBe(false)
+    })
+  })
+
+  BddTest().when('the API returns updated pageInfo', () => {
+    let result: ReturnType<typeof mountUsePaginatedStaffAdminGroups>
+
+    beforeEach(async () => {
+      result = mountUsePaginatedStaffAdminGroups()
+
+      await vi.waitFor(() => {
+        expect(result.pageInfo.value).toBeDefined()
+      })
+    })
+
+    BddTest().then('it should expose the synchronized total page count', () => {
+      expect(result.pageInfo.value?.totalPages).toBeDefined()
+      expect(result.pageInfo.value?.totalPages).toBeGreaterThanOrEqual(0)
+    })
+  })
+
+  BddTest().when('the total page count decreases', () => {
+    let result: ReturnType<typeof mountUsePaginatedStaffAdminGroups>
+
+    beforeEach(async () => {
+      result = mountUsePaginatedStaffAdminGroups()
+
+      await vi.waitFor(() => {
+        expect(result.pageInfo.value).toBeDefined()
+      })
+    })
+
+    BddTest().then('it should keep the current page within the valid range', async () => {
+      const totalPages = result.pageInfo.value!.totalPages
+
+      if (totalPages > 1) {
+        result.onUpdateCurrentPage(totalPages - 1)
+
+        await nextTick()
+
+        result.keywordRef.value = 'non-existing-group'
+
+        await vi.waitFor(() => {
+          expect(result.pageInfo.value).toBeDefined()
+        })
+
+        expect(result.currentPageRef.value).toBeLessThanOrEqual(
+          Math.max(0, result.pageInfo.value!.totalPages - 1)
+        )
+      }
     })
   })
 })
