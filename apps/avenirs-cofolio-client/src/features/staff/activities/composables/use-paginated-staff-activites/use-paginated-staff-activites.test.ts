@@ -1,4 +1,5 @@
 import type { PagedResponseActivityStaffOverviewDTO } from '@avenirs-esr/shared/api/avenir-esr'
+import type { Ref } from 'vue'
 import { PageSizes } from '@avenirs-esr/avenirs-dsav'
 import { BddTest } from '@avenirs-esr/avenirs-dsav/test-utils'
 import { BaseApiException } from '@avenirs-esr/shared'
@@ -147,6 +148,36 @@ BddTest().given('a usePaginatedStaffActivites composable', () => {
 
     BddTest().then('it should return an error', () => {
       expect(result.error.value).toBe(mockError)
+    })
+  })
+
+  BddTest().when('fetchFn returns updated pageInfo', () => {
+    let data: Ref<PagedResponseActivityStaffOverviewDTO | undefined>
+    let result: ReturnType<typeof mountUsePaginatedStaffActivites>
+
+    beforeEach(async () => {
+      data = ref(page)
+      result = mountUsePaginatedStaffActivites({
+        fetchFn: makeMockFetchFn({ data })
+      })
+
+      await nextTick()
+    })
+
+    BddTest().then('it should synchronize the total page count', async () => {
+      expect(result.pageInfo.value?.totalPages).toBe(page.page.totalPages)
+
+      data.value = {
+        ...page,
+        page: {
+          ...page.page,
+          totalPages: 3
+        }
+      }
+
+      await nextTick()
+
+      expect(result.pageInfo.value?.totalPages).toBe(3)
     })
   })
 })

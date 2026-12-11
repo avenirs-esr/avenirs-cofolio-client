@@ -86,16 +86,23 @@ BddTest().given('a usePaginatedStaffAssessments composable', () => {
       await flushPromises()
 
       const expectedPage = createMockedPagedResponseDeclaredActivitiesToAssessDTO(PageSizes.TWELVE, 1)
+
+      expect(mounted.currentPageRef.value).toBe(1)
       expect(mounted.result.pageInfo.value?.page).toBe(1)
       expect(mounted.result.assessments.value).toEqual(expectedPage.data)
     })
 
-    BddTest().then('it should update page size', async () => {
+    BddTest().then('it should update page size and reset current page', async () => {
+      mounted.result.onUpdateCurrentPage(1)
+      await flushPromises()
+
       mounted.result.onUpdatePageSize(PageSizes.FOUR)
       await flushPromises()
 
       const expectedPage = createMockedPagedResponseDeclaredActivitiesToAssessDTO(PageSizes.FOUR, 0)
+
       expect(mounted.result.pageSizeSelected.value).toBe(PageSizes.FOUR)
+      expect(mounted.currentPageRef.value).toBe(0)
       expect(mounted.result.pageInfo.value?.pageSize).toBe(PageSizes.FOUR)
       expect(mounted.result.assessments.value).toEqual(expectedPage.data)
     })
@@ -119,6 +126,7 @@ BddTest().given('a usePaginatedStaffAssessments composable', () => {
         0,
         [EActivityAssessmentStatus.OPENED]
       )
+
       expect(mounted.result.assessments.value).toEqual(expectedPage.data)
     })
   })

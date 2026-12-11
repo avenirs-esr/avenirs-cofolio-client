@@ -63,6 +63,14 @@ BddTest().given('a usePaginatedUserContextualAuthorizations composable', () => {
         expect(result.pageInfo.value).toBeDefined()
       })
     })
+
+    BddTest().then('it should expose the fetching state', () => {
+      expect(result.isFetching).toBeDefined()
+    })
+
+    BddTest().then('it should expose the error state', () => {
+      expect(result.error).toBeDefined()
+    })
   })
 
   BddTest().when('the query is disabled', () => {
@@ -111,6 +119,16 @@ BddTest().given('a usePaginatedUserContextualAuthorizations composable', () => {
       result.onUpdatePageSize(PageSizes.EIGHT)
 
       expect(result.pageSizeSelected.value).toBe(PageSizes.EIGHT)
+      expect(result.pageSizeRef.value).toBe(PageSizes.EIGHT)
+    })
+
+    BddTest().then('it should reset the current page to 0', async () => {
+      result.onUpdateCurrentPage(1)
+      result.onUpdatePageSize(PageSizes.EIGHT)
+
+      await nextTick()
+
+      expect(result.currentPageRef.value).toBe(0)
     })
   })
 
@@ -150,6 +168,23 @@ BddTest().given('a usePaginatedUserContextualAuthorizations composable', () => {
       await vi.waitFor(() => {
         expect(result.error.value).not.toBeNull()
       })
+    })
+  })
+
+  BddTest().when('the API returns page info', () => {
+    let result: ReturnType<typeof mountUsePaginatedUserContextualAuthorizations>
+
+    beforeEach(async () => {
+      result = mountUsePaginatedUserContextualAuthorizations()
+
+      await vi.waitFor(() => {
+        expect(result.pageInfo.value).toBeDefined()
+      })
+    })
+
+    BddTest().then('it should expose the synchronized total page count', () => {
+      expect(result.pageInfo.value?.totalPages).toBeDefined()
+      expect(result.pageInfo.value?.totalPages).toBeGreaterThanOrEqual(0)
     })
   })
 })

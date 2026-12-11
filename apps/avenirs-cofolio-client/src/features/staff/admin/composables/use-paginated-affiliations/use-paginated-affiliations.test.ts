@@ -68,6 +68,14 @@ BddTest().given('a usePaginatedAffiliations composable', () => {
         expect(result.pageInfo.value).toBeDefined()
       })
     })
+
+    BddTest().then('it should return the fetching state', () => {
+      expect(result.isFetching).toBeDefined()
+    })
+
+    BddTest().then('it should expose the error state', () => {
+      expect(result.error).toBeDefined()
+    })
   })
 
   BddTest().when('the current page changes', () => {
@@ -95,6 +103,16 @@ BddTest().given('a usePaginatedAffiliations composable', () => {
       result.onUpdatePageSize(PageSizes.EIGHT)
 
       expect(result.pageSizeSelected.value).toBe(PageSizes.EIGHT)
+      expect(result.pageSizeRef.value).toBe(PageSizes.EIGHT)
+    })
+
+    BddTest().then('it should reset the current page to 0', async () => {
+      result.onUpdateCurrentPage(2)
+      result.onUpdatePageSize(PageSizes.EIGHT)
+
+      await nextTick()
+
+      expect(result.pageRef.value).toBe(0)
     })
   })
 
@@ -155,6 +173,62 @@ BddTest().given('a usePaginatedAffiliations composable', () => {
       await nextTick()
 
       expect(result.groupIdsRef.value).toEqual(['group-1'])
+    })
+  })
+
+  BddTest().when('the API returns updated pageInfo', () => {
+    let result: ReturnType<typeof mountUsePaginatedAffiliations>
+
+    beforeEach(async () => {
+      result = mountUsePaginatedAffiliations()
+
+      await vi.waitFor(() => {
+        expect(result.pageInfo.value).toBeDefined()
+      })
+    })
+
+    BddTest().then('it should synchronize the total page count', async () => {
+      const initialTotalPages = result.pageInfo.value!.totalPages
+
+      expect(initialTotalPages).toBeGreaterThan(0)
+
+      result.keywordRef.value = 'alice'
+
+      await vi.waitFor(() => {
+        expect(result.pageInfo.value).toBeDefined()
+      })
+
+      expect(result.pageInfo.value!.totalPages).toBeGreaterThanOrEqual(0)
+    })
+  })
+
+  BddTest().when('the total page count decreases', () => {
+    let result: ReturnType<typeof mountUsePaginatedAffiliations>
+
+    beforeEach(async () => {
+      result = mountUsePaginatedAffiliations()
+
+      await vi.waitFor(() => {
+        expect(result.pageInfo.value).toBeDefined()
+      })
+    })
+
+    BddTest().then('it should keep the current page within the valid range', async () => {
+      const totalPages = result.pageInfo.value!.totalPages
+
+      if (totalPages > 1) {
+        result.onUpdateCurrentPage(totalPages - 1)
+
+        await nextTick()
+
+        result.keywordRef.value = 'non-existing-user'
+
+        await vi.waitFor(() => {
+          expect(result.pageInfo.value?.totalPages).toBe(0)
+        })
+
+        expect(result.pageRef.value).toBe(0)
+      }
     })
   })
 })

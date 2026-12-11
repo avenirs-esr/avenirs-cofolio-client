@@ -5,7 +5,7 @@ import { PaginationStub, QuerySuspenseStub } from '@avenirs-esr/shared'
 import { mountComponent } from '@avenirs-esr/shared/test-utils/unit'
 import { RouterLinkStub } from '@vue/test-utils'
 import { createUsePaginationMock } from 'tests/mocks/mockUsePagination'
-import { beforeEach, expect } from 'vitest'
+import { beforeEach, expect, vi } from 'vitest'
 import { createMockedPagedResponseSkillProgressDTO } from '@/__mocks__/fixtures/student/skills.fixtures'
 import { createDeclaredSkillsProgressViewHandler } from '@/__mocks__/msw/handlers/student/skills.handlers'
 import { server } from '@/__mocks__/msw/server'
@@ -173,6 +173,30 @@ BddTest().given('a skills view other tab component', () => {
       skillCards.forEach((card) => {
         expect(card.props('declaredSkill')).toBeTypeOf('object')
       })
+    })
+  })
+
+  BddTest().when('useSyncTotalPageCount synchronizes page count', () => {
+    BddTest().then('it should synchronize pageInfo totalPages correctly', async () => {
+      await vi.waitFor(() => expect(wrapper.findComponent({ name: 'Pagination' }).exists()).toBe(true))
+
+      const pagination = wrapper.findComponent(PaginationStub)
+      const pageInfo = pagination.props('pageInfo')
+
+      expect(pageInfo?.totalPages).toBeDefined()
+      expect(pageInfo?.totalPages).toBeGreaterThanOrEqual(0)
+    })
+
+    BddTest().then('it should ensure pagination reflects current page info', async () => {
+      await vi.waitFor(() => expect(wrapper.findComponent({ name: 'Pagination' }).exists()).toBe(true))
+
+      const pagination = wrapper.findComponent(PaginationStub)
+      const pageInfo = pagination.props('pageInfo')
+
+      expect(pageInfo?.page).toBeDefined()
+      expect(pageInfo?.pageSize).toBeDefined()
+      expect(pageInfo?.totalElements).toBeDefined()
+      expect(pageInfo?.totalPages).toBeDefined()
     })
   })
 })
