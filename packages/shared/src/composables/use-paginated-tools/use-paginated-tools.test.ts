@@ -1,4 +1,3 @@
-import type { Ref } from 'vue'
 import {
   createMockedGetAvailableToolsResponse,
   createMockedGetLocalToolsResponse,
@@ -27,21 +26,29 @@ afterEach(() => {
 
 function mountUsePaginatedTools ({
   currentPage = 0,
+  pageSize,
   type,
   previewMode = false,
+  enabled,
 }: {
   currentPage?: number
+  pageSize?: number
   type?: EToolType
   previewMode?: boolean
+  enabled?: boolean
 } = {}) {
   const currentPageRef = ref(currentPage)
+  const pageSizeRef = pageSize === undefined ? undefined : ref(pageSize)
   const typeRef = ref(type)
   const previewModeRef = ref(previewMode)
+  const enabledRef = enabled === undefined ? undefined : ref(enabled)
 
   const { result, unmount } = mountComposable(() => usePaginatedTools({
     currentPageRef,
+    pageSizeRef,
     typeRef,
     previewModeRef,
+    enabledRef,
   }), { useTanstack: true })
 
   unmounts.push(unmount)
@@ -49,8 +56,10 @@ function mountUsePaginatedTools ({
   return {
     ...result,
     currentPageRef,
+    pageSizeRef,
     typeRef,
     previewModeRef,
+    enabledRef,
   }
 }
 
@@ -71,10 +80,11 @@ BddTest().given('a usePaginatedTools composable', () => {
       expect(result.tools.value).toEqual([])
     })
 
-    BddTest().then('it should return national tools and page info from the API', async () => {
+    BddTest().then('it should return local tools and page info from the API', async () => {
       const expected = createMockedGetLocalToolsResponse({
         page: 0,
         pageSize: PageSizes.TWELVE,
+        type: undefined,
       }, 30)
 
       await vi.waitFor(() => {
@@ -120,7 +130,7 @@ BddTest().given('a usePaginatedTools composable', () => {
       const expected = createMockedGetLocalToolsResponse({
         page: 0,
         pageSize: PageSizes.TWELVE,
-        type: result.typeRef.value!,
+        type: EToolType.LOCAL,
       }, 30)
 
       await vi.waitFor(() => {
@@ -141,7 +151,7 @@ BddTest().given('a usePaginatedTools composable', () => {
       const expected = createMockedGetLocalToolsResponse({
         page: 0,
         pageSize: PageSizes.TWELVE,
-        type: result.typeRef.value!,
+        type: EToolType.REGIONAL,
       }, 30)
 
       await vi.waitFor(() => {
@@ -173,11 +183,6 @@ BddTest().given('a usePaginatedTools composable', () => {
         expect(result.pageInfo.value).toEqual(expected.page)
       })
     })
-
-    BddTest().then('it should expose the fetching state and error', () => {
-      expect(result.isFetching.value).toBeDefined()
-      expect(result.error.value).toBeNull()
-    })
   })
 
   BddTest().when('the current page changes', () => {
@@ -197,6 +202,33 @@ BddTest().given('a usePaginatedTools composable', () => {
       const expected = createMockedGetLocalToolsResponse({
         page: 1,
         pageSize: PageSizes.TWELVE,
+        type: undefined,
+      }, 30)
+
+      await vi.waitFor(() => {
+        expect(result.tools.value).toEqual(expected.data)
+        expect(result.pageInfo.value).toEqual(expected.page)
+      })
+    })
+  })
+
+  BddTest().when('the page size changes', () => {
+    let result: ReturnType<typeof mountUsePaginatedTools>
+
+    beforeEach(async () => {
+      result = mountUsePaginatedTools({ type: EToolType.NATIONAL })
+      await vi.waitFor(() => expect(result.pageInfo.value?.page).toBe(0))
+    })
+
+    BddTest().then('it should request the selected page size and reset the current page', async () => {
+      result.onUpdateCurrentPage(1)
+      result.onUpdatePageSize(PageSizes.FOUR)
+
+      await vi.waitFor(() => expect(result.currentPageRef.value).toBe(0))
+
+      const expected = createMockedGetNationalToolsResponse({
+        page: 0,
+        pageSize: PageSizes.FOUR,
       }, 30)
 
       await vi.waitFor(() => {
@@ -308,8 +340,51 @@ BddTest().given('a usePaginatedTools composable', () => {
     })
   })
 
+  BddTest().when('enabled is false', () => {
+    let result: ReturnType<typeof mountUsePaginatedTools>
+
+    beforeEach(() => {
+      result = mountUsePaginatedTools({
+        type: EToolType.NATIONAL,
+        enabled: false,
+      })
+    })
+
+    BddTest().then('it should not fetch tools', () => {
+      expect(result.tools.value).toEqual([])
+      expect(result.pageInfo.value).toBeUndefined()
+      expect(result.isFetching.value).toBe(false)
+      expect(result.error.value).toBeNull()
+    })
+  })
+
+  BddTest().when('enabled changes from false to true', () => {
+    let result: ReturnType<typeof mountUsePaginatedTools>
+
+    beforeEach(() => {
+      result = mountUsePaginatedTools({
+        type: EToolType.NATIONAL,
+        enabled: false,
+      })
+    })
+
+    BddTest().then('it should fetch tools', async () => {
+      result.enabledRef!.value = true
+
+      const expected = createMockedGetNationalToolsResponse({
+        page: 0,
+        pageSize: PageSizes.TWELVE,
+      }, 30)
+
+      await vi.waitFor(() => {
+        expect(result.tools.value).toEqual(expected.data)
+        expect(result.pageInfo.value).toEqual(expected.page)
+      })
+    })
+  })
+
   BddTest().when('the API returns a national tools error', () => {
-    BddTest().then('it should expose the error', async () => {
+    BddTest().then('it should expose the error and return an empty list', async () => {
       server.use(getNationalToolsErrorHandler)
 
       const result = mountUsePaginatedTools({ type: EToolType.NATIONAL })
@@ -320,7 +395,7 @@ BddTest().given('a usePaginatedTools composable', () => {
   })
 
   BddTest().when('the API returns a local tools error', () => {
-    BddTest().then('it should expose the error', async () => {
+    BddTest().then('it should expose the error and return an empty list', async () => {
       server.use(getLocalToolsErrorHandler)
 
       const result = mountUsePaginatedTools({ type: EToolType.LOCAL })
@@ -331,10 +406,13 @@ BddTest().given('a usePaginatedTools composable', () => {
   })
 
   BddTest().when('the API returns an available tools error', () => {
-    BddTest().then('it should expose the error', async () => {
+    BddTest().then('it should expose the error and return an empty list', async () => {
       server.use(getAvailableToolsErrorHandler)
 
-      const result = mountUsePaginatedTools({ previewMode: true })
+      const result = mountUsePaginatedTools({
+        type: EToolType.LOCAL,
+        previewMode: true,
+      })
 
       await vi.waitFor(() => expect(result.error.value).not.toBeNull())
       expect(result.tools.value).toEqual([])
@@ -357,79 +435,39 @@ BddTest().given('a usePaginatedTools composable', () => {
     let result: ReturnType<typeof mountUsePaginatedTools>
 
     beforeEach(() => {
-      const currentPageRef = ref(0)
-      const typeRef = ref<EToolType | undefined>(undefined)
-      const previewModeRef = ref(false)
-      const pageSizeRef = ref(5)
-
-      const { result: composableResult, unmount } = mountComposable(() => usePaginatedTools({
-        currentPageRef,
-        typeRef,
-        previewModeRef,
-        pageSizeRef,
-      }), { useTanstack: true })
-
-      unmounts.push(unmount)
-
-      result = {
-        ...composableResult,
-        currentPageRef,
-        typeRef,
-        previewModeRef,
-        pageSizeRef,
-      } as ReturnType<typeof mountUsePaginatedTools>
+      result = mountUsePaginatedTools({ pageSize: 5 })
     })
 
     BddTest().then('it should use the provided pageSize in API params', async () => {
-      await vi.waitFor(() => {
-        expect(result.tools.value).toHaveLength(5)
-      })
-
-      expect(result.pageInfo.value?.pageSize).toBe(5)
-    })
-  })
-
-  BddTest().when('the pageSize changes reactively', () => {
-    let result: ReturnType<typeof mountUsePaginatedTools>
-    let pageSizeRef: Ref<number>
-
-    beforeEach(() => {
-      const currentPageRef = ref(0)
-      const typeRef = ref<EToolType | undefined>(undefined)
-      const previewModeRef = ref(false)
-      pageSizeRef = ref(PageSizes.TWELVE)
-
-      const { result: composableResult, unmount } = mountComposable(() => usePaginatedTools({
-        currentPageRef,
-        typeRef,
-        previewModeRef,
-        pageSizeRef,
-      }), { useTanstack: true })
-
-      unmounts.push(unmount)
-
-      result = {
-        ...composableResult,
-        currentPageRef,
-        typeRef,
-        previewModeRef,
-      } as ReturnType<typeof mountUsePaginatedTools>
-    })
-
-    BddTest().then('it should refetch with the new pageSize', async () => {
-      await vi.waitFor(() => {
-        expect(result.tools.value).toHaveLength(PageSizes.TWELVE)
-      })
-
-      pageSizeRef.value = 5
-
-      const expected = createMockedGetNationalToolsResponse({
+      const expected = createMockedGetLocalToolsResponse({
         page: 0,
         pageSize: 5,
+        type: undefined,
       }, 30)
 
       await vi.waitFor(() => {
-        expect(result.tools.value).toHaveLength(5)
+        expect(result.tools.value).toEqual(expected.data)
+        expect(result.pageInfo.value).toEqual(expected.page)
+      })
+    })
+  })
+
+  BddTest().when('pageSize is omitted', () => {
+    let result: ReturnType<typeof mountUsePaginatedTools>
+
+    beforeEach(() => {
+      result = mountUsePaginatedTools()
+    })
+
+    BddTest().then('it should use PageSizes.TWELVE by default', async () => {
+      const expected = createMockedGetLocalToolsResponse({
+        page: 0,
+        pageSize: PageSizes.TWELVE,
+        type: undefined,
+      }, 30)
+
+      await vi.waitFor(() => {
+        expect(result.tools.value).toEqual(expected.data)
         expect(result.pageInfo.value).toEqual(expected.page)
       })
     })
@@ -439,10 +477,13 @@ BddTest().given('a usePaginatedTools composable', () => {
     let result: ReturnType<typeof mountUsePaginatedTools>
 
     beforeEach(() => {
-      result = mountUsePaginatedTools({ currentPage: 2 })
+      result = mountUsePaginatedTools({
+        type: EToolType.NATIONAL,
+        currentPage: 2,
+      })
     })
 
-    BddTest().then('it should reset the current page on initialization', () => {
+    BddTest().then('it should reset the current page on initialization due to immediate page size watch', () => {
       expect(result.currentPageRef.value).toBe(0)
     })
   })

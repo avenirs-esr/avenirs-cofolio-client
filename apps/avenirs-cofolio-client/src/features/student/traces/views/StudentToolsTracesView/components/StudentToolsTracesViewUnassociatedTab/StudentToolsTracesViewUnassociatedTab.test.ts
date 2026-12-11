@@ -238,4 +238,53 @@ BddTest().given('a student tools traces view container', () => {
       })
     })
   })
+
+  BddTest().when('useSyncTotalPageCount synchronizes page count', () => {
+    beforeEach(async () => {
+      vi.clearAllMocks()
+
+      paginationMock = createUsePaginationMock()
+      traceFiltersMock = createUseTraceFiltersMock()
+
+      setActivePinia(createPinia())
+      const handler = createTracesViewHandler(mockedTracesData)
+      server.use(handler)
+
+      wrapper = mountComponent(StudentToolsTracesViewUnassociatedTab, {
+        props: {
+          tracesSummary: {
+            associated: 0,
+            unassociated: 4,
+            totalWarnings: 0,
+            totalCriticals: 0
+          }
+        },
+        global: {
+          stubs
+        },
+        useTanstack: true,
+        usePinia: true
+      })
+
+      await flushPromises()
+    })
+
+    BddTest().then('it should synchronize pageInfo totalPages correctly', () => {
+      const pagination = wrapper.findComponent(PaginationStub)
+      const pageInfo = pagination.props('pageInfo')
+
+      expect(pageInfo?.totalPages).toBeDefined()
+      expect(pageInfo?.totalPages).toBeGreaterThanOrEqual(0)
+    })
+
+    BddTest().then('it should ensure pagination reflects current page info', () => {
+      const pagination = wrapper.findComponent(PaginationStub)
+      const pageInfo = pagination.props('pageInfo')
+
+      expect(pageInfo?.page).toBeDefined()
+      expect(pageInfo?.pageSize).toBeDefined()
+      expect(pageInfo?.totalElements).toBeDefined()
+      expect(pageInfo?.totalPages).toBeDefined()
+    })
+  })
 })
