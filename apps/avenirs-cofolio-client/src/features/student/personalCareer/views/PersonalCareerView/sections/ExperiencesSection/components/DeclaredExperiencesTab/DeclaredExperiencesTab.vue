@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import type { AvSelectOption } from '@avenirs-esr/avenirs-dsav'
 import type { SortValue } from '@avenirs-esr/shared'
 import type { EExperienceType } from '@avenirs-esr/shared/api/avenir-esr'
 import { AvIconText } from '@avenirs-esr/avenirs-dsav'
@@ -42,10 +41,7 @@ const {
 
 const { modalOpened, openModal, closeModal } = useModal()
 
-const selectedExperienceTypes = ref<AvSelectOption[]>([])
-const experienceTypes = computed<EExperienceType[]>(() =>
-  selectedExperienceTypes.value.map(option => option.value as EExperienceType)
-)
+const experienceTypes = ref<EExperienceType[]>([])
 
 const selectedSort = ref<{ itemId: SortValue }>({ itemId: formatSortValue(ESortField.DATE, ESortOrder.DESC) })
 
@@ -67,12 +63,12 @@ const pageInfo = computed(() => data.value?.page)
 
 const i18nKey = 'student.personalCareer.views.PersonalCareerView.ExperiencesSection.DeclaredExperiencesTab'
 
-const titleWithCount = computed(() => t(`${i18nKey}.title`).concat(` (${pageInfo.value?.totalElements ?? 0})`))
+const titleWithCount = computed(() => t(`${i18nKey}.title`, { count: pageInfo.value?.totalElements ?? 0 }))
 
 useBaseApiExceptionToast(error)
 
 function resetFilters () {
-  selectedExperienceTypes.value = []
+  experienceTypes.value = []
 }
 </script>
 
@@ -98,7 +94,7 @@ function resetFilters () {
         with-sort
         @reset-filters="resetFilters"
       >
-        <ExperienceTypeMultiselect v-model="selectedExperienceTypes" />
+        <ExperienceTypeMultiselect v-model="experienceTypes" />
       </FilterEntity>
     </div>
 

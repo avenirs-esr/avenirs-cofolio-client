@@ -1,26 +1,18 @@
 import type { VueWrapper } from '@vue/test-utils'
 import { BddTest } from '@avenirs-esr/avenirs-dsav/test-utils'
-import { Entity, FilterEntityStub } from '@avenirs-esr/shared'
+import { Entity, FilterEntityStub, formatSortValue } from '@avenirs-esr/shared'
 import { EActivityThematic, EDeclaredActivityStatus, ESortField, ESortOrder } from '@avenirs-esr/shared/api/avenir-esr'
 import { mountComponent } from '@avenirs-esr/shared/test-utils/unit'
 import { flushPromises } from '@vue/test-utils'
 import { beforeEach, expect, vi } from 'vitest'
 import { ActivityThematicSelectStub } from '@/common/activities/inputs/ActivityThematicSelect/ActivityThematicSelect.stub'
 import { DeclaredActivityStatusSelectStub } from '@/common/activities/inputs/DeclaredActivityStatusSelect/DeclaredActivityStatusSelect.stub'
+import { FILTERABLE_STATUSES } from '@/features/student/activities/views/ActivitiesView/components/ActivityLibraryFilters/ActivityLibraryFilters.constants'
 import ActivityLibraryFilters from '@/features/student/activities/views/ActivitiesView/components/ActivityLibraryFilters/ActivityLibraryFilters.vue'
 
 vi.mock('lodash-es', () => ({
   debounce: (fn: (...args: unknown[]) => void) => fn,
 }))
-
-interface ActivityLibraryFiltersRefs {
-  keyword: string
-  selectedThematics: EActivityThematic[]
-  selectedStatuses: EDeclaredActivityStatus[]
-  selectedSort: {
-    itemId: string
-  }
-}
 
 BddTest().given('an activity library filters component', () => {
   let wrapper: VueWrapper<InstanceType<typeof ActivityLibraryFilters>>
@@ -43,7 +35,10 @@ BddTest().given('an activity library filters component', () => {
   const getThematicSelect = () => wrapper.findComponent(ActivityThematicSelectStub)
   const getStatusSelect = () => wrapper.findComponent(DeclaredActivityStatusSelectStub)
 
-  const getComponentRefs = () => wrapper.vm as unknown as ActivityLibraryFiltersRefs
+  const getKeyword = () => getFilterEntity().props('search')
+  const getSelectedSort = () => getFilterEntity().props('sort')
+  const getSelectedThematics = () => getThematicSelect().props('modelValue')
+  const getSelectedStatuses = () => getStatusSelect().props('modelValue')
 
   const getLastEmittedFilters = () => {
     const emitted = wrapper.emitted('update:filters')
@@ -87,8 +82,8 @@ BddTest().given('an activity library filters component', () => {
     })
 
     BddTest().then('it should configure the default sort', () => {
-      expect(getComponentRefs().selectedSort).toEqual({
-        itemId: `${ESortField.DATE}_${ESortOrder.DESC}`,
+      expect(getSelectedSort()).toEqual({
+        itemId: formatSortValue(ESortField.DATE, ESortOrder.DESC),
       })
     })
 
@@ -101,11 +96,8 @@ BddTest().given('an activity library filters component', () => {
       expect(getThematicSelect().props('multiple')).toBe(true)
     })
 
-    BddTest().then('it should only offer statuses other than consulted', () => {
-      expect(getStatusSelect().props('statuses')).toEqual(
-        Object.values(EDeclaredActivityStatus)
-          .filter(status => status !== EDeclaredActivityStatus.CONSULTED),
-      )
+    BddTest().then('it should only offer filterable statuses', () => {
+      expect(getStatusSelect().props('statuses')).toEqual(FILTERABLE_STATUSES)
     })
 
     BddTest().then('it should not emit filters on mount', () => {
@@ -119,8 +111,8 @@ BddTest().given('an activity library filters component', () => {
       await setSearch('maths')
     })
 
-    BddTest().then('it should update the keyword ref', () => {
-      expect(getComponentRefs().keyword).toBe('maths')
+    BddTest().then('it should update the keyword', () => {
+      expect(getKeyword()).toBe('maths')
     })
 
     BddTest().then('it should emit the keyword filter with the default sort', () => {
@@ -141,8 +133,8 @@ BddTest().given('an activity library filters component', () => {
       ])
     })
 
-    BddTest().then('it should update the selected thematics ref', () => {
-      expect(getComponentRefs().selectedThematics).toEqual([
+    BddTest().then('it should update the selected thematics', () => {
+      expect(getSelectedThematics()).toEqual([
         EActivityThematic.SELF_KNOWLEDGE,
         EActivityThematic.FUTURE_PLANS,
       ])
@@ -169,8 +161,8 @@ BddTest().given('an activity library filters component', () => {
       ])
     })
 
-    BddTest().then('it should update the selected statuses ref', () => {
-      expect(getComponentRefs().selectedStatuses).toEqual([
+    BddTest().then('it should update the selected statuses', () => {
+      expect(getSelectedStatuses()).toEqual([
         EDeclaredActivityStatus.IN_PROGRESS,
         EDeclaredActivityStatus.SUBMITTED_FOR_ASSESSMENT,
       ])
@@ -195,9 +187,9 @@ BddTest().given('an activity library filters component', () => {
       await setSort(`${ESortField.NAME}_${ESortOrder.ASC}`)
     })
 
-    BddTest().then('it should update the selected sort ref', () => {
-      expect(getComponentRefs().selectedSort).toEqual({
-        itemId: `${ESortField.NAME}_${ESortOrder.ASC}`,
+    BddTest().then('it should update the selected sort', () => {
+      expect(getSelectedSort()).toEqual({
+        itemId: formatSortValue(ESortField.NAME, ESortOrder.ASC),
       })
     })
 
@@ -236,17 +228,17 @@ BddTest().given('an activity library filters component', () => {
       })
 
       BddTest().then('it should reset the selected thematics and statuses', () => {
-        expect(getComponentRefs().selectedThematics).toEqual([])
-        expect(getComponentRefs().selectedStatuses).toEqual([])
+        expect(getSelectedThematics()).toEqual([])
+        expect(getSelectedStatuses()).toEqual([])
       })
 
       BddTest().then('it should preserve the keyword', () => {
-        expect(getComponentRefs().keyword).toBe('maths')
+        expect(getKeyword()).toBe('maths')
       })
 
       BddTest().then('it should preserve the selected sort', () => {
-        expect(getComponentRefs().selectedSort).toEqual({
-          itemId: `${ESortField.NAME}_${ESortOrder.ASC}`,
+        expect(getSelectedSort()).toEqual({
+          itemId: formatSortValue(ESortField.NAME, ESortOrder.ASC),
         })
       })
 

@@ -7,13 +7,11 @@ import { EDeclaredActivityStatus, ESortField, ESortOrder } from '@avenirs-esr/sh
 import { debounce } from 'lodash-es'
 import ActivityThematicSelect from '@/common/activities/inputs/ActivityThematicSelect/ActivityThematicSelect.vue'
 import DeclaredActivityStatusSelect from '@/common/activities/inputs/DeclaredActivityStatusSelect/DeclaredActivityStatusSelect.vue'
+import { FILTERABLE_STATUSES } from '@/features/student/activities/views/ActivitiesView/components/ActivityLibraryFilters/ActivityLibraryFilters.constants'
 
 const emit = defineEmits<{
   (e: 'update:filters', filters: DeclaredActivityFilters): void
 }>()
-
-const FILTERABLE_STATUSES = Object.values(EDeclaredActivityStatus)
-  .filter(status => status !== EDeclaredActivityStatus.CONSULTED)
 
 const keyword = ref('')
 const selectedThematics = ref<EActivityThematic[]>([])
