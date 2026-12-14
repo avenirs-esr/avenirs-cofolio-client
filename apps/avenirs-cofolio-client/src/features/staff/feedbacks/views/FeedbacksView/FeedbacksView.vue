@@ -46,6 +46,9 @@ const usePaginatedStaffFeedbacksParams = computed(() => ({
   fetchFn: useGetStaffFeedbacks,
 }))
 
+const areAllFeedbacksSubmitted = computed(() => sentFeedbacks.value === totalFeedbacks.value)
+const resolvedTotalFeedbacks = computed(() => areAllFeedbacksSubmitted.value ? 0 : totalFeedbacks.value)
+
 function handleSelectedActivity (activity?: ActivityFeedbacksPreviewDTO) {
   selectedActivity.value = activity
   setQueryParamValue('activityId', activity?.id)
@@ -72,7 +75,7 @@ function handleSelectedActivity (activity?: ActivityFeedbacksPreviewDTO) {
     <FeedbackActivityConsignCard :description="selectedActivity?.description" />
 
     <FeedbackStatusPicker
-      :total-feedbacks="totalFeedbacks"
+      :total-feedbacks="resolvedTotalFeedbacks"
       :new-feedbacks="newFeedbacks"
       :unprocessed-feedbacks="unprocessedFeedbacks"
       :sent-feedbacks="sentFeedbacks"
@@ -82,6 +85,8 @@ function handleSelectedActivity (activity?: ActivityFeedbacksPreviewDTO) {
     <FeedbacksTable
       :selected-status="selectedStatus"
       :use-paginated-staff-feedbacks-params="usePaginatedStaffFeedbacksParams"
+      :sent-feedbacks="sentFeedbacks"
+      :are-all-feedbacks-submitted="areAllFeedbacksSubmitted"
     />
   </div>
 </template>

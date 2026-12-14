@@ -102,6 +102,7 @@
             "title": "Filtrer mes demandes"
           },
           "FeedbacksTable": {
+            "allFeedbacksSubmitted": "Vous n'avez aucune demande de feedback à traiter pour le moment",
             "columns": {
               "activity": "Activité",
               "createdAt": "Date de réception",

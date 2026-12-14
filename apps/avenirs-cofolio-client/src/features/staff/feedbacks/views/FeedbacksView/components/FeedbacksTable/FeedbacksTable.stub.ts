@@ -15,6 +15,10 @@ export const FeedbacksTableStub = defineComponent({
       type: Object as PropType<UsePaginatedStaffFeedbacksParams>,
       required: true,
     },
+    areAllFeedbacksSubmitted: {
+      type: Boolean,
+      default: false,
+    },
     withActivity: {
       type: Boolean,
       default: true,

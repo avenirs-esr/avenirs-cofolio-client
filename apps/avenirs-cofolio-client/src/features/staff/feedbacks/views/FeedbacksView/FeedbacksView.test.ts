@@ -92,10 +92,24 @@ BddTest().given('a feedbacks view', () => {
       const dashboardCard = wrapper.findComponent(FeedbacksDashboardCardsStub)
       const statusPicker = wrapper.findComponent(FeedbackStatusPickerStub)
 
-      expect(dashboardCard.props('totalFeedbacks')).toBe(statusPicker.props('totalFeedbacks'))
       expect(dashboardCard.props('newFeedbacks')).toBe(statusPicker.props('newFeedbacks'))
       expect(dashboardCard.props('unprocessedFeedbacks')).toBe(statusPicker.props('unprocessedFeedbacks'))
       expect(dashboardCard.props('sentFeedbacks')).toBe(statusPicker.props('sentFeedbacks'))
+    })
+
+    BddTest().then('it should forward the total feedbacks to FeedbackStatusPicker, or 0 when all feedbacks are submitted', () => {
+      const dashboardCard = wrapper.findComponent(FeedbacksDashboardCardsStub)
+      const statusPicker = wrapper.findComponent(FeedbackStatusPickerStub)
+      const areAllFeedbacksSubmitted = dashboardCard.props('sentFeedbacks') === dashboardCard.props('totalFeedbacks')
+
+      expect(statusPicker.props('totalFeedbacks')).toBe(areAllFeedbacksSubmitted ? 0 : dashboardCard.props('totalFeedbacks'))
+    })
+
+    BddTest().then('it should forward whether all feedbacks are submitted to FeedbacksTable', () => {
+      const dashboardCard = wrapper.findComponent(FeedbacksDashboardCardsStub)
+      const table = wrapper.findComponent(FeedbacksTableStub)
+
+      expect(table.props('areAllFeedbacksSubmitted')).toBe(dashboardCard.props('sentFeedbacks') === dashboardCard.props('totalFeedbacks'))
     })
 
     BddTest().then('it should render FeedbacksTable with no activity selected', () => {

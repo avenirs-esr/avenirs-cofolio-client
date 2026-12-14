@@ -5,6 +5,7 @@ import type { UsePaginatedStaffFeedbacksParams, UsePaginatedStaffFeedbacksResult
 import { PageSizes } from '@avenirs-esr/avenirs-dsav'
 import { AvTableStub, BddTest } from '@avenirs-esr/avenirs-dsav/test-utils'
 import { BaseApiException, PaginationStub, QuerySuspenseStub } from '@avenirs-esr/shared'
+import { EFeedbackStatus } from '@avenirs-esr/shared/api/avenir-esr'
 import { mountComponent } from '@avenirs-esr/shared/test-utils/unit'
 import { RouterLinkStub } from '@vue/test-utils'
 import { beforeEach, expect, vi } from 'vitest'
@@ -78,7 +79,7 @@ BddTest().given('a FeedbacksTable component', () => {
     FeedbackIterationBadge: FeedbackIterationBadgeStub,
     AvTable: AvTableStub,
     Pagination: PaginationStub,
-    QuerySuspense: QuerySuspenseStub
+    QuerySuspense: QuerySuspenseStub,
   }
 
   const mountDefault = async ({ props = {}, isBelowLg = false, paginatedResult = defaultPaginatedResult }: {
@@ -121,6 +122,17 @@ BddTest().given('a FeedbacksTable component', () => {
 
     BddTest().then('it should render the table', () => {
       expect(wrapper.findComponent(AvTableStub).exists()).toBe(true)
+    })
+
+    BddTest().then('it should render QuerySuspense', () => {
+      expect(wrapper.findComponent(QuerySuspenseStub).exists()).toBe(true)
+    })
+
+    BddTest().then('it should not pass the empty state to QuerySuspense', () => {
+      const querySuspense = wrapper.findComponent(QuerySuspenseStub)
+
+      expect(querySuspense.props('isEmpty')).toBe(false)
+      expect(querySuspense.props('emptyStateMessage')).toBe('Aucun feedback')
     })
 
     BddTest().then('it should render the expected columns', () => {
@@ -203,6 +215,36 @@ BddTest().given('a FeedbacksTable component', () => {
       expect(querySuspense.props('emptyStateMessage')).toBe('Aucun feedback')
       expect(querySuspense.props('isLoading')).toBe(false)
       expect(querySuspense.props('isEmpty')).toBe(false)
+    })
+  })
+
+  BddTest().when('all feedbacks are submitted and the selected status is ALL', () => {
+    beforeEach(async () => {
+      await mountDefault({ props: { areAllFeedbacksSubmitted: true } })
+    })
+
+    BddTest().then('it should pass the all feedbacks submitted empty state to QuerySuspense', () => {
+      const querySuspense = wrapper.findComponent(QuerySuspenseStub)
+
+      expect(querySuspense.props('isEmpty')).toBe(true)
+      expect(querySuspense.props('emptyStateMessage')).toBe('Vous n\'avez aucune demande de feedback à traiter pour le moment')
+    })
+  })
+
+  BddTest().when('all feedbacks are submitted and a specific status is selected', () => {
+    beforeEach(async () => {
+      await mountDefault({ props: { areAllFeedbacksSubmitted: true, selectedStatus: EFeedbackStatus.SUBMITTED } })
+    })
+
+    BddTest().then('it should not pass the all feedbacks submitted empty state to QuerySuspense', () => {
+      const querySuspense = wrapper.findComponent(QuerySuspenseStub)
+
+      expect(querySuspense.props('isEmpty')).toBe(false)
+      expect(querySuspense.props('emptyStateMessage')).toBe('Aucun feedback')
+    })
+
+    BddTest().then('it should render the table', () => {
+      expect(wrapper.findComponent(AvTableStub).exists()).toBe(true)
     })
   })
 })

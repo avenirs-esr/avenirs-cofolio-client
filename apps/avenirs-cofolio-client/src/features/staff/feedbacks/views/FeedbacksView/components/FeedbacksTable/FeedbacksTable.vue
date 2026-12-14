@@ -18,6 +18,7 @@ export interface FeedbacksTableProps {
   emptyStateMessage?: string
   selectedStatus?: 'ALL' | EFeedbackStatus
   usePaginatedStaffFeedbacksParams: UsePaginatedStaffFeedbacksParams
+  areAllFeedbacksSubmitted?: boolean
   withActivity?: boolean
 }
 
@@ -25,6 +26,7 @@ const {
   emptyStateMessage,
   selectedStatus = 'ALL',
   usePaginatedStaffFeedbacksParams,
+  areAllFeedbacksSubmitted = false,
   withActivity = true,
 } = defineProps<FeedbacksTableProps>()
 
@@ -75,6 +77,8 @@ const WIDTH_MAP: Record<string, string | undefined> = {
   updatedAt: '15%'
 }
 
+const allFeedbacksSubmittedMessage = computed(() => t('staff.feedbacks.views.FeedbacksView.FeedbacksTable.allFeedbacksSubmitted'))
+
 const columns = computed<AvTableColumn<FeedbackStaffListItemDTO & { access?: string }>[]>(() => {
   const allColumnKeys = ['student', 'activity', 'createdAt', 'status', 'iteration', 'updatedAt'] as const
   const columnKeys = withActivity ? allColumnKeys : allColumnKeys.filter(key => key !== 'activity')
@@ -96,9 +100,9 @@ const columns = computed<AvTableColumn<FeedbackStaffListItemDTO & { access?: str
 
     <QuerySuspense
       :error="error"
-      :is-empty="rows.length === 0"
+      :is-empty="rows.length === 0 || (areAllFeedbacksSubmitted && selectedStatus === 'ALL')"
       :is-loading="isFetching"
-      :empty-state-message="emptyStateMessage"
+      :empty-state-message="(areAllFeedbacksSubmitted && selectedStatus === 'ALL') ? allFeedbacksSubmittedMessage : emptyStateMessage"
     >
       <Pagination
         v-if="pageInfo"
