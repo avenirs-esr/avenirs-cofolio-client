@@ -83,9 +83,10 @@ async function registerFeatureLocales (feature: string) {
 }
 
 async function initializeI18n () {
-  await registerFeatureLocales('terms-of-service')
-  await registerFeatureLocales('national-tools')
   await registerFeatureLocales('global-alert')
+  await registerFeatureLocales('national-tools')
+  await registerFeatureLocales('primary-institutions')
+  await registerFeatureLocales('terms-of-service')
 }
 
 function createVueI18nPlugin () {

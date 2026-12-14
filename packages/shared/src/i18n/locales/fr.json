@@ -75,6 +75,14 @@
           }
         }
       },
+      "dataDisplay": {
+        "InstitutionsTable": {
+          "columns": {
+            "name": "Nom de l'établissement",
+            "uai": "UAI"
+          }
+        }
+      },
       "interactions": {
         "buttons": {
           "FormCancelConfirmButtons": {

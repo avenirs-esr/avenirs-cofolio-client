@@ -4964,7 +4964,7 @@
         "tags": [
           "institution-admin-controller"
         ],
-        "operationId": "findAll",
+        "operationId": "findAllInstitutions",
         "parameters": [
           {
             "name": "parentId",
@@ -4980,11 +4980,7 @@
             "in": "query",
             "required": false,
             "schema": {
-              "type": "string",
-              "enum": [
-                "PRIMARY",
-                "SECONDARY"
-              ]
+              "$ref": "#/components/schemas/EInstitutionType"
             }
           },
           {
@@ -5004,7 +5000,7 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/InstitutionResponse"
+                    "$ref": "#/components/schemas/InstitutionSummaryDTO"
                   }
                 }
               }
@@ -5016,7 +5012,7 @@
         "tags": [
           "institution-admin-controller"
         ],
-        "operationId": "updateAll_1",
+        "operationId": "updateAllInstitutions",
         "parameters": [
           {
             "name": "X-ADMIN-TOKEN",
@@ -5048,7 +5044,7 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/InstitutionResponse"
+                    "$ref": "#/components/schemas/InstitutionSummaryDTO"
                   }
                 }
               }
@@ -5060,7 +5056,7 @@
         "tags": [
           "institution-admin-controller"
         ],
-        "operationId": "createAll_1",
+        "operationId": "createAllInstitutions",
         "parameters": [
           {
             "name": "X-ADMIN-TOKEN",
@@ -6799,7 +6795,7 @@
         "tags": [
           "institution-admin-controller"
         ],
-        "operationId": "findById",
+        "operationId": "findInstitutionById",
         "parameters": [
           {
             "name": "id",
@@ -6825,7 +6821,7 @@
             "content": {
               "*/*": {
                 "schema": {
-                  "$ref": "#/components/schemas/InstitutionResponse"
+                  "$ref": "#/components/schemas/InstitutionSummaryDTO"
                 }
               }
             }
@@ -11839,7 +11835,7 @@
           }
         }
       },
-      "InstitutionResponse": {
+      "InstitutionSummaryDTO": {
         "type": "object",
         "properties": {
           "id": {
@@ -11860,6 +11856,7 @@
           },
           "type": {
             "type": "string",
+            "$ref": "#/components/schemas/EInstitutionType",
             "enum": [
               "PRIMARY",
               "SECONDARY"
@@ -11876,7 +11873,15 @@
             "type": "string",
             "format": "date-time"
           }
-        }
+        },
+        "required": [
+          "createdAt",
+          "id",
+          "name",
+          "type",
+          "uai",
+          "updatedAt"
+        ]
       },
       "GroupData": {
         "type": "object",
@@ -12203,13 +12208,13 @@
           "created": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/InstitutionResponse"
+              "$ref": "#/components/schemas/InstitutionSummaryDTO"
             }
           },
           "updated": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/InstitutionResponse"
+              "$ref": "#/components/schemas/InstitutionSummaryDTO"
             }
           },
           "failed": {

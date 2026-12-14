@@ -5,6 +5,7 @@ import { useI18n } from 'vue-i18n'
 import { useRoute } from 'vue-router'
 import { ROUTES } from '@/constants'
 import { nationalToolsRoutes } from '@/features/national-tools/routes'
+import { primaryInstitutionsRoutes } from '@/features/primary-institutions/routes'
 import { termsOfServiceRoutes } from '@/features/terms-of-service/routes'
 import { isRouteActive } from '@/utils/route/route'
 
@@ -17,6 +18,13 @@ const navItems = computed(() => [
     to: ROUTES.HOME,
     text: t('global.MainNavigation.home').toUpperCase(),
     icon: MDI_ICONS.HOME_VARIANT_OUTLINE,
+  },
+  {
+    id: 'nav-primary-institutions',
+    to: ROUTES.PRIMARY_INSTITUTIONS,
+    text: t('global.MainNavigation.primaryInstitutions').toUpperCase(),
+    icon: ICONS.INSTITUTION_PRIMARY,
+    highlight: isRouteActive({ route, routes: primaryInstitutionsRoutes }),
   },
   {
     id: 'nav-national-tools',
