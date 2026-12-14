@@ -2,6 +2,7 @@ import { createRouter, createWebHistory } from 'vue-router'
 import { ROUTES } from '@/constants'
 import { globalAlertRoutes } from '@/features/global-alert/routes'
 import { nationalToolsRoutes } from '@/features/national-tools/routes'
+import { primaryInstitutionsRoutes } from '@/features/primary-institutions/routes'
 import { termsOfServiceRoutes } from '@/features/terms-of-service/routes'
 import { getPageTitle, scrollBehavior } from '@/router/router.utils'
 
@@ -9,6 +10,7 @@ const routes = [
   ...globalAlertRoutes,
   ...termsOfServiceRoutes,
   ...nationalToolsRoutes,
+  ...primaryInstitutionsRoutes,
   {
     ...ROUTES.FORBIDDEN,
     component: () => import('@/views/ForbiddenView/ForbiddenView.vue'),

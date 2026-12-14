@@ -30,6 +30,11 @@ BddTest().given('a main navigation', () => {
 
   const getAvNavigation = () => wrapper.findComponent(AvNavigationStub)
   const getNavItems = () => getAvNavigation().props('navItems')
+  const getHomeNavItem = () => getNavItems()[0]
+  const getPrimaryInstitutionsNavItem = () => getNavItems()[1]
+  const getNationalToolsNavItem = () => getNavItems()[2]
+  const getTermsOfServiceNavItem = () => getNavItems()[3]
+  const getGlobalAlertNavItem = () => getNavItems()[4]
 
   BddTest().when('the component is mounted', () => {
     beforeEach(async () => {
@@ -41,15 +46,23 @@ BddTest().given('a main navigation', () => {
     })
 
     BddTest().then('it should include home navigation item with correct properties', () => {
-      expect(getNavItems()[0]).toMatchObject({
+      expect(getHomeNavItem()).toMatchObject({
         text: 'ACCUEIL',
         to: ROUTES.HOME,
         icon: MDI_ICONS.HOME_VARIANT_OUTLINE,
       })
     })
 
+    BddTest().then('it should include primary institutions navigation item with correct properties', () => {
+      expect(getPrimaryInstitutionsNavItem()).toMatchObject({
+        text: 'ÉTABLISSEMENTS PRINCIPAUX',
+        to: ROUTES.PRIMARY_INSTITUTIONS,
+        icon: ICONS.INSTITUTION_PRIMARY,
+      })
+    })
+
     BddTest().then('it should include national tools navigation item with correct properties', () => {
-      expect(getNavItems()[1]).toMatchObject({
+      expect(getNationalToolsNavItem()).toMatchObject({
         text: 'OUTILS NATIONAUX',
         to: ROUTES.NATIONAL_TOOLS,
         icon: ICONS.TOOLS,
@@ -57,7 +70,7 @@ BddTest().given('a main navigation', () => {
     })
 
     BddTest().then('it should include terms of service navigation item with correct properties', () => {
-      expect(getNavItems()[2]).toMatchObject({
+      expect(getTermsOfServiceNavItem()).toMatchObject({
         text: 'CONDITIONS D\'UTILISATION',
         to: ROUTES.TERMS_OF_SERVICE,
         icon: MDI_ICONS.FILE_DOCUMENT_EDIT_OUTLINE,
@@ -65,7 +78,7 @@ BddTest().given('a main navigation', () => {
     })
 
     BddTest().then('it should include global alert item with correct properties', () => {
-      expect(getNavItems()[3]).toMatchObject({
+      expect(getGlobalAlertNavItem()).toMatchObject({
         text: 'ALERTE GLOBALE',
         to: ROUTES.GLOBAL_ALERT.DETAILS,
         icon: MDI_ICONS.ALERT_OUTLINE,

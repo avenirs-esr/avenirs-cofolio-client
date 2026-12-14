@@ -23,6 +23,11 @@ export const META_BREADCRUMBS = {
   NATIONAL_TOOLS: { textKey: 'global.MainNavigation.nationalTools', to: ROUTES.NATIONAL_TOOLS },
 
   /**
+   * Breadcrumb metadata for the primary institutions module.
+   */
+  PRIMARY_INSTITUTIONS: { textKey: 'global.MainNavigation.primaryInstitutions', to: ROUTES.PRIMARY_INSTITUTIONS },
+
+  /**
    * Breadcrumb metadata for the terms of service module.
    */
   TERMS_OF_SERVICE: { textKey: 'global.MainNavigation.termsOfService', to: ROUTES.TERMS_OF_SERVICE },
@@ -56,6 +61,13 @@ export const BASE_BREADCRUMBS = {
    */
   NATIONAL_TOOLS: {
     BASE: [META_BREADCRUMBS.HOME, META_BREADCRUMBS.NATIONAL_TOOLS],
+  },
+
+  /**
+   * Breadcrumb paths for the primary institutions module.
+   */
+  PRIMARY_INSTITUTIONS: {
+    BASE: [META_BREADCRUMBS.HOME, META_BREADCRUMBS.PRIMARY_INSTITUTIONS],
   },
 
   /**

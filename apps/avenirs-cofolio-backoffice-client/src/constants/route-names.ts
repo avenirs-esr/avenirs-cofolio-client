@@ -28,6 +28,11 @@ export const ROUTES = {
   NATIONAL_TOOLS: { name: 'national-tools', path: '/national-tools' },
 
   /**
+   * Route names and paths for the primary institutions module.
+   */
+  PRIMARY_INSTITUTIONS: { name: 'primary-institutions', path: '/primary-institutions' },
+
+  /**
    * Route names and paths for the terms of service module.
    */
   TERMS_OF_SERVICE: { name: 'terms-of-service', path: '/terms-of-service' },
