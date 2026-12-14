@@ -18,6 +18,7 @@ const { modalOpened, openModal, closeModal } = useModal()
 const activitiesStore = useActivitiesStore()
 
 const totalPageCountRef = ref<number>(0)
+const filters = ref<DeclaredActivityFilters>({})
 
 const {
   currentPage,
@@ -25,9 +26,7 @@ const {
   onUpdateCurrentPage,
   onUpdatePageSize,
   resetCurrentPage,
-} = usePagination(toRef(activitiesStore, 'currentPage'), toRef(activitiesStore, 'pageSizeSelected'), totalPageCountRef)
-
-const filters = ref<DeclaredActivityFilters>({})
+} = usePagination(toRef(activitiesStore, 'currentPage'), toRef(activitiesStore, 'pageSizeSelected'), totalPageCountRef, filters)
 
 const params = computed<GetDeclaredActivitiesViewParams>(() => ({
   ...filters.value,

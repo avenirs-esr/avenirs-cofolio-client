@@ -35,7 +35,19 @@ export function usePaginatedAffiliations ({
 }: UsePaginatedAffiliationsParams): UsePaginatedAffiliationsResult {
   const totalPageCountRef = ref<number>(0)
 
-  const { currentPage, pageSizeSelected, onUpdateCurrentPage, onUpdatePageSize } = usePagination(pageRef, pageSizeRef, totalPageCountRef)
+  const filters = computed(() => ({
+    keyword: keywordRef.value,
+    categories: categoriesRef.value,
+    institutionIds: institutionIdsRef.value,
+    groupIds: groupIdsRef.value,
+  }))
+
+  const {
+    currentPage,
+    pageSizeSelected,
+    onUpdateCurrentPage,
+    onUpdatePageSize
+  } = usePagination(pageRef, pageSizeRef, totalPageCountRef, filters)
 
   const params = computed<GetAffiliationsParams>(() => ({
     page: currentPage.value,

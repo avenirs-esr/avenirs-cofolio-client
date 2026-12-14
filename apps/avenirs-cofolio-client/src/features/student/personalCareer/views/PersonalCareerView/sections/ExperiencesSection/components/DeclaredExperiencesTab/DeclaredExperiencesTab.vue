@@ -31,6 +31,11 @@ const { t } = useI18n()
 const personalCareerStore = usePersonalCareerStore()
 
 const totalPageCountRef = ref<number>(0)
+const experienceTypes = ref<EExperienceType[]>([])
+
+const filters = computed(() => ({
+  experienceTypes: experienceTypes.value
+}))
 
 const {
   currentPage,
@@ -40,12 +45,11 @@ const {
 } = usePagination(
   toRef(personalCareerStore, 'declaredExperiencesCurrentPage'),
   toRef(personalCareerStore, 'declaredExperiencesPageSizeSelected'),
-  totalPageCountRef
+  totalPageCountRef,
+  filters
 )
 
 const { modalOpened, openModal, closeModal } = useModal()
-
-const experienceTypes = ref<EExperienceType[]>([])
 
 const selectedSort = ref<{ itemId: SortValue }>({ itemId: formatSortValue(ESortField.DATE, ESortOrder.DESC) })
 

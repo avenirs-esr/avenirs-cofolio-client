@@ -8,14 +8,14 @@ import { nextTick, ref } from 'vue'
 BddTest().given('an usePagination composable', () => {
   let storeCurrentPage: Ref<number>
   let storePageSizeSelected: Ref<PageSizes>
-  let totalPages: Ref<number>
+  let totalPages: Ref<number | undefined>
   let pagination: ReturnType<typeof usePagination>
 
   beforeEach(() => {
     storeCurrentPage = ref(2)
     storePageSizeSelected = ref(PageSizes.FOUR)
     totalPages = ref(10)
-    pagination = usePagination(storeCurrentPage, storePageSizeSelected)
+    pagination = usePagination(storeCurrentPage, storePageSizeSelected, totalPages)
   })
 
   BddTest().and('initial pagination state', () => {
@@ -104,11 +104,7 @@ BddTest().given('an usePagination composable', () => {
   })
 
   BddTest().and('total pages management', () => {
-    BddTest().when('totalPages is provided', () => {
-      beforeEach(() => {
-        pagination = usePagination(storeCurrentPage, storePageSizeSelected, totalPages)
-      })
-
+    BddTest().when('totalPages is updated', () => {
       BddTest().then('currentPage should be adjusted when it exceeds the last valid index', async () => {
         pagination.onUpdateCurrentPage(12)
 
@@ -146,15 +142,70 @@ BddTest().given('an usePagination composable', () => {
         expect(pagination.currentPage.value).toBe(0)
       })
 
-      BddTest().then('currentPage should not change when totalPages is undefined', () => {
-        const paginationWithoutTotalPages = usePagination(
-          storeCurrentPage,
-          storePageSizeSelected,
-        )
+      BddTest().then('currentPage should not change when totalPages becomes undefined', async () => {
+        pagination.onUpdateCurrentPage(5)
 
-        paginationWithoutTotalPages.onUpdateCurrentPage(5)
+        totalPages.value = undefined
+        await nextTick()
 
-        expect(paginationWithoutTotalPages.currentPage.value).toBe(5)
+        expect(pagination.currentPage.value).toBe(5)
+      })
+    })
+  })
+
+  BddTest().and('filters management', () => {
+    let filters: Ref<{ search: string, statuses: string[] }>
+
+    beforeEach(() => {
+      filters = ref({
+        search: '',
+        statuses: []
+      })
+
+      pagination = usePagination(storeCurrentPage, storePageSizeSelected, totalPages, filters)
+    })
+
+    BddTest().when('filters are updated', () => {
+      beforeEach(() => {
+        pagination.onUpdateCurrentPage(5)
+        filters.value = {
+          search: 'activity',
+          statuses: []
+        }
+      })
+
+      BddTest().then('currentPage should be reset to 0', async () => {
+        await nextTick()
+
+        expect(pagination.currentPage.value).toBe(0)
+        expect(storeCurrentPage.value).toBe(0)
+      })
+    })
+
+    BddTest().when('a nested filter is updated', () => {
+      beforeEach(() => {
+        pagination.onUpdateCurrentPage(5)
+        filters.value.statuses.push('SUBMITTED')
+      })
+
+      BddTest().then('currentPage should be reset to 0', async () => {
+        await nextTick()
+
+        expect(pagination.currentPage.value).toBe(0)
+        expect(storeCurrentPage.value).toBe(0)
+      })
+    })
+
+    BddTest().when('filters are not modified', () => {
+      beforeEach(() => {
+        pagination.onUpdateCurrentPage(5)
+      })
+
+      BddTest().then('currentPage should not change', async () => {
+        await nextTick()
+
+        expect(pagination.currentPage.value).toBe(5)
+        expect(storeCurrentPage.value).toBe(5)
       })
     })
   })
@@ -173,8 +224,8 @@ BddTest().given('an usePagination composable', () => {
       storePage2 = ref(3)
       storePageSize2 = ref(PageSizes.EIGHT)
 
-      pagination1 = usePagination(storePage1, storePageSize1)
-      pagination2 = usePagination(storePage2, storePageSize2)
+      pagination1 = usePagination(storePage1, storePageSize1, ref(10))
+      pagination2 = usePagination(storePage2, storePageSize2, ref(10))
     })
 
     BddTest().then('each instance should be independent', async () => {

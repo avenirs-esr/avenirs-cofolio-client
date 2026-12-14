@@ -18,17 +18,22 @@ defineProps<{
 const { t } = useI18n()
 const tracesStore = useTracesStore()
 
+const { tracesViewQueryParams, onUpdateFilters } = useTraceFilters({ isAssociated: false })
+
+const traceFilter = computed(() => tracesViewQueryParams.traceFilter.value)
+
 const {
   currentPage,
   pageSizeSelected,
   onUpdateCurrentPage,
   onUpdatePageSize,
   resetCurrentPage
-} = usePagination(toRef(tracesStore, 'unassociatedCurrentPage'), toRef(tracesStore, 'unassociatedPageSizeSelected'), toRef(tracesStore, 'unassociatedTotalPages'))
-
-const { tracesViewQueryParams, onUpdateFilters } = useTraceFilters({ isAssociated: false })
-
-const traceFilter = computed(() => tracesViewQueryParams.traceFilter.value)
+} = usePagination(
+  toRef(tracesStore, 'unassociatedCurrentPage'),
+  toRef(tracesStore, 'unassociatedPageSizeSelected'),
+  toRef(tracesStore, 'unassociatedTotalPages'),
+  traceFilter
+)
 const params = computed(() => ({
   ...tracesViewQueryParams.params.value,
   page: currentPage.value,

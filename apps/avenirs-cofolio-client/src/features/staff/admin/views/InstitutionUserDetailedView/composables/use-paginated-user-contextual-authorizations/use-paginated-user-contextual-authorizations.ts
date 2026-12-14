@@ -33,7 +33,16 @@ export function usePaginatedUserContextualAuthorizations ({
 }: UsePaginatedUserContextualAuthorizationsParams): UsePaginatedUserContextualAuthorizationsResult {
   const totalPageCountRef = ref<number>(0)
 
-  const { currentPage, pageSizeSelected, onUpdateCurrentPage, onUpdatePageSize } = usePagination(currentPageRef, pageSizeRef, totalPageCountRef)
+  const filters = computed(() => ({
+    entityType: entityTypeRef.value,
+  }))
+
+  const {
+    currentPage,
+    pageSizeSelected,
+    onUpdateCurrentPage,
+    onUpdatePageSize
+  } = usePagination(currentPageRef, pageSizeRef, totalPageCountRef, filters)
 
   const params = computed(() => ({
     page: currentPage.value,

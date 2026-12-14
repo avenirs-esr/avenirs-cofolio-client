@@ -1,4 +1,6 @@
+import type { PageInfoDTO } from '@avenirs-esr/shared/api/avenir-esr'
 import type { VueWrapper } from '@vue/test-utils'
+import type { ComputedRef } from 'vue'
 import { AvIconTextStub, BddTest } from '@avenirs-esr/avenirs-dsav/test-utils'
 import { LoaderStub, PaginationStub, QuerySuspenseStub } from '@avenirs-esr/shared'
 import { EActivityThematic, EDeclaredActivityStatus, ESortField, ESortOrder, getGetDeclaredActivitiesViewUrl } from '@avenirs-esr/shared/api/avenir-esr'
@@ -238,6 +240,33 @@ BddTest().given('an activity library tab', () => {
 
     BddTest().then('it should not render the pagination', () => {
       expect(getPagination().exists()).toBe(false)
+    })
+  })
+
+  BddTest().when('useSyncTotalPageCount synchronizes page count', () => {
+    let pageInfoRef: ComputedRef<PageInfoDTO | undefined>
+
+    beforeEach(async () => {
+      mountWith()
+
+      await vi.waitFor(() => {
+        expect(getPagination().exists()).toBe(true)
+      })
+
+      pageInfoRef = computed(() => getPagination().props('pageInfo'))
+    })
+
+    BddTest().then('it should synchronize pageInfo totalPages correctly', () => {
+      expect(pageInfoRef.value?.totalPages).toBeDefined()
+      expect(pageInfoRef.value?.totalPages).toBeGreaterThanOrEqual(0)
+    })
+
+    BddTest().then('it should ensure pagination reflects current page info', () => {
+      const pageInfo = getPagination().props('pageInfo')
+      expect(pageInfo?.page).toBeDefined()
+      expect(pageInfo?.pageSize).toBeDefined()
+      expect(pageInfo?.totalElements).toBeDefined()
+      expect(pageInfo?.totalPages).toBeDefined()
     })
   })
 })
