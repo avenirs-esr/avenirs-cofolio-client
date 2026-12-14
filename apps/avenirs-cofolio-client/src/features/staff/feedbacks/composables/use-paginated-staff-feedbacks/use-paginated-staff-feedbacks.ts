@@ -33,7 +33,17 @@ export interface UsePaginatedStaffFeedbacksResult {
 export function usePaginatedStaffFeedbacks ({ currentPageRef, pageSizeRef, selectedActivityIdRef, selectedStatusRef, fetchFn }: UsePaginatedStaffFeedbacksParams): UsePaginatedStaffFeedbacksResult {
   const totalPageCountRef = ref<number>(0)
 
-  const { currentPage, pageSizeSelected, onUpdateCurrentPage, onUpdatePageSize } = usePagination(currentPageRef, pageSizeRef, totalPageCountRef)
+  const filters = computed(() => ({
+    activityId: selectedActivityIdRef?.value,
+    status: selectedStatusRef?.value === 'ALL' ? undefined : selectedStatusRef?.value
+  }))
+
+  const {
+    currentPage,
+    pageSizeSelected,
+    onUpdateCurrentPage,
+    onUpdatePageSize
+  } = usePagination(currentPageRef, pageSizeRef, totalPageCountRef, filters)
 
   const statuses = computed(() => {
     if (!selectedStatusRef || selectedStatusRef.value === 'ALL') {

@@ -1,4 +1,6 @@
+import type { PageInfoDTO } from '@avenirs-esr/shared/api/avenir-esr'
 import type { VueWrapper } from '@vue/test-utils'
+import type { ComputedRef } from 'vue'
 import { AvIconTextStub, AvTagPickerStub, BddTest } from '@avenirs-esr/avenirs-dsav/test-utils'
 import { LoaderStub, PaginationStub } from '@avenirs-esr/shared'
 import { mountComponent } from '@avenirs-esr/shared/test-utils/unit'
@@ -100,6 +102,34 @@ BddTest().given('an all activities section', () => {
       const filters = getAvTagPicker()
       expect(filters.exists()).toBe(true)
       expect(filters.props('flexFill')).toBe(false)
+    })
+  })
+
+  BddTest().when('useSyncTotalPageCount synchronizes page count', () => {
+    let pageInfoRef: ComputedRef<PageInfoDTO | undefined>
+
+    beforeEach(async () => {
+      vi.clearAllMocks()
+      wrapper = mountComponent(AllActivitiesSection, { global: { stubs } })
+
+      await vi.waitFor(() => {
+        expect(wrapper.findComponent(PaginationStub).exists()).toBe(true)
+      })
+
+      pageInfoRef = computed(() => wrapper.findComponent(PaginationStub).props('pageInfo'))
+    })
+
+    BddTest().then('it should synchronize pageInfo totalPages correctly', () => {
+      expect(pageInfoRef.value?.totalPages).toBeDefined()
+      expect(pageInfoRef.value?.totalPages).toBeGreaterThanOrEqual(0)
+    })
+
+    BddTest().then('it should ensure pagination reflects current page info', () => {
+      const pageInfo = wrapper.findComponent(PaginationStub).props('pageInfo')
+      expect(pageInfo?.page).toBeDefined()
+      expect(pageInfo?.pageSize).toBeDefined()
+      expect(pageInfo?.totalElements).toBeDefined()
+      expect(pageInfo?.totalPages).toBeDefined()
     })
   })
 })

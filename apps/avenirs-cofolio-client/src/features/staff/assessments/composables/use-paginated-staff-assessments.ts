@@ -34,7 +34,16 @@ export function usePaginatedStaffAssessments ({
 }: UsePaginatedStaffAssessmentsParams): UsePaginatedStaffAssessmentsResult {
   const totalPageCountRef = ref<number>(0)
 
-  const { currentPage, pageSizeSelected, onUpdateCurrentPage, onUpdatePageSize } = usePagination(currentPageRef, pageSizeRef, totalPageCountRef)
+  const filters = computed(() => ({
+    statuses: statusesRef.value,
+  }))
+
+  const {
+    currentPage,
+    pageSizeSelected,
+    onUpdateCurrentPage,
+    onUpdatePageSize
+  } = usePagination(currentPageRef, pageSizeRef, totalPageCountRef, filters)
 
   const params: ComputedRef<GetDeclaredActivitiesToAssessParams> = computed(() => ({
     statuses: statusesRef.value,

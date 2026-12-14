@@ -15,14 +15,17 @@ const activitiesStore = useActivitiesStore()
 const { isMobile } = useAvBreakpoints()
 
 const totalPageCountRef = ref<number>(0)
+const selectedThematic = ref<EActivityThematic | undefined>(EActivityThematic.SELF_KNOWLEDGE)
+
+const filters = computed(() => ({
+  thematic: selectedThematic.value
+}))
 
 const {
   currentPage,
   onUpdateCurrentPage,
   onUpdatePageSize
-} = usePagination(toRef(activitiesStore, 'currentPage'), toRef(PageSizes.TWELVE), totalPageCountRef)
-
-const selectedThematic = ref<EActivityThematic | undefined>(EActivityThematic.SELF_KNOWLEDGE)
+} = usePagination(toRef(activitiesStore, 'currentPage'), toRef(PageSizes.TWELVE), totalPageCountRef, filters)
 
 function onSelectThematic (thematic: AvTagPickerOption) {
   if (selectedThematic.value !== thematic.value) {

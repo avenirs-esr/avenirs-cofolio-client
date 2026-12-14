@@ -11,17 +11,23 @@ import TraceFilterContainer from '@/features/student/traces/views/StudentToolsTr
 const { t } = useI18n()
 const tracesStore = useTracesStore()
 
+const { tracesViewQueryParams, onUpdateFilters } = useTraceFilters({ isAssociated: true })
+
+const traceFilter = computed(() => tracesViewQueryParams.traceFilter.value)
+
 const {
   currentPage,
   pageSizeSelected,
   onUpdateCurrentPage,
   onUpdatePageSize,
   resetCurrentPage
-} = usePagination(toRef(tracesStore, 'associatedCurrentPage'), toRef(tracesStore, 'associatedPageSizeSelected'), toRef(tracesStore, 'associatedTotalPages'))
+} = usePagination(
+  toRef(tracesStore, 'associatedCurrentPage'),
+  toRef(tracesStore, 'associatedPageSizeSelected'),
+  toRef(tracesStore, 'associatedTotalPages'),
+  traceFilter
+)
 
-const { tracesViewQueryParams, onUpdateFilters } = useTraceFilters({ isAssociated: true })
-
-const traceFilter = computed(() => tracesViewQueryParams.traceFilter.value)
 const params = computed(() => ({
   ...tracesViewQueryParams.params.value,
   page: currentPage.value,
