@@ -18,9 +18,6 @@
           "ActivityAssessmentStudentInformation": {
             "submittedAt": "Soumise le {date}"
           },
-          "AssessmentAssociatedElementSummaryCard": {
-            "title": "Récapitulatif des éléments associés ({count})"
-          },
           "AssessmentManagementFloatingPanel": {
             "draft": {
               "notSaved": "Brouillon non enregistré\u00A0: le stockage du navigateur est indisponible",

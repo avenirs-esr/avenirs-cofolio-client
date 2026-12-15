@@ -18,7 +18,8 @@ import {
   mockedAssessmentDetailsSent,
   mockedAssessmentDetailsValidationOnly,
   mockedAssessmentDetailsWithAssociations,
-  mockedAssessmentDetailsWithoutAssociations
+  mockedAssessmentDetailsWithoutAssociations,
+  mockedAssessmentDetailsWithSubAssociations
 } from '@/__mocks__/fixtures/staffs/assessments.fixtures'
 
 export const getDeclaredActivitiesToAssessHandler = http.get(
@@ -72,6 +73,7 @@ export const getAssessmentDetailsHandler = http.get(
       mockedAssessmentDetailsValidationOnly,
       mockedAssessmentDetailsSent,
       mockedAssessmentDetailsWithoutAssociations,
+      mockedAssessmentDetailsWithSubAssociations,
     ].find(details => details.declaredActivityId === params.declaredActivityId)
 
     if (assessmentDetails) {

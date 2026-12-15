@@ -1,6 +1,6 @@
-import type { DeclaredActivityAssessmentDetailsDTO, DeclaredActivityToAssessDTO, PagedResponseDeclaredActivityToAssessDTO } from '@avenirs-esr/shared/api/avenir-esr'
+import type { DeclaredActivityAssessmentDetailsDTO, DeclaredActivityAssociationsDTO, DeclaredActivityToAssessDTO, PagedResponseDeclaredActivityToAssessDTO, SubActivityAssociationsDTO } from '@avenirs-esr/shared/api/avenir-esr'
 import { EActivityAssessmentStatus, EActivityAssessmentType, EDeclaredActivityStatus } from '@avenirs-esr/shared/api/avenir-esr'
-import { mockedActivityContentWithEnrolledStudent1 } from '@/__mocks__/fixtures/staffs/activities.fixtures'
+import { mockedActivityContentWithEnrolledStudent1, mockedActivityContentWithSubActivitiesAndEnrolledStudents } from '@/__mocks__/fixtures/staffs/activities.fixtures'
 import { declaredExperienceViewDTOFixture } from '@/__mocks__/fixtures/student'
 import { createMockedSkillProgressDetailsDTO } from '@/__mocks__/fixtures/student/skills.fixtures'
 import { mockedTraceDetailedWithFile } from '@/__mocks__/fixtures/student/traces.fixtures'
@@ -44,6 +44,41 @@ export const mockedAssessmentDetailsWithoutAssociations: DeclaredActivityAssessm
     declaredExperiences: [],
     subAssociations: []
   }
+}
+
+function associationsToSubAssociations (subActivityId: string, associations: DeclaredActivityAssociationsDTO): SubActivityAssociationsDTO {
+  function toSubActivityElement<T extends { id: string }> (element: T): T {
+    return {
+      ...element,
+      id: `sub-${element.id}`,
+    }
+  }
+
+  return {
+    subActivityId,
+    traces: associations.traces.map(toSubActivityElement),
+    skillProgresses: associations.skillProgresses.map(toSubActivityElement),
+    declaredExperiences: associations.declaredExperiences.map(toSubActivityElement),
+  }
+}
+
+export const mockedAssessmentDetailsWithSubAssociations: DeclaredActivityAssessmentDetailsDTO = {
+  ...mockedAssessmentDetailsWithAssociations,
+  declaredActivityId: 'assessment-with-sub-associations',
+  activity: {
+    ...mockedActivityContentWithSubActivitiesAndEnrolledStudents,
+    enableReflection: true,
+    assessment: { comment: true, grade: 20 }
+  },
+  associations: {
+    ...mockedAssessmentDetailsWithAssociations.associations,
+    subAssociations: [
+      associationsToSubAssociations(
+        mockedActivityContentWithSubActivitiesAndEnrolledStudents.subActivities[0].id,
+        mockedAssessmentDetailsWithAssociations.associations
+      )
+    ]
+  },
 }
 
 export const mockedAssessmentDetailsCommentOnly: DeclaredActivityAssessmentDetailsDTO = {

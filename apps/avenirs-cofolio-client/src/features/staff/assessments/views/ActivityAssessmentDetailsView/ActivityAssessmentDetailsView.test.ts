@@ -7,14 +7,18 @@ import { mountComponent } from '@avenirs-esr/shared/test-utils/unit'
 import { flushPromises } from '@vue/test-utils'
 import { http, HttpResponse } from 'msw'
 import { beforeEach, expect } from 'vitest'
-import { mockedAssessmentDetailsWithAssociations, mockedAssessmentDetailsWithoutAssociations } from '@/__mocks__/fixtures/staffs/assessments.fixtures'
+import {
+  mockedAssessmentDetailsWithAssociations,
+  mockedAssessmentDetailsWithoutAssociations,
+  mockedAssessmentDetailsWithSubAssociations
+} from '@/__mocks__/fixtures/staffs/assessments.fixtures'
 import { server } from '@/__mocks__/msw/server'
 import { ActivityDetailsDrawerStub } from '@/common/activities/components/ActivityDetailsDrawer/ActivityDetailsDrawer.stub'
+import {
+  AssociatedElementSummaryCardStub
+} from '@/common/associations/components/AssociatedElementSummaryCard/AssociatedElementSummaryCard.stub'
 import { ROUTES } from '@/common/constants/route-names'
 import ActivityAssessmentDetailsView from '@/features/staff/assessments/views/ActivityAssessmentDetailsView/ActivityAssessmentDetailsView.vue'
-import {
-  AssessmentAssociatedElementSummaryCardStub
-} from '@/features/staff/assessments/views/ActivityAssessmentDetailsView/components/cards/AssessmentAssociatedElementSummaryCard/AssessmentAssociatedElementSummaryCard.stub'
 import {
   ActivityAssessmentStudentInformationStub
 } from '@/features/staff/assessments/views/ActivityAssessmentDetailsView/components/dataDisplay/ActivityAssessmentStudentInformation/ActivityAssessmentStudentInformation.stub'
@@ -48,7 +52,7 @@ BddTest().given('an activity assessment details view', () => {
     ActivityDetailsDrawer: ActivityDetailsDrawerStub,
     ActivityAssessmentStudentInformation: ActivityAssessmentStudentInformationStub,
     StudentPerspectiveCard: StudentPerspectiveCardStub,
-    AssessmentAssociatedElementSummaryCard: AssessmentAssociatedElementSummaryCardStub,
+    AssociatedElementSummaryCard: AssociatedElementSummaryCardStub,
     AssessmentManagementFloatingPanel: AssessmentManagementFloatingPanelStub,
   }
 
@@ -102,11 +106,13 @@ BddTest().given('an activity assessment details view', () => {
       expect(studentPerspectiveCard.props('perspective')).toBe(mockedAssessmentDetailsWithAssociations.reflexion)
     })
 
-    BddTest().then('it should render the associated element summary card with the associations', () => {
-      const associatedElementSummaryCard = wrapper.findComponent(AssessmentAssociatedElementSummaryCardStub)
+    BddTest().then('it should render the associated element summary card with the activity title, the associations and the sub-activities', () => {
+      const associatedElementSummaryCard = wrapper.findComponent(AssociatedElementSummaryCardStub)
 
       expect(associatedElementSummaryCard.exists()).toBe(true)
+      expect(associatedElementSummaryCard.props('activityTitle')).toBe(mockedAssessmentDetailsWithAssociations.activity.title)
       expect(associatedElementSummaryCard.props('associations')).toEqual(mockedAssessmentDetailsWithAssociations.associations)
+      expect(associatedElementSummaryCard.props('subActivities')).toEqual(mockedAssessmentDetailsWithAssociations.activity.subActivities)
     })
 
     BddTest().then('it should render the assessment management floating panel', () => {
@@ -156,8 +162,25 @@ BddTest().given('an activity assessment details view', () => {
       expect(wrapper.findComponent(StudentPerspectiveCardStub).exists()).toBe(false)
     })
 
-    BddTest().then('it should not render the associated element summary card', () => {
-      expect(wrapper.findComponent(AssessmentAssociatedElementSummaryCardStub).exists()).toBe(false)
+    BddTest().then('it should render the associated element summary card with the empty associations', () => {
+      const associatedElementSummaryCard = wrapper.findComponent(AssociatedElementSummaryCardStub)
+
+      expect(associatedElementSummaryCard.exists()).toBe(true)
+      expect(associatedElementSummaryCard.props('associations')).toEqual(mockedAssessmentDetailsWithoutAssociations.associations)
+    })
+  })
+
+  BddTest().when('the component is mounted with a submission having sub-activity associations', () => {
+    beforeEach(async () => {
+      await mountWith(mockedAssessmentDetailsWithSubAssociations.declaredActivityId)
+    })
+
+    BddTest().then('it should render the associated element summary card with the sub-activities and their associations', () => {
+      const associatedElementSummaryCard = wrapper.findComponent(AssociatedElementSummaryCardStub)
+
+      expect(associatedElementSummaryCard.props('activityTitle')).toBe(mockedAssessmentDetailsWithSubAssociations.activity.title)
+      expect(associatedElementSummaryCard.props('associations')).toEqual(mockedAssessmentDetailsWithSubAssociations.associations)
+      expect(associatedElementSummaryCard.props('subActivities')).toEqual(mockedAssessmentDetailsWithSubAssociations.activity.subActivities)
     })
   })
 
@@ -220,7 +243,7 @@ BddTest().given('an activity assessment details view', () => {
     })
 
     BddTest().then('it should not render the associated element summary card', () => {
-      expect(wrapper.findComponent(AssessmentAssociatedElementSummaryCardStub).exists()).toBe(false)
+      expect(wrapper.findComponent(AssociatedElementSummaryCardStub).exists()).toBe(false)
     })
 
     BddTest().then('it should not render the activity details drawer', () => {
