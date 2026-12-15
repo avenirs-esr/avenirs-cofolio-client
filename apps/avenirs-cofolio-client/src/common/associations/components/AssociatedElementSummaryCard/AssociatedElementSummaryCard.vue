@@ -4,7 +4,7 @@ import type {
   SubActivityAssociationsDTO,
   SubActivityOverviewDTO
 } from '@avenirs-esr/shared/api/avenir-esr'
-import type { FeedbackAssociatedElement } from '@/common/associations/types/feedback.types'
+import type { DetailedAssociatedElement } from '@/common/associations/types/associations.types'
 import { AvAccordion, AvAccordionsGroup, AvIconText } from '@avenirs-esr/avenirs-dsav'
 import { Card, ICONS, QuerySuspense } from '@avenirs-esr/shared'
 import { EAssociationContextType } from '@avenirs-esr/shared/api/avenir-esr'
@@ -24,14 +24,14 @@ interface AssociatedElementSection {
   title: string
   icon?: string
   numberIndicator?: number
-  elements: FeedbackAssociatedElement[]
+  elements: DetailedAssociatedElement[]
 }
 
 const { activityTitle, associations, subActivities } = defineProps<AssociatedElementSummaryCardProps>()
 const { t } = useI18n()
-const selectedElement = ref<FeedbackAssociatedElement>()
+const selectedElement = ref<DetailedAssociatedElement>()
 
-function toAssociatedElements (associations?: DeclaredActivityAssociationsDTO | SubActivityAssociationsDTO): FeedbackAssociatedElement[] {
+function toAssociatedElements (associations?: DeclaredActivityAssociationsDTO | SubActivityAssociationsDTO): DetailedAssociatedElement[] {
   if (!associations) {
     return []
   }
@@ -71,7 +71,7 @@ const sections = computed<AssociatedElementSection[]>(() => {
 
 const associationsCount = computed(() => sections.value.reduce((count, section) => count + section.elements.length, 0))
 
-function handleShowDetails (element: FeedbackAssociatedElement) {
+function handleShowDetails (element: DetailedAssociatedElement) {
   selectedElement.value = element
 }
 
@@ -86,7 +86,7 @@ function closeDetailsDrawer () {
     border-color="var(--other-border-skill-card)"
     collapsible
     :collapsed="false"
-    data-testid="feedback-associated-elements-card"
+    data-testid="associated-elements-card"
   >
     <template #title>
       <div class="av-flex-fill">
@@ -98,7 +98,7 @@ function closeDetailsDrawer () {
           :text="t('global.associations.components.AssociatedElementSummaryCard.title', { count: associationsCount })"
           text-color="var(--text1)"
           gap="var(--spacing-sm)"
-          data-testid="feedback-associated-elements-card-title"
+          data-testid="associated-elements-card-title"
         />
       </div>
     </template>
@@ -110,7 +110,7 @@ function closeDetailsDrawer () {
         :title="section.title"
         :number-indicator="section.numberIndicator"
         :icon="section.icon"
-        data-testid="feedback-associated-elements-accordion"
+        data-testid="associated-elements-accordion"
         :data-key="section.key"
       >
         <QuerySuspense
@@ -121,7 +121,7 @@ function closeDetailsDrawer () {
             <AssociatedElementCard
               v-for="element in section.elements"
               :key="element.data.id"
-              :feedback-associated-element="element"
+              :associated-element="element"
               @show-details="handleShowDetails"
             />
           </div>
@@ -132,7 +132,7 @@ function closeDetailsDrawer () {
 
   <AssociatedElementDetailsDrawer
     v-if="selectedElement"
-    :feedback-associated-element="selectedElement"
+    :associated-element="selectedElement"
     @close="closeDetailsDrawer"
   />
 </template>

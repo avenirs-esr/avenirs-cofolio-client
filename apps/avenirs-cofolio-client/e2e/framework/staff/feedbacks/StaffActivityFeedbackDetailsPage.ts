@@ -24,12 +24,12 @@ export class StaffActivityFeedbackDetailsPage extends BasePage {
     return this.page.locator('[data-testid="student-perspective-card"][data-collapsed="false"]')
   }
 
-  private getFeedbackAssociatedElementsCard () {
-    return this.page.getByTestId('feedback-associated-elements-card')
+  private getAssociatedElementsCard () {
+    return this.page.getByTestId('associated-elements-card')
   }
 
-  private getFeedbackAssociatedElementsCardExpanded () {
-    return this.page.locator('[data-testid="feedback-associated-elements-card"][data-collapsed="false"]')
+  private getAssociatedElementsCardExpanded () {
+    return this.page.locator('[data-testid="associated-elements-card"][data-collapsed="false"]')
   }
 
   private getAssociatedElementCard () {
@@ -67,12 +67,12 @@ export class StaffActivityFeedbackDetailsPage extends BasePage {
 
   @Then('the feedback associated elements card is visible')
   async verifyFeedbackAssociatedElementsCardVisible () {
-    await expect(this.getFeedbackAssociatedElementsCard()).toBeVisible()
+    await expect(this.getAssociatedElementsCard()).toBeVisible()
   }
 
   @Then('the feedback associated elements card is expanded by default')
   async verifyFeedbackAssociatedElementsCardExpandedByDefault () {
-    await expect(this.getFeedbackAssociatedElementsCardExpanded()).toBeVisible()
+    await expect(this.getAssociatedElementsCardExpanded()).toBeVisible()
   }
 
   @Then('the feedback associated elements card contains at least one element')

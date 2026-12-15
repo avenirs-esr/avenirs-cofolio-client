@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { FeedbackAssociatedElement } from '@/common/associations/types/feedback.types'
+import type { DetailedAssociatedElement } from '@/common/associations/types/associations.types'
 import { Drawer } from '@avenirs-esr/shared'
 import { EAssociationContextType } from '@avenirs-esr/shared/api/avenir-esr'
 import { useI18n } from 'vue-i18n'
@@ -8,10 +8,10 @@ import DeclaredExperienceDetails from '@/features/student/personalCareer/views/D
 import { StudentTraceDetails } from '@/features/student/traces'
 
 export interface AssociatedElementDetailsDrawerProps {
-  feedbackAssociatedElement: FeedbackAssociatedElement
+  associatedElement: DetailedAssociatedElement
 }
 
-const { feedbackAssociatedElement } = defineProps<AssociatedElementDetailsDrawerProps>()
+const { associatedElement } = defineProps<AssociatedElementDetailsDrawerProps>()
 
 const emit = defineEmits<{
   (event: 'close'): void
@@ -25,12 +25,12 @@ const detailsDisplayProps = {
 }
 
 const currentComponentDefinition = computed(() => {
-  switch (feedbackAssociatedElement.type) {
+  switch (associatedElement.type) {
     case EAssociationContextType.TRACE:
       return {
         component: StudentTraceDetails,
         props: {
-          trace: feedbackAssociatedElement.data,
+          trace: associatedElement.data,
           ...detailsDisplayProps,
         },
       }
@@ -38,7 +38,7 @@ const currentComponentDefinition = computed(() => {
       return {
         component: DeclaredSkillDetails,
         props: {
-          declaredSkillProgressDetails: feedbackAssociatedElement.data,
+          declaredSkillProgressDetails: associatedElement.data,
           ...detailsDisplayProps
         },
       }
@@ -46,7 +46,7 @@ const currentComponentDefinition = computed(() => {
       return {
         component: DeclaredExperienceDetails,
         props: {
-          declaredExperienceDetails: feedbackAssociatedElement.data,
+          declaredExperienceDetails: associatedElement.data,
           ...detailsDisplayProps
         },
       }
@@ -59,13 +59,13 @@ const currentComponentDefinition = computed(() => {
 })
 
 const title = computed<string>(() => {
-  switch (feedbackAssociatedElement.type) {
+  switch (associatedElement.type) {
     case EAssociationContextType.TRACE:
-      return t('global.associations.components.AssociatedElementDetailsDrawer.traceTitle', { traceTitle: feedbackAssociatedElement.data.title })
+      return t('global.associations.components.AssociatedElementDetailsDrawer.traceTitle', { traceTitle: associatedElement.data.title })
     case EAssociationContextType.DECLARED_SKILL:
-      return t('global.associations.components.AssociatedElementDetailsDrawer.declaredSkillTitle', { declaredSkillTitle: feedbackAssociatedElement.data.title })
+      return t('global.associations.components.AssociatedElementDetailsDrawer.declaredSkillTitle', { declaredSkillTitle: associatedElement.data.title })
     case EAssociationContextType.DECLARED_EXPERIENCE:
-      return t('global.associations.components.AssociatedElementDetailsDrawer.declaredExperienceTitle', { declaredExperienceTitle: feedbackAssociatedElement.data.title })
+      return t('global.associations.components.AssociatedElementDetailsDrawer.declaredExperienceTitle', { declaredExperienceTitle: associatedElement.data.title })
     default:
       return ''
   }

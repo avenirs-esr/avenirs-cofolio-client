@@ -107,7 +107,7 @@ BddTest().given('a AssociatedElementSummaryCard component', () => {
 
     BddTest().then('it should render the activity associated elements in the correct order', () => {
       const activityCards = getAccordionCards(0)
-      const renderedOrder = activityCards.map(card => contextOrder.indexOf(card.props('feedbackAssociatedElement').type))
+      const renderedOrder = activityCards.map(card => contextOrder.indexOf(card.props('associatedElement').type))
 
       expect(activityCards).toHaveLength(activityAssociationsCount)
       expect(renderedOrder).toEqual([...renderedOrder].sort((a, b) => a - b))
@@ -117,7 +117,7 @@ BddTest().given('a AssociatedElementSummaryCard component', () => {
       const subActivityCards = getAccordionCards(1)
 
       expect(subActivityCards).toHaveLength(firstSubAssociationCount)
-      expect(subActivityCards[0].props('feedbackAssociatedElement')).toEqual({
+      expect(subActivityCards[0].props('associatedElement')).toEqual({
         type: EAssociationContextType.TRACE,
         data: firstSubAssociation.traces[0],
       })
@@ -132,14 +132,14 @@ BddTest().given('a AssociatedElementSummaryCard component', () => {
 
     BddTest().then('it should open then close the drawer for each associated element', async () => {
       for (const card of getAssociatedElementCards()) {
-        const element = card.props('feedbackAssociatedElement')
+        const element = card.props('associatedElement')
 
         card.vm.$emit('show-details', element)
         await vi.waitFor(() => expect(getAssociatedElementDetailsDrawer().exists()).toBe(true))
 
         const drawer = getAssociatedElementDetailsDrawer()
 
-        expect(drawer.props('feedbackAssociatedElement')).toEqual(element)
+        expect(drawer.props('associatedElement')).toEqual(element)
 
         drawer.vm.$emit('close')
         await vi.waitFor(() => expect(drawer.exists()).toBe(false))
