@@ -3,13 +3,6 @@
     "activities": {
       "activity": "Activité",
       "badges": {
-        "associatedElementType": {
-          "DECLARED_ACTIVITY": "Activité",
-          "DECLARED_EXPERIENCE": "Expérience",
-          "DECLARED_PROGRAM": "Formation",
-          "DECLARED_SKILL": "Compétence",
-          "TRACE": "Trace"
-        },
         "declaredStatuses": {
           "CONSULTED": "Consultée",
           "COMPLETED": "Terminée",
@@ -83,6 +76,31 @@
       }
     },
     "application": "Application",
+    "associations": {
+      "badges": {
+        "associatedElementType": {
+          "DECLARED_ACTIVITY": "Activité",
+          "DECLARED_EXPERIENCE": "Expérience",
+          "DECLARED_PROGRAM": "Formation",
+          "DECLARED_SKILL": "Compétence",
+          "TRACE": "Trace"
+        }
+      },
+      "components": {
+        "AssociatedElementDetailsDrawer": {
+          "declaredExperienceTitle": "Détails de l'expérience\u00A0: {declaredExperienceTitle}",
+          "declaredSkillTitle": "Détails de la compétence\u00A0: {declaredSkillTitle}",
+          "drawerLabel": "Détail de l'élément associé",
+          "traceTitle": "Détails de la trace\u00A0: {traceTitle}"
+        },
+        "AssociatedElementSummaryCard": {
+          "activityTitle": "Activité \"{title}\" ({count})",
+          "emptyState": "Aucun élément associé",
+          "subActivityTitle": "Sous-activité \"{title}\" ({count})",
+          "title": "Récapitulatif des éléments associés ({count})"
+        }
+      }
+    },
     "audio": "Audio",
     "other": "Autre | Autres",
     "AvAutoComplete": {

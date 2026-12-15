@@ -1,4 +1,4 @@
-import type { FeedbackAssociatedElement } from '@/features/staff/feedbacks/types/feedback.types'
+import type { FeedbackAssociatedElement } from '@/common/associations/types/feedback.types'
 import { BddTest } from '@avenirs-esr/avenirs-dsav/test-utils'
 import { EAssociationContextType } from '@avenirs-esr/shared/api/avenir-esr'
 import { createMockedSkillProgressDetailsDTO } from '@/__mocks__/fixtures/student/skills.fixtures'

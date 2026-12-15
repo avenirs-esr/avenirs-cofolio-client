@@ -1,5 +1,5 @@
 import type { TraceDetailDTO } from '@avenirs-esr/shared/api/avenir-esr'
-import type { FeedbackAssociatedElement } from '@/features/staff/feedbacks/types/feedback.types'
+import type { FeedbackAssociatedElement } from '@/common/associations/types/feedback.types'
 import { EAssociationContextType } from '@avenirs-esr/shared/api/avenir-esr'
 
 export function isFeedbackTraceWithFile (element: FeedbackAssociatedElement): element is { type: EAssociationContextType.TRACE, data: TraceDetailDTO } {

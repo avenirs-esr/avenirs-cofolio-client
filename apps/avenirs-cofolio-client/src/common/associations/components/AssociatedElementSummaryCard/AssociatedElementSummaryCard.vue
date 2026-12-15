@@ -4,14 +4,14 @@ import type {
   SubActivityAssociationsDTO,
   SubActivityOverviewDTO
 } from '@avenirs-esr/shared/api/avenir-esr'
-import type { FeedbackAssociatedElement } from '@/features/staff/feedbacks/types/feedback.types'
+import type { FeedbackAssociatedElement } from '@/common/associations/types/feedback.types'
 import { AvAccordion, AvAccordionsGroup, AvIconText } from '@avenirs-esr/avenirs-dsav'
 import { Card, ICONS, QuerySuspense } from '@avenirs-esr/shared'
 import { EAssociationContextType } from '@avenirs-esr/shared/api/avenir-esr'
 import { useI18n } from 'vue-i18n'
-import AssociatedElementCard from '@/features/staff/feedbacks/views/FeedbacksView/components/cards/AssociatedElementCard/AssociatedElementCard.vue'
+import AssociatedElementCard from '@/common/associations/components/AssociatedElementCard/AssociatedElementCard.vue'
 import AssociatedElementDetailsDrawer
-  from '@/features/staff/feedbacks/views/FeedbacksView/components/drawers/AssociatedElementDetailsDrawer/AssociatedElementDetailsDrawer.vue'
+  from '@/common/associations/components/AssociatedElementDetailsDrawer/AssociatedElementDetailsDrawer.vue'
 
 export interface AssociatedElementSummaryCardProps {
   activityTitle: string
@@ -47,7 +47,7 @@ const sections = computed<AssociatedElementSection[]>(() => {
   const activityElements = toAssociatedElements(associations)
   const activitySection: AssociatedElementSection = {
     key: 'activity',
-    title: t('staff.feedbacks.cards.AssociatedElementSummaryCard.activityTitle', { title: activityTitle, count: activityElements.length }),
+    title: t('global.associations.components.AssociatedElementSummaryCard.activityTitle', { title: activityTitle, count: activityElements.length }),
     icon: ICONS.ACTIVITY,
     elements: activityElements,
   }
@@ -57,7 +57,7 @@ const sections = computed<AssociatedElementSection[]>(() => {
     const elements = toAssociatedElements(subAssociations)
     return {
       key: subActivity.id,
-      title: t('staff.feedbacks.cards.AssociatedElementSummaryCard.subActivityTitle', {
+      title: t('global.associations.components.AssociatedElementSummaryCard.subActivityTitle', {
         title: subActivity.title,
         count: elements.length,
       }),
@@ -95,7 +95,7 @@ function closeDetailsDrawer () {
           typography-class="n4"
           :icon="ICONS.ASSOCIATIONS"
           icon-color="var(--dark-background-primary1)"
-          :text="t('staff.feedbacks.cards.AssociatedElementSummaryCard.title', { count: associationsCount })"
+          :text="t('global.associations.components.AssociatedElementSummaryCard.title', { count: associationsCount })"
           text-color="var(--text1)"
           gap="var(--spacing-sm)"
           data-testid="feedback-associated-elements-card-title"
@@ -115,7 +115,7 @@ function closeDetailsDrawer () {
       >
         <QuerySuspense
           :is-empty="section.elements.length === 0"
-          :empty-state-message="t('staff.feedbacks.cards.AssociatedElementSummaryCard.emptyState')"
+          :empty-state-message="t('global.associations.components.AssociatedElementSummaryCard.emptyState')"
         >
           <div class="av-col av-gap-sm">
             <AssociatedElementCard

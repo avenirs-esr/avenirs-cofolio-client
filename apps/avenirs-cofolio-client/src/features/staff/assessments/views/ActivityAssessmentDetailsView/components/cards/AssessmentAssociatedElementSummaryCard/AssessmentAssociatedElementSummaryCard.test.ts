@@ -5,10 +5,10 @@ import { EAssociationContextType } from '@avenirs-esr/shared/api/avenir-esr'
 import { mountComponent } from '@avenirs-esr/shared/test-utils/unit'
 import { beforeEach, expect, vi } from 'vitest'
 import { mockedAssessmentDetailsWithAssociations } from '@/__mocks__/fixtures/staffs/assessments.fixtures'
+import { AssociatedElementCardStub } from '@/common/associations/components/AssociatedElementCard/AssociatedElementCard.stub'
+import { AssociatedElementDetailsDrawerStub } from '@/common/associations/components/AssociatedElementDetailsDrawer/AssociatedElementDetailsDrawer.stub'
 import AssessmentAssociatedElementSummaryCard
   from '@/features/staff/assessments/views/ActivityAssessmentDetailsView/components/cards/AssessmentAssociatedElementSummaryCard/AssessmentAssociatedElementSummaryCard.vue'
-import { AssociatedElementCardStub } from '@/features/staff/feedbacks/views/FeedbacksView/components/cards/AssociatedElementCard/AssociatedElementCard.stub'
-import { AssociatedElementDetailsDrawerStub } from '@/features/staff/feedbacks/views/FeedbacksView/components/drawers/AssociatedElementDetailsDrawer/AssociatedElementDetailsDrawer.stub'
 
 const TITLE = 'Récapitulatif des éléments associés ({count})'
 

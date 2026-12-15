@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { FeedbackAssociatedElement } from '@/features/staff/feedbacks/types/feedback.types'
+import type { FeedbackAssociatedElement } from '@/common/associations/types/feedback.types'
 import { Drawer } from '@avenirs-esr/shared'
 import { EAssociationContextType } from '@avenirs-esr/shared/api/avenir-esr'
 import { useI18n } from 'vue-i18n'
@@ -61,11 +61,11 @@ const currentComponentDefinition = computed(() => {
 const title = computed<string>(() => {
   switch (feedbackAssociatedElement.type) {
     case EAssociationContextType.TRACE:
-      return t('staff.feedbacks.views.FeedbacksView.AssociatedElementDetailsDrawer.traceTitle', { traceTitle: feedbackAssociatedElement.data.title })
+      return t('global.associations.components.AssociatedElementDetailsDrawer.traceTitle', { traceTitle: feedbackAssociatedElement.data.title })
     case EAssociationContextType.DECLARED_SKILL:
-      return t('staff.feedbacks.views.FeedbacksView.AssociatedElementDetailsDrawer.declaredSkillTitle', { declaredSkillTitle: feedbackAssociatedElement.data.title })
+      return t('global.associations.components.AssociatedElementDetailsDrawer.declaredSkillTitle', { declaredSkillTitle: feedbackAssociatedElement.data.title })
     case EAssociationContextType.DECLARED_EXPERIENCE:
-      return t('staff.feedbacks.views.FeedbacksView.AssociatedElementDetailsDrawer.declaredExperienceTitle', { declaredExperienceTitle: feedbackAssociatedElement.data.title })
+      return t('global.associations.components.AssociatedElementDetailsDrawer.declaredExperienceTitle', { declaredExperienceTitle: feedbackAssociatedElement.data.title })
     default:
       return ''
   }
@@ -81,7 +81,7 @@ function handleClose () {
 <template>
   <Drawer
     :show="show"
-    :aria-label="t('staff.feedbacks.views.FeedbacksView.AssociatedElementDetailsDrawer.drawerLabel')"
+    :aria-label="t('global.associations.components.AssociatedElementDetailsDrawer.drawerLabel')"
     :confirm-cancel-props="{ cancelLabel: t('global.buttons.exit') }"
     close-on-click-outside
     @close="handleClose"

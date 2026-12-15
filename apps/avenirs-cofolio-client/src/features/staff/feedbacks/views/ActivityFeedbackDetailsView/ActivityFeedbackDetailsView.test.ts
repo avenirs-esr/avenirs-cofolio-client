@@ -6,14 +6,14 @@ import { flushPromises } from '@vue/test-utils'
 import { beforeEach, expect } from 'vitest'
 import { mockedFeedbackDetailsWithAssociations, mockedFeedbackDetailsWithSubAssociations } from '@/__mocks__/fixtures/staffs/feedbacks.fixtures'
 import { ActivityDetailsDrawerStub } from '@/common/activities/components/ActivityDetailsDrawer/ActivityDetailsDrawer.stub'
+import {
+  AssociatedElementSummaryCardStub
+} from '@/common/associations/components/AssociatedElementSummaryCard/AssociatedElementSummaryCard.stub'
 import { ROUTES } from '@/common/constants/route-names'
 import { StudentPerspectiveCardStub } from '@/features/staff/feedbacks/components/cards/StudentPerspectiveCard/StudentPerspectiveCard.stub'
 import ActivityFeedbackDetailsView from '@/features/staff/feedbacks/views/ActivityFeedbackDetailsView/ActivityFeedbackDetailsView.vue'
 import { FeedbackManagementFloatingPanelStub } from '@/features/staff/feedbacks/views/ActivityFeedbackDetailsView/components/overlays/FeedbackManagementFloatingPanel/FeedbackManagementFloatingPanel.stub'
 import { ActivityFeedbackStudentSelectStub } from '@/features/staff/feedbacks/views/ActivityFeedbackDetailsView/components/selects/ActivityFeedbackStudentSelect/ActivityFeedbackStudentSelect.stub'
-import {
-  AssociatedElementSummaryCardStub
-} from '@/features/staff/feedbacks/views/FeedbacksView/components/cards/AssociatedElementSummaryCard/AssociatedElementSummaryCard.stub'
 
 const route = reactive<{ name: string, path: string, params: { feedbackId: string } }>({
   name: ROUTES.STAFF.STUDENT_TRACKING.ACTIVITY_FEEDBACK.name,
