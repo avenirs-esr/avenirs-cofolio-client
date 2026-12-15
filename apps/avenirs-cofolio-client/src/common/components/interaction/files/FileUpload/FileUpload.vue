@@ -12,6 +12,9 @@ export interface FileUploadProps extends Omit<
   'deleteButtonLabel'
   | 'countLabel'
   | 'filePillDownloadPrefixLabel'
+  | 'filePillRenamePrefixLabel'
+  | 'filePillConfirmRenameLabel'
+  | 'filePillCancelRenameLabel'
   | 'filePillDeletePrefixLabel'
   | 'confirmDeleteModalTitle'
   | 'confirmDeleteModalConfirmLabel'
@@ -29,6 +32,7 @@ defineSlots<{
 }>()
 
 const modelValue = defineModel<File[] | null>()
+const pendingFileNames = defineModel<string[]>('pendingFileNames', { default: () => [] })
 
 const { t, locale } = useI18n()
 const attrs = useAttrs()
@@ -70,6 +74,9 @@ const avFileUploadProps: ComputedRef<AvFileUploadProps> = computed(() => ({
   deleteButtonLabel: (modelValue.value ?? []).length > 1 ? t('global.buttons.deleteAll') : t('global.buttons.delete'),
   countLabel: t('global.information.FileUpload.countLabel', { count: (modelValue.value ?? []).length }),
   filePillDownloadPrefixLabel: t('global.buttons.download'),
+  filePillRenamePrefixLabel: t('global.buttons.rename'),
+  filePillConfirmRenameLabel: t('global.buttons.confirm'),
+  filePillCancelRenameLabel: t('global.buttons.cancel'),
   filePillDeletePrefixLabel: t('global.buttons.delete'),
   validMessage: validMessage.value,
   error: errors.value,
@@ -106,6 +113,7 @@ function handleMaxFilesError () {
 <template>
   <AvFileUpload
     ref="avFileUpload"
+    v-model:pending-file-names="pendingFileNames"
     v-bind="avFileUploadProps"
     :model-value="modelValue"
     @update:model-value="onFilesUpdate"
