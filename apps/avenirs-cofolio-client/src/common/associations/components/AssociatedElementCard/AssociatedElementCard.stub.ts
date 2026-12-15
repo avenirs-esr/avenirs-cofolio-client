@@ -1,12 +1,12 @@
 import type { PropType } from 'vue'
-import type { FeedbackAssociatedElement } from '@/common/associations/types/feedback.types'
+import type { DetailedAssociatedElement } from '@/common/associations/types/associations.types'
 
 export const AssociatedElementCardStub = defineComponent({
   name: 'AssociatedElementCard',
   template: '<div data-testid="associated-element-card-stub"></div>',
   props: {
-    feedbackAssociatedElement: {
-      type: Object as PropType<FeedbackAssociatedElement>,
+    associatedElement: {
+      type: Object as PropType<DetailedAssociatedElement>,
       required: true,
     },
   },

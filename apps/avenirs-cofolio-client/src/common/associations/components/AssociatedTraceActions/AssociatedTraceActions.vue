@@ -8,11 +8,11 @@ import { useI18n } from 'vue-i18n'
 import { downloadBlob } from '@/common/utils/download/download'
 import { useToasterStore } from '@/store'
 
-export interface FeedbackTraceActionsProps {
+export interface AssociatedTraceActionsProps {
   trace: TraceDetailDTO
 }
 
-const { trace } = defineProps<FeedbackTraceActionsProps>()
+const { trace } = defineProps<AssociatedTraceActionsProps>()
 
 const { t } = useI18n()
 const { getErrorMessage } = useApiErrors()
@@ -46,7 +46,7 @@ function downloadAttachment () {
     :icon="MDI_ICONS.DOWNLOAD_OUTLINE"
     :label="t('global.buttons.download')"
     :icon-only="isMobile"
-    data-testid="feedback-trace-actions-download-button"
+    data-testid="associated-trace-actions-download-button"
     @click.stop="downloadAttachment"
   />
   <AvButton
@@ -54,6 +54,6 @@ function downloadAttachment () {
     :label="t('global.buttons.access')"
     :href="trace.link"
     :icon-only="isMobile"
-    data-testid="feedback-trace-actions-link-button"
+    data-testid="associated-trace-actions-link-button"
   />
 </template>

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { DeclaredActivityAssociationsDTO } from '@avenirs-esr/shared/api/avenir-esr'
-import type { FeedbackAssociatedElement } from '@/common/associations/types/feedback.types'
+import type { DetailedAssociatedElement } from '@/common/associations/types/associations.types'
 import { AvIconText } from '@avenirs-esr/avenirs-dsav'
 import { Card, ICONS } from '@avenirs-esr/shared'
 import { EAssociationContextType } from '@avenirs-esr/shared/api/avenir-esr'
@@ -15,9 +15,9 @@ export interface AssessmentAssociatedElementSummaryCardProps {
 
 const { associations } = defineProps<AssessmentAssociatedElementSummaryCardProps>()
 const { t } = useI18n()
-const selectedElement = ref<FeedbackAssociatedElement>()
+const selectedElement = ref<DetailedAssociatedElement>()
 
-const associatedElements = computed<FeedbackAssociatedElement[]>(() => {
+const associatedElements = computed<DetailedAssociatedElement[]>(() => {
   const traces = associations.traces.map(trace => ({
     type: EAssociationContextType.TRACE as const,
     data: trace,
@@ -36,7 +36,7 @@ const associatedElements = computed<FeedbackAssociatedElement[]>(() => {
   return [...traces, ...skills, ...experiences]
 })
 
-function handleShowDetails (element: FeedbackAssociatedElement) {
+function handleShowDetails (element: DetailedAssociatedElement) {
   selectedElement.value = element
 }
 
@@ -69,7 +69,7 @@ function closeDetailsDrawer () {
       <AssociatedElementCard
         v-for="element in associatedElements"
         :key="element.data.id"
-        :feedback-associated-element="element"
+        :associated-element="element"
         @show-details="handleShowDetails"
       />
     </div>
@@ -77,7 +77,7 @@ function closeDetailsDrawer () {
 
   <AssociatedElementDetailsDrawer
     v-if="selectedElement"
-    :feedback-associated-element="selectedElement"
+    :associated-element="selectedElement"
     @close="closeDetailsDrawer"
   />
 </template>

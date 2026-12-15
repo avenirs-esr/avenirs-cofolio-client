@@ -1,5 +1,5 @@
 import type { AssociatedElementDetailsDrawerProps } from '@/common/associations/components/AssociatedElementDetailsDrawer/AssociatedElementDetailsDrawer.vue'
-import type { FeedbackAssociatedElement } from '@/common/associations/types/feedback.types'
+import type { DetailedAssociatedElement } from '@/common/associations/types/associations.types'
 import { BddTest } from '@avenirs-esr/avenirs-dsav/test-utils'
 import { DrawerStub } from '@avenirs-esr/shared'
 import { EAssociationContextType } from '@avenirs-esr/shared/api/avenir-esr'
@@ -17,17 +17,17 @@ const TRACE_TITLE = 'Détails de la trace\u00A0: {title}'
 const SKILL_TITLE = 'Détails de la compétence\u00A0: {title}'
 const EXPERIENCE_TITLE = 'Détails de l\'expérience\u00A0: {title}'
 
-const mockedFeedbackTrace: FeedbackAssociatedElement = {
+const mockedFeedbackTrace: DetailedAssociatedElement = {
   type: EAssociationContextType.TRACE,
   data: mockedTraceDetailedWithFile,
 }
 
-const mockedFeedbackDeclaredSkill: FeedbackAssociatedElement = {
+const mockedFeedbackDeclaredSkill: DetailedAssociatedElement = {
   type: EAssociationContextType.DECLARED_SKILL,
   data: createMockedSkillProgressDetailsDTO('declared-skill-drawer'),
 }
 
-const mockedFeedbackDeclaredExperience: FeedbackAssociatedElement = {
+const mockedFeedbackDeclaredExperience: DetailedAssociatedElement = {
   type: EAssociationContextType.DECLARED_EXPERIENCE,
   data: declaredExperienceViewDTOFixture,
 }
@@ -45,7 +45,7 @@ BddTest().given('an AssociatedElementDetailsDrawer component', () => {
   const mountWith = (props: Partial<AssociatedElementDetailsDrawerProps> = {}) => {
     wrapper = mountComponent(AssociatedElementDetailsDrawer, {
       props: {
-        feedbackAssociatedElement: mockedFeedbackTrace,
+        associatedElement: mockedFeedbackTrace,
         ...props
       },
       global: { stubs },
@@ -119,7 +119,7 @@ BddTest().given('an AssociatedElementDetailsDrawer component', () => {
 
   BddTest().when('a declared skill is selected', () => {
     beforeEach(() => {
-      mountWith({ feedbackAssociatedElement: mockedFeedbackDeclaredSkill })
+      mountWith({ associatedElement: mockedFeedbackDeclaredSkill })
     })
 
     BddTest().then('it should display the drawer', () => {
@@ -145,7 +145,7 @@ BddTest().given('an AssociatedElementDetailsDrawer component', () => {
 
   BddTest().when('a declared experience is selected', () => {
     beforeEach(() => {
-      mountWith({ feedbackAssociatedElement: mockedFeedbackDeclaredExperience })
+      mountWith({ associatedElement: mockedFeedbackDeclaredExperience })
     })
 
     BddTest().then('it should display the drawer', () => {

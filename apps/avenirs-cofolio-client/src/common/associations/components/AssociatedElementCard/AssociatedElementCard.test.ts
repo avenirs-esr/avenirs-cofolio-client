@@ -1,5 +1,5 @@
 import type { VueWrapper } from '@vue/test-utils'
-import type { FeedbackAssociatedElement } from '@/common/associations/types/feedback.types'
+import type { DetailedAssociatedElement } from '@/common/associations/types/associations.types'
 import { AvButtonStub, AvCardStub, BddTest } from '@avenirs-esr/avenirs-dsav/test-utils'
 import { EAssociationContextType } from '@avenirs-esr/shared/api/avenir-esr'
 import { mountComponent } from '@avenirs-esr/shared/test-utils/unit'
@@ -8,7 +8,7 @@ import { createMockedSkillProgressDetailsDTO } from '@/__mocks__/fixtures/studen
 import { mockedTraceDetailedWithFile, mockedTraceDetailedWithLink } from '@/__mocks__/fixtures/student/traces.fixtures'
 import { AssociatedElementTypeBadgeStub } from '@/common/associations/badges/AssociatedElementTypeBadge/AssociatedElementTypeBadge.stub'
 import AssociatedElementCard from '@/common/associations/components/AssociatedElementCard/AssociatedElementCard.vue'
-import { FeedbackTraceActionsStub } from '@/common/associations/components/FeedbackTraceActions/FeedbackTraceActions.stub'
+import { AssociatedTraceActionsStub } from '@/common/associations/components/AssociatedTraceActions/AssociatedTraceActions.stub'
 
 const mockIsMobile = ref(false)
 
@@ -20,16 +20,16 @@ vi.mock('@avenirs-esr/avenirs-dsav', async (importOriginal) => {
   }
 })
 
-const mockedFeedbackTraceWithFile: FeedbackAssociatedElement = {
+const mockedFeedbackTraceWithFile: DetailedAssociatedElement = {
   type: EAssociationContextType.TRACE,
   data: mockedTraceDetailedWithFile,
 }
-const mockedFeedbackTraceWithLink: FeedbackAssociatedElement = {
+const mockedFeedbackTraceWithLink: DetailedAssociatedElement = {
   type: EAssociationContextType.TRACE,
   data: mockedTraceDetailedWithLink,
 }
 
-const mockedFeedbackDeclaredSkill: FeedbackAssociatedElement = {
+const mockedFeedbackDeclaredSkill: DetailedAssociatedElement = {
   type: EAssociationContextType.DECLARED_SKILL,
   data: createMockedSkillProgressDetailsDTO('declared-skill-card'),
 }
@@ -38,7 +38,7 @@ const stubs = {
   AvButton: AvButtonStub,
   AvCard: AvCardStub,
   AssociatedElementTypeBadge: AssociatedElementTypeBadgeStub,
-  FeedbackTraceActions: FeedbackTraceActionsStub,
+  AssociatedTraceActions: AssociatedTraceActionsStub,
 }
 
 BddTest().given('an AssociatedElementCard component', () => {
@@ -51,7 +51,7 @@ BddTest().given('an AssociatedElementCard component', () => {
   BddTest().when('the element is a TRACE with a file attachment', () => {
     beforeEach(() => {
       wrapper = mountComponent(AssociatedElementCard, {
-        props: { feedbackAssociatedElement: mockedFeedbackTraceWithFile },
+        props: { associatedElement: mockedFeedbackTraceWithFile },
         global: { stubs },
       })
     })
@@ -70,8 +70,8 @@ BddTest().given('an AssociatedElementCard component', () => {
       expect(wrapper.text()).toContain(mockedFeedbackTraceWithFile.data.title)
     })
 
-    BddTest().then('it should render FeedbackTraceActions', () => {
-      expect(wrapper.findComponent(FeedbackTraceActionsStub).exists()).toBe(true)
+    BddTest().then('it should render AssociatedTraceActions', () => {
+      expect(wrapper.findComponent(AssociatedTraceActionsStub).exists()).toBe(true)
     })
 
     BddTest().then('it should render the show details button', () => {
@@ -89,7 +89,7 @@ BddTest().given('an AssociatedElementCard component', () => {
     beforeEach(() => {
       mockIsMobile.value = true
       wrapper = mountComponent(AssociatedElementCard, {
-        props: { feedbackAssociatedElement: mockedFeedbackTraceWithFile },
+        props: { associatedElement: mockedFeedbackTraceWithFile },
         global: { stubs },
       })
     })
@@ -103,7 +103,7 @@ BddTest().given('an AssociatedElementCard component', () => {
   BddTest().when('showDetailsButton prop is false', () => {
     beforeEach(() => {
       wrapper = mountComponent(AssociatedElementCard, {
-        props: { feedbackAssociatedElement: mockedFeedbackTraceWithFile, showDetailsButton: false },
+        props: { associatedElement: mockedFeedbackTraceWithFile, showDetailsButton: false },
         global: { stubs },
       })
     })
@@ -116,20 +116,20 @@ BddTest().given('an AssociatedElementCard component', () => {
   BddTest().when('the element is a TRACE with a link', () => {
     beforeEach(() => {
       wrapper = mountComponent(AssociatedElementCard, {
-        props: { feedbackAssociatedElement: mockedFeedbackTraceWithLink },
+        props: { associatedElement: mockedFeedbackTraceWithLink },
         global: { stubs },
       })
     })
 
-    BddTest().then('it should render FeedbackTraceActions', () => {
-      expect(wrapper.findComponent(FeedbackTraceActionsStub).exists()).toBe(true)
+    BddTest().then('it should render AssociatedTraceActions', () => {
+      expect(wrapper.findComponent(AssociatedTraceActionsStub).exists()).toBe(true)
     })
   })
 
   BddTest().when('the element is a DECLARED_SKILL', () => {
     beforeEach(() => {
       wrapper = mountComponent(AssociatedElementCard, {
-        props: { feedbackAssociatedElement: mockedFeedbackDeclaredSkill },
+        props: { associatedElement: mockedFeedbackDeclaredSkill },
         global: { stubs },
       })
     })
@@ -140,8 +140,8 @@ BddTest().given('an AssociatedElementCard component', () => {
       expect(badge.props('associatedElementType')).toBe(EAssociationContextType.DECLARED_SKILL)
     })
 
-    BddTest().then('it should not render FeedbackTraceActions', () => {
-      expect(wrapper.findComponent(FeedbackTraceActionsStub).exists()).toBe(false)
+    BddTest().then('it should not render AssociatedTraceActions', () => {
+      expect(wrapper.findComponent(AssociatedTraceActionsStub).exists()).toBe(false)
     })
   })
 })

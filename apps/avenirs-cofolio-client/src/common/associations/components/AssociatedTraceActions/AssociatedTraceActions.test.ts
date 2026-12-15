@@ -4,7 +4,7 @@ import { flushPromises } from '@vue/test-utils'
 import { mockAddErrorMessage } from 'tests/mocks'
 import { beforeEach, expect, vi } from 'vitest'
 import { mockedTraceDetailedWithFile, mockedTraceDetailedWithLink } from '@/__mocks__/fixtures/student/traces.fixtures'
-import FeedbackTraceActions from '@/common/associations/components/FeedbackTraceActions/FeedbackTraceActions.vue'
+import AssociatedTraceActions from '@/common/associations/components/AssociatedTraceActions/AssociatedTraceActions.vue'
 
 vi.mock('@/store', async (importOriginal) => {
   const actual = await importOriginal<typeof import('@/store')>()
@@ -31,8 +31,8 @@ const traceWithLink = mockedTraceDetailedWithLink
 
 const stubs = { AvButton: AvButtonStub }
 
-BddTest().given('a FeedbackTraceActions component', () => {
-  let wrapper: ReturnType<typeof mountComponent<typeof FeedbackTraceActions>>
+BddTest().given('an AssociatedTraceActions component', () => {
+  let wrapper: ReturnType<typeof mountComponent<typeof AssociatedTraceActions>>
 
   beforeEach(() => {
     vi.clearAllMocks()
@@ -41,22 +41,22 @@ BddTest().given('a FeedbackTraceActions component', () => {
 
   BddTest().when('the trace has a file attachment', () => {
     beforeEach(() => {
-      wrapper = mountComponent(FeedbackTraceActions, {
+      wrapper = mountComponent(AssociatedTraceActions, {
         props: { trace: traceWithFile },
         global: { stubs },
       })
     })
 
     BddTest().then('it should render the download button', () => {
-      expect(wrapper.find('[data-testid="feedback-trace-actions-download-button"]').exists()).toBe(true)
+      expect(wrapper.find('[data-testid="associated-trace-actions-download-button"]').exists()).toBe(true)
     })
 
     BddTest().then('it should not render the link button', () => {
-      expect(wrapper.find('[data-testid="feedback-trace-actions-link-button"]').exists()).toBe(false)
+      expect(wrapper.find('[data-testid="associated-trace-actions-link-button"]').exists()).toBe(false)
     })
 
     BddTest().then('it should trigger the download when download button is clicked', async () => {
-      await wrapper.find('[data-testid="feedback-trace-actions-download-button"]').trigger('click')
+      await wrapper.find('[data-testid="associated-trace-actions-download-button"]').trigger('click')
       await flushPromises()
       expect(mockAddErrorMessage).not.toHaveBeenCalled()
     })
@@ -64,22 +64,22 @@ BddTest().given('a FeedbackTraceActions component', () => {
 
   BddTest().when('the trace has a link', () => {
     beforeEach(() => {
-      wrapper = mountComponent(FeedbackTraceActions, {
+      wrapper = mountComponent(AssociatedTraceActions, {
         props: { trace: traceWithLink },
         global: { stubs },
       })
     })
 
     BddTest().then('it should render the link button', () => {
-      expect(wrapper.find('[data-testid="feedback-trace-actions-link-button"]').exists()).toBe(true)
+      expect(wrapper.find('[data-testid="associated-trace-actions-link-button"]').exists()).toBe(true)
     })
 
     BddTest().then('it should not render the download button', () => {
-      expect(wrapper.find('[data-testid="feedback-trace-actions-download-button"]').exists()).toBe(false)
+      expect(wrapper.find('[data-testid="associated-trace-actions-download-button"]').exists()).toBe(false)
     })
 
     BddTest().then('it should pass href and security attributes for external link opening', () => {
-      const linkButton = wrapper.find('[data-testid="feedback-trace-actions-link-button"]')
+      const linkButton = wrapper.find('[data-testid="associated-trace-actions-link-button"]')
       expect(linkButton.attributes('href')).toBe(traceWithLink.link)
     })
 
@@ -94,7 +94,7 @@ BddTest().given('a FeedbackTraceActions component', () => {
     })
 
     BddTest().then('it should render the download button as icon only', () => {
-      wrapper = mountComponent(FeedbackTraceActions, {
+      wrapper = mountComponent(AssociatedTraceActions, {
         props: { trace: traceWithFile },
         global: { stubs },
       })
@@ -102,7 +102,7 @@ BddTest().given('a FeedbackTraceActions component', () => {
     })
 
     BddTest().then('it should render the link button as icon only', () => {
-      wrapper = mountComponent(FeedbackTraceActions, {
+      wrapper = mountComponent(AssociatedTraceActions, {
         props: { trace: traceWithLink },
         global: { stubs },
       })

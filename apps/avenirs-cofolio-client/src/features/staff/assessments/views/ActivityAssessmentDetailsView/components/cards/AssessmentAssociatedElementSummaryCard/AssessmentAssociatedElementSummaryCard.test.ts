@@ -54,21 +54,21 @@ BddTest().given('an AssessmentAssociatedElementSummaryCard component', () => {
     })
 
     BddTest().then('it should render associated elements in the correct order', () => {
-      const types = new Set(getAssociatedElementCards().map(card => card.props('feedbackAssociatedElement').type))
+      const types = new Set(getAssociatedElementCards().map(card => card.props('associatedElement').type))
       const renderedOrder = [...types].map(type => CONTEXT_ORDER.indexOf(type))
       expect(renderedOrder).toEqual([...renderedOrder].sort((a, b) => a - b))
     })
 
     BddTest().then('it should open then close the drawer for each associated element type', async () => {
       for (const card of getAssociatedElementCards()) {
-        const element = card.props('feedbackAssociatedElement')
+        const element = card.props('associatedElement')
 
         card.vm.$emit('show-details', element)
         await vi.waitFor(() => expect(getAssociatedElementDetailsDrawer().exists()).toBe(true))
 
         const drawer = getAssociatedElementDetailsDrawer()
 
-        expect(drawer.props('feedbackAssociatedElement')).toEqual(element)
+        expect(drawer.props('associatedElement')).toEqual(element)
 
         drawer.vm.$emit('close')
         await vi.waitFor(() => expect(drawer.exists()).toBe(false))

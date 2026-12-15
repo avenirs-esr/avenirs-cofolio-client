@@ -1,36 +1,36 @@
 <script setup lang="ts">
 import type { TraceDetailDTO } from '@avenirs-esr/shared/api/avenir-esr'
-import type { FeedbackAssociatedElement } from '@/common/associations/types/feedback.types'
+import type { DetailedAssociatedElement } from '@/common/associations/types/associations.types'
 import { AvButton, CUIDA_ICONS, useAvBreakpoints } from '@avenirs-esr/avenirs-dsav'
 import { Card } from '@avenirs-esr/shared'
 import { EAssociationContextType } from '@avenirs-esr/shared/api/avenir-esr'
 import { useI18n } from 'vue-i18n'
 import AssociatedElementTypeBadge from '@/common/associations/badges/AssociatedElementTypeBadge/AssociatedElementTypeBadge.vue'
-import FeedbackTraceActions from '@/common/associations/components/FeedbackTraceActions/FeedbackTraceActions.vue'
+import AssociatedTraceActions from '@/common/associations/components/AssociatedTraceActions/AssociatedTraceActions.vue'
 
 export interface AssociatedElementCardProps {
-  feedbackAssociatedElement: FeedbackAssociatedElement
+  associatedElement: DetailedAssociatedElement
   showDetailsButton?: boolean
 }
 
-const { feedbackAssociatedElement, showDetailsButton = true } = defineProps<AssociatedElementCardProps>()
+const { associatedElement, showDetailsButton = true } = defineProps<AssociatedElementCardProps>()
 
 const emit = defineEmits<{
-  (event: 'showDetails', element: FeedbackAssociatedElement): void
+  (event: 'showDetails', element: DetailedAssociatedElement): void
 }>()
 
 const { t } = useI18n()
 const { isMobile } = useAvBreakpoints()
 
 const traceData = computed(() =>
-  feedbackAssociatedElement.type === EAssociationContextType.TRACE
-    ? (feedbackAssociatedElement.data as TraceDetailDTO)
+  associatedElement.type === EAssociationContextType.TRACE
+    ? (associatedElement.data as TraceDetailDTO)
     : null
 )
-const title = computed(() => feedbackAssociatedElement.data.title)
+const title = computed(() => associatedElement.data.title)
 
 function handleShowDetails () {
-  emit('showDetails', feedbackAssociatedElement)
+  emit('showDetails', associatedElement)
 }
 </script>
 
@@ -39,13 +39,13 @@ function handleShowDetails () {
     collapsible
     :collapsed="true"
     data-testid="associated-element-card"
-    :data-element-id="feedbackAssociatedElement.data.id"
+    :data-element-id="associatedElement.data.id"
   >
     <template #title="{ collapsed }">
       <div class="av-row av-align-center av-gap-sm av-flex-fill av-wrap ellipsis-container">
         <div class="badge-container">
           <AssociatedElementTypeBadge
-            :associated-element-type="feedbackAssociatedElement.type"
+            :associated-element-type="associatedElement.type"
           />
         </div>
         <span
@@ -66,7 +66,7 @@ function handleShowDetails () {
           data-testid="associated-element-show-details"
           @click="handleShowDetails"
         />
-        <FeedbackTraceActions
+        <AssociatedTraceActions
           v-if="traceData"
           :trace="traceData"
         />
