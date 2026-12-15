@@ -18,8 +18,8 @@ import {
   resetMockSaveState,
 } from '@/features/staff/activities/views/EditNationalActivityView/EditNationalActivityView.stub'
 
-const REQUIRED_FIELDS_ERROR = 'Veuillez renseigner un titre, une thématique, une consigne, un extrait, un/des contexte(s) de réalisation conseillé(s) et au moins une cible pour publier l\'activité'
-const REQUIRED_FIELDS_SUB_ACTIVITY_ERROR = 'Veuillez renseigner un titre, une consigne, un/des contexte(s) de réalisation conseillé(s) pour publier la sous-activité'
+const REQUIRED_FIELDS_ERROR = 'Veuillez renseigner un titre, une thématique, une consigne, un extrait, des contextes de réalisation conseillés et au moins une cible pour publier l\'activité'
+const REQUIRED_FIELDS_SUB_ACTIVITY_ERROR = 'Veuillez renseigner un titre, une consigne, des contextes de réalisation conseillés pour publier la sous-activité'
 const UNPUBLISHABLE_SUB_ACTIVITIES_ERROR = 'Veuillez compléter les sous-activités pour publier l\'activité'
 const PUBLISH_RIGHT_ONLY_TOOLTIP = 'Vous devez disposer du droit de publication sur l\'activité pour la publier'
 

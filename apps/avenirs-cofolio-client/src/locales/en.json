@@ -38,12 +38,12 @@
       "components": {
         "ActivityCatalogPreviewCard": {
           "previewTitle": "Activity preview",
-          "recommendedCompletionContexts": "Recommended completion context(s)"
+          "recommendedCompletionContexts": "Recommended completion contexts"
         },
         "ActivityDetailsDrawer": {
           "sections": {
             "consign": "Consign",
-            "context": "Recommended completion context(s)"
+            "context": "Recommended completion contexts"
           }
         },
         "ActivityPeriodDisplay": {
@@ -56,7 +56,7 @@
         }
       },
       "contentSectionTypes": {
-        "CONTEXT": "Recommended completion context(s)",
+        "CONTEXT": "Recommended completion contexts",
         "DOCUMENTS": "Documents and useful links",
         "INSTRUCTIONS": "Instructions",
         "MODALITIES": "Modalities",
@@ -68,13 +68,13 @@
         "ActivityThematicSelect": {
           "label": "Thematic",
           "placeholder": {
-            "multiple": "Select one/many thematic(s)",
+            "multiple": "Select one or more thematics",
             "single": "Select a thematic"
           }
         },
         "DeclaredActivityStatusSelect": {
           "label": "Status",
-          "placeholder": "Select one/many status(es)"
+          "placeholder": "Select one or more statuses"
         }
       }
     },
@@ -340,11 +340,11 @@
             "title": "Find your latest feedback requests"
           },
           "nav-activities": {
-            "description": "Access two areas of the activity library. Your workspace: create, edit and view the activities you contribute to. All activities published in your institution: view the activities you contribute to, are responsible for learner tracking, or are a reader of.",
+            "description": "Access two areas of the activity library. Your workspace: create, edit and view the activities you have contributed to. All activities published in your institution: view the activities you have contributed to, are responsible for learner tracking, or are a reader of.",
             "title": "Tab \"ACTIVITY LIBRARY\""
           },
           "notifications-popover": {
-            "description": "You will be notified here of new notifications concerning, for example, feedback requests sent by your learners.",
+            "description": "You will receive new notifications here, for example feedback requests sent by your learners.",
             "title": "Follow your notifications"
           },
           "published-activities-widget": {
@@ -353,7 +353,7 @@
           },
           "trigger-nav-student-tracking-menu": {
             "description": "Find here the feedback requests sent by the learners you follow, for activities allowing feedback. You will be able to respond and keep a record of your responses. Requests for activity and skill assessments will also be available soon.",
-            "title": "Menu \"LEARNER TRACKING\""
+            "title": "Menu \"INDIVIDUAL TRACKING\""
           },
           "update-profile-button": {
             "description": "Here, you can customize your profile with a photo, a cover image, and a short bio.",
@@ -486,11 +486,11 @@
         "description": "Can view and download learner traces accessible in an authorized context."
       },
       "ROLE_STUDENT": {
-        "label": "Student",
+        "label": "Learner",
         "description": "Has a personal CoFolio space to build their life project and showcase their skills."
       },
       "ROLE_STUDENT_ACTIVITY": {
-        "label": "Student activities",
+        "label": "Learner activities",
         "description": "Can view the activity catalog, enroll in activities, and access associated documents."
       },
       "ROLE_STUDENT_EMPLOYMENT_KIT": {
@@ -502,11 +502,11 @@
         "description": "Can request feedback and view received feedback."
       },
       "ROLE_STUDENT_PORTFOLIO": {
-        "label": "Student portfolio",
+        "label": "Learner portfolio",
         "description": "Can manage their traces, activities, skills, experiences, education, and self-knowledge, as well as their associations."
       },
       "ROLE_STUDENT_REFERENCE_DATA": {
-        "label": "Student reference data",
+        "label": "Learner reference data",
         "description": "Can view skill frameworks, external skills, and settings related to traces and complementary skills."
       },
       "ROLE_SUPER_ADMIN": {

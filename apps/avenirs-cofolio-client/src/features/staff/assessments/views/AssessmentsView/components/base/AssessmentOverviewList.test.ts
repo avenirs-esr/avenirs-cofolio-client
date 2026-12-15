@@ -60,7 +60,7 @@ BddTest().given('an assessment overview list', () => {
   ]
 
   const columns: AvTableColumn<AssessmentTableRow>[] = [
-    { key: 'learner', label: 'Apprenant' },
+    { key: 'learner', label: 'Apprenant·e' },
     { key: 'activityTitle', label: 'Activité' },
     { key: 'types', label: 'Type' },
     { key: 'submitDate', label: 'Date de dépôt' },

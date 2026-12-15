@@ -38,19 +38,19 @@
       "contextTypes": {
         "DECLARED_ACTIVITY": {
           "associateConfirm": "Associer l'activité sélectionnée (1) | Associer les activités sélectionnées ({count})",
-          "associateConfirmTitle": "Êtes-vous certain(e) de vouloir associer cette activité\u00A0? | Êtes-vous certain(e) de vouloir associer ces activités\u00A0?",
+          "associateConfirmTitle": "Êtes-vous certain·e de vouloir associer cette activité\u00A0? | Êtes-vous certain·e de vouloir associer ces activités\u00A0?",
           "associatedTitle": "Mon activité déclarée associée ({count}) | Mes activités déclarées associées ({count})",
           "associatedTitleLimited": "Mon activité déclarée associée ({count}/{limit}) | Mes activités déclarées associées ({count}/{limit})",
           "associateLimitReachedTooltip": "Vous avez atteint le nombre maximal d'activités pouvant être associées.",
           "associateSuccess": "Vous avez associé {count} activité. Retrouvez-la dans la catégorie \"Mes activités associées\". | Vous avez associé {count} activités. Retrouvez-les dans la catégorie \"Mes activités associées\".",
-          "cancelConfirmation": "Êtes-vous certain(e) de vouloir abandonner l'association d'activités\u00A0?",
+          "cancelConfirmation": "Êtes-vous certain·e de vouloir abandonner l'association d'activités\u00A0?",
           "child": {
             "emptyAssociations": "Aucune association pour cette sous-activité",
             "fetchAssociationsError": "Une erreur est survenue lors de la récupération des associations de la sous-activité"
           },
           "childDescription": "Activité principale\u00A0: {parentTitle}",
           "confirmButtonDisabledTooltip": "Sélectionnez au moins une activité à associer",
-          "dropdownLabel": "une/des activité(s)",
+          "dropdownLabel": "une ou plusieurs activités",
           "emptyAssociations": "Aucune association pour cette activité.",
           "fetchAssociationsError": "Une erreur est survenue lors de la récupération des éléments associés à l'activité.",
           "searchPlaceholder": "Rechercher une activité ou une sous-activité...",
@@ -58,14 +58,14 @@
         },
         "DECLARED_EXPERIENCE": {
           "associateConfirm": "Associer l'expérience sélectionnée (1) | Associer les expériences sélectionnées ({count})",
-          "associateConfirmTitle": "Êtes-vous certain(e) de vouloir associer cette expérience\u00A0? | Êtes-vous certain(e) de vouloir associer ces expériences\u00A0?",
+          "associateConfirmTitle": "Êtes-vous certain·e de vouloir associer cette expérience\u00A0? | Êtes-vous certain·e de vouloir associer ces expériences\u00A0?",
           "associatedTitle": "Mon expérience déclarée associée ({count}) | Mes expériences déclarées associées ({count})",
           "associatedTitleLimited": "Mon expérience déclarée associée ({count}/{limit}) | Mes expériences déclarées associées ({count}/{limit})",
           "associateLimitReachedTooltip": "Vous avez atteint le nombre maximal d'expériences pouvant être associées.",
           "associateSuccess": "Vous avez associé {count} expérience. Retrouvez-la dans la catégorie \"Mes expériences associées\". | Vous avez associé {count} expériences. Retrouvez-les dans la catégorie \"Mes expériences associées\".",
-          "cancelConfirmation": "Êtes-vous certain(e) de vouloir abandonner l'association d'expériences\u00A0?",
+          "cancelConfirmation": "Êtes-vous certain·e de vouloir abandonner l'association d'expériences\u00A0?",
           "confirmButtonDisabledTooltip": "Sélectionnez au moins une expérience à associer",
-          "dropdownLabel": "une/des expérience(s)",
+          "dropdownLabel": "une ou plusieurs expériences",
           "emptyAssociations": "Aucune association pour cette expérience déclarée",
           "fetchAssociationsError": "Une erreur est survenue lors de la récupération des associations de l'expérience déclarée.",
           "searchPlaceholder": "Rechercher une expérience...",
@@ -73,14 +73,14 @@
         },
         "DECLARED_PROGRAM": {
           "associateConfirm": "Associer la formation sélectionnée (1) | Associer les formations sélectionnées ({count})",
-          "associateConfirmTitle": "Êtes-vous certain(e) de vouloir associer cette formation\u00A0? | Êtes-vous certain(e) de vouloir associer ces formations\u00A0?",
+          "associateConfirmTitle": "Êtes-vous certain·e de vouloir associer cette formation\u00A0? | Êtes-vous certain·e de vouloir associer ces formations\u00A0?",
           "associatedTitle": "Ma formation déclarée associée ({count}) | Mes formations déclarées associées ({count})",
           "associatedTitleLimited": "Ma formation déclarée associée ({count}/{limit}) | Mes formations déclarées associées ({count}/{limit})",
           "associateLimitReachedTooltip": "Vous avez atteint le nombre maximal de formations pouvant être associées.",
           "associateSuccess": "Vous avez associé {count} formation. Retrouvez-la dans la catégorie \"Mes formations associées\". | Vous avez associé {count} formations. Retrouvez-les dans la catégorie \"Mes formations associées\".",
-          "cancelConfirmation": "Êtes-vous certain(e) de vouloir abandonner l'association de formations\u00A0?",
+          "cancelConfirmation": "Êtes-vous certain·e de vouloir abandonner l'association de formations\u00A0?",
           "confirmButtonDisabledTooltip": "Sélectionnez au moins une formation à associer",
-          "dropdownLabel": "une/des formation(s)",
+          "dropdownLabel": "une ou plusieurs formations",
           "emptyAssociations": "Aucune association pour cette formation déclarée.",
           "fetchAssociationsError": "Une erreur est survenue lors de la récupération des associations de la formation déclarée.",
           "searchPlaceholder": "Rechercher une formation...",
@@ -88,14 +88,14 @@
         },
         "DECLARED_SKILL": {
           "associateConfirm": "Associer la compétence sélectionnée (1) | Associer les compétences sélectionnées ({count})",
-          "associateConfirmTitle": "Êtes-vous certain(e) de vouloir associer cette compétence\u00A0? | Êtes-vous certain(e) de vouloir associer ces compétences\u00A0?",
+          "associateConfirmTitle": "Êtes-vous certain·e de vouloir associer cette compétence\u00A0? | Êtes-vous certain·e de vouloir associer ces compétences\u00A0?",
           "associatedTitle": "Mes compétences associées (0) | Ma compétence associée (1) | Mes compétences associées ({count})",
           "associatedTitleLimited": "Mes compétences associées (0/{limit}) | Ma compétence associée (1/{limit}) | Mes compétences associées ({count}/{limit})",
           "associateLimitReachedTooltip": "Vous avez atteint le nombre maximal de compétences pouvant être associées.",
           "associateSuccess": "{count} compétence associée avec succès | {count} compétences associées avec succès",
-          "cancelConfirmation": "Êtes-vous certain(e) de vouloir abandonner l'association de compétences\u00A0?",
+          "cancelConfirmation": "Êtes-vous certain·e de vouloir abandonner l'association de compétences\u00A0?",
           "confirmButtonDisabledTooltip": "Sélectionnez au moins une compétence à associer",
-          "dropdownLabel": "une/des compétence(s)",
+          "dropdownLabel": "une ou plusieurs compétences",
           "emptyAssociations": "Aucune association pour cette compétence déclarée",
           "fetchAssociationsError": "Une erreur est survenue lors du chargement des associations",
           "searchPlaceholder": "Rechercher une compétence...",
@@ -103,14 +103,14 @@
         },
         "TRACE": {
           "associateConfirm": "Associer la trace sélectionnée (1) | Associer les traces sélectionnées ({count})",
-          "associateConfirmTitle": "Êtes-vous certain(e) de vouloir associer cette trace\u00A0? | Êtes-vous certain(e) de vouloir associer ces traces\u00A0?",
+          "associateConfirmTitle": "Êtes-vous certain·e de vouloir associer cette trace\u00A0? | Êtes-vous certain·e de vouloir associer ces traces\u00A0?",
           "associatedTitle": "Ma trace associée ({count}) | Mes traces associées ({count})",
           "associatedTitleLimited": "Ma trace associée ({count}/{limit}) | Mes traces associées ({count}/{limit})",
           "associateLimitReachedTooltip": "Vous avez atteint le nombre maximal de traces pouvant être associées.",
           "associateSuccess": "Vous avez associé {count} trace. Retrouvez-la dans la catégorie « Mes traces associées ». | Vous avez associé {count} traces. Retrouvez-les dans la catégorie « Mes traces associées ».",
-          "cancelConfirmation": "Êtes-vous certain(e) de vouloir abandonner l'association de traces\u00A0?",
+          "cancelConfirmation": "Êtes-vous certain·e de vouloir abandonner l'association de traces\u00A0?",
           "confirmButtonDisabledTooltip": "Sélectionnez au moins une trace à associer",
-          "dropdownLabel": "une/des trace(s)",
+          "dropdownLabel": "une ou plusieurs traces",
           "emptyAssociations": "Aucune association pour cette trace.",
           "fetchAssociationsError": "Une erreur est survenue lors de la récupération des éléments associés à la trace.",
           "searchFilters": {
@@ -182,8 +182,8 @@
             },
             "confirmModal": {
               "title": {
-                "associate": "Êtes-vous certain(e) de vouloir associer cet élément\u00A0? | Êtes-vous certain(e) de vouloir associer ces éléments\u00A0?",
-                "dissociate": "Êtes-vous certain(e) de vouloir dissocier cet élément\u00A0? | Êtes-vous certain(e) de vouloir dissocier ces éléments\u00A0?"
+                "associate": "Êtes-vous certain·e de vouloir associer cet élément\u00A0? | Êtes-vous certain·e de vouloir associer ces éléments\u00A0?",
+                "dissociate": "Êtes-vous certain·e de vouloir dissocier cet élément\u00A0? | Êtes-vous certain·e de vouloir dissocier ces éléments\u00A0?"
               }
             },
             "errors": {
@@ -209,8 +209,8 @@
               }
             },
             "title": {
-              "associate": "Quel(s) élément(s) souhaitez-vous associer\u00A0?",
-              "dissociate": "Quel(s) élément(s) souhaitez-vous dissocier\u00A0?"
+              "associate": "Quels éléments souhaitez-vous associer\u00A0?",
+              "dissociate": "Quels éléments souhaitez-vous dissocier\u00A0?"
             }
           }
         }

@@ -16,8 +16,8 @@
           "IN_PROGRESS": "En cours",
           "SUBMITTED_FOR_ASSESSMENT": "Soumis pour évaluation",
           "SUBMITTED_FOR_FEEDBACK": "Soumis pour feedback",
-          "SUBSCRIBED": "Inscrit(e)",
-          "UNSUBSCRIBED": "Désinscrit(e)"
+          "SUBSCRIBED": "Inscrit·e",
+          "UNSUBSCRIBED": "Désinscrit·e"
         },
         "statuses": {
           "DRAFT": "brouillon",
@@ -38,12 +38,12 @@
       "components": {
         "ActivityCatalogPreviewCard": {
           "previewTitle": "Extrait de l'activité",
-          "recommendedCompletionContexts": "Contexte(s) de réalisation conseillé(s)"
+          "recommendedCompletionContexts": "Contextes de réalisation conseillés"
         },
         "ActivityDetailsDrawer": {
           "sections": {
             "consign": "Consigne",
-            "context": "Contexte(s) de réalisation conseillé(s)"
+            "context": "Contextes de réalisation conseillés"
           }
         },
         "ActivityPeriodDisplay": {
@@ -56,7 +56,7 @@
         }
       },
       "contentSectionTypes": {
-        "CONTEXT": "Contexte(s) de réalisation conseillé(s)",
+        "CONTEXT": "Contextes de réalisation conseillés",
         "DOCUMENTS": "Documents et liens utiles",
         "INSTRUCTIONS": "Consigne",
         "MODALITIES": "Modalités",
@@ -68,13 +68,13 @@
         "ActivityThematicSelect": {
           "label": "Thématique",
           "placeholder": {
-            "multiple": "Sélectionner une/des thématique(s)",
+            "multiple": "Sélectionner une ou plusieurs thématiques",
             "single": "Sélectionner une thématique"
           }
         },
         "DeclaredActivityStatusSelect": {
           "label": "Statut",
-          "placeholder": "Sélectionner un/des statut(s)"
+          "placeholder": "Sélectionner un ou plusieurs statuts"
         }
       }
     },
@@ -246,7 +246,7 @@
     },
     "link": "lien",
     "logoutModal": {
-      "description": "Êtes-vous sûr de vouloir vous déconnecter\u00A0?",
+      "description": "Êtes-vous certain·e de vouloir vous déconnecter\u00A0?",
       "title": "Déconnexion"
     },
     "ManageEntityDropdown": {
@@ -332,19 +332,19 @@
         },
         "staff": {
           "draft-activities-widget": {
-            "description": "Elles sont au cœur de l’accompagnement des apprenants. Elles les engagent dans un travail et une prise de recul sur leurs compétences, leur projet de vie, ou autre. Vous pourrez suivre vos apprenants à travers celles-ci. Pour voir toutes les activités cliquez sur le lien \"Voir toutes mes activités modifiées\".",
+            "description": "Elles sont au cœur de l’accompagnement des apprenantes et apprenants. Elles les engagent dans un travail et une prise de recul sur leurs compétences, leur projet de vie, ou autre. Vous pourrez suivre vos apprenantes et apprenants à travers celles-ci. Pour voir toutes les activités cliquez sur le lien \"Voir toutes mes activités modifiées\".",
             "title": "Retrouvez ici les dernières activités que vous avez ou aurez modifiées"
           },
           "feedbacks-widget": {
-            "description": "Retrouvez ici les dernières demandes de feedbacks envoyées par vos apprenants. Vous pourrez cliquer sur l’une d’elles pour la consulter et répondre à vos apprenants. Pour afficher toutes les demandes, cliquez sur \"Voir toutes mes demandes de feedback\"",
+            "description": "Retrouvez ici les dernières demandes de feedbacks envoyées par vos apprenantes et apprenants. Vous pourrez cliquer sur l’une d’elles pour la consulter et répondre à vos apprenantes et apprenants. Pour afficher toutes les demandes, cliquez sur \"Voir toutes mes demandes de feedback\"",
             "title": "Retrouvez vos dernières demandes de feedback"
           },
           "nav-activities": {
-            "description": "Accédez à deux espaces de la bibliothèque d’activités. Votre espace de travail\u00A0: créez, modifiez et consultez les activités dont vous êtes contributeur. Toutes les activités publiées dans votre établissement\u00A0: consultez les activités dont vous êtes contributeur, responsable du suivi des apprenants ou lecteur.",
+            "description": "Accédez à deux espaces de la bibliothèque d’activités. Votre espace de travail\u00A0: créez, modifiez et consultez les activités auxquelles vous avez contribué. Toutes les activités publiées dans votre établissement\u00A0: consultez les activités dont vous êtes responsable du suivi des apprenantes et apprenants, lecteur·rice ou auxquelles vous avez contribué.",
             "title": "Onglet \"BIBLIOTHÈQUE DES ACTIVITÉS\""
           },
           "notifications-popover": {
-            "description": "Vous serez averti(e) ici des nouvelles notifications concernant par exemple des demandes de feedbacks adressées par vos apprenants.",
+            "description": "Vous recevrez ici des nouvelles notifications concernant par exemple des demandes de feedbacks adressées par vos apprenantes et apprenants.",
             "title": "Suivez vos notifications"
           },
           "published-activities-widget": {
@@ -352,8 +352,8 @@
             "title": "Retrouvez ici les dernières activités que vous avez ou aurez crées et publiées"
           },
           "trigger-nav-student-tracking-menu": {
-            "description": "Consultez ici les demandes de feedback envoyées par les apprenants que vous suivez, pour les activités autorisant le feedback. Vous pourrez y répondre et conserver l’historique de vos réponses. Les demandes d’évaluation d’activités et de compétences seront également disponibles prochainement.",
-            "title": "Menu \"SUIVI DES APPRENANTS\""
+            "description": "Consultez ici les demandes de feedback envoyées par les apprenantes et apprenants que vous suivez, pour les activités autorisant le feedback. Vous pourrez y répondre et conserver l’historique de vos réponses. Les demandes d’évaluation d’activités et de compétences seront également disponibles prochainement.",
+            "title": "Menu \"SUIVI INDIVIDUEL\""
           },
           "update-profile-button": {
             "description": "Vous pouvez personnaliser ici votre profil avec une photo, une image de couverture et une courte présentation.",
@@ -410,15 +410,15 @@
     },
     "roles": {
       "ROLE_ACTIVITY_ADMIN": {
-        "label": "Administrateur(rice) activités",
+        "label": "Administrateur·rice activités",
         "description": "Peut administrer toutes les activités de la plateforme, y compris les supprimer définitivement."
       },
       "ROLE_ACTIVITY_EDITOR": {
-        "label": "Éditeur(rice) d'activités",
+        "label": "Éditeur·rice d'activités",
         "description": "Peut créer, modifier et supprimer les activités non publiées."
       },
       "ROLE_ADMIN": {
-        "label": "Administrateur(rice) établissement",
+        "label": "Administrateur·rice établissement",
         "description": "Peut gérer un établissement, ses établissements secondaires, ses groupes et ses utilisateurs externes."
       },
       "ROLE_CONFIG_MANAGER": {
@@ -426,7 +426,7 @@
         "description": "Peut gérer la configuration de la plateforme et les conditions d'utilisation."
       },
       "ROLE_CONFIG_VIEWER": {
-        "label": "Lecteur(rice) configuration",
+        "label": "Lecteur·rice configuration",
         "description": "Peut consulter la configuration de la plateforme."
       },
       "ROLE_ESTABLISHMENT_MANAGER": {
@@ -434,7 +434,7 @@
         "description": "Peut gérer les établissements principaux et secondaires."
       },
       "ROLE_ESTABLISHMENT_VIEWER": {
-        "label": "Lecteur(rice) établissement",
+        "label": "Lecteur·rice établissement",
         "description": "Peut consulter les établissements principaux et secondaires."
       },
       "ROLE_EXTERNAL_USER_MANAGER": {
@@ -442,7 +442,7 @@
         "description": "Peut gérer les utilisateurs externes et leurs rattachements."
       },
       "ROLE_EXTERNAL_USER_VIEWER": {
-        "label": "Lecteur(rice) utilisateurs",
+        "label": "Lecteur·rice utilisateurs",
         "description": "Peut consulter les utilisateurs externes."
       },
       "ROLE_GROUP_MANAGER": {
@@ -450,15 +450,15 @@
         "description": "Peut gérer les groupes, y compris importer des groupes."
       },
       "ROLE_GROUP_VIEWER": {
-        "label": "Lecteur(rice) groupes",
+        "label": "Lecteur·rice groupes",
         "description": "Peut consulter les groupes."
       },
       "ROLE_RBAC_ADMIN": {
-        "label": "Administrateur(rice) habilitations",
+        "label": "Administrateur·rice habilitations",
         "description": "Peut gérer les rôles, leurs attributions, les périmètres et les contextes d'habilitation."
       },
       "ROLE_RBAC_AUDITOR": {
-        "label": "Auditeur(rice) habilitations",
+        "label": "Auditeur·rice habilitations",
         "description": "Peut consulter les données d'administration des rôles et des habilitations."
       },
       "ROLE_STAFF": {
@@ -466,11 +466,11 @@
         "description": "Dispose des accès nécessaires à l'accompagnement pédagogique, à la consultation des traces accessibles et au traitement des demandes de feedback."
       },
       "ROLE_STAFF_ACTIVITY_AUTHOR": {
-        "label": "Auteur(rice) d'activités",
+        "label": "Auteur·rice d'activités",
         "description": "Peut créer, modifier et supprimer les activités non publiées, dupliquer des activités et modifier des activités publiées dans un contexte autorisé."
       },
       "ROLE_STAFF_ACTIVITY_VIEWER": {
-        "label": "Lecteur(rice) d'activités",
+        "label": "Lecteur·rice d'activités",
         "description": "Peut consulter le catalogue d'activités, leurs documents et la bibliothèque du personnel."
       },
       "ROLE_STAFF_FEEDBACK_RESPONDER": {
@@ -478,19 +478,19 @@
         "description": "Peut consulter et traiter les demandes de feedback qui lui sont attribuées."
       },
       "ROLE_STAFF_FEEDBACK_SUPERVISOR": {
-        "label": "Superviseur(rice) feedbacks",
+        "label": "Superviseur·euse feedbacks",
         "description": "Peut consulter l'historique des feedbacks et le tableau de bord de son établissement."
       },
       "ROLE_STAFF_TRACE_REVIEWER": {
-        "label": "Évaluateur(rice) traces",
-        "description": "Peut consulter et télécharger les traces des apprenant(e)s accessibles dans un contexte autorisé."
+        "label": "Évaluateur·rice traces",
+        "description": "Peut consulter et télécharger les traces des apprenantes et apprenants accessibles dans un contexte autorisé."
       },
       "ROLE_STUDENT": {
-        "label": "Étudiant",
+        "label": "Apprenante/Apprenant",
         "description": "Dispose d'un espace personnel CoFolio pour construire son projet de vie et valoriser ses compétences."
       },
       "ROLE_STUDENT_ACTIVITY": {
-        "label": "Activités apprenant(e)s",
+        "label": "Activités apprenant·es",
         "description": "Permet de consulter le catalogue d'activités, de s'y inscrire et d'accéder aux documents associés."
       },
       "ROLE_STUDENT_EMPLOYMENT_KIT": {
@@ -502,23 +502,23 @@
         "description": "Permet de demander des feedbacks et de consulter les feedbacks reçus."
       },
       "ROLE_STUDENT_PORTFOLIO": {
-        "label": "Portfolio apprenant(e)s",
+        "label": "Portfolio apprenant·es",
         "description": "Permet de gérer ses traces, activités, compétences, expériences, formations et connaissances de soi, ainsi que leurs associations."
       },
       "ROLE_STUDENT_REFERENCE_DATA": {
-        "label": "Référentiels apprenant(e)s",
+        "label": "Référentiels apprenant·es",
         "description": "Permet de consulter les référentiels de compétences, les compétences externes et les paramètres liés aux traces et aux compétences complémentaires."
       },
       "ROLE_SUPER_ADMIN": {
-        "label": "Super administrateur(rice)",
+        "label": "Super administrateur·rice",
         "description": "Dispose de droits d'administration globaux sur la plateforme CoFolio, notamment sur les établissements, les activités, les habilitations, la configuration et les opérations système."
       },
       "ROLE_SYSTEM_OPERATOR": {
-        "label": "Opérateur(rice) système",
+        "label": "Opérateur·rice système",
         "description": "Peut effectuer des opérations système sensibles, notamment réinitialiser et réinitialiser les données de la base de données."
       },
       "ROLE_USER_BASE": {
-        "label": "Utilisateur(rice) de base",
+        "label": "Utilisateur·rice de base",
         "description": "Peut gérer son propre profil et consulter ses notifications."
       }
     },
@@ -544,8 +544,8 @@
     },
     "text": "Texte",
     "universes": {
-      "STAFF": "Enseignant(e)",
-      "STUDENT": "Apprenant(e)"
+      "STAFF": "Enseignant·e",
+      "STUDENT": "Apprenant·e"
     },
     "updated": "Modifié",
     "valorized": "Valorisée dans mon kit",

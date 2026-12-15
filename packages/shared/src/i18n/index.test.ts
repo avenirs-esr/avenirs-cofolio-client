@@ -58,7 +58,7 @@ BddTest().given('the shared runtime constants', () => {
                 ACTIVITY_NOT_FOUND: locale === 'fr' ? 'Activité introuvable' : 'Activity not found',
                 BAD_REQUEST: locale === 'fr' ? 'Requête invalide' : 'Bad request',
                 SELF_KNOWLEDGE_CATEGORY_NOT_FOUND: locale === 'fr' ? 'Catégorie de connaissance de soi introuvable' : 'Self knowledge category not found',
-                USER_NOT_FOUND: locale === 'fr' ? 'Utilisateur introuvable' : 'User not found',
+                USER_NOT_FOUND: locale === 'fr' ? 'Utilisateur·rice introuvable' : 'User not found',
                 WRONG_CLASS_TYPE: locale === 'fr' ? 'Le type de classe doit être différent' : 'The class type should be different',
               },
               generic: locale === 'fr'

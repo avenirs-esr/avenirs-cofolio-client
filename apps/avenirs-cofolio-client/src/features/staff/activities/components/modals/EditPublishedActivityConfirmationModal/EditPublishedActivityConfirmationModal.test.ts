@@ -8,12 +8,12 @@ import { mockedActivityContent, mockedActivityContentWithEnrolledStudent1, mocke
 import EditPublishedActivityConfirmationModal from '@/features/staff/activities/components/modals/EditPublishedActivityConfirmationModal/EditPublishedActivityConfirmationModal.vue'
 
 const ACTIVITY_TITLE = 'Souhaitez-vous modifier l\'activité "{title}"\u00A0?'
-const ACTIVITY_WITH_ENROLLED_STUDENTS = 'Un brouillon sera créé. La version actuelle restera publiée et accessible aux apprenants déjà inscrits jusqu\'à la publication de vos modifications.'
+const ACTIVITY_WITH_ENROLLED_STUDENTS = 'Un brouillon sera créé. La version actuelle restera publiée et accessible aux apprenantes et apprenants déjà inscrits jusqu\'à la publication de vos modifications.'
 const ACTIVITY_WITHOUT_ENROLLED_STUDENTS = 'Elle sera dépubliée et repassera en brouillon jusqu\'à la publication de vos modifications.'
 const SUB_ACTIVITIES_COMPLEMENT = 'Vous pourrez également modifier ses sous-activités.'
 const SUB_ACTIVITY_COMPLEMENT = 'Vous pourrez également modifier sa sous-activité.'
 const SUB_ACTIVITY_TITLE = 'Souhaitez-vous modifier la sous-activité "{title}"\u00A0?'
-const SUB_ACTIVITY_WITH_ENROLLED_STUDENTS = 'Un brouillon de l\'activité parente "{parentTitle}" sera créé. La version actuelle restera publiée et accessible aux apprenants déjà inscrits jusqu\'à la publication de vos modifications.'
+const SUB_ACTIVITY_WITH_ENROLLED_STUDENTS = 'Un brouillon de l\'activité parente "Activité "CV" : Construire son parcours" sera créé. La version actuelle restera publiée et accessible aux apprenantes et apprenants déjà inscrits jusqu\'à la publication de vos modifications.'
 const SUB_ACTIVITY_WITHOUT_ENROLLED_STUDENTS = 'L\'activité parente "{parentTitle}" sera dépubliée et repassera en brouillon jusqu\'à la publication de vos modifications.'
 
 const defaultProps: EditPublishedActivityConfirmationModalProps = {

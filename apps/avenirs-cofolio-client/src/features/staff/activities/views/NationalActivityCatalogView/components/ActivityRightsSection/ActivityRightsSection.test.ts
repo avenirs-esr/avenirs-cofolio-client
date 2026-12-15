@@ -235,7 +235,7 @@ BddTest().given('an ActivityRightsSection component', () => {
       expect(getQuerySuspense().props('error')).toBeNull()
       expect(getQuerySuspense().props('isLoading')).toBe(false)
       expect(getQuerySuspense().props('preserveContent')).toBe(true)
-      expect(getQuerySuspense().props('errorTitle')).toBe('Impossible de rechercher les utilisateurs')
+      expect(getQuerySuspense().props('errorTitle')).toBe('Impossible de rechercher les utilisateur·rices')
     })
 
     BddTest().then('it should configure the autocomplete as a server side filtered multi select', () => {
@@ -246,7 +246,7 @@ BddTest().given('an ActivityRightsSection component', () => {
       expect(autocomplete.props('showSelectedSection')).toBe(false)
       expect(autocomplete.props('displaySelectionInInput')).toBe(false)
       expect(autocomplete.props('inputOptions')).toEqual({
-        label: 'Chercher un utilisateur',
+        label: 'Chercher une personne',
         placeholder: 'Rechercher par nom ou email',
       })
     })
@@ -523,7 +523,7 @@ BddTest().given('an ActivityRightsSection component', () => {
     })
 
     BddTest().then('it should pass the error to QuerySuspense', () => {
-      expect(getQuerySuspense().props('errorTitle')).toBe('Impossible de rechercher les utilisateurs')
+      expect(getQuerySuspense().props('errorTitle')).toBe('Impossible de rechercher les utilisateur·rices')
     })
 
     BddTest().then('it should not render the autocomplete', () => {

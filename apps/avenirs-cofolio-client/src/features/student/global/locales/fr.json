@@ -10,7 +10,7 @@
               "ACTIVITY_TITLE": "Titre",
               "BANNER": "Bannière",
               "DESCRIPTION": "Consigne",
-              "RECOMMENDED_COMPLETION_CONTEXTS": "Contexte(s) de réalisation conseillé(s)",
+              "RECOMMENDED_COMPLETION_CONTEXTS": "Contextes de réalisation conseillés",
               "FILES_AND_LINKS": "Fichiers et liens",
               "SUMMARY": "Extrait",
               "THEMATIC": "Thématique"
@@ -32,7 +32,7 @@
       },
       "layout": {
         "header": {
-          "home": "Accueil - Cofolio Apprenant",
+          "home": "Accueil - Cofolio Apprenant·e",
           "quicklinks": {
             "notifications": "Notifications"
           }
@@ -95,7 +95,7 @@
           "title": "(placeholder) Tous mes événements"
         },
         "studentHomeView": {
-          "title": "Accueil Cofolio Apprenant",
+          "title": "Accueil Cofolio Apprenant·e",
           "widgets": {
             "ActivitiesWidget": {
               "emptyState": {

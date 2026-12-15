@@ -11,7 +11,7 @@ import { server } from '@/__mocks__/msw/server'
 import AlertUpdateView from '@/features/global-alert/views/AlertUpdateView/AlertUpdateView.vue'
 import { AlertUpdateFormStub } from '@/features/global-alert/views/AlertUpdateView/components/forms/AlertUpdateForm/AlertUpdateForm.stub'
 
-const GUARD_DESCRIPTION = 'Êtes-vous certain(e) de vouloir annuler les modifications\u00A0? Les changements non enregistrés seront perdus.'
+const GUARD_DESCRIPTION = 'Êtes-vous certain·e de vouloir annuler les modifications\u00A0? Les changements non enregistrés seront perdus.'
 const TITLE = 'Alerte globale'
 
 const mockRouterBack = vi.fn()

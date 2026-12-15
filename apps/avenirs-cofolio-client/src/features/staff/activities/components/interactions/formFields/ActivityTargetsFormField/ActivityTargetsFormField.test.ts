@@ -151,12 +151,12 @@ BddTest().given('an ActivityTargetsFormField component', () => {
         {
           value: mockedDevStudentGroupNode.id,
           label: mockedDevStudentGroupNode.title,
-          description: `Groupe d'apprenants · ${mockedProgramNode.title} › ${mockedDevProgramOptionNode.title}`,
+          description: `Ensemble d'apprenants · ${mockedProgramNode.title} › ${mockedDevProgramOptionNode.title}`,
         },
         {
           value: mockedProgramStudentGroupNode.id,
           label: mockedProgramStudentGroupNode.title,
-          description: `Groupe d'apprenants · ${mockedProgramNode.title}`,
+          description: `Ensemble d'apprenants · ${mockedProgramNode.title}`,
         },
       ])
     })

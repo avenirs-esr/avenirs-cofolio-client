@@ -48,7 +48,7 @@ BddTest().given('an activity library dropdown', () => {
         expect.objectContaining({
           type: Action.UNSUBSCRIBE,
           disabled: true,
-          disabledTooltip: 'Vous ne pouvez pas vous désinscrire car vous n\'êtes inscrit(e) à aucune activité'
+          disabledTooltip: 'Vous ne pouvez pas vous désinscrire car vous n\'êtes inscrit·e à aucune activité'
         })
       ])
     })

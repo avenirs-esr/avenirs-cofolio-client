@@ -114,7 +114,7 @@ BddTest().given('a delete my activity confirmation modal', () => {
         await vi.waitFor(() => {
           expect(mockAddErrorMessage).toHaveBeenCalledWith({
             title: 'Une erreur est survenue. Veuillez réessayer ultérieurement.',
-            description: 'Vous êtes toujours inscrit(e) à l\'activité'
+            description: 'Vous êtes toujours inscrit·e à l\'activité'
           })
           expect(wrapper.emitted('deleted')).toBeFalsy()
         })

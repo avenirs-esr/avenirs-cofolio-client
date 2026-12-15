@@ -7,7 +7,7 @@ import { beforeEach, expect } from 'vitest'
 import DeclaredActivityStatusSelect from '@/common/activities/inputs/DeclaredActivityStatusSelect/DeclaredActivityStatusSelect.vue'
 
 const LABEL = 'Statut'
-const PLACEHOLDER = 'Sélectionner un/des statut(s)'
+const PLACEHOLDER = 'Sélectionner un ou plusieurs statuts'
 const SUBMITTED_FOR_FEEDBACK_LABEL = 'Soumis pour feedback'
 
 type MountProps = InstanceType<typeof DeclaredActivityStatusSelect>['$props']

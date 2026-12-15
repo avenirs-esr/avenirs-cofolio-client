@@ -24,7 +24,7 @@ BddTest().given('a universe badge', () => {
       const badge = wrapper.findComponent(AvBadgeStub)
 
       expect(badge.exists()).toBe(true)
-      expect(badge.props('label')).toBe('Enseignant(e)')
+      expect(badge.props('label')).toBe('Enseignant·e')
       expect(badge.props('icon')).toBe(ICONS.STAFF)
     })
 
@@ -50,7 +50,7 @@ BddTest().given('a universe badge', () => {
       const badge = wrapper.findComponent(AvBadgeStub)
 
       expect(badge.exists()).toBe(true)
-      expect(badge.props('label')).toBe('Apprenant(e)')
+      expect(badge.props('label')).toBe('Apprenant·e')
       expect(badge.props('icon')).toBe(ICONS.STUDENT)
     })
 

@@ -99,7 +99,7 @@ BddTest().given('a ConfirmDeleteSubActivitiesModal component', () => {
     })
 
     BddTest().then('it should display the plural title', () => {
-      expect(getTitle().text()).toBe('Êtes-vous certain(e) de vouloir supprimer les sous-activités sélectionnées ?')
+      expect(getTitle().text()).toBe('Êtes-vous certain·e de vouloir supprimer les sous-activités sélectionnées ?')
     })
 
     BddTest().then('it should list the titles of the sub-activities', () => {
@@ -150,7 +150,7 @@ BddTest().given('a ConfirmDeleteSubActivitiesModal component', () => {
     })
 
     BddTest().then('it should display the singular title', () => {
-      expect(getTitle().text()).toBe('Êtes-vous certain(e) de vouloir supprimer la sous-activité sélectionnée ?')
+      expect(getTitle().text()).toBe('Êtes-vous certain·e de vouloir supprimer la sous-activité sélectionnée ?')
     })
 
     BddTest().and('the user confirms', () => {

@@ -14,10 +14,10 @@ import { ACTIVITY_TRACE_SETTING_INFINITY_VALUE } from '@/features/staff/activiti
 import { EditActivityFormDataBannerAction } from '@/features/staff/activities/types/forms.types'
 import { ToggleParameterCardStub } from '@/features/staff/global/components/cards/ToggleParameterCard/ToggleParameterCard.stub'
 
-const DESCRIPTION = 'Activez cette option pour permettre une évaluation finale des apprenants. Cette évaluation entraînera la clôture de l\'activité.'
-const DISABLED_INFORMATION = 'Ce paramètre ne peut plus être modifié car des apprenants sont déjà inscrits à cette activité.'
+const DESCRIPTION = 'Activez cette option pour permettre une évaluation finale des apprenantes et apprenants. Cette évaluation entraînera la clôture de l\'activité.'
+const DISABLED_INFORMATION = 'Ce paramètre ne peut plus être modifié car des apprenantes et apprenants sont déjà inscrits à cette activité.'
 const TITLE = 'Évaluation de l\'activité'
-const WILL_BE_DISABLED_INFORMATION = 'Après l\'inscription d\'un premier apprenant, ce paramètre ne pourra plus être modifié.'
+const WILL_BE_DISABLED_INFORMATION = 'Après l\'inscription d\'une première personne, ce paramètre ne pourra plus être modifié.'
 
 type MountingOptions = ComponentMountingOptions<typeof ActivityAssessmentFormFieldsContainer>
 type ContainerProps = Omit<MountingOptions['props'], 'form'>

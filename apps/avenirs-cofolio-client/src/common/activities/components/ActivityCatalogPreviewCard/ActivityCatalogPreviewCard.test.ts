@@ -29,7 +29,7 @@ BddTest().given('an activity catalog preview card', () => {
     })
 
     BddTest().then('it should render the period title label', () => {
-      expect(wrapper.text()).toContain('Contexte(s) de réalisation conseillé(s)')
+      expect(wrapper.text()).toContain('Contextes de réalisation conseillés')
     })
 
     BddTest().then('it should render the activity summary', () => {
@@ -78,7 +78,7 @@ BddTest().given('an activity catalog preview card', () => {
     })
 
     BddTest().then('it should not render the period title label', () => {
-      expect(wrapper.text()).not.toContain('Contexte(s) de réalisation conseillé(s)')
+      expect(wrapper.text()).not.toContain('Contextes de réalisation conseillés')
     })
 
     BddTest().then('it should not render the recommended completion contexts info', () => {

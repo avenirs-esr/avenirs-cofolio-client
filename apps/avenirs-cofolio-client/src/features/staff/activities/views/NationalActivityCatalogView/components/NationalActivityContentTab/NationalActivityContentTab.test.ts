@@ -17,7 +17,7 @@ import { NationalActivitySettingDetailsStub } from '@/features/staff/activities/
 import { NationalActivitySubActivitiesListStub } from '@/features/staff/activities/views/NationalActivityCatalogView/components/NationalActivitySubActivitiesList/NationalActivitySubActivitiesList.stub'
 
 const CONSIGN_TITLE = 'Consigne'
-const CONTEXT_TITLE = 'Contexte(s) de réalisation conseillé(s)'
+const CONTEXT_TITLE = 'Contextes de réalisation conseillés'
 const RESOURCES_TITLE = 'Documents et liens utiles ({count})'
 
 const defaultProps: NationalActivityContentTabProps = {

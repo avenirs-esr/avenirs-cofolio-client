@@ -68,7 +68,7 @@
                 "columns": {
                   "actions": "Accéder",
                   "activityTitle": "Activité",
-                  "learner": "Apprenant",
+                  "learner": "Apprenant·e",
                   "status": "Statut",
                   "submitDate": "Date de dépôt",
                   "types": "Types"
@@ -84,7 +84,7 @@
                   "OPENED": "Non traitée",
                   "SENT": "Envoyée"
                 },
-                "placeholder": "Sélectionnez un/des statut(s)"
+                "placeholder": "Sélectionnez un ou plusieurs statuts"
               }
             }
           },

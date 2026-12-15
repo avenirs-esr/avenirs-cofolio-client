@@ -7,8 +7,8 @@ import { useUserCategoryConfig } from '@/features/staff/admin/composables/use-us
 BddTest().given('a useUserCategoryConfig composable', () => {
   let getUserCategoryConfig: ReturnType<typeof useUserCategoryConfig>['getUserCategoryConfig']
 
-  const STAFF_LABEL = 'Enseignant(e)'
-  const STUDENT_LABEL = 'Apprenant(e)'
+  const STAFF_LABEL = 'Enseignant·e'
+  const STUDENT_LABEL = 'Apprenant·e'
 
   beforeEach(() => {
     const { result } = mountComposable(useUserCategoryConfig, { useI18n: true })

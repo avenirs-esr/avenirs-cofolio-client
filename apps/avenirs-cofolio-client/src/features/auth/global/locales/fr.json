@@ -12,7 +12,7 @@
           "title": "Connexion à Cofolio"
         },
         "NoAccountView": {
-          "description": "Vous êtes bien connecté, mais votre identifiant n'est rattaché à aucun compte Cofolio connu. Un super administrateur doit vous attribuer manuellement un compte : merci de patienter.",
+          "description": "Vous êtes bien connecté/connectée, mais votre identifiant n'est rattaché à aucun compte Cofolio connu. Un·e super administrateur·rice doit vous attribuer manuellement un compte : merci de patienter.",
           "hint": "Une fois votre compte attribué, reconnectez-vous pour accéder à Cofolio.",
           "identifier": "Identifiant de connexion",
           "title": "Compte en attente d'attribution"

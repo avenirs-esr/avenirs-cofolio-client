@@ -7,7 +7,7 @@
             "label": {
               "PROGRAM": "Formation",
               "PROGRAM_OPTION": "Option de formation",
-              "STUDENT_GROUP": "Ensemble d'apprenant(e)s"
+              "STUDENT_GROUP": "Ensemble d'apprenants"
             }
           }
         },
@@ -41,7 +41,7 @@
           "categories": "Rôles",
           "formations": "Formations",
           "groups": "Groupes",
-          "user": "Utilisateur(rice)s"
+          "user": "Membres"
         }
       },
       "views": {
@@ -77,20 +77,20 @@
             "selects": {
               "InstitutionGroupsMultiselect": {
                 "label": "Filtrer par groupes",
-                "placeholder": "Sélectionnez un/des groupe(s)",
+                "placeholder": "Sélectionnez un ou plusieurs groupes",
                 "searchPlaceholder": "Rechercher des groupes"
               },
               "UserCategoriesMultiselect": {
                 "label": "Filtrer par rôle",
-                "placeholder": "Sélectionnez un/des rôle(s)"
+                "placeholder": "Sélectionnez un ou plusieurs rôles"
               }
             }
           },
-          "title": "Utilisateurs de l'établissement"
+          "title": "Membres de l'établissement"
         },
         "AdminToolsView": {
           "addDisabledTooltip": "Aucun établissement affilié trouvé. Vous ne pouvez pas ajouter d'outil régional ou local sans établissement affilié.",
-          "title": "Outils pour les apprenant(e)s"
+          "title": "Outils pour les personnes apprenantes"
         },
         "InstitutionGroupDetailedView": {
           "components": {
@@ -118,12 +118,12 @@
           "components": {
             "badges": {
               "AuthorizationTypeBadge": {
-                "EDIT": "Éditeur(rice)",
-                "EVALUATION": "Évaluateur(rice)",
-                "FEEDBACK": "Référent(e) feedbacks",
+                "EDIT": "Éditeur·rice",
+                "EVALUATION": "Évaluateur·rice",
+                "FEEDBACK": "Référent·e feedbacks",
                 "LEADER": "Responsable de l'activité",
                 "MANAGE_AUTHORIZATIONS": "Gestionnaire autorisations",
-                "PUBLISH": "Publieur(se)"
+                "PUBLISH": "Publieur·se"
               }
             },
             "dataDisplay": {
@@ -144,9 +144,9 @@
               },
               "UserDetailsTable": {
                 "columns": {
-                  "institutions": "Établissement(s) de rattachement",
-                  "universes": "Univers accessible(s)",
-                  "user": "Utilisateur(rice)"
+                  "institutions": "Établissements de rattachement",
+                  "universes": "Univers accessibles",
+                  "user": "Nom Prénom"
                 }
               },
               "UserGroupsTable": {

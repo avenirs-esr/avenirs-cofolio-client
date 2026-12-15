@@ -10,7 +10,7 @@
               "ACTIVITY_TITLE": "Title",
               "BANNER": "Banner",
               "DESCRIPTION": "Description",
-              "RECOMMENDED_COMPLETION_CONTEXTS": "Recommended completion context(s)",
+              "RECOMMENDED_COMPLETION_CONTEXTS": "Recommended completion contexts",
               "FILES_AND_LINKS": "Files and links",
               "SUMMARY": "Summary",
               "THEMATIC": "Theme"

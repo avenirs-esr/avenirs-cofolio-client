@@ -173,7 +173,7 @@ BddTest().given('an ActivityFeedbackStudentSelect component', () => {
     })
 
     BddTest().then('it should explain why the previous button is disabled', () => {
-      expect(getPreviousButton()!.props('disabledTooltip')).toBe('Vous consultez déjà le premier apprenant')
+      expect(getPreviousButton()!.props('disabledTooltip')).toBe('Vous consultez déjà la première personne')
     })
 
     BddTest().then('it should link the next button to the next learner on the student tracking route', () => {
@@ -296,7 +296,7 @@ BddTest().given('an ActivityFeedbackStudentSelect component', () => {
     })
 
     BddTest().then('it should explain why the next button is disabled', () => {
-      expect(getNextButton()!.props('disabledTooltip')).toBe('Vous consultez déjà le dernier apprenant')
+      expect(getNextButton()!.props('disabledTooltip')).toBe('Vous consultez déjà la dernière personne')
     })
 
     BddTest().then('it should link the previous button to the previous learner', () => {

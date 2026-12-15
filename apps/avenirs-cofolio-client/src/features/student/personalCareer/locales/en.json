@@ -123,7 +123,7 @@
           "confirmButtonDisabledTooltip": "Select at least one experience to associate",
           "searchPlaceholder": "Enter the name of a declared experience",
           "success": "You have associated {count} experience. Find it in the \"My associated experiences\" category. | You have associated {count} experiences. Find them in the \"My associated experiences\" category.",
-          "title": "Which declared experience(s) would you like to associate?"
+          "title": "Which declared experiences would you like to associate?"
         },
         "ConfirmAssociateDeclaredExperiencesModal": {
           "title": "Are you sure you want to associate this experience? | Are you sure you want to associate these experiences?"
@@ -226,7 +226,7 @@
               "confirm": "Delete selected experience | Delete selected experiences ({count})",
               "confirmButtonDisabledTooltip": "Select at least one experience to delete",
               "noDeclaredExperiences": "No experiences to delete.",
-              "title": "Which experience(s) do you want to delete?"
+              "title": "Which experiences do you want to delete?"
             },
             "ExperienceTypeMultiselect": {
               "label": "Experience type",
@@ -251,7 +251,7 @@
               "confirm": "Delete selected program | Delete selected programs ({count})",
               "confirmButtonDisabledTooltip": "Select at least one program to delete",
               "noDeclaredPrograms": "No programs to delete.",
-              "title": "Which program(s) do you want to delete?"
+              "title": "Which programs do you want to delete?"
             },
             "title": "My programs",
             "VerifiedProgramsTab": {

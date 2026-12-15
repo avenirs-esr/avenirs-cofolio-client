@@ -26,7 +26,7 @@ BddTest().given('the private shared composable mounting helper', () => {
       expect(i18n.locale.value).toBe('fr')
       expect(i18n.fallbackLocale.value).toBe('en')
       expect(i18n.t('global.breadcrumb.ariaLabel')).toBe('Fil d\'Ariane')
-      expect(i18n.t('global.error.api.USER_NOT_FOUND')).toBe('Utilisateur introuvable')
+      expect(i18n.t('global.error.api.USER_NOT_FOUND')).toBe('Utilisateur·rice introuvable')
     })
 
     BddTest().and('the locale switches to English', () => {

@@ -56,7 +56,7 @@ BddTest().given('a StudentNotificationsPopover', () => {
       const contexts = getContexts()
       expect(contexts.exists()).toBe(true)
       expect(contexts.element.children.length).toBe(3)
-      expect(contexts.element.children[0].textContent).toBe('Une activité à laquelle vous êtes inscrit(e) a été modifiée')
+      expect(contexts.element.children[0].textContent).toBe('Une activité à laquelle vous êtes inscrit·e a été modifiée')
       expect(contexts.element.children[1].textContent).toBe('Une appréciation a été envoyée pour l\'une de vos activités')
       expect(contexts.element.children[2].textContent).toBe('Une appréciation a été modifiée pour l\'une de vos activités')
     })

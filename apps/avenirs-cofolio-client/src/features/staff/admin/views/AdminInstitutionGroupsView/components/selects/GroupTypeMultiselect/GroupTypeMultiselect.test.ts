@@ -43,7 +43,7 @@ BddTest().given('a GroupTypeMultiselect component', () => {
         },
         {
           value: EGroupType.STUDENT_GROUP,
-          label: 'Ensemble d\'apprenant(e)s',
+          label: 'Ensemble d\'apprenants',
           icon: MDI_ICONS.PEOPLE_GROUP_OUTLINE
         }
       ])
@@ -68,7 +68,7 @@ BddTest().given('a GroupTypeMultiselect component', () => {
       beforeEach(() => {
         getMultiselect().vm.$emit('update:modelValue', [
           { label: 'Formation', value: EGroupType.PROGRAM },
-          { label: 'Ensemble d\'apprenant(e)s', value: EGroupType.STUDENT_GROUP }
+          { label: 'Ensemble d\'apprenants', value: EGroupType.STUDENT_GROUP }
         ])
       })
 

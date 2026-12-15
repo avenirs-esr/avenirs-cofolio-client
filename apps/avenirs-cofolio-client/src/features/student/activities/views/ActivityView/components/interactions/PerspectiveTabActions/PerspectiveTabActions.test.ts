@@ -91,7 +91,7 @@ BddTest().given('a perspective tab actions', () => {
         await vi.waitFor(() => {
           expect(mockAddSuccessMessage).toHaveBeenCalledWith({
             timeout: 2000,
-            description: 'Votre activitée est terminée',
+            description: 'Votre activité a été soumise avec succès. Vous serez notifié·e lorsque que votre membre du personnel référent vous aura répondu.',
           })
         })
       })
@@ -112,7 +112,7 @@ BddTest().given('a perspective tab actions', () => {
         await vi.waitFor(() => {
           expect(mockAddSuccessMessage).toHaveBeenCalledWith({
             timeout: 2000,
-            description: 'Votre activité a été soumise avec succès. Vous serez notifié lorsque que votre conseiller référent vous aura répondu.',
+            description: 'Votre activité a été soumise avec succès. Vous serez notifié·e lorsque que votre membre du personnel référent vous aura répondu.',
           })
         })
       })

@@ -51,8 +51,8 @@ BddTest().given('a user categories multiselect', () => {
 
     BddTest().then('it should update the model with the selected enum values', async () => {
       getSelect().vm.$emit('update:modelValue', [
-        { value: EUserCategory.STAFF, label: 'Enseignant(e)' },
-        { value: EUserCategory.STUDENT, label: 'Apprenant(e)' },
+        { value: EUserCategory.STAFF, label: 'Enseignant·e' },
+        { value: EUserCategory.STUDENT, label: 'Apprenant·e' },
       ])
       await flushPromises()
 

@@ -11,7 +11,7 @@
       "overlays": {
         "StudentNotificationsPopover": {
           "contexts": {
-            "activityModified": "Une activité à laquelle vous êtes inscrit(e) a été modifiée",
+            "activityModified": "Une activité à laquelle vous êtes inscrit·e a été modifiée",
             "assessmentModified": "Une appréciation a été modifiée pour l'une de vos activités",
             "assessmentSent": "Une appréciation a été envoyée pour l'une de vos activités"
           }
@@ -19,7 +19,7 @@
         "UpdateProfileDrawer": {
           "confirmDeletePhotoModal": {
             "subtitle": "Cette action supprimera définitivement votre photo de profil. Confirmer la suppression\u00A0?",
-            "title": "Êtes-vous sûr de vouloir supprimer votre photo?"
+            "title": "Êtes-vous certain·e de vouloir supprimer votre photo?"
           },
           "identity": {
             "biography": {

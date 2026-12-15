@@ -41,7 +41,7 @@
           "categories": "Roles",
           "formations": "Programs",
           "groups": "Groups",
-          "user": "Users"
+          "user": "Members"
         }
       },
       "views": {
@@ -77,16 +77,16 @@
             "selects": {
               "InstitutionGroupsMultiselect": {
                 "label": "Filter by groups",
-                "placeholder": "Select one/many group(s)",
+                "placeholder": "Select one or more groups",
                 "searchPlaceholder": "Search groups"
               },
               "UserCategoriesMultiselect": {
                 "label": "Filter by role",
-                "placeholder": "Select one/many role(s)"
+                "placeholder": "Select one or more roles"
               }
             }
           },
-          "title": "Institution users"
+          "title": "Institution members"
         },
         "AdminToolsView": {
           "addDisabledTooltip": "No affiliated institution found. You cannot add a regional or local tool without an affiliated institution.",
@@ -144,9 +144,9 @@
               },
               "UserDetailsTable": {
                 "columns": {
-                  "institutions": "Affiliated institution(s)",
-                  "universes": "Accessible universe(s)",
-                  "user": "User"
+                  "institutions": "Affiliated institutions",
+                  "universes": "Accessible universes",
+                  "user": "Last name First name"
                 }
               },
               "UserGroupsTable": {

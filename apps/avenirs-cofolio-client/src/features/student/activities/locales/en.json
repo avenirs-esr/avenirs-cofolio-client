@@ -125,7 +125,7 @@
               "title": "Activity settings",
               "traceAssociationTitle": "Traces association"
             },
-            "recommendedCompletionContexts": "Recommended completion context(s)"
+            "recommendedCompletionContexts": "Recommended completion contexts"
           },
           "AssessmentInfoCard": {
             "comment": "Qualitative assessment",
@@ -150,7 +150,7 @@
             "staffRole": "Teacher"
           },
           "FeedbackInfoCard": {
-            "description": "Requesting feedback will allow you to receive a response from a referring advisor. This request will allow them to access your activity while writing their comment.",
+            "description": "Requesting feedback will allow you to receive a response from a referent staff member. This request will allow them to access your activity while writing their comment.",
             "disabled": "Feedback disabled",
             "iterations": "Limited to {count} iteration | Limited to {count} iterations",
             "iterationsUnlimited": "No limit",
@@ -177,7 +177,7 @@
             },
             "editCompletedDisabledTooltip": "You can no longer edit your reflection because the activity is completed",
             "editSubmittedDisabledTooltip": "You can no longer edit your reflection because the activity has been submitted for evaluation.",
-            "editUnsubscribedDisabledTooltip": "You can no longer edit your reflection because you have unsubscribed from the activity",
+            "editUnsubscribedDisabledTooltip": "You can no longer edit your reflection because you are no longer subscribed to the activity",
             "perspective": "My perspective",
             "save": {
               "error": "An error occurred while saving your perspective. Please try again later.",
@@ -197,7 +197,7 @@
             "feedbackPending": "Your request is being processed",
             "noFeedback": "No feedback is set for this activity",
             "maximumFeedbackReached": "You have reached the maximum number of requests allowed",
-            "success": "Your activity has been successfully submitted. You will be notified when your referent advisor has responded.",
+            "success": "Your activity has been successfully submitted. You will be notified when your referent staff member has responded.",
             "updatableFeedback": "Feedback request sent on {date}. You can update your request, this does not constitute a new iteration."
           },
           "ReceivedAssessmentSection": {

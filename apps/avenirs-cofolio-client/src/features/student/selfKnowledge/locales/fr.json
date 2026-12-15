@@ -103,7 +103,7 @@
           "emptyState": "Aucun élément dans cette catégorie",
           "modals": {
             "confirmDeleteElements": {
-              "title": "Êtes-vous certain(e) de vouloir supprimer cet élément\u00A0? | Êtes-vous certain(e) de vouloir supprimer ces éléments\u00A0?"
+              "title": "Êtes-vous certain·e de vouloir supprimer cet élément\u00A0? | Êtes-vous certain·e de vouloir supprimer ces éléments\u00A0?"
             },
             "deleteElements": {
               "ariaLabel": "Sélectionner l'élément {title}",
@@ -130,7 +130,7 @@
           "DeleteSelfKnowledgeCategoriesConfirmModal": {
             "description": "Si des éléments sont renseignés dans cette catégorie, ils seront définitivement supprimés. | Si des éléments sont renseignés dans ces catégories, ils seront définitivement supprimés.",
             "success": "La catégorie {category} a été supprimée avec succès | Les catégories {category} ont été supprimées avec succès",
-            "title": "Êtes-vous certain(e) de vouloir supprimer la catégorie suivante\u00A0? | Êtes-vous certain(e) de vouloir supprimer les catégories suivantes\u00A0?"
+            "title": "Êtes-vous certain·e de vouloir supprimer la catégorie suivante\u00A0? | Êtes-vous certain·e de vouloir supprimer les catégories suivantes\u00A0?"
           }
         },
         "navigation": {
@@ -165,7 +165,7 @@
               "save": "Enregistrer les modifications"
             },
             "confirmationModal": {
-              "title": "Êtes-vous certain(e) de vouloir abandonner les modifications de votre élément\u00A0?"
+              "title": "Êtes-vous certain·e de vouloir abandonner les modifications de votre élément\u00A0?"
             }
           },
           "title": "Détail de mes {type}"

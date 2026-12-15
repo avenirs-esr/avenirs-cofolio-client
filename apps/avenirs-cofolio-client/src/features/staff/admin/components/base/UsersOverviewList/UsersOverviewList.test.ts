@@ -62,7 +62,7 @@ BddTest().given('a users overview list', () => {
   ]
 
   const columns: AvTableColumn<UsersListRow>[] = [
-    { key: 'user', label: 'Utilisateur(rice)s', width: '34%' },
+    { key: 'user', label: 'Membres', width: '34%' },
     { key: 'formations', label: 'Formations', width: '22%' },
     { key: 'groups', label: 'Groupes', width: '22%' },
     { key: 'categories', label: 'Rôles', width: '22%' },
