@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import type { TraceDetailDTO } from '@avenirs-esr/shared/api/avenir-esr'
-import type { FeedbackAssociatedElement } from '@/features/staff/feedbacks/types/feedback.types'
+import type { FeedbackAssociatedElement } from '@/common/associations/types/feedback.types'
 import { AvButton, CUIDA_ICONS, useAvBreakpoints } from '@avenirs-esr/avenirs-dsav'
 import { Card } from '@avenirs-esr/shared'
 import { EAssociationContextType } from '@avenirs-esr/shared/api/avenir-esr'
 import { useI18n } from 'vue-i18n'
-import AssociatedElementTypeBadge from '@/features/staff/feedbacks/views/FeedbacksView/components/badges/AssociatedElementTypeBadge/AssociatedElementTypeBadge.vue'
-import FeedbackTraceActions from '@/features/staff/feedbacks/views/FeedbacksView/components/FeedbackTraceActions/FeedbackTraceActions.vue'
+import AssociatedElementTypeBadge from '@/common/associations/badges/AssociatedElementTypeBadge/AssociatedElementTypeBadge.vue'
+import FeedbackTraceActions from '@/common/associations/components/FeedbackTraceActions/FeedbackTraceActions.vue'
 
 export interface AssociatedElementCardProps {
   feedbackAssociatedElement: FeedbackAssociatedElement

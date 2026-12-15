@@ -13,7 +13,7 @@ const { associatedElementType } = defineProps<AssociatedElementTypeBadgeProps>()
 const { t } = useI18n()
 
 const icon = computed(() => ASSOCIATION_TYPE_ICONS[associatedElementType])
-const label = computed(() => t(`global.activities.badges.associatedElementType.${associatedElementType}`))
+const label = computed(() => t(`global.associations.badges.associatedElementType.${associatedElementType}`))
 </script>
 
 <template>

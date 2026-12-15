@@ -13,12 +13,6 @@
         }
       },
       "cards": {
-        "AssociatedElementSummaryCard": {
-          "activityTitle": "Activity \"{title}\" ({count})",
-          "emptyState": "No associated element",
-          "subActivityTitle": "Sub-activity \"{title}\" ({count})",
-          "title": "Summary of associated elements ({count})"
-        },
         "FeedbackHistoryCard": {
           "seeDetail": "View the detail of the request from {date}",
           "writtenBy": "you (Staff) - on {date}"
@@ -79,12 +73,6 @@
           "title": "Feedback details"
         },
         "FeedbacksView": {
-          "AssociatedElementDetailsDrawer": {
-            "declaredExperienceTitle": "Experience details: {declaredExperienceTitle}",
-            "declaredSkillTitle": "Skill details: {declaredSkillTitle}",
-            "drawerLabel": "Associated element details",
-            "traceTitle": "Trace details: {traceTitle}"
-          },
           "FeedbackActivityConsignCard": {
             "title": "Instructions"
           },

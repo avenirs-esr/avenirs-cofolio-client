@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import type { DeclaredActivityAssociationsDTO } from '@avenirs-esr/shared/api/avenir-esr'
-import type { FeedbackAssociatedElement } from '@/features/staff/feedbacks/types/feedback.types'
+import type { FeedbackAssociatedElement } from '@/common/associations/types/feedback.types'
 import { AvIconText } from '@avenirs-esr/avenirs-dsav'
 import { Card, ICONS } from '@avenirs-esr/shared'
 import { EAssociationContextType } from '@avenirs-esr/shared/api/avenir-esr'
 import { useI18n } from 'vue-i18n'
-import AssociatedElementCard from '@/features/staff/feedbacks/views/FeedbacksView/components/cards/AssociatedElementCard/AssociatedElementCard.vue'
+import AssociatedElementCard from '@/common/associations/components/AssociatedElementCard/AssociatedElementCard.vue'
 import AssociatedElementDetailsDrawer
-  from '@/features/staff/feedbacks/views/FeedbacksView/components/drawers/AssociatedElementDetailsDrawer/AssociatedElementDetailsDrawer.vue'
+  from '@/common/associations/components/AssociatedElementDetailsDrawer/AssociatedElementDetailsDrawer.vue'
 
 export interface AssessmentAssociatedElementSummaryCardProps {
   associations: DeclaredActivityAssociationsDTO

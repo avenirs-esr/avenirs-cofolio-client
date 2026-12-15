@@ -3,13 +3,6 @@
     "activities": {
       "activity": "Activity",
       "badges": {
-        "associatedElementType": {
-          "DECLARED_ACTIVITY": "Activity",
-          "DECLARED_EXPERIENCE": "Experience",
-          "DECLARED_PROGRAM": "Program",
-          "DECLARED_SKILL": "Skill",
-          "TRACE": "Trace"
-        },
         "declaredStatuses": {
           "CONSULTED": "Consulted",
           "COMPLETED": "Completed",
@@ -83,6 +76,31 @@
       }
     },
     "application": "Application",
+    "associations": {
+      "badges": {
+        "associatedElementType": {
+          "DECLARED_ACTIVITY": "Activity",
+          "DECLARED_EXPERIENCE": "Experience",
+          "DECLARED_PROGRAM": "Program",
+          "DECLARED_SKILL": "Skill",
+          "TRACE": "Trace"
+        }
+      },
+      "components": {
+        "AssociatedElementDetailsDrawer": {
+          "declaredExperienceTitle": "Experience details: {declaredExperienceTitle}",
+          "declaredSkillTitle": "Skill details: {declaredSkillTitle}",
+          "drawerLabel": "Associated element details",
+          "traceTitle": "Trace details: {traceTitle}"
+        },
+        "AssociatedElementSummaryCard": {
+          "activityTitle": "Activity \"{title}\" ({count})",
+          "emptyState": "No associated element",
+          "subActivityTitle": "Sub-activity \"{title}\" ({count})",
+          "title": "Summary of associated elements ({count})"
+        }
+      }
+    },
     "audio": "Audio",
     "other": "other | others",
     "AvAutoComplete": {
