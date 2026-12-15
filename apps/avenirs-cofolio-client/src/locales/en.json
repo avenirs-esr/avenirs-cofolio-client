@@ -124,6 +124,7 @@
       "publish": "Publish",
       "redo": "Redo",
       "remove": "Remove",
+      "rename": "Rename",
       "reset": "Reset",
       "restore": "Restore",
       "resubscribe": "Subscribe again",
