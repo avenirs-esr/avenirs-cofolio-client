@@ -4,8 +4,8 @@ import { ICONS, PageTitle, QuerySuspense, useModal } from '@avenirs-esr/shared'
 import { useGetAssessmentDetails } from '@avenirs-esr/shared/api/avenir-esr'
 import { useI18n } from 'vue-i18n'
 import ActivityDetailsDrawer from '@/common/activities/components/ActivityDetailsDrawer/ActivityDetailsDrawer.vue'
-import AssessmentAssociatedElementSummaryCard
-  from '@/features/staff/assessments/views/ActivityAssessmentDetailsView/components/cards/AssessmentAssociatedElementSummaryCard/AssessmentAssociatedElementSummaryCard.vue'
+import AssociatedElementSummaryCard
+  from '@/common/associations/components/AssociatedElementSummaryCard/AssociatedElementSummaryCard.vue'
 import ActivityAssessmentStudentInformation
   from '@/features/staff/assessments/views/ActivityAssessmentDetailsView/components/dataDisplay/ActivityAssessmentStudentInformation/ActivityAssessmentStudentInformation.vue'
 import AssessmentManagementFloatingPanel
@@ -40,11 +40,6 @@ const studentPerspective = computed(() => assessment.value?.reflexion ?? '')
 const showStudentPerspective = computed(() =>
   !!assessment.value?.activity.enableReflection && !!studentPerspective.value
 )
-const hasAssociatedElements = computed(() => {
-  const associations = assessment.value?.associations
-  return !!associations
-    && [associations.traces, associations.skillProgresses, associations.declaredExperiences].some(elements => elements.length > 0)
-})
 const expectsAssessment = computed(() => {
   const assessmentSetup = assessment.value?.activity.assessment
   return !!assessmentSetup
@@ -102,9 +97,10 @@ const trailingLinks = computed(() => [{ text: pageSubTitle.value }])
         :perspective="studentPerspective"
       />
 
-      <AssessmentAssociatedElementSummaryCard
-        v-if="hasAssociatedElements"
+      <AssociatedElementSummaryCard
+        :activity-title="activityTitle"
         :associations="assessment.associations"
+        :sub-activities="assessment.activity.subActivities"
       />
     </div>
   </QuerySuspense>

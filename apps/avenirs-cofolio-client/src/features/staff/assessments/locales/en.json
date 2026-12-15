@@ -18,9 +18,6 @@
           "ActivityAssessmentStudentInformation": {
             "submittedAt": "Submitted on {date}"
           },
-          "AssessmentAssociatedElementSummaryCard": {
-            "title": "Summary of associated elements ({count})"
-          },
           "AssessmentManagementFloatingPanel": {
             "draft": {
               "notSaved": "Draft not saved: the browser storage is unavailable",
