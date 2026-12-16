@@ -1,8 +1,5 @@
 {
   "global": {
-    "buttons": {
-      "close": "Close"
-    },
     "emptyState": {
       "defaultTitle": "No items to display"
     },
