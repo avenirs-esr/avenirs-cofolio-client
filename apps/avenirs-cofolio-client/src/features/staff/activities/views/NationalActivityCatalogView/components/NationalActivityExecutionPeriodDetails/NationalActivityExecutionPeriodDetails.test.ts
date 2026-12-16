@@ -1,9 +1,8 @@
 import type { VueWrapper } from '@vue/test-utils'
 import { BddTest } from '@avenirs-esr/avenirs-dsav/test-utils'
-import { DatePeriodPickerStub, ICONS } from '@avenirs-esr/shared'
+import { DatePeriodPickerStub, ICONS, IconTitleCardContainerStub } from '@avenirs-esr/shared'
 import { mount } from '@vue/test-utils'
 import { beforeEach, expect } from 'vitest'
-import { IconTitleCardContainerStub } from '@/common/components/cards/IconTitleCardContainer/IconTitleCardContainer.stub'
 import NationalActivityExecutionPeriodDetails from '@/features/staff/activities/views/NationalActivityCatalogView/components/NationalActivityExecutionPeriodDetails/NationalActivityExecutionPeriodDetails.vue'
 
 const START_DATE = '2026-03-01'

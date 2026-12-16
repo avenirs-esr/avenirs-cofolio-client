@@ -1,7 +1,7 @@
 import type { VueWrapper } from '@vue/test-utils'
 import type { SubActivityDetailsProps } from '@/features/student/activities/views/ActivityView/components/SubActivityDetails/SubActivityDetails.vue'
 import { BddTest } from '@avenirs-esr/avenirs-dsav/test-utils'
-import { ErrorCodes, ICONS, QuerySuspenseStub } from '@avenirs-esr/shared'
+import { ErrorCodes, ICONS, IconTitleCardContainerStub, QuerySuspenseStub } from '@avenirs-esr/shared'
 import { EAssociationContextType, EErrorCode } from '@avenirs-esr/shared/api/avenir-esr'
 import { mountComponent } from '@avenirs-esr/shared/test-utils/unit'
 import { beforeEach, expect, vi } from 'vitest'
@@ -13,7 +13,6 @@ import {
   getAssociationsLoadingHandler,
 } from '@/__mocks__/msw/handlers/student/associations.handlers'
 import { server } from '@/__mocks__/msw/server'
-import { IconTitleCardContainerStub } from '@/common/components/cards/IconTitleCardContainer/IconTitleCardContainer.stub'
 import { ActivityDetailsStub } from '@/features/student/activities/views/ActivityView/components/ActivityDetails/ActivityDetails.stub'
 import { SubActivityDetailedDropdownStub } from '@/features/student/activities/views/ActivityView/components/overlays/SubActivityDetailedDropdown/SubActivityDetailedDropdown.stub'
 import SubActivityDetails from '@/features/student/activities/views/ActivityView/components/SubActivityDetails/SubActivityDetails.vue'

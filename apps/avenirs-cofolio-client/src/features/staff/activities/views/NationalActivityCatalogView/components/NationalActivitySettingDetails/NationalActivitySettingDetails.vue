@@ -1,11 +1,10 @@
 <script setup lang="ts">
 import type { ActivityContentDTO } from '@avenirs-esr/shared/api/avenir-esr'
 import { AvBadge, MDI_ICONS } from '@avenirs-esr/avenirs-dsav'
-import { ICONS } from '@avenirs-esr/shared'
+import { ICONS, IconTitleCardContainer } from '@avenirs-esr/shared'
 import { useI18n } from 'vue-i18n'
 import { isAssessmentEnabled } from '@/common/activities/rules/activities.rules'
 import { EnabledDisabledStatusBadge } from '@/common/components'
-import IconTitleCardContainer from '@/common/components/cards/IconTitleCardContainer/IconTitleCardContainer.vue'
 import {
   ACTIVITY_FEEDBACK_ALLOWED_ITERATIONS_DISABLED,
   ACTIVITY_FEEDBACK_ALLOWED_ITERATIONS_INFINITY,

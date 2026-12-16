@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import type { EActivityStatus, SubActivityOverviewDTO } from '@avenirs-esr/shared/api/avenir-esr'
 import { AvList, AvListItem, MDI_ICONS } from '@avenirs-esr/avenirs-dsav'
+import { IconTitleCardContainer } from '@avenirs-esr/shared'
 import { useI18n } from 'vue-i18n'
-import IconTitleCardContainer from '@/common/components/cards/IconTitleCardContainer/IconTitleCardContainer.vue'
 import { ROUTES } from '@/common/constants'
 
 export interface NationalActivitySubActivitiesListProps {

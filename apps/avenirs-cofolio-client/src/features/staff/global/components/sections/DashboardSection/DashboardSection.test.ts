@@ -1,10 +1,9 @@
 import type { VueWrapper } from '@vue/test-utils'
 import { MDI_ICONS, RI_ICONS } from '@avenirs-esr/avenirs-dsav'
 import { BddTest } from '@avenirs-esr/avenirs-dsav/test-utils'
-import { BaseApiException, QuerySuspenseStub } from '@avenirs-esr/shared'
+import { BaseApiException, IconTitleCardContainerStub, QuerySuspenseStub } from '@avenirs-esr/shared'
 import { mountComponent } from '@avenirs-esr/shared/test-utils/unit'
 import { beforeEach, expect } from 'vitest'
-import { IconTitleCardContainerStub } from '@/common/components/cards/IconTitleCardContainer/IconTitleCardContainer.stub'
 import DashboardSection from '@/features/staff/global/components/sections/DashboardSection/DashboardSection.vue'
 
 BddTest().given('a DashboardSection component', () => {

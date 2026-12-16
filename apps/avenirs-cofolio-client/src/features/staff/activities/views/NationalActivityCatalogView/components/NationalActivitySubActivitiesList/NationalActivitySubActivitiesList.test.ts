@@ -1,12 +1,12 @@
 import type { VueWrapper } from '@vue/test-utils'
 import type { NationalActivitySubActivitiesListProps } from '@/features/staff/activities/views/NationalActivityCatalogView/components/NationalActivitySubActivitiesList/NationalActivitySubActivitiesList.vue'
 import { AvListItemStub, AvListStub, BddTest } from '@avenirs-esr/avenirs-dsav/test-utils'
+import { IconTitleCardContainerStub } from '@avenirs-esr/shared'
 import { EActivityStatus } from '@avenirs-esr/shared/api/avenir-esr'
 import { mountComponent } from '@avenirs-esr/shared/test-utils/unit'
 import { RouterLinkStub } from '@vue/test-utils'
 import { beforeEach, expect } from 'vitest'
 import { mockedSubActivitiesOverviewDTO } from '@/__mocks__/fixtures/shared/activities.fixtures'
-import { IconTitleCardContainerStub } from '@/common/components/cards/IconTitleCardContainer/IconTitleCardContainer.stub'
 import { ROUTES } from '@/common/constants'
 import NationalActivitySubActivitiesList from '@/features/staff/activities/views/NationalActivityCatalogView/components/NationalActivitySubActivitiesList/NationalActivitySubActivitiesList.vue'
 
