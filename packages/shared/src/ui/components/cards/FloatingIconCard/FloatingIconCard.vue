@@ -57,7 +57,7 @@ const titleHeightPeerRows = {
 }
 const titleHeight = computed(() => customTitleHeight ?? titleHeightPeerRows[headerRows])
 
-const minWidth = computed(() => width ?? 'min(17.25rem, 100%)')
+const minWidth = computed(() => `min(${width ?? '17.25rem'}, 100%)`)
 const maxWidth = computed(() => width ?? 'unset')
 </script>
 
