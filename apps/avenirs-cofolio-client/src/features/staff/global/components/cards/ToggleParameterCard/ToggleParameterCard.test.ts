@@ -1,10 +1,9 @@
 import type { VueWrapper } from '@vue/test-utils'
 import type { ToggleParameterCardProps } from '@/features/staff/global/components/cards/ToggleParameterCard/ToggleParameterCard.vue'
 import { BddTest } from '@avenirs-esr/avenirs-dsav/test-utils'
-import { ToggleStub } from '@avenirs-esr/shared'
+import { IconTitleCardContainerStub, ToggleStub } from '@avenirs-esr/shared'
 import { mount } from '@vue/test-utils'
 import { beforeEach, expect } from 'vitest'
-import { IconTitleCardContainerStub } from '@/common/components/cards/IconTitleCardContainer/IconTitleCardContainer.stub'
 import ToggleParameterCard from '@/features/staff/global/components/cards/ToggleParameterCard/ToggleParameterCard.vue'
 
 BddTest().given('a toggle parameter card', () => {

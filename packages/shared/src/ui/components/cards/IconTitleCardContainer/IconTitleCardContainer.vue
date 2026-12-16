@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import type { CardProps } from '@avenirs-esr/shared'
+import type { CardProps } from '#shared/ui/components/cards/Card/Card.vue'
 import type { Slot } from 'vue'
+import Card from '#shared/ui/components/cards/Card/Card.vue'
 import { AvIconText } from '@avenirs-esr/avenirs-dsav'
-import { Card } from '@avenirs-esr/shared'
 
 export interface IconTitleCardContainerProps extends Pick<CardProps, 'collapsible' | 'collapsed' | 'titleOnly'> {
   title: string

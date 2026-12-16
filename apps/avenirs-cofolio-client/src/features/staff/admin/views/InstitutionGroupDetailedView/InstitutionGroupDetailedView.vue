@@ -1,10 +1,9 @@
 <script setup lang="ts">
 import type { EUserCategory } from '@avenirs-esr/shared/api/avenir-esr'
 import { MDI_ICONS } from '@avenirs-esr/avenirs-dsav'
-import { DetailPageTitle, QuerySuspense } from '@avenirs-esr/shared'
+import { DetailPageTitle, IconTitleCardContainer, QuerySuspense } from '@avenirs-esr/shared'
 import { useGetGroupById, useGetSubGroupsOfGroup } from '@avenirs-esr/shared/api/avenir-esr'
 import { useI18n } from 'vue-i18n'
-import IconTitleCardContainer from '@/common/components/cards/IconTitleCardContainer/IconTitleCardContainer.vue'
 import GroupsList from '@/features/staff/admin/components/dataDisplay/GroupsList/GroupsList.vue'
 import UsersList from '@/features/staff/admin/components/dataDisplay/UsersList/UsersList.vue'
 import UserCategoriesMultiselect from '@/features/staff/admin/views/AdminInstitutionUsersView/components/selects/UserCategoriesMultiselect/UserCategoriesMultiselect.vue'

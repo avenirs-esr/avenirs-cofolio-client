@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { MDI_ICONS, MS_ICONS, RI_ICONS } from '@avenirs-esr/avenirs-dsav'
+import { IconTitleCardContainer } from '@avenirs-esr/shared'
 import { useI18n } from 'vue-i18n'
-import IconTitleCardContainer from '@/common/components/cards/IconTitleCardContainer/IconTitleCardContainer.vue'
 import DashboardCard from '@/features/staff/global/components/cards/DashboardCard/DashboardCard.vue'
 
 export interface FeedbacksDashboardCardsProps {

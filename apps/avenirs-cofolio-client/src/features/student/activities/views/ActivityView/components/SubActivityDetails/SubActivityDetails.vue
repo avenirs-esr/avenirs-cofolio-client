@@ -1,13 +1,12 @@
 <script setup lang="ts">
 import type { DeclaredActivityDetailsDTO, SubActivityOverviewDTO } from '@avenirs-esr/shared/api/avenir-esr'
-import { ICONS, QuerySuspense } from '@avenirs-esr/shared'
+import { ICONS, IconTitleCardContainer, QuerySuspense } from '@avenirs-esr/shared'
 import {
   EAssociationContextType,
   useGetAssociations,
   useGetSubActivityDetails
 } from '@avenirs-esr/shared/api/avenir-esr'
 import { useI18n } from 'vue-i18n'
-import IconTitleCardContainer from '@/common/components/cards/IconTitleCardContainer/IconTitleCardContainer.vue'
 import ActivityDetails from '@/features/student/activities/views/ActivityView/components/ActivityDetails/ActivityDetails.vue'
 import SubActivityDetailedDropdown from '@/features/student/activities/views/ActivityView/components/overlays/SubActivityDetailedDropdown/SubActivityDetailedDropdown.vue'
 import { countElementAssociations, ElementAssociationsCards } from '@/features/student/associations'

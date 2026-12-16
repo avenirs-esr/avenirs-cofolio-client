@@ -2,8 +2,7 @@
 import type { BaseApiException } from '@avenirs-esr/shared'
 import type { Slot } from 'vue'
 import { RI_ICONS } from '@avenirs-esr/avenirs-dsav'
-import { QuerySuspense } from '@avenirs-esr/shared'
-import IconTitleCardContainer from '@/common/components/cards/IconTitleCardContainer/IconTitleCardContainer.vue'
+import { IconTitleCardContainer, QuerySuspense } from '@avenirs-esr/shared'
 
 export interface DashboardSectionProps {
   title: string

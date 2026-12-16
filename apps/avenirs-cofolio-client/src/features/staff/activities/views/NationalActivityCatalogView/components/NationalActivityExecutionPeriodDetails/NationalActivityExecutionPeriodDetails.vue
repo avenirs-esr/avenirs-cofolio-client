@@ -1,7 +1,6 @@
 <script setup lang="ts">
-import { DatePeriodPicker, ICONS } from '@avenirs-esr/shared'
+import { DatePeriodPicker, ICONS, IconTitleCardContainer } from '@avenirs-esr/shared'
 import { useI18n } from 'vue-i18n'
-import IconTitleCardContainer from '@/common/components/cards/IconTitleCardContainer/IconTitleCardContainer.vue'
 
 export interface NationalActivityExecutionPeriodDetailsProps {
   startDate: string
