@@ -1,8 +1,5 @@
 {
   "global": {
-    "buttons": {
-      "close": "Fermer"
-    },
     "emptyState": {
       "defaultTitle": "Aucun élément à afficher"
     },

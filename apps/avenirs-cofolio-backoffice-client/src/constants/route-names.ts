@@ -30,6 +30,8 @@ export const ROUTES = {
   /**
    * Route names and paths for the primary institutions module.
    */
+  PRIMARY_INSTITUTION_DETAILS: { name: 'primary-institution-details', path: '/primary-institutions/:id' },
+  PRIMARY_INSTITUTION_UPDATE: { name: 'primary-institution-update', path: '/primary-institutions/:id/update' },
   PRIMARY_INSTITUTIONS: { name: 'primary-institutions', path: '/primary-institutions' },
 
   /**

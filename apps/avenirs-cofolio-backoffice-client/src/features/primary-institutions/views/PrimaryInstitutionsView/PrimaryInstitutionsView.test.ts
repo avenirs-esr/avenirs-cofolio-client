@@ -3,6 +3,7 @@ import { BddTest } from '@avenirs-esr/avenirs-dsav/test-utils'
 import { InstitutionsTableStub, PageTitleStub } from '@avenirs-esr/shared'
 import { mountComponent } from '@avenirs-esr/shared/test-utils/unit'
 import { beforeEach, expect } from 'vitest'
+import { ROUTES } from '@/constants'
 import PrimaryInstitutionsView from '@/features/primary-institutions/views/PrimaryInstitutionsView/PrimaryInstitutionsView.vue'
 
 BddTest().given('a PrimaryInstitutionsView component', () => {
@@ -27,10 +28,8 @@ BddTest().given('a PrimaryInstitutionsView component', () => {
       expect(getPageTitle().exists()).toBe(true)
     })
 
-    BddTest().then('it should pass the correct title translation key to PageTitle', () => {
-      const titleProp = getPageTitle().props('title')
-      expect(titleProp).toBeTruthy()
-      expect(typeof titleProp).toBe('string')
+    BddTest().then('it should pass the translated title to PageTitle', () => {
+      expect(getPageTitle().props('title')).toBeTruthy()
     })
 
     BddTest().then('it should render the InstitutionsTable component', () => {
@@ -39,6 +38,10 @@ BddTest().given('a PrimaryInstitutionsView component', () => {
 
     BddTest().then('it should pass isPrimary prop to InstitutionsTable', () => {
       expect(getInstitutionsTable().props('isPrimary')).toBe(true)
+    })
+
+    BddTest().then('it should pass the primary institution details route name to InstitutionsTable', () => {
+      expect(getInstitutionsTable().props('baseRouteName')).toBe(ROUTES.PRIMARY_INSTITUTION_DETAILS.name)
     })
   })
 })
