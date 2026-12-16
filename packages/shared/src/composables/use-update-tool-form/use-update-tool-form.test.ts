@@ -1,5 +1,5 @@
 import type { UpdateToolFormData, UseUpdateToolFormOptions } from '#shared/composables/use-update-tool-form/use-update-tool-form'
-import { getToolDTO } from '#shared/__mocks__/fixtures/tools.fixtures'
+import { createMockedToolDTO } from '#shared/__mocks__/fixtures/tools.fixtures'
 import {
   INTERNAL_ERROR_TOOL_ID,
   updateLocalToolErrorHandler,
@@ -41,7 +41,7 @@ vi.mock('#shared/stores/toaster/toaster', () => ({
 
 const FIELD_NAMES = ['name', 'bannerAction', 'description', 'url'] as const
 
-const TOOL = getToolDTO(0)
+const TOOL = createMockedToolDTO(0)
 const TOOL_ID = TOOL.id
 
 const REQUIRED_ERROR = 'Ce champ est requis.'
@@ -276,7 +276,7 @@ BddTest().given('a useUpdateToolForm composable', () => {
 
     beforeEach(async () => {
       const INTERNAL_ERROR_TOOL = {
-        ...getToolDTO(0, EToolType.NATIONAL),
+        ...createMockedToolDTO(0, EToolType.NATIONAL),
         id: INTERNAL_ERROR_TOOL_ID,
       }
 

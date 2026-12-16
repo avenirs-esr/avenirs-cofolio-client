@@ -6,8 +6,8 @@ import {
   createMockedGetLocalToolsResponse,
   createMockedGetNationalToolsResponse,
   createMockedToolBannerFileDTO,
+  createMockedToolDTO,
   createMockedUpdatedToolDTO,
-  getToolDTO,
   INVALID_TOOL_ID,
   MOCKED_TOOLS_TOTAL_ELEMENTS
 } from '#shared/__mocks__/fixtures/tools.fixtures'
@@ -114,7 +114,7 @@ const getNationalToolHandler = http.get(`*${getGetNationalToolUrl(':toolId')}`, 
     return internalServerError()
   }
 
-  const response: ToolDTO = { ...getToolDTO(0, EToolType.NATIONAL), id }
+  const response: ToolDTO = { ...createMockedToolDTO(0, EToolType.NATIONAL), id }
   return successJsonResponse(response)
 })
 
@@ -126,16 +126,16 @@ const getLocalToolHandler = http.get(`*${getGetLocalToolUrl(':toolId')}`, async 
   }
 
   if (id.startsWith(EToolType.LOCAL.toLowerCase())) {
-    const response: ToolDTO = { ...getToolDTO(0, EToolType.LOCAL), id }
+    const response: ToolDTO = { ...createMockedToolDTO(0, EToolType.LOCAL), id }
     return successJsonResponse(response)
   }
 
   if (id.startsWith(EToolType.REGIONAL.toLowerCase())) {
-    const response: ToolDTO = { ...getToolDTO(0, EToolType.REGIONAL), id }
+    const response: ToolDTO = { ...createMockedToolDTO(0, EToolType.REGIONAL), id }
     return successJsonResponse(response)
   }
 
-  return successJsonResponse(getToolDTO(0, EToolType.LOCAL))
+  return successJsonResponse(createMockedToolDTO(0, EToolType.LOCAL))
 })
 
 export const createNationalToolErrorHandler = http.post(`*${getCreateNationalToolUrl()}`, async () => {

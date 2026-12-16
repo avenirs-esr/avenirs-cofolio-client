@@ -14,7 +14,7 @@ import { PageSizes } from '@avenirs-esr/avenirs-dsav'
 export const MOCKED_TOOLS_TOTAL_ELEMENTS = 30
 export const INVALID_TOOL_ID = 'INVALID_ID'
 
-export function getToolDTO (index: number, forcedType?: EToolType): ToolDTO {
+export function createMockedToolDTO (index: number, forcedType?: EToolType): ToolDTO {
   let type = EToolType.LOCAL
 
   if (!forcedType && index % 2 === 0) {
@@ -38,8 +38,8 @@ export function getToolDTO (index: number, forcedType?: EToolType): ToolDTO {
   }
 }
 
-export function generateToolDTOs (count: number, forcedType?: EToolType): ToolDTO[] {
-  return Array.from({ length: count }, (_, index) => getToolDTO(index, forcedType))
+export function createMockedToolDTOs (count: number, forcedType?: EToolType): ToolDTO[] {
+  return Array.from({ length: count }, (_, index) => createMockedToolDTO(index, forcedType))
 }
 
 export function createMockedGetNationalToolsResponse (
@@ -48,7 +48,7 @@ export function createMockedGetNationalToolsResponse (
 ): PagedResponseToolDTO {
   const { page = 0, pageSize = PageSizes.TWELVE } = getNationalToolsParams
 
-  const mockedNationalTools = generateToolDTOs(totalElements, EToolType.NATIONAL)
+  const mockedNationalTools = createMockedToolDTOs(totalElements, EToolType.NATIONAL)
 
   const start = page * pageSize
   const end = start + pageSize
@@ -67,7 +67,7 @@ export function createMockedGetLocalToolsResponse (
 ): PagedResponseToolDTO {
   const { page = 0, pageSize = PageSizes.TWELVE } = getLocalToolsParams
 
-  const mockedLocalTools = generateToolDTOs(totalElements)
+  const mockedLocalTools = createMockedToolDTOs(totalElements)
 
   let filteredLocalTools = mockedLocalTools
 
@@ -92,7 +92,7 @@ export function createMockedGetAvailableToolsResponse (
 ): PagedResponseToolDTO {
   const { page = 0, pageSize = PageSizes.TWELVE } = getAvailableToolsParams
 
-  const mockedAvailableTools = generateToolDTOs(totalElements)
+  const mockedAvailableTools = createMockedToolDTOs(totalElements)
 
   let filteredAvailableTools = mockedAvailableTools
 
@@ -160,7 +160,7 @@ export function createMockedUpdatedToolDTO (
   overrides: Partial<ToolDTO> = {},
 ): ToolDTO {
   return {
-    ...getToolDTO(0, type),
+    ...createMockedToolDTO(0, type),
     id: toolId,
     ...request,
     ...overrides,
