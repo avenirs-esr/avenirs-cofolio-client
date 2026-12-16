@@ -25,7 +25,7 @@
             "label": "Consign"
           },
           "ActivityRecommendedCompletionContextsFormField": {
-            "label": "Recommended completion context(s)"
+            "label": "Recommended completion contexts"
           }
         },
         "inputs": {
@@ -126,7 +126,7 @@
             "publication": {
               "ACTIVITY_TITLE": "Activity title",
               "IMAGE": "Add a banner",
-              "SUMMARY_CONTEXT": "Summary and recommended completion context(s)",
+              "SUMMARY_CONTEXT": "Summary and recommended completion contexts",
               "TARGETS": "Activity scope"
             },
             "publicationHeader": "Prepare publication"
@@ -153,11 +153,11 @@
               "description": "You have unsaved rights changes. If you leave, they will be lost."
             },
             "editDisabledTooltip": "You do not have the rights to edit this activity's authorizations",
-            "lockedTooltip": "You cannot edit this contributor's rights or remove them",
+            "lockedTooltip": "You cannot edit this person's rights or remove them",
             "emptyState": "No one has rights on this activity.",
             "fetchAuthorizationsError": "Unable to load the activity rights",
             "fetchError": "Unable to search users",
-            "label": "Search a user",
+            "label": "Search for a person",
             "placeholder": "Search by name or email",
             "saveDisabledTooltip": "Change the rights before saving",
             "saveError": "Unable to save the permissions",
@@ -327,8 +327,8 @@
             "publishError": "An error occurred while publishing the activity",
             "publishLabel": "Publish",
             "publishRightOnlyTooltip": "You must hold the publish right on the activity to publish it",
-            "publishRequiredFieldsError": "Please provide a title, a thematic, an instruction, a summary and one/many recommended completion context(s) and at least one target to publish the activity",
-            "publishRequiredFieldsSubActivityError": "Please provide a title, an instruction, one/many recommended completion context(s) to publish the sub-activity",
+            "publishRequiredFieldsError": "Please provide a title, a thematic, an instruction, a summary, recommended completion contexts and at least one target to publish the activity",
+            "publishRequiredFieldsSubActivityError": "Please provide a title, an instruction and recommended completion contexts to publish the sub-activity",
             "publishSuccess": "Activity published successfully",
             "publishUnpublishableSubActivitiesError": "Please complete the sub-activities to publish the activity",
             "saveDisabledTooltip": "Edit a field before saving",

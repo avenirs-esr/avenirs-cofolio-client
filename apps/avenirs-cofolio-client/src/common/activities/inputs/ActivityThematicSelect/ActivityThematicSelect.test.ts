@@ -7,7 +7,7 @@ import { beforeEach, expect } from 'vitest'
 import ActivityThematicSelect from '@/common/activities/inputs/ActivityThematicSelect/ActivityThematicSelect.vue'
 
 const LABEL = 'Thématique'
-const PLACEHOLDER_MULTIPLE = 'Sélectionner une/des thématique(s)'
+const PLACEHOLDER_MULTIPLE = 'Sélectionner une ou plusieurs thématiques'
 const PLACEHOLDER_SINGLE = 'Sélectionner une thématique'
 const TRANSVERSAL_LABEL = 'Transverse'
 

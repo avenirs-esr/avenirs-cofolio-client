@@ -89,7 +89,7 @@ BddTest().given('the DeleteSelfKnowledgeCategoriesConfirmModal component', () =>
 
     BddTest().then('it should render the correct title', () => {
       expect(getTitle().exists()).toBe(true)
-      expect(getTitle().text()).toContain('Êtes-vous certain(e) de vouloir supprimer les catégories suivantes')
+      expect(getTitle().text()).toContain('Êtes-vous certain·e de vouloir supprimer les catégories suivantes')
     })
 
     BddTest().then('it should render all category titles', () => {
@@ -162,7 +162,7 @@ BddTest().given('the DeleteSelfKnowledgeCategoriesConfirmModal component', () =>
     })
 
     BddTest().then('it should render the title with the singular count', () => {
-      expect(getTitle().text()).toContain('Êtes-vous certain(e) de vouloir supprimer la catégorie suivante')
+      expect(getTitle().text()).toContain('Êtes-vous certain·e de vouloir supprimer la catégorie suivante')
     })
 
     BddTest().and('the user clicks on the confirm button', () => {

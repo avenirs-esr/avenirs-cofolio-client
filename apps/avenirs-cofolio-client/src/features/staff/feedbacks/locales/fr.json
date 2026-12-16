@@ -40,9 +40,9 @@
       "views": {
         "ActivityFeedbackDetailsView": {
           "ActivityFeedbackStudentSelect": {
-            "nextDisabledTooltip": "Vous consultez déjà le dernier apprenant",
-            "placeholder": "Sélectionner un apprenant",
-            "previousDisabledTooltip": "Vous consultez déjà le premier apprenant"
+            "nextDisabledTooltip": "Vous consultez déjà la dernière personne",
+            "placeholder": "Sélectionner une personne",
+            "previousDisabledTooltip": "Vous consultez déjà la première personne"
           },
           "FeedbackManagementFloatingPanel": {
             "tabs": {
@@ -53,7 +53,7 @@
               "write": {
                 "attachments": {
                   "formatsValue": "PDF, DOC, DOCX, ODT, JPG, PNG",
-                  "title": "Joindre un/des document(s)"
+                  "title": "Joindre un ou plusieurs documents"
                 },
                 "confirmDisabledTooltip": "Ce feedback a déjà été consulté et ne peut plus être modifié",
                 "emptyFeedbackDisabledTooltip": "Le feedback doit être renseigné avant de pouvoir être envoyé",
@@ -109,7 +109,7 @@
               "createdAt": "Date de réception",
               "iteration": "Itération",
               "status": "Statut",
-              "student": "Apprenant(e)",
+              "student": "Apprenant·e",
               "updatedAt": "Dernier enregistrement"
             },
             "title": {

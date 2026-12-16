@@ -35,14 +35,14 @@
             "items": {
               "groups": "Groupes",
               "skills": "Compétences",
-              "tools": "Outils pour les apprenant(e)s",
+              "tools": "Outils pour les personnes apprenantes",
               "users": "Utilisateurs"
             }
           },
           "home": "Accueil",
           "studentAssessments": "Toutes mes évaluations",
           "studentFeedbacks": "Toutes mes demandes de feedback",
-          "studentTracking": "Suivi des apprenant(e)s"
+          "studentTracking": "Suivi individuel"
         }
       },
       "views": {

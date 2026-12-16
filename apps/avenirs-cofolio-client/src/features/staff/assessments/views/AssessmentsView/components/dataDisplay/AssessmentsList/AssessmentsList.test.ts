@@ -140,7 +140,7 @@ BddTest().given('an assessments list', () => {
 
     BddTest().then('it should pass columns configuration to AssessmentOverviewList', () => {
       expect(getAssessmentOverviewList().props('columns')).toEqual([
-        { key: 'learner', label: 'Apprenant', width: '25%' },
+        { key: 'learner', label: 'Apprenant·e', width: '25%' },
         { key: 'activityTitle', label: 'Activité', width: '25%' },
         { key: 'types', label: 'Types', width: '20%' },
         { key: 'submitDate', label: 'Date de dépôt', width: '13%' },

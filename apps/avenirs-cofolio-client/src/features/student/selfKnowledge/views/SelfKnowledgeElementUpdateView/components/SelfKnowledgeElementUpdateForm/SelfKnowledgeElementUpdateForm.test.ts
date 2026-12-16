@@ -13,7 +13,7 @@ import SelfKnowledgeElementUpdateForm
 
 const CANCEL_LABEL = 'Annuler'
 const CONFIRM_LABEL = 'Enregistrer'
-const CONFIRMATION_TEXT = 'Êtes-vous certain(e) de vouloir abandonner les modifications de votre élément\u00A0?'
+const CONFIRMATION_TEXT = 'Êtes-vous certain·e de vouloir abandonner les modifications de votre élément\u00A0?'
 
 const navigateToStudentSelfKnowledgeCategory = vi.fn()
 

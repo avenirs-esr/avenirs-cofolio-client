@@ -9,8 +9,8 @@ import ManageSubActivitiesDropdown from '@/features/staff/activities/views/EditN
 
 const ENTITY_NAME = 'les sous-activités'
 const DELETE_EMPTY_TOOLTIP = 'Aucune sous-activité à supprimer'
-const DELETE_ENROLLED_STUDENT_TOOLTIP = 'Les sous-activités ne peuvent plus être supprimées car des apprenant(e)s sont inscrit(e)s à cette activité'
-const ADD_ENROLLED_STUDENT_TOOLTIP = 'Les sous-activités ne peuvent plus être ajoutées car des apprenant(e)s sont inscrit(e)s à cette activité'
+const DELETE_ENROLLED_STUDENT_TOOLTIP = 'Les sous-activités ne peuvent plus être supprimées car des personnes en apprentissage sont inscrites à cette activité'
+const ADD_ENROLLED_STUDENT_TOOLTIP = 'Les sous-activités ne peuvent plus être ajoutées car des personnes en apprentissage sont inscrites à cette activité'
 
 BddTest().given('a ManageSubActivitiesDropdown component', () => {
   let wrapper: VueWrapper<InstanceType<typeof ManageSubActivitiesDropdown>>

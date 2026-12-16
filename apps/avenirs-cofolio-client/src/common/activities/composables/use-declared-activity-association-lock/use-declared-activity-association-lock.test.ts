@@ -12,7 +12,7 @@ const LOCK_TOOLTIPS: Record<EDeclaredActivityStatus, string | undefined> = {
   [EDeclaredActivityStatus.SUBMITTED_FOR_ASSESSMENT]: 'Vous ne pouvez plus modifier les associations car vous avez soumis votre activité',
   [EDeclaredActivityStatus.CONSULTED]: undefined,
   [EDeclaredActivityStatus.COMPLETED]: 'Vous ne pouvez plus modifier les associations, car vous avez terminé votre activité',
-  [EDeclaredActivityStatus.UNSUBSCRIBED]: 'Vous ne pouvez plus modifier les associations car vous vous êtes désinscrit(e) de l\'activité',
+  [EDeclaredActivityStatus.UNSUBSCRIBED]: 'Vous ne pouvez plus modifier les associations car vous vous êtes désinscrit·e de l\'activité',
 }
 
 BddTest().given('the useDeclaredActivityAssociationLock composable', () => {

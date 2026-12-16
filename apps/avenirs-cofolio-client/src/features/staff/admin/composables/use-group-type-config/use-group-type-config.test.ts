@@ -10,7 +10,7 @@ BddTest().given('a useGroupTypeConfig composable', () => {
 
   const PROGRAM_LABEL = 'Formation'
   const PROGRAM_OPTION_LABEL = 'Option de formation'
-  const STUDENT_GROUP_LABEL = 'Ensemble d\'apprenant(e)s'
+  const STUDENT_GROUP_LABEL = 'Ensemble d\'apprenants'
 
   beforeEach(() => {
     const { result } = mountComposable(useGroupTypeConfig, { useI18n: true })

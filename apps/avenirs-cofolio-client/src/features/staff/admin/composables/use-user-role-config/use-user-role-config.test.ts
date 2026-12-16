@@ -17,7 +17,7 @@ BddTest().given('a useUserRoleConfig composable', () => {
     BddTest().then('it should return the admin icon, translated label and error colors', () => {
       const config = getUserRoleConfig(ERole.ROLE_ADMIN)
 
-      expect(config.label.value).toBe('Administrateur(rice) établissement')
+      expect(config.label.value).toBe('Administrateur·rice établissement')
       expect(config.icon.value).toBe(ICONS.ADMIN)
       expect(config.color.value).toBe('var(--light-foreground-error)')
       expect(config.backgroundColor.value).toBe('var(--light-background-error)')
@@ -39,7 +39,7 @@ BddTest().given('a useUserRoleConfig composable', () => {
     BddTest().then('it should return the student icon, translated label and success colors', () => {
       const config = getUserRoleConfig(ERole.ROLE_STUDENT)
 
-      expect(config.label.value).toBe('Étudiant')
+      expect(config.label.value).toBe('Apprenante/Apprenant')
       expect(config.icon.value).toBe(ICONS.STUDENT)
       expect(config.color.value).toBe('var(--light-foreground-success)')
       expect(config.backgroundColor.value).toBe('var(--light-background-success)')
@@ -50,7 +50,7 @@ BddTest().given('a useUserRoleConfig composable', () => {
     BddTest().then('it should return the user icon, translated label and neutral colors', () => {
       const config = getUserRoleConfig(ERole.ROLE_USER_BASE)
 
-      expect(config.label.value).toBe('Utilisateur(rice) de base')
+      expect(config.label.value).toBe('Utilisateur·rice de base')
       expect(config.icon.value).toBe(ICONS.USER)
       expect(config.color.value).toBe('var(--light-foreground-neutral)')
       expect(config.backgroundColor.value).toBe('var(--light-background-neutral)')

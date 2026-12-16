@@ -427,7 +427,7 @@ BddTest().given('a my perspective card', () => {
     })
 
     BddTest().then('it should explain why perspective editing is disabled', () => {
-      expect(getEditButton().props('disabledTooltip')).toBe('Vous ne pouvez plus modifier votre prise de recul car vous vous êtes désinscrit(e) de l\'activité')
+      expect(getEditButton().props('disabledTooltip')).toBe('Vous ne pouvez plus modifier votre prise de recul car vous n\'êtes plus inscrit·e à l\'activité')
     })
   })
 

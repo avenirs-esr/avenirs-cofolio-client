@@ -52,10 +52,10 @@ BddTest().given('an association elements dropdown', () => {
     BddTest().then('it should map each type to its translated label', () => {
       const items = wrapper.findComponent(AvDropdownStub).props('items')
       expect(items.map((item: { label: string }) => item.label)).toEqual([
-        'une/des activité(s)',
-        'une/des compétence(s)',
-        'une/des trace(s)',
-        'une/des expérience(s)',
+        'une ou plusieurs activités',
+        'une ou plusieurs compétences',
+        'une ou plusieurs traces',
+        'une ou plusieurs expériences',
       ])
     })
 

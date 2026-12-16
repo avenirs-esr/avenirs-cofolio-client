@@ -65,7 +65,7 @@ BddTest().given('a vue-i18n setup', () => {
           ? 'Aucune donnée à afficher'
           : 'No data to display')
         expect(i18n.global.t('global.error.api.BAD_REQUEST', {}, { locale })).toBe(locale === 'fr' ? 'Requête invalide' : 'Bad request')
-        expect(i18n.global.t('global.error.api.USER_NOT_FOUND', {}, { locale })).toBe(locale === 'fr' ? 'Utilisateur introuvable' : 'User not found')
+        expect(i18n.global.t('global.error.api.USER_NOT_FOUND', {}, { locale })).toBe(locale === 'fr' ? 'Utilisateur·rice introuvable' : 'User not found')
         expect(i18n.global.t('global.error.api.ACTIVITY_NOT_FOUND', {}, { locale })).toBe(locale === 'fr' ? 'Activité introuvable' : 'Activity not found')
         expect(i18n.global.t('global.error.generic', {}, { locale })).toBe(locale === 'fr'
           ? 'Une erreur est survenue. Veuillez réessayer ultérieurement.'

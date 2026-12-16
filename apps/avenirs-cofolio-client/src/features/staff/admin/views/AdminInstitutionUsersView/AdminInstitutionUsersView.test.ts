@@ -39,7 +39,7 @@ BddTest().given('an admin institution users view', () => {
 
     BddTest().then('the page title is rendered', () => {
       expect(getPageTitle().exists()).toBe(true)
-      expect(getPageTitle().props('title')).toBe('Utilisateurs de l\'établissement')
+      expect(getPageTitle().props('title')).toBe('Membres de l\'établissement')
     })
 
     BddTest().then('the users list is rendered without filters', () => {

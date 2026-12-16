@@ -25,7 +25,7 @@
             "label": "Consigne"
           },
           "ActivityRecommendedCompletionContextsFormField": {
-            "label": "Contexte(s) de réalisation conseillé(s)"
+            "label": "Contextes de réalisation conseillés"
           }
         },
         "inputs": {
@@ -52,15 +52,15 @@
           "deleteError": "Une erreur est survenue lors de la suppression définitive de l'activité",
           "deleteSuccess": "L'activité a été supprimée définitivement avec succès",
           "description": "Cette action est irréversible\u00A0: l'activité et les données associées seront définitivement supprimées.",
-          "title": "Êtes-vous certain(e) de vouloir supprimer définitivement cette activité nationale\u00A0?"
+          "title": "Êtes-vous certain·e de vouloir supprimer définitivement cette activité nationale\u00A0?"
         },
         "DeleteActivityResourcesConfirmationModal": {
-          "title": "Êtes-vous certain(e) de vouloir supprimer la ressource selectionnée\u00A0? | Êtes-vous certain(e) de vouloir supprimer les ressources selectionnées\u00A0?"
+          "title": "Êtes-vous certain·e de vouloir supprimer la ressource sélectionnée\u00A0? | Êtes-vous certain·e de vouloir supprimer les ressources sélectionnées\u00A0?"
         },
         "DeleteDraftActivityConfirmationModal": {
           "deleteError": "Une erreur est survenue lors de la suppression de l'activité",
           "deleteSuccess": "L'activité a été supprimée avec succès",
-          "title": "Êtes-vous certain(e) de vouloir supprimer cette activité nationale\u00A0?"
+          "title": "Êtes-vous certain·e de vouloir supprimer cette activité nationale\u00A0?"
         },
         "EditPublishedActivityConfirmationModal": {
           "subActivitiesComplement": "Vous pourrez également modifier sa sous-activité. | Vous pourrez également modifier ses sous-activités.",
@@ -69,8 +69,8 @@
             "subActivity": "Souhaitez-vous modifier la sous-activité \"{title}\"\u00A0?"
           },
           "withEnrolledStudents": {
-            "activity": "Un brouillon sera créé. La version actuelle restera publiée et accessible aux apprenants déjà inscrits jusqu'à la publication de vos modifications.",
-            "subActivity": "Un brouillon de l'activité parente \"{parentTitle}\" sera créé. La version actuelle restera publiée et accessible aux apprenants déjà inscrits jusqu'à la publication de vos modifications."
+            "activity": "Un brouillon sera créé. La version actuelle restera publiée et accessible aux apprenantes et apprenants déjà inscrits jusqu'à la publication de vos modifications.",
+            "subActivity": "Un brouillon de l'activité parente \"{parentTitle}\" sera créé. La version actuelle restera publiée et accessible aux apprenantes et apprenants déjà inscrits jusqu'à la publication de vos modifications."
           },
           "withoutEnrolledStudents": {
             "activity": "Elle sera dépubliée et repassera en brouillon jusqu'à la publication de vos modifications.",
@@ -78,7 +78,7 @@
           }
         },
         "UnpublishActivityConfirmationModal": {
-          "title": "Êtes-vous certain(e) de vouloir dépublier cette activité\u00A0?",
+          "title": "Êtes-vous certain·e de vouloir dépublier cette activité\u00A0?",
           "unpublishError": "Une erreur est survenue lors de la dépublication de l'activité",
           "unpublishSuccess": "L'activité a été dépubliée avec succès"
         }
@@ -126,7 +126,7 @@
             "publication": {
               "ACTIVITY_TITLE": "Titre de l'activité",
               "IMAGE": "Ajouter une bannière",
-              "SUMMARY_CONTEXT": "Extrait et contexte(s) de réalisation conseillé(s)",
+              "SUMMARY_CONTEXT": "Extrait et contextes de réalisation conseillés",
               "TARGETS": "Portée de l'activité"
             },
             "publicationHeader": "Publication de l'activité"
@@ -134,13 +134,13 @@
         },
         "NationalActivityCatalogView": {
           "ActivityDashboardSection": {
-            "enrolledStudents": "apprenant(e) inscrit(e) | apprenant(e)s inscrit(e)s",
+            "enrolledStudents": "apprenant·e inscrit·e | apprenantes et apprenants inscrits",
             "hideDetails": "Cacher le détail",
-            "inactiveStudentsLast30Days": "inscrit(e) inactif(ve) depuis plus de 30 jours | inscrit(e)s inactif(ve)s depuis plus de 30 jours",
+            "inactiveStudentsLast30Days": "inscrit·e inactif·ve depuis plus de 30 jours | inscrit·es inactif·ves depuis plus de 30 jours",
             "notPublished": "Cette activité est un brouillon. Les chiffres clés ne sont disponibles que depuis des activités publiées.",
             "seeDetails": "Voir le détail",
             "title": "Chiffres clés",
-            "uniqueStudentViews": "apprenant(e) ayant consulté l'activité | apprenant(e)s ayant consulté l'activité",
+            "uniqueStudentViews": "apprenant·e ayant consulté l'activité | apprenant·es ayant consulté l'activité",
             "unsubscriptionsLast30Days": "désinscription sur les 30 derniers jours | désinscriptions sur les 30 derniers jours"
           },
           "ActivityRightsSection": {
@@ -153,11 +153,11 @@
               "description": "Vous avez des modifications de droits non enregistrées. Si vous quittez, elles seront perdues."
             },
             "editDisabledTooltip": "Vous n'avez pas les droits pour modifier les autorisations de cette activité",
-            "lockedTooltip": "Vous ne pouvez pas modifier les droits de cet(te) intervenant(e) ni le retirer",
+            "lockedTooltip": "Vous ne pouvez pas modifier les droits de cette personne ni les retirer",
             "emptyState": "Aucune personne n'a de droits sur cette activité.",
             "fetchAuthorizationsError": "Impossible de charger les droits de l'activité",
-            "fetchError": "Impossible de rechercher les utilisateurs",
-            "label": "Chercher un utilisateur",
+            "fetchError": "Impossible de rechercher les utilisateur·rices",
+            "label": "Chercher une personne",
             "placeholder": "Rechercher par nom ou email",
             "saveDisabledTooltip": "Modifiez les droits avant d'enregistrer",
             "saveError": "Impossible d'enregistrer les autorisations",
@@ -171,11 +171,11 @@
             "fetchActivityContent": "Impossible de charger l'activité"
           },
           "InactiveStudentsDetailsCard": {
-            "empty": "Aucun(e) inscrit(e) inactif(ve) depuis plus de 30 jours",
-            "enrolledAt": "inscrit(e) le {date}",
+            "empty": "Aucune personne inscrite inactive depuis plus de 30 jours",
+            "enrolledAt": "inscrit·e le {date}",
             "lastViewedAt": "dernière activité le {date}",
             "neverViewed": "aucune activité",
-            "title": "Inscrit(e)s inactif(ve)s depuis plus de 30 jours ({count})"
+            "title": "Inscrit·es inactif·ves depuis plus de 30 jours ({count})"
           },
           "NationalActivityCatalogPreviewTab": {
             "errors": {
@@ -215,7 +215,7 @@
             "description": "Permettre l'ajout d'un commentaire personnalisé pour chaque évaluation"
           },
           "ActivityAssessmentFormFieldsContainer": {
-            "description": "Activez cette option pour permettre une évaluation finale des apprenants. Cette évaluation entraînera la clôture de l'activité.",
+            "description": "Activez cette option pour permettre une évaluation finale des apprenantes et apprenants. Cette évaluation entraînera la clôture de l'activité.",
             "title": "Évaluation de l'activité"
           },
           "ActivityAssessmentGradeFormField": {
@@ -256,7 +256,7 @@
             "title": "Définir une période de réalisation"
           },
           "ActivityFeedbackFormField": {
-            "description": "Lorsque le paramètre est désactivé, les apprenants ne peuvent pas demander de feedback sur leur activité en passant par COFOLIO.",
+            "description": "Lorsque le paramètre est désactivé, les apprenantes et apprenants ne peuvent pas demander de feedback sur leur activité en passant par COFOLIO.",
             "infinityToggleLabel": "Autoriser un nombre illimité d'itérations de feedback",
             "label": "Combien d'itérations maximum\u00A0?",
             "title": "Demande de feedback"
@@ -266,7 +266,7 @@
             "title": "Préparer la publication"
           },
           "ActivityReflectionFormField": {
-            "description": "Lorsque le paramètre est activé, les apprenants peuvent rédiger une prise de recul et associer des éléments dans le cadre de leur activité. En conservant le paramètre de demande de feedback, vous pourrez visualiser les prise de recul lorsqu'ils enverront leurs activités pour feedback.",
+            "description": "Lorsque le paramètre est activé, les apprenantes et apprenants peuvent rédiger une prise de recul et associer des éléments dans le cadre de leur activité. En conservant le paramètre de demande de feedback, vous pourrez visualiser les prise de recul lorsque les personnes apprenantes enverront leurs activités pour feedback.",
             "title": "Prise de recul"
           },
           "ActivitySummaryFormField": {
@@ -274,14 +274,14 @@
             "placeholder": "Rédiger ici un texte court qui permet d'avoir un aperçu de l'activité et donne envie de s'y inscrire."
           },
           "ActivityTargetsFormField": {
-            "description": "Sélectionnez les établissements, formations, options de formation ou groupes d'apprenants qui auront accès à cette activité.",
+            "description": "Sélectionnez les établissements, formations, options de formation ou groupes d'apprenant·es qui auront accès à cette activité.",
             "fetchError": "Impossible de récupérer les cibles disponibles",
             "label": "Cible(s) de l'activité",
             "national": "Activité nationale\u00A0: aucune cible n'est sélectionnée.",
             "nationalToggleDescription": "Activée, l'activité est diffusée à tous les établissements une fois publiée et les cibles sont vidées. Désactivée, au moins une cible est obligatoire.",
             "nationalToggleDisabledTooltip": "Impossible de passer en activité nationale : des cibles sont verrouillées",
             "nationalToggleTitle": "Activité nationale",
-            "olderTargets": "Si vous retirez des cibles de votre activité, les apprenants déjà inscrits pourront toujours y accéder.",
+            "olderTargets": "Si vous retirez des cibles de votre activité, les apprenantes et apprenants déjà inscrits pourront toujours y accéder.",
             "outOfScopeTitle": "Cible hors de votre périmètre",
             "placeholder": "Rechercher un établissement, une formation, une option ou un groupe",
             "remove": "Retirer la cible {title}",
@@ -295,11 +295,11 @@
               "PROGRAM": "Formation",
               "PROGRAM_OPTION": "Option de formation",
               "SECONDARY": "Établissement",
-              "STUDENT_GROUP": "Groupe d'apprenants"
+              "STUDENT_GROUP": "Ensemble d'apprenants"
             }
           },
           "ActivityTraceFormField": {
-            "description": "Lorsque le paramètre est désactivé, les apprenants ne peuvent pas associer de traces à leur activité.",
+            "description": "Lorsque le paramètre est désactivé, les apprenantes et apprenants ne peuvent pas associer de traces à leur activité.",
             "infinityToggleLabel": "Autoriser un nombre illimité d'associations de traces",
             "label": "Combien d'associations de traces maximum\u00A0?",
             "title": "Association de traces"
@@ -312,7 +312,7 @@
           "ConfirmDeleteSubActivitiesModal": {
             "error": "Une erreur est survenue lors de la suppression de la sous-activité | Une erreur est survenue lors de la suppression des sous-activités",
             "success": "{count} sous-activité supprimée avec succès | {count} sous-activités supprimées avec succès",
-            "title": "Êtes-vous certain(e) de vouloir supprimer la sous-activité sélectionnée\u00A0? | Êtes-vous certain(e) de vouloir supprimer les sous-activités sélectionnées\u00A0?"
+            "title": "Êtes-vous certain·e de vouloir supprimer la sous-activité sélectionnée\u00A0? | Êtes-vous certain·e de vouloir supprimer les sous-activités sélectionnées\u00A0?"
           },
           "DeleteSubActivitiesModal": {
             "confirmButton": "Supprimer les sous-activités sélectionnées (0) | Supprimer la sous-activité sélectionnée (1) | Supprimer les sous-activités sélectionnées ({count})",
@@ -321,13 +321,13 @@
           },
           "EditNationalActivityViewTabActions": {
             "backToParent": "Retour à l'activité parente",
-            "confirmDescription": "Cette action la rendra accessible à tous les apprenants de l'établissement et permettra leur inscription immédiate.",
-            "confirmTitle": "Êtes-vous certain(e) de vouloir publier votre activité\u00A0? ",
+            "confirmDescription": "Cette action la rendra accessible à tous les apprenants et apprenantes de l'établissement et permettra leur inscription immédiate.",
+            "confirmTitle": "Êtes-vous certain·e de vouloir publier votre activité\u00A0? ",
             "nextStepLabel": "Étape suivante",
             "publishError": "Une erreur est survenue lors de la publication de l'activité",
             "publishLabel": "Publier",
-            "publishRequiredFieldsError": "Veuillez renseigner un titre, une thématique, une consigne, un extrait, un/des contexte(s) de réalisation conseillé(s) et au moins une cible pour publier l'activité",
-            "publishRequiredFieldsSubActivityError": "Veuillez renseigner un titre, une consigne, un/des contexte(s) de réalisation conseillé(s) pour publier la sous-activité",
+            "publishRequiredFieldsError": "Veuillez renseigner un titre, une thématique, une consigne, un extrait, des contextes de réalisation conseillés et au moins une cible pour publier l'activité",
+            "publishRequiredFieldsSubActivityError": "Veuillez renseigner un titre, une consigne, des contextes de réalisation conseillés pour publier la sous-activité",
             "publishRightOnlyTooltip": "Vous devez disposer du droit de publication sur l'activité pour la publier",
             "publishSuccess": "L'activité a été publiée avec succès",
             "publishUnpublishableSubActivitiesError": "Veuillez compléter les sous-activités pour publier l'activité",
@@ -339,9 +339,9 @@
             "saveActivityContent": "Une erreur est survenue lors de l'enregistrement de l'activité | Des erreurs sont survenues lors de l'enregistrement de l'activité"
           },
           "ManageSubActivitiesDropdown": {
-            "addEnrolledStudentTooltip": "Les sous-activités ne peuvent plus être ajoutées car des apprenant(e)s sont inscrit(e)s à cette activité",
+            "addEnrolledStudentTooltip": "Les sous-activités ne peuvent plus être ajoutées car des personnes en apprentissage sont inscrites à cette activité",
             "deleteEmptyTooltip": "Aucune sous-activité à supprimer",
-            "deleteEnrolledStudentTooltip": "Les sous-activités ne peuvent plus être supprimées car des apprenant(e)s sont inscrit(e)s à cette activité",
+            "deleteEnrolledStudentTooltip": "Les sous-activités ne peuvent plus être supprimées car des personnes en apprentissage sont inscrites à cette activité",
             "entityName": "les sous-activités"
           },
           "SubActivitiesSortableList": {
@@ -355,8 +355,8 @@
             "saveActivityContentWithErrors": "Activité enregistrée avec une erreur | Activité enregistrée avec des erreurs"
           },
           "informations": {
-            "disabled": "Ce paramètre ne peut plus être modifié car des apprenants sont déjà inscrits à cette activité.",
-            "willBeDisabled": "Après l'inscription d'un premier apprenant, ce paramètre ne pourra plus être modifié."
+            "disabled": "Ce paramètre ne peut plus être modifié car des apprenantes et apprenants sont déjà inscrits à cette activité.",
+            "willBeDisabled": "Après l'inscription d'une première personne, ce paramètre ne pourra plus être modifié."
           }
         }
       }

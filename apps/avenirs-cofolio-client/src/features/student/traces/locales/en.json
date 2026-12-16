@@ -244,7 +244,7 @@
             "confirmDisabledTooltip": "Select at least one activity to associate",
             "searchPlaceholder": "Enter the name of an activity",
             "success": "You have associated {count} activity. Find it in the \"My associated activities\" category. | You have associated {count} activities. Find them in the \"My associated activities\" category.",
-            "title": "Which activity(ies) would you like to associate?"
+            "title": "Which activities would you like to associate?"
           },
           "breadcrumb": {
             "current": {

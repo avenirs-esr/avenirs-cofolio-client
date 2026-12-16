@@ -162,7 +162,7 @@ BddTest().given('a useApiErrors composable', () => {
         code: 'USER_NOT_FOUND' as BaseApiErrorCode,
       })
 
-      expect(message).toBe('Utilisateur introuvable')
+      expect(message).toBe('Utilisateur·rice introuvable')
     })
 
     BddTest().then('it should return the generic message when key does not exist', () => {

@@ -69,8 +69,8 @@ const entityLabelScenarios = [
   },
   {
     entity: Entity.INSTITUTION_USER,
-    singular: 'un(e) membre',
-    plural: 'un(e) membre',
+    singular: 'un membre',
+    plural: 'un membre',
     placeholder: 'un nom, prénom ou email',
   },
   {

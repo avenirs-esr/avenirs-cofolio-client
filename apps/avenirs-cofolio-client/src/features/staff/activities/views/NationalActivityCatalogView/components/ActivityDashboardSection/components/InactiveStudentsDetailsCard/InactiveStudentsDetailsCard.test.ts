@@ -40,7 +40,7 @@ BddTest().given('an InactiveStudentsDetailsCard component', () => {
 
     BddTest().then('it should render the title with the number of inactive students', () => {
       expect(wrapper.findComponent(AvIconTextStub).props('text'))
-        .toBe(`Inscrit(e)s inactif(ve)s depuis plus de 30 jours (${mockedInactiveStudents.length})`)
+        .toBe(`Inscrit·es inactif·ves depuis plus de 30 jours (${mockedInactiveStudents.length})`)
     })
 
     BddTest().then('it should render one item per inactive student', () => {
@@ -54,7 +54,7 @@ BddTest().given('an InactiveStudentsDetailsCard component', () => {
 
     BddTest().then('it should render the enrolment date of each student', () => {
       expect(wrapper.findAll('[data-testid="inactive-student-enrolled-at"]').map(date => date.text()))
-        .toEqual(['inscrit(e) le 12/01/2026', 'inscrit(e) le 03/02/2026', 'inscrit(e) le 21/03/2026'])
+        .toEqual(['inscrit·e le 12/01/2026', 'inscrit·e le 03/02/2026', 'inscrit·e le 21/03/2026'])
     })
 
     BddTest().then('it should render the last activity date of each student', () => {
@@ -71,7 +71,7 @@ BddTest().given('an InactiveStudentsDetailsCard component', () => {
 
     BddTest().then('it should flag QuerySuspense as empty with the empty state message', () => {
       expect(getQuerySuspense().props('isEmpty')).toBe(true)
-      expect(getQuerySuspense().props('emptyStateMessage')).toBe('Aucun(e) inscrit(e) inactif(ve) depuis plus de 30 jours')
+      expect(getQuerySuspense().props('emptyStateMessage')).toBe('Aucune personne inscrite inactive depuis plus de 30 jours')
     })
 
     BddTest().then('it should not render any item', () => {

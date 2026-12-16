@@ -41,7 +41,7 @@ BddTest().given('an unsubscribe activities confirmation modal', () => {
       const confirmationModal = wrapper.findComponent(ConfirmationModalStub)
       expect(confirmationModal.exists()).toBe(true)
       expect(confirmationModal.props('opened')).toBe(true)
-      expect(confirmationModal.text()).toContain(`Êtes-vous certain(e) de vouloir vous désinscrire de cette activité\u00A0?`)
+      expect(confirmationModal.text()).toContain(`Êtes-vous certain·e de vouloir vous désinscrire de cette activité\u00A0?`)
       expect(confirmationModal.text()).toContain(`Vos contenus déjà renseignés pour cette activité seront conservés.`)
     })
 
@@ -64,7 +64,7 @@ BddTest().given('an unsubscribe activities confirmation modal', () => {
 
       BddTest().then('it should add a success message', async () => {
         await vi.waitFor(() => {
-          expect(mockAddSuccessMessage).toHaveBeenCalledWith('Vous avez été désinscrit(e) avec succès.')
+          expect(mockAddSuccessMessage).toHaveBeenCalledWith('Vous avez été désinscrit·e avec succès.')
         })
       })
 
@@ -163,7 +163,7 @@ BddTest().given('an unsubscribe activities confirmation modal', () => {
       const confirmationModal = wrapper.findComponent(ConfirmationModalStub)
       expect(confirmationModal.exists()).toBe(true)
       expect(confirmationModal.props('opened')).toBe(true)
-      expect(confirmationModal.text()).toContain(`Êtes-vous certain(e) de vouloir vous désinscrire de ces activités\u00A0?`)
+      expect(confirmationModal.text()).toContain(`Êtes-vous certain·e de vouloir vous désinscrire de ces activités\u00A0?`)
       expect(confirmationModal.text()).toContain(`Vos contenus déjà renseignés pour cette activité seront conservés.`)
     })
 
@@ -175,7 +175,7 @@ BddTest().given('an unsubscribe activities confirmation modal', () => {
 
       BddTest().then('it should add a success message', async () => {
         await vi.waitFor(() => {
-          expect(mockAddSuccessMessage).toHaveBeenCalledWith('Vous avez été désinscrit(e) avec succès.')
+          expect(mockAddSuccessMessage).toHaveBeenCalledWith('Vous avez été désinscrit·e avec succès.')
         })
       })
 

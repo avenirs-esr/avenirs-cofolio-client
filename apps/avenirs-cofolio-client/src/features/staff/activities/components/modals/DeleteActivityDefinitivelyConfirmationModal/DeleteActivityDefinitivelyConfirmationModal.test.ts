@@ -45,7 +45,7 @@ BddTest().given('a DeleteActivityDefinitivelyConfirmationModal component', () =>
     })
 
     BddTest().then('it should pass the correct title', () => {
-      expect(wrapper.findComponent(ConfirmationModalStub).props('title')).toBe('Êtes-vous certain(e) de vouloir supprimer définitivement cette activité nationale ?')
+      expect(wrapper.findComponent(ConfirmationModalStub).props('title')).toBe('Êtes-vous certain·e de vouloir supprimer définitivement cette activité nationale ?')
     })
 
     BddTest().then('it should pass the irreversibility warning as description', () => {

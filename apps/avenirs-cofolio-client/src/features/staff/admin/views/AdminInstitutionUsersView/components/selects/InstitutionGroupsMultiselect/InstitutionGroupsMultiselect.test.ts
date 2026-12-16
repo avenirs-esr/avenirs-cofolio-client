@@ -41,7 +41,7 @@ BddTest().given('an institution groups multiselect', () => {
 
       expect(select.exists()).toBe(true)
       expect(select.props('label')).toBe('Filtrer par groupes')
-      expect(select.props('placeholder')).toBe('Sélectionnez un/des groupe(s)')
+      expect(select.props('placeholder')).toBe('Sélectionnez un ou plusieurs groupes')
       expect(select.props('multiple')).toBe(true)
       expect(select.props('disabled')).toBe(false)
       expect(select.props('labelVisible')).toBe(true)

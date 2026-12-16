@@ -48,7 +48,7 @@ BddTest().given('an assessment status multiselect', () => {
     BddTest().then('it should expose the expected select props', () => {
       expect(getAvSelect().props()).toMatchObject({
         label: 'Filtrer par statut',
-        placeholder: 'Sélectionnez un/des statut(s)',
+        placeholder: 'Sélectionnez un ou plusieurs statuts',
         multiple: true,
         disabled: false,
         labelVisible: true,

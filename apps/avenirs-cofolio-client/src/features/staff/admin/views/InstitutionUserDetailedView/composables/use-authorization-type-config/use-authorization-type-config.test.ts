@@ -28,7 +28,7 @@ BddTest().given('a useAuthorizationTypeConfig composable', () => {
       const config = getAuthorizationTypeConfig(EAuthorization.EDIT)
 
       expect(config.icon.value).toBe(MDI_ICONS.PENCIL_OUTLINE)
-      expect(config.label.value).toBe('Éditeur(rice)')
+      expect(config.label.value).toBe('Éditeur·rice')
     })
   })
 
@@ -46,7 +46,7 @@ BddTest().given('a useAuthorizationTypeConfig composable', () => {
       const config = getAuthorizationTypeConfig(EAuthorization.FEEDBACK)
 
       expect(config.icon.value).toBe(ICONS.FEEDBACK)
-      expect(config.label.value).toBe('Référent(e) feedbacks')
+      expect(config.label.value).toBe('Référent·e feedbacks')
     })
   })
 
@@ -55,7 +55,7 @@ BddTest().given('a useAuthorizationTypeConfig composable', () => {
       const config = getAuthorizationTypeConfig(EAuthorization.EVALUATION)
 
       expect(config.icon.value).toBe(MDI_ICONS.STAR_OUTLINE)
-      expect(config.label.value).toBe('Évaluateur(rice)')
+      expect(config.label.value).toBe('Évaluateur·rice')
     })
   })
 
@@ -64,7 +64,7 @@ BddTest().given('a useAuthorizationTypeConfig composable', () => {
       const config = getAuthorizationTypeConfig(EAuthorization.PUBLISH)
 
       expect(config.icon.value).toBe(MS_ICONS.SEND_OUTLINE_ROUNDED)
-      expect(config.label.value).toBe('Publieur(se)')
+      expect(config.label.value).toBe('Publieur·se')
     })
   })
 })

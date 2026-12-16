@@ -50,7 +50,7 @@
           },
           "childDescription": "Main activity: {parentTitle}",
           "confirmButtonDisabledTooltip": "Select at least one activity to associate",
-          "dropdownLabel": "one/many activity(ies)",
+          "dropdownLabel": "one or more activities",
           "emptyAssociations": "No association for this activity.",
           "fetchAssociationsError": "An error occurred while fetching the activity associations",
           "searchPlaceholder": "Search for an activity or a sub-activity...",
@@ -209,8 +209,8 @@
               }
             },
             "title": {
-              "associate": "Which element(s) do you want to associate?",
-              "dissociate": "Which element(s) do you want to dissociate?"
+              "associate": "Which elements do you want to associate?",
+              "dissociate": "Which elements do you want to dissociate?"
             }
           }
         }

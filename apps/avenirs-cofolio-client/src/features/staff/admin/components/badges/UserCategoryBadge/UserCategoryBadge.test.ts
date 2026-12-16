@@ -17,8 +17,8 @@ BddTest().given('a user category badge', () => {
     },
   })
 
-  const STAFF_LABEL = 'Enseignant(e)'
-  const STUDENT_LABEL = 'Apprenant(e)'
+  const STAFF_LABEL = 'Enseignant·e'
+  const STUDENT_LABEL = 'Apprenant·e'
 
   const getBadge = () => wrapper.findComponent(AvBadgeStub)
 

@@ -28,7 +28,7 @@ BddTest().given('a user role badge', () => {
     })
 
     BddTest().then('it should display the translated role label', () => {
-      expect(getBadge().props('label')).toBe('Administrateur(rice) établissement')
+      expect(getBadge().props('label')).toBe('Administrateur·rice établissement')
     })
 
     BddTest().then('it should display the admin icon', () => {
@@ -66,7 +66,7 @@ BddTest().given('a user role badge', () => {
     })
 
     BddTest().then('it should display the translated role label', () => {
-      expect(getBadge().props('label')).toBe('Étudiant')
+      expect(getBadge().props('label')).toBe('Apprenante/Apprenant')
     })
 
     BddTest().then('it should display the student icon', () => {
@@ -85,7 +85,7 @@ BddTest().given('a user role badge', () => {
     })
 
     BddTest().then('it should display the translated role label', () => {
-      expect(getBadge().props('label')).toBe('Utilisateur(rice) de base')
+      expect(getBadge().props('label')).toBe('Utilisateur·rice de base')
     })
 
     BddTest().then('it should display the user icon', () => {

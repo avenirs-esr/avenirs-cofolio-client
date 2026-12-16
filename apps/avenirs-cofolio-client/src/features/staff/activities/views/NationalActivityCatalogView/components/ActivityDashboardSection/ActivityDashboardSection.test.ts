@@ -67,13 +67,13 @@ BddTest().given('an ActivityDashboardSection component', () => {
     BddTest().then('it should pass the unique learner views to the first card', () => {
       const card = getUniqueStudentViewsDashboardCard()
       expect(card.props('value')).toBe(`${mockedActivityDashboard.uniqueStudentViews}`)
-      expect(card.props('label')).toBe('apprenant(e)s ayant consulté l\'activité')
+      expect(card.props('label')).toBe('apprenant·es ayant consulté l\'activité')
     })
 
     BddTest().then('it should pass the enrolled learners to the second card', () => {
       const card = getEnrolledStudentsDashboardCard()
       expect(card.props('value')).toBe(`${mockedActivityDashboard.enrolledStudents}`)
-      expect(card.props('label')).toBe('apprenant(e)s inscrit(e)s')
+      expect(card.props('label')).toBe('apprenantes et apprenants inscrits')
     })
 
     BddTest().then('it should pass the unsubscriptions of the last 30 days to the third card', () => {
@@ -85,7 +85,7 @@ BddTest().given('an ActivityDashboardSection component', () => {
     BddTest().then('it should pass the inactive learners of the last 30 days to the fourth card', () => {
       const card = getInactiveStudentsDashboardCard()
       expect(card.props('value')).toBe(`${mockedActivityDashboard.inactiveStudentsLast30Days}`)
-      expect(card.props('label')).toBe('inscrit(e)s inactif(ve)s depuis plus de 30 jours')
+      expect(card.props('label')).toBe('inscrit·es inactif·ves depuis plus de 30 jours')
     })
   })
 

@@ -84,7 +84,7 @@
                   "OPENED": "Unprocessed",
                   "SENT": "Sent"
                 },
-                "placeholder": "Select one/many status(es)"
+                "placeholder": "Select one or more statuses"
               }
             }
           },

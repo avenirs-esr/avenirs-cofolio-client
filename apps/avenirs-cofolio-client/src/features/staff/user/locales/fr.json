@@ -4,7 +4,7 @@
       "overlays": {
         "StaffNotificationsPopover": {
           "contexts": {
-            "feedback": "Un apprenant vous enverra une demande de feedback"
+            "feedback": "Un apprenant ou une apprenante vous enverra une demande de feedback"
           }
         }
       }

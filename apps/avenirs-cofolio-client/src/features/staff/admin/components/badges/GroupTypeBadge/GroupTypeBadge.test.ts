@@ -16,7 +16,7 @@ BddTest().given('a group type badge', () => {
 
   const PROGRAM_LABEL = 'Formation'
   const PROGRAM_OPTION_LABEL = 'Option de formation'
-  const STUDENT_GROUP_LABEL = 'Ensemble d\'apprenant(e)s'
+  const STUDENT_GROUP_LABEL = 'Ensemble d\'apprenants'
 
   const getBadge = () => wrapper.findComponent(AvBadgeStub)
 
