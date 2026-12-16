@@ -1,6 +1,6 @@
 import type { UsePaginatedToolsResult } from '#shared/composables/use-paginated-tools/use-paginated-tools'
 import type { VueWrapper } from '@vue/test-utils'
-import { generateToolDTOs } from '#shared/__mocks__/fixtures/tools.fixtures'
+import { createMockedToolDTOs } from '#shared/__mocks__/fixtures/tools.fixtures'
 import { EToolType } from '#shared/api/avenir-esr/index'
 import { usePaginatedTools } from '#shared/composables/use-paginated-tools/use-paginated-tools'
 import { BaseApiException } from '#shared/exceptions'
@@ -15,7 +15,7 @@ import { flushPromises } from '@vue/test-utils'
 import { beforeEach, expect, vi } from 'vitest'
 import { computed, nextTick, ref } from 'vue'
 
-const mockTools = generateToolDTOs(2, EToolType.LOCAL)
+const mockTools = createMockedToolDTOs(2, EToolType.LOCAL)
 
 const mockPageInfo = {
   page: 0,

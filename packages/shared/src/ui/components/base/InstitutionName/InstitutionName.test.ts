@@ -25,8 +25,10 @@ BddTest().given('an InstitutionName component', () => {
 
   const stubs = { AvTooltip: AvTooltipStub, RouterLink: RouterLinkStub }
 
-  const mountWith = async (props: InstitutionNameProps) => {
-    return mountWithRouter<typeof InstitutionName>(InstitutionName, {
+  const mountWith = async (props: InstitutionNameProps, truncate = false) => {
+    mockIsTruncated.value = truncate
+
+    wrapper = await mountWithRouter<typeof InstitutionName>(InstitutionName, {
       props,
       global: { stubs },
     })
@@ -37,13 +39,9 @@ BddTest().given('an InstitutionName component', () => {
   const getNameContent = () => wrapper.find('[data-testid="institution-name-content"]')
   const getNameSpan = () => wrapper.find('span')
 
-  beforeEach(() => {
-    mockIsTruncated.value = false
-  })
-
   BddTest().when('the component is rendered without base route name', () => {
     beforeEach(async () => {
-      wrapper = await mountWith({
+      await mountWith({
         id: 'institution-1',
         name: 'Établissement Test'
       })
@@ -77,7 +75,7 @@ BddTest().given('an InstitutionName component', () => {
 
   BddTest().when('the component receives a base route name', () => {
     beforeEach(async () => {
-      wrapper = await mountWith({
+      await mountWith({
         id: 'institution-2',
         name: 'Établissement Routé',
         baseRouteName: 'institution-details'
@@ -103,11 +101,10 @@ BddTest().given('an InstitutionName component', () => {
 
   BddTest().when('the institution name is truncated', () => {
     beforeEach(async () => {
-      mockIsTruncated.value = true
-      wrapper = await mountWith({
+      await mountWith({
         id: 'institution-3',
         name: 'Établissement avec un très long nom qui va probablement être tronqué'
-      })
+      }, true)
     })
 
     BddTest().then('it should enable the tooltip', () => {
@@ -121,7 +118,7 @@ BddTest().given('an InstitutionName component', () => {
 
   BddTest().when('the component has correct styling classes', () => {
     beforeEach(async () => {
-      wrapper = await mountWith({
+      await mountWith({
         id: 'institution-4',
         name: 'Test Institution'
       })

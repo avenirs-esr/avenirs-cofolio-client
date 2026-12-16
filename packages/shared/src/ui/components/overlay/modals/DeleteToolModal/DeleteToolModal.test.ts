@@ -1,7 +1,7 @@
 import type { DeleteToolModalProps } from '#shared/ui/components/overlay/modals/DeleteToolModal/DeleteToolModal.vue'
 import type { VueWrapper } from '@vue/test-utils'
 import {
-  generateToolDTOs,
+  createMockedToolDTOs,
   INVALID_TOOL_ID,
 } from '#shared/__mocks__/fixtures/tools.fixtures'
 import {
@@ -31,8 +31,8 @@ vi.mock('#shared/stores/toaster/toaster', () => ({
   useToasterStore: () => mockToaster,
 }))
 
-const localTool = generateToolDTOs(1)[0]!
-const nationalTool = generateToolDTOs(1, EToolType.NATIONAL)[0]!
+const localTool = createMockedToolDTOs(1)[0]!
+const nationalTool = createMockedToolDTOs(1, EToolType.NATIONAL)[0]!
 
 const deleteRequests: Array<{ pathname: string, ids: string[] }> = []
 
