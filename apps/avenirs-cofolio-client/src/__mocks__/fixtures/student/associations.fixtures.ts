@@ -8,6 +8,8 @@ import {
   ESkillReferentialType,
   ETraceAuthorType
 } from '@avenirs-esr/shared/api/avenir-esr'
+import { ACTIVITY_ASSIGNED_WITH_SUB_ACTIVITIES_ID, ACTIVITY_ASSIGNED_WITH_SUBSCRIBED_SUB_ACTIVITIES_ID, mockedSubActivitiesOverviewDTO, mockedSubActivitiesOverviewDTOWithPeriod } from '@/__mocks__/fixtures/shared/activities.fixtures'
+import { DECLARED_ACTIVITY_WITH_SUB_ACTIVITIES_ID, DECLARED_ACTIVITY_WITH_SUBSCRIBED_SUB_ACTIVITIES_ID } from '@/__mocks__/fixtures/student/activities.fixtures'
 import { createMockedDeclaredExperiences } from '@/__mocks__/fixtures/student/declaredExperiences.fixtures'
 import { createMockedDeclaredPrograms } from '@/__mocks__/fixtures/student/declaredPrograms.fixtures'
 import { mockedTraceOverview } from '@/__mocks__/fixtures/student/traces.fixtures'
@@ -288,6 +290,59 @@ export const mockedDeclaredProgramAssociations: AssociationsDTO = {
   declaredActivityAssociations: createMockedDeclaredActivityAssociations(1),
   skillProgressAssociations: createMockedDeclaredSkillAssociations(3),
   declaredExperienceAssociations: createMockedDeclaredExperienceAssociations(2)
+}
+
+export const mockedDeclaredActivityAssociationsWithSubActivities: DeclaredActivityAssociationDTO[] = [
+  {
+    associationId: 'portfolio-association',
+    declaredActivity: {
+      id: DECLARED_ACTIVITY_WITH_SUB_ACTIVITIES_ID,
+      activityId: ACTIVITY_ASSIGNED_WITH_SUB_ACTIVITIES_ID,
+      title: 'Construire son portfolio',
+      thematic: EActivityThematic.TRANSVERSAL,
+      status: EDeclaredActivityStatus.IN_PROGRESS,
+      summary: 'Activité composée de plusieurs sous-activités.',
+      description: '<p>Constituer progressivement son portfolio.</p>',
+    },
+    subAssociations: mockedSubActivitiesOverviewDTOWithPeriod.slice(0, 2).map(({ id, title }) => ({
+      associationId: `portfolio-sub-association-${id}`,
+      subDeclaredActivity: {
+        id: `sub-declared-activity-${id}`,
+        activityId: id,
+        title,
+        status: EDeclaredActivityStatus.IN_PROGRESS,
+      },
+    })),
+  },
+  {
+    associationId: undefined,
+    declaredActivity: {
+      id: DECLARED_ACTIVITY_WITH_SUBSCRIBED_SUB_ACTIVITIES_ID,
+      activityId: ACTIVITY_ASSIGNED_WITH_SUBSCRIBED_SUB_ACTIVITIES_ID,
+      title: 'Préparer un entretien',
+      thematic: EActivityThematic.FUTURE_PLANS,
+      status: EDeclaredActivityStatus.SUBMITTED_FOR_FEEDBACK,
+      summary: 'Seules des sous-activités de cette activité sont associées.',
+      description: '<p>Préparer sa présentation et s\'entraîner.</p>',
+    },
+    subAssociations: [{
+      associationId: 'interview-sub-association-1',
+      subDeclaredActivity: {
+        id: `sub-declared-activity-${mockedSubActivitiesOverviewDTO[0].id}`,
+        activityId: mockedSubActivitiesOverviewDTO[0].id,
+        title: mockedSubActivitiesOverviewDTO[0].title,
+        status: EDeclaredActivityStatus.SUBMITTED_FOR_FEEDBACK,
+      },
+    }],
+  },
+  createMockedDeclaredActivityAssociation({ associationId: 'activity-without-sub-association' }),
+]
+
+export function createMockedAssociationsWithSubActivities (contextType: EAssociationContextType): AssociationsDTO {
+  return {
+    ...createMockedAssociations(contextType),
+    declaredActivityAssociations: mockedDeclaredActivityAssociationsWithSubActivities,
+  }
 }
 
 /**

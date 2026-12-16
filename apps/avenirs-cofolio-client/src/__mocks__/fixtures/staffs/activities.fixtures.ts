@@ -8,10 +8,12 @@ import type {
   FileDTO,
   InactiveStudentDTO,
   PagedResponseActivityStaffOverviewDTO,
+  PagedResponseStaffCandidateDTO,
+  StaffCandidateDTO,
   StaffInfoDTO
 } from '@avenirs-esr/shared/api/avenir-esr'
 import { EActivityRight, EActivityStatus, EActivityThematic, EFileType } from '@avenirs-esr/shared/api/avenir-esr'
-import { mockedActivityContentEmptyTargets, mockedSubActivitiesOverviewDTO, mockedSubActivitiesOverviewDTOWithPeriod, mockedSubActivitiesOverviewDTOWithUnpublishable } from '@/__mocks__/fixtures/shared/activities.fixtures'
+import { ACTIVITY_ASSIGNED_WITH_SUB_ACTIVITIES_ID, ACTIVITY_ASSIGNED_WITH_SUBSCRIBED_SUB_ACTIVITIES_ID, mockedActivityContentEmptyTargets, mockedSubActivitiesOverviewDTO, mockedSubActivitiesOverviewDTOWithPeriod, mockedSubActivitiesOverviewDTOWithUnpublishable } from '@/__mocks__/fixtures/shared/activities.fixtures'
 import { mockedProfileOverview } from '@/__mocks__/fixtures/student/overviews.fixtures'
 import { getFileTypeFromFileName } from '@/common/utils/file/file'
 
@@ -316,6 +318,28 @@ export const mockedSubActivityContentWithPeriod: ActivityContentDTO = {
   endDate: datedSubActivity.endDate
 }
 
+export const mockedActivityContentAssignedWithSubActivities: ActivityContentDTO = {
+  ...mockedActivityContentWithEnrolledStudent1,
+  id: ACTIVITY_ASSIGNED_WITH_SUB_ACTIVITIES_ID,
+  title: 'Activité "Projet professionnel" : Construire son portfolio',
+  thematic: EActivityThematic.TRANSVERSAL,
+  startDate: '2026-03-01',
+  endDate: '2026-03-31',
+  createdAt: '2026-02-01T10:00:00Z',
+  updatedAt: '2026-02-01T10:00:00Z',
+  subActivities: mockedSubActivitiesOverviewDTOWithPeriod,
+}
+
+export const mockedActivityContentAssignedWithSubscribedSubActivities: ActivityContentDTO = {
+  ...mockedActivityContentWithEnrolledStudent1,
+  id: ACTIVITY_ASSIGNED_WITH_SUBSCRIBED_SUB_ACTIVITIES_ID,
+  title: 'Activité "Trajectoires" : Préparer un entretien',
+  thematic: EActivityThematic.FUTURE_PLANS,
+  createdAt: '2026-02-05T10:00:00Z',
+  updatedAt: '2026-02-05T10:00:00Z',
+  subActivities: mockedSubActivitiesOverviewDTO,
+}
+
 export const allMockedActivityContentDTO: ActivityContentDTO[] = [
   mockedActivityContentWithoutEnrolledStudent,
   mockedActivityContent,
@@ -334,6 +358,8 @@ export const allMockedActivityContentDTO: ActivityContentDTO[] = [
   mockedActivityContentWithUnpublishableSubActivities,
   mockedActivityContentWithDatedSubActivities,
   mockedSubActivityContentWithPeriod,
+  mockedActivityContentAssignedWithSubActivities,
+  mockedActivityContentAssignedWithSubscribedSubActivities,
 ]
 
 export const mockedActivityDraftUpdateResponse: ActivityDraftUpdateResponse = {
@@ -432,6 +458,44 @@ export function createMockedBannerUploadResponse (activityId: string, file: File
     fileSize: file.size,
     url: 'exemple.com/image',
     uploadedAt: '2024-01-15T10:30:00'
+  }
+}
+
+export function createMockedDraftFileUploadResponse (activityDraftId: string, file: File): FileDTO {
+  return {
+    id: `draft-file-${activityDraftId}-${file.name}`,
+    fileName: file.name,
+    fileType: getFileTypeFromFileName(file.name),
+    fileSize: file.size,
+    url: `https://example.com/files/${encodeURIComponent(file.name)}`,
+    uploadedAt: '2024-01-15T10:30:00'
+  }
+}
+
+export const mockedStaffCandidates: StaffCandidateDTO[] = [
+  { id: mockedStaff1.id, firstName: mockedStaff1.firstName, lastName: mockedStaff1.lastName, email: 'jean.dupont@example.com' },
+  { id: mockedStaff2.id, firstName: mockedStaff2.firstName, lastName: mockedStaff2.lastName, email: 'marie.martin@example.com' },
+  { id: 'user-3', firstName: 'Paul', lastName: 'Durand', email: 'paul.durand@example.com' },
+  { id: 'user-4', firstName: 'Sophie', lastName: 'Bernard', email: 'sophie.bernard@example.com' },
+]
+
+export function createMockedPagedResponseStaffCandidateDTO (
+  { keyword, page = 0, pageSize = 10 }: { keyword?: string, page?: number, pageSize?: number } = {},
+): PagedResponseStaffCandidateDTO {
+  const normalizedKeyword = keyword?.trim().toLowerCase()
+  const filtered = normalizedKeyword
+    ? mockedStaffCandidates.filter(({ firstName, lastName, email }) =>
+        [firstName, lastName, email].some(value => value.toLowerCase().includes(normalizedKeyword)))
+    : mockedStaffCandidates
+
+  return {
+    data: filtered.slice(page * pageSize, (page + 1) * pageSize),
+    page: {
+      page,
+      pageSize,
+      totalElements: filtered.length,
+      totalPages: Math.max(1, Math.ceil(filtered.length / pageSize)),
+    },
   }
 }
 

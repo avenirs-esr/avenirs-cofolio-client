@@ -43,7 +43,11 @@
         "ActivityDetailsDrawer": {
           "sections": {
             "consign": "Consign",
-            "context": "Recommended completion context(s)"
+            "context": "Recommended completion context(s)",
+            "subActivity": "Sub-activity"
+          },
+          "subActivitySelect": {
+            "label": "Select a sub-activity"
           }
         },
         "ActivityPeriodDisplay": {

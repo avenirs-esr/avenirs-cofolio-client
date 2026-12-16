@@ -13,7 +13,7 @@ import {
 } from '@avenirs-esr/shared/api/avenir-esr'
 import { getOptionalBooleanSearchParam } from '@avenirs-esr/shared/test-utils/msw'
 import { delay, http, HttpResponse } from 'msw'
-import { createMockedAssociationLimits, createMockedAssociations, createMockedAssociationSearchResponse, mockedEmptyAssociations } from '@/__mocks__/fixtures/student/associations.fixtures'
+import { createMockedAssociationLimits, createMockedAssociations, createMockedAssociationSearchResponse, createMockedAssociationsWithSubActivities, mockedEmptyAssociations } from '@/__mocks__/fixtures/student/associations.fixtures'
 import { invalidTraceId } from '@/__mocks__/fixtures/student/traces.fixtures'
 import { anyAssociatedContextType, anyAssociationContextType } from '@/__mocks__/msw/utils'
 
@@ -54,6 +54,10 @@ function isElementWithLimitReached (elementId: string) {
   return elementId.endsWith('WITH_LIMIT_REACHED')
 }
 
+function isElementWithSubActivityAssociations (elementId: string) {
+  return elementId.endsWith('WITH_SUB_ACTIVITY_ASSOCIATIONS')
+}
+
 function notFoundResponse (contextType: EAssociationContextType) {
   return HttpResponse.json(
     { code: NOT_FOUND_ERROR_CODES[contextType], message: `${contextType} not found` },
@@ -83,7 +87,11 @@ export const getAssociationsHandler = http.get<AssociationPathParams>(getAssocia
   }
 
   return HttpResponse.json<AssociationsDTO>(
-    isElementWithoutAssociations(elementId) ? mockedEmptyAssociations : createMockedAssociations(contextType),
+    isElementWithoutAssociations(elementId)
+      ? mockedEmptyAssociations
+      : isElementWithSubActivityAssociations(elementId)
+        ? createMockedAssociationsWithSubActivities(contextType)
+        : createMockedAssociations(contextType),
     { status: 200, headers: { 'Content-Type': 'application/json' } }
   )
 })

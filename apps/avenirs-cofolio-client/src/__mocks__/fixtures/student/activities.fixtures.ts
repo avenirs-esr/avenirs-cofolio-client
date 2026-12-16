@@ -8,7 +8,7 @@ import {
   ESortField,
   ESortOrder
 } from '@avenirs-esr/shared/api/avenir-esr'
-import { mockedActivityContentEmptyTargets, mockedSubActivitiesOverviewDTO, mockedSubActivitiesOverviewDTOWithUnpublishable } from '@/__mocks__/fixtures/shared/activities.fixtures'
+import { ACTIVITY_ASSIGNED_WITH_SUB_ACTIVITIES_ID, ACTIVITY_ASSIGNED_WITH_SUBSCRIBED_SUB_ACTIVITIES_ID, mockedActivityContentEmptyTargets, mockedSubActivitiesOverviewDTO, mockedSubActivitiesOverviewDTOWithPeriod, mockedSubActivitiesOverviewDTOWithUnpublishable } from '@/__mocks__/fixtures/shared/activities.fixtures'
 import { ACTIVITY_FEEDBACK_ALLOWED_ITERATIONS_DEFAULT, ACTIVITY_TRACE_SETTING_INFINITY_VALUE } from '@/features/staff/activities'
 
 export const mockedActivityOverview: ActivityOverviewDTO = {
@@ -326,6 +326,32 @@ export const mockedDeclaredActivityViewDTO: DeclaredActivityViewDTO = {
   endDate: '2024-06-30T00:00:00Z',
 }
 
+export const DECLARED_ACTIVITY_WITH_SUB_ACTIVITIES_ID = 'declared-activity-with-sub-activities'
+
+export const mockedDeclaredActivityWithSubActivitiesViewDTO: DeclaredActivityViewDTO = {
+  id: DECLARED_ACTIVITY_WITH_SUB_ACTIVITIES_ID,
+  activityId: ACTIVITY_ASSIGNED_WITH_SUB_ACTIVITIES_ID,
+  title: 'Activité "Projet professionnel" : Construire son portfolio',
+  thematic: EActivityThematic.TRANSVERSAL,
+  status: EDeclaredActivityStatus.IN_PROGRESS,
+  summary: 'Activité composée de plusieurs sous-activités permettant de constituer progressivement son portfolio.',
+  description: '<h3>Objectifs de l\'activité</h3><ul><li><p>Rassembler ses productions</p></li><li><p>Rédiger une présentation de soi</p></li></ul>',
+  startDate: '2026-03-01T00:00:00Z',
+  endDate: '2026-03-31T00:00:00Z',
+}
+
+export const DECLARED_ACTIVITY_WITH_SUBSCRIBED_SUB_ACTIVITIES_ID = 'declared-activity-with-subscribed-sub-activities'
+
+export const mockedDeclaredActivityWithSubscribedSubActivitiesViewDTO: DeclaredActivityViewDTO = {
+  id: DECLARED_ACTIVITY_WITH_SUBSCRIBED_SUB_ACTIVITIES_ID,
+  activityId: ACTIVITY_ASSIGNED_WITH_SUBSCRIBED_SUB_ACTIVITIES_ID,
+  title: 'Activité "Trajectoires" : Préparer un entretien',
+  thematic: EActivityThematic.FUTURE_PLANS,
+  status: EDeclaredActivityStatus.SUBMITTED_FOR_FEEDBACK,
+  summary: 'Activité composée de sous-activités, soumise pour feedback.',
+  description: '<p>Préparer sa présentation et s\'entraîner en conditions réelles.</p>',
+}
+
 const allDeclaredActivities: DeclaredActivityViewDTO[] = [
   mockedDeclaredActivityViewDTO,
   {
@@ -407,11 +433,13 @@ const allDeclaredActivities: DeclaredActivityViewDTO[] = [
     description: '<p>Activité soumise pour évaluation.</p>',
     startDate: '2024-02-01T00:00:00Z',
   },
+  mockedDeclaredActivityWithSubActivitiesViewDTO,
+  mockedDeclaredActivityWithSubscribedSubActivitiesViewDTO,
 ]
 
 export const ACTIVITY_IDS_WITH_ASSESSMENT = new Set(['declared-activity-7', 'declared-activity-8'])
 
-export const DECLARED_ACTIVITY_IDS_WITH_SUB_ACTIVITIES = new Set(['declared-activity-4'])
+export const DECLARED_ACTIVITY_IDS_WITH_SUB_ACTIVITIES = new Set(['declared-activity-4', DECLARED_ACTIVITY_WITH_SUB_ACTIVITIES_ID, DECLARED_ACTIVITY_WITH_SUBSCRIBED_SUB_ACTIVITIES_ID])
 
 export function createMockedPagedResponseDeclaredActivityViewDTO (
   pageSize: number,
@@ -586,7 +614,7 @@ export function createMockedDeclaredActivityDetails (id: string, options?: { wit
       updatedAt: activity.updatedAt ?? mockedDeclaredActivityDetails.activity.updatedAt,
     },
     subActivities: DECLARED_ACTIVITY_IDS_WITH_SUB_ACTIVITIES.has(id)
-      ? mockedSubActivitiesOverviewDTO
+      ? (id === DECLARED_ACTIVITY_WITH_SUB_ACTIVITIES_ID ? mockedSubActivitiesOverviewDTOWithPeriod : mockedSubActivitiesOverviewDTO)
       : mockedDeclaredActivityDetails.subActivities,
     endDate: mockedDeclaredActivityDetails.endDate?.slice(0, 10) ?? '',
     valorized: selectedActivity?.valorized ?? mockedDeclaredActivityDetails.valorized,

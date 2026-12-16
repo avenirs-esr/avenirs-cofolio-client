@@ -13,5 +13,6 @@ export const ActivityDetailsDrawerStub = defineComponent({
       required: true,
     },
   },
+  emits: ['close'],
   template: '<div data-testid="activity-details-drawer-stub"></div>',
 })
