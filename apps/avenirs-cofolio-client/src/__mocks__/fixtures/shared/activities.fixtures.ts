@@ -1,5 +1,8 @@
 import type { ActivityContentDTO, SubActivityOverviewDTO } from '@avenirs-esr/shared/api/avenir-esr'
 
+export const ACTIVITY_ASSIGNED_WITH_SUB_ACTIVITIES_ID = 'activity-with-sub-activities'
+export const ACTIVITY_ASSIGNED_WITH_SUBSCRIBED_SUB_ACTIVITIES_ID = 'activity-with-subscribed-sub-activities'
+
 export const mockedActivityContentEmptyTargets: Pick<ActivityContentDTO, 'targetInstitutions' | 'targetGroups'> = {
   targetInstitutions: {
     resolved: [],

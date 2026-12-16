@@ -43,7 +43,11 @@
         "ActivityDetailsDrawer": {
           "sections": {
             "consign": "Consigne",
-            "context": "Contexte(s) de réalisation conseillé(s)"
+            "context": "Contexte(s) de réalisation conseillé(s)",
+            "subActivity": "Sous-activité"
+          },
+          "subActivitySelect": {
+            "label": "Sélectionner une sous-activité"
           }
         },
         "ActivityPeriodDisplay": {

@@ -1,6 +1,6 @@
 import type { FeedbackDashboardDTO, FeedbackDetailsDTO, FeedbackOverviewDTO, FeedbackStaffListItemDTO, FileDTO, PagedResponseFeedbackStaffListItemDTO, PageInfoDTO, UserInfoDTO } from '@avenirs-esr/shared/api/avenir-esr'
 import { EFeedbackStatus, EFileType } from '@avenirs-esr/shared/api/avenir-esr'
-import { mockedActivityContentWithEnrolledStudent1, mockedActivityContentWithEnrolledStudent2, mockedActivityContentWithEnrolledStudent3, mockedActivityContentWithEnrolledStudent4, mockedActivityContentWithSubActivitiesAndEnrolledStudents } from '@/__mocks__/fixtures/staffs/activities.fixtures'
+import { mockedActivityContentAssignedWithSubActivities, mockedActivityContentAssignedWithSubscribedSubActivities, mockedActivityContentWithEnrolledStudent1, mockedActivityContentWithEnrolledStudent2, mockedActivityContentWithEnrolledStudent3, mockedActivityContentWithEnrolledStudent4, mockedActivityContentWithSubActivitiesAndEnrolledStudents } from '@/__mocks__/fixtures/staffs/activities.fixtures'
 import { declaredExperienceViewDTOFixture } from '@/__mocks__/fixtures/student'
 import { createMockedSkillProgressDetailsDTO } from '@/__mocks__/fixtures/student/skills.fixtures'
 import { mockedTraceDetailedWithFile } from '@/__mocks__/fixtures/student/traces.fixtures'
@@ -110,6 +110,33 @@ export const allFeedbacks: FeedbackStaffListItemDTO[] = [
     student: mockedStudent,
     activity: mockedActivityContentWithEnrolledStudent3,
   },
+  {
+    id: 'feedback-sub-activities-new',
+    status: EFeedbackStatus.NEW,
+    iteration: 1,
+    createdAt: '2026-03-10T10:00:00Z',
+    updatedAt: '2026-03-10T10:00:00Z',
+    student: mockedStudent,
+    activity: mockedActivityContentAssignedWithSubActivities,
+  },
+  {
+    id: 'feedback-sub-activities-in-process',
+    status: EFeedbackStatus.IN_PROCESS,
+    iteration: 2,
+    createdAt: '2026-03-15T10:00:00Z',
+    updatedAt: '2026-03-16T10:00:00Z',
+    student: mockedStudent,
+    activity: mockedActivityContentAssignedWithSubActivities,
+  },
+  {
+    id: 'feedback-subscribed-sub-activities-new',
+    status: EFeedbackStatus.NEW,
+    iteration: 1,
+    createdAt: '2026-03-12T10:00:00Z',
+    updatedAt: '2026-03-12T10:00:00Z',
+    student: mockedStudent,
+    activity: mockedActivityContentAssignedWithSubscribedSubActivities,
+  },
 ]
 
 export const mockedFeedbackDetailsWithAssociations: FeedbackDetailsDTO = {
@@ -159,6 +186,38 @@ export const mockedFeedbackDetailsWithSubAssociations: FeedbackDetailsDTO = {
     ],
   },
 }
+
+function createMockedFeedbackDetailsWithSubActivities (
+  feedbackId: string,
+  activity: typeof mockedActivityContentAssignedWithSubActivities,
+  status: EFeedbackStatus,
+  declaredActivityId: string,
+): FeedbackDetailsDTO {
+  return {
+    ...mockedFeedbackDetailsWithAssociations,
+    id: feedbackId,
+    declaredActivityId,
+    activity,
+    status,
+    associations: {
+      traces: [mockedTraceDetailedWithFile],
+      skillProgresses: [],
+      declaredExperiences: [],
+      subAssociations: activity.subActivities.slice(0, 2).map(({ id }) => ({
+        subActivityId: id,
+        traces: [{ ...mockedSubActivityTrace, id: `sub-activity-trace-${id}` }],
+        skillProgresses: [createMockedSkillProgressDetailsDTO(`declared-skill-feedback-${id}`)],
+        declaredExperiences: [],
+      })),
+    },
+  }
+}
+
+export const mockedFeedbackDetailsOnAssignedActivities: FeedbackDetailsDTO[] = [
+  createMockedFeedbackDetailsWithSubActivities('feedback-sub-activities-new', mockedActivityContentAssignedWithSubActivities, EFeedbackStatus.NEW, 'declared-activity-with-sub-activities'),
+  createMockedFeedbackDetailsWithSubActivities('feedback-sub-activities-in-process', mockedActivityContentAssignedWithSubActivities, EFeedbackStatus.IN_PROCESS, 'declared-activity-with-sub-activities'),
+  createMockedFeedbackDetailsWithSubActivities('feedback-subscribed-sub-activities-new', mockedActivityContentAssignedWithSubscribedSubActivities, EFeedbackStatus.NEW, 'declared-activity-with-subscribed-sub-activities'),
+]
 
 export const mockedFeedbackDetailsSubmitted: FeedbackDetailsDTO = {
   ...mockedFeedbackDetailsWithAssociations,

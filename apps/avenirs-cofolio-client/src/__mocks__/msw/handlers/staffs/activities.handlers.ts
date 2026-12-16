@@ -1,15 +1,17 @@
-import type { ActivityContentDTO, ActivityDashboardDTO, ActivityDraftCreationResponse, ActivityDraftUpdateRequest, ActivityDraftUpdateResponse, CreationResponse, EFeedbackStatus, FileDTO, InactiveStudentDTO, PagedResponseActivityFeedbacksPreviewDTO, PagedResponseActivityStaffOverviewDTO, StaffInfoDTO } from '@avenirs-esr/shared/api/avenir-esr'
+import type { ActivityContentDTO, ActivityDashboardDTO, ActivityDraftCreationResponse, ActivityDraftUpdateRequest, ActivityDraftUpdateResponse, CreationResponse, EFeedbackStatus, FileDTO, InactiveStudentDTO, PagedResponseActivityFeedbacksPreviewDTO, PagedResponseActivityStaffOverviewDTO, PagedResponseStaffCandidateDTO, StaffInfoDTO } from '@avenirs-esr/shared/api/avenir-esr'
 import { ErrorCodes, HttpStatusCode } from '@avenirs-esr/shared'
 import {
 
   EActivityStatus,
   EErrorCode,
+  getAddDraftFileUrl,
   getCreateActivityDraftUrl,
   getCreateDraftFromActivityUrl,
   getCreateSubActivityDraftUrl,
   getDefineActivityAuthorizationsUrl,
   getDeleteActivityDefinitivelyUrl,
   getDeleteActivityDraftUrl,
+  getDeleteDraftBannerUrl,
   getDeleteDraftFileUrl,
   getDeleteSubActivityDraftUrl,
   getDuplicateActivityUrl,
@@ -22,6 +24,7 @@ import {
   getGetStaffActivityLibraryUrl,
   getGetStaffActivityWorkingSpaceUrl,
   getPublishActivityDraftUrl,
+  getSearchActivityAuthorizationCandidatesUrl,
   getUnpublishActivityUrl,
   getUpdateActivityDraftUrl,
   getUpdateSubActivityDraftsOrderUrl,
@@ -41,7 +44,9 @@ import {
   ACTIVITY_WITHOUT_ENROLLED_STUDENTS_ID,
   allMockedActivityContentDTO,
   createMockedBannerUploadResponse,
+  createMockedDraftFileUploadResponse,
   createMockedPagedResponseActivityStaffOverviewDTO,
+  createMockedPagedResponseStaffCandidateDTO,
   getMockedActivityDashboard,
   mockedActivityAuthorizations,
   mockedActivityContent,
@@ -57,6 +62,13 @@ import { mockedStaffProfileOverview } from '@/__mocks__/fixtures/staffs/user.fix
 import { mockedActivityDetail } from '@/__mocks__/fixtures/student/activities.fixtures'
 
 export const createActivityDraftErrorHandler = http.post(`*${getCreateActivityDraftUrl()}`, () => {
+  return HttpResponse.json(
+    { message: 'Erreur interne du serveur', code: ErrorCodes.SERVER },
+    { status: HttpStatusCode.INTERNAL_SERVER_ERROR, headers: { 'Content-Type': 'application/json' } }
+  )
+})
+
+export const createSubActivityDraftErrorHandler = http.post(`*${getCreateSubActivityDraftUrl(':activityDraftId')}`, () => {
   return HttpResponse.json(
     { message: 'Erreur interne du serveur', code: ErrorCodes.SERVER },
     { status: HttpStatusCode.INTERNAL_SERVER_ERROR, headers: { 'Content-Type': 'application/json' } }
@@ -294,6 +306,78 @@ export const staffCreateDraftFromActivityUrl = http.post(
   },
 )
 
+export const addDraftFileHandler = http.post(`*${getAddDraftFileUrl(':activityDraftId')}`, async ({ params, request }) => {
+  const activityDraftId = params.activityDraftId as string
+
+  if (activityDraftId === 'INVALID_ACTIVITY_ID') {
+    return HttpResponse.json(
+      { code: EErrorCode.ACTIVITY_NOT_FOUND, message: 'Activity not found' },
+      { status: HttpStatusCode.NOT_FOUND, headers: { 'Content-Type': 'application/json' } }
+    )
+  }
+
+  const file = (await request.formData()).get('file')
+
+  if (!(file instanceof File)) {
+    return HttpResponse.json(
+      { error: 'File is required', code: ErrorCodes.NOT_BLANK },
+      { status: HttpStatusCode.BAD_REQUEST, headers: { 'Content-Type': 'application/json' } }
+    )
+  }
+
+  if (file.name === 'INVALID_FILE_NAME') {
+    return HttpResponse.json(
+      { code: EErrorCode.UNKNOWN_FILE_TYPE, message: 'Unknown file type' },
+      { status: HttpStatusCode.UNSUPPORTED_MEDIA_TYPE, headers: { 'Content-Type': 'application/json' } }
+    )
+  }
+
+  return HttpResponse.json<FileDTO>(createMockedDraftFileUploadResponse(activityDraftId, file), {
+    status: HttpStatusCode.OK,
+    headers: { 'Content-Type': 'application/json' },
+  })
+})
+
+export const addDraftFileErrorHandler = http.post(`*${getAddDraftFileUrl(':activityDraftId')}`, internalServerError)
+
+export const deleteDraftBannerHandler = http.delete(`*${getDeleteDraftBannerUrl(':activityDraftId')}`, ({ params }) => {
+  if (params.activityDraftId === 'INVALID_ACTIVITY_ID') {
+    return HttpResponse.json(
+      { code: EErrorCode.ACTIVITY_NOT_FOUND, message: 'Activity not found' },
+      { status: HttpStatusCode.NOT_FOUND, headers: { 'Content-Type': 'application/json' } }
+    )
+  }
+
+  return new HttpResponse(null, { status: HttpStatusCode.NO_CONTENT })
+})
+
+export const deleteDraftBannerErrorHandler = http.delete(`*${getDeleteDraftBannerUrl(':activityDraftId')}`, internalServerError)
+
+export const searchActivityAuthorizationCandidatesHandler = http.get(
+  `*${getSearchActivityAuthorizationCandidatesUrl(':activityStatus' as EActivityStatus, ':activityId')}`,
+  ({ params, request }) => {
+    if (params.activityId === 'INVALID_ID') {
+      return internalServerError()
+    }
+
+    const { searchParams } = new URL(request.url)
+
+    return HttpResponse.json<PagedResponseStaffCandidateDTO>(
+      createMockedPagedResponseStaffCandidateDTO({
+        keyword: searchParams.get('keyword') ?? undefined,
+        page: Number(searchParams.get('page') ?? 0),
+        pageSize: Number(searchParams.get('pageSize') ?? 10),
+      }),
+      { status: HttpStatusCode.OK, headers: { 'Content-Type': 'application/json' } }
+    )
+  }
+)
+
+export const searchActivityAuthorizationCandidatesErrorHandler = http.get(
+  `*${getSearchActivityAuthorizationCandidatesUrl(':activityStatus' as EActivityStatus, ':activityId')}`,
+  internalServerError
+)
+
 export const staffsActivitiesHandlers = [
   getActivityDashboardHandler,
   getActivityInactiveStudentsHandler,
@@ -479,6 +563,9 @@ export const staffsActivitiesHandlers = [
   }),
   staffCreateDraftFromActivityUrl,
   deleteDraftFileHandler,
+  addDraftFileHandler,
+  deleteDraftBannerHandler,
+  searchActivityAuthorizationCandidatesHandler,
   http.get(`*${getGetActivitiesWithFeedbacksUrl()}`, ({ request }) => {
     const url = new URL(request.url)
 

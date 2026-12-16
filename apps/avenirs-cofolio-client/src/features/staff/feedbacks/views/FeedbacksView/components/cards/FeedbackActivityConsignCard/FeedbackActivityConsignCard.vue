@@ -1,6 +1,5 @@
 <script setup lang="ts">
-import { MDI_ICONS } from '@avenirs-esr/avenirs-dsav'
-import { IconTitleCardContainer } from '@avenirs-esr/shared'
+import { ICONS, IconTitleCardContainer } from '@avenirs-esr/shared'
 import DOMPurify from 'dompurify'
 import { useI18n } from 'vue-i18n'
 
@@ -18,7 +17,7 @@ const content = computed(() => description ? DOMPurify.sanitize(description) : '
 <template>
   <IconTitleCardContainer
     v-if="!!content"
-    :title-icon="MDI_ICONS.FILE_DOCUMENT_BOX_MULTIPLE_OUTLINE"
+    :title-icon="ICONS.ACTIVITY_CONSIGN"
     :title="t('staff.feedbacks.views.FeedbacksView.FeedbackActivityConsignCard.title')"
     collapsible
     :collapsed="true"

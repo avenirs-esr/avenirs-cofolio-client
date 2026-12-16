@@ -17,6 +17,7 @@ import {
   createMockedPagedResponseFeedbackStaffListItemDTO,
   getMockedFeedbackDashboard,
   getMockedStaffFeedbacksPaginated,
+  mockedFeedbackDetailsOnAssignedActivities,
   mockedFeedbackDetailsSeen,
   mockedFeedbackDetailsSubmitted,
   mockedFeedbackDetailsWithAssociations,
@@ -85,7 +86,9 @@ export const getFeedbackDetailsWithAssociationsHandler = http.get(
       })
     }
 
-    return HttpResponse.json<FeedbackDetailsDTO>(mockedFeedbackDetailsWithAssociations, {
+    const assignedActivityFeedbackDetails = mockedFeedbackDetailsOnAssignedActivities.find(({ id }) => id === params.feedbackId)
+
+    return HttpResponse.json<FeedbackDetailsDTO>(assignedActivityFeedbackDetails ?? mockedFeedbackDetailsWithAssociations, {
       status: HttpStatusCode.OK,
       headers: { 'Content-Type': 'application/json' },
     })

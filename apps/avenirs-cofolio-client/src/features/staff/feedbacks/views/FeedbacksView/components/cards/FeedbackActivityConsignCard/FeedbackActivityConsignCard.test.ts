@@ -1,7 +1,6 @@
 import type { VueWrapper } from '@vue/test-utils'
-import { MDI_ICONS } from '@avenirs-esr/avenirs-dsav'
 import { BddTest } from '@avenirs-esr/avenirs-dsav/test-utils'
-import { IconTitleCardContainerStub } from '@avenirs-esr/shared'
+import { ICONS, IconTitleCardContainerStub } from '@avenirs-esr/shared'
 import { mountComponent } from '@avenirs-esr/shared/test-utils/unit'
 import DOMPurify from 'dompurify'
 import { beforeEach, expect } from 'vitest'
@@ -36,7 +35,7 @@ BddTest().given('an activity consign card', () => {
     })
 
     BddTest().then('it should display the expected icon', () => {
-      expect(getContainer().props('titleIcon')).toBe(MDI_ICONS.FILE_DOCUMENT_BOX_MULTIPLE_OUTLINE)
+      expect(getContainer().props('titleIcon')).toBe(ICONS.ACTIVITY_CONSIGN)
     })
 
     BddTest().then('it should be collapsed by default', () => {
