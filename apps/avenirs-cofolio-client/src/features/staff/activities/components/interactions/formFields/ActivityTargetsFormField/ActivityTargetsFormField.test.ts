@@ -21,6 +21,7 @@ import { getStaffScopeErrorHandler } from '@/__mocks__/msw/handlers/staffs/staff
 import { server } from '@/__mocks__/msw/server'
 import { AutocompleteStub } from '@/common/components/interaction/selects/Autocomplete/Autocomplete.stub'
 import { DeleteOverlayStub } from '@/common/components/overlay/DeleteOverlay/DeleteOverlay.stub'
+import ActivityTargetCompactCard from '@/features/staff/activities/components/cards/ActivityTargetCompactCard/ActivityTargetCompactCard.vue'
 import ActivityTargetsFormField from '@/features/staff/activities/components/interactions/formFields/ActivityTargetsFormField/ActivityTargetsFormField.vue'
 import { ACTIVITY_TRACE_SETTING_INFINITY_VALUE } from '@/features/staff/activities/config'
 import { EditActivityFormDataBannerAction } from '@/features/staff/activities/types/forms.types'
@@ -339,6 +340,14 @@ BddTest().given('an ActivityTargetsFormField component', () => {
       })
 
       await flushPromises()
+    })
+
+    BddTest().then('it should reserve space for the delete action on each selected target', () => {
+      const targetCards = wrapper.findAllComponents(ActivityTargetCompactCard)
+      expect(targetCards).toHaveLength(2)
+      targetCards.forEach((targetCard) => {
+        expect(targetCard.props('paddingRight')).toBe('xl')
+      })
     })
 
     BddTest().then('it should remove the selected institution and autosave the updated targets', async () => {

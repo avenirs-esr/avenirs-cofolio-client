@@ -9,6 +9,17 @@
         }
       },
       "composables": {
+        "useActivityTargetTypeLabel": {
+          "types": {
+            "GROUP": "Formation ou groupe",
+            "INSTITUTION": "Établissement",
+            "PRIMARY": "Établissement",
+            "PROGRAM": "Formation",
+            "PROGRAM_OPTION": "Option de formation",
+            "SECONDARY": "Établissement",
+            "STUDENT_GROUP": "Groupe d'apprenants"
+          }
+        },
         "useEditNationalActivityFormValidators": {
           "assessment": {
             "optionRequired": "Activez au moins une option\u00A0: commentaire, note ou validation"
@@ -287,16 +298,7 @@
             "remove": "Retirer la cible {title}",
             "targeted": "Activité ciblée\u00A0: {count} cible sélectionnée. | Activité ciblée\u00A0: {count} cibles sélectionnées.",
             "targetsDisabledTooltip": "Désactivez « Activité nationale » pour sélectionner des cibles",
-            "title": "Portée de l'activité",
-            "types": {
-              "GROUP": "Formation ou groupe",
-              "INSTITUTION": "Établissement",
-              "PRIMARY": "Établissement",
-              "PROGRAM": "Formation",
-              "PROGRAM_OPTION": "Option de formation",
-              "SECONDARY": "Établissement",
-              "STUDENT_GROUP": "Groupe d'apprenants"
-            }
+            "title": "Portée de l'activité"
           },
           "ActivityTraceFormField": {
             "description": "Lorsque le paramètre est désactivé, les apprenants ne peuvent pas associer de traces à leur activité.",

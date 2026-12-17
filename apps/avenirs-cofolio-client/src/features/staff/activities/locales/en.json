@@ -9,6 +9,17 @@
         }
       },
       "composables": {
+        "useActivityTargetTypeLabel": {
+          "types": {
+            "GROUP": "Program or group",
+            "INSTITUTION": "Institution",
+            "PRIMARY": "Institution",
+            "PROGRAM": "Program",
+            "PROGRAM_OPTION": "Program option",
+            "SECONDARY": "Institution",
+            "STUDENT_GROUP": "Learner group"
+          }
+        },
         "useEditNationalActivityFormValidators": {
           "assessment": {
             "optionRequired": "Enable at least one option: comment, grade or validation"
@@ -287,16 +298,7 @@
             "remove": "Remove target {title}",
             "targeted": "Targeted activity: {count} target selected. | Targeted activity: {count} targets selected.",
             "targetsDisabledTooltip": "Disable “National activity” to select targets",
-            "title": "Activity scope",
-            "types": {
-              "GROUP": "Program or group",
-              "INSTITUTION": "Institution",
-              "PRIMARY": "Institution",
-              "PROGRAM": "Program",
-              "PROGRAM_OPTION": "Program option",
-              "SECONDARY": "Institution",
-              "STUDENT_GROUP": "Learner group"
-            }
+            "title": "Activity scope"
           },
           "ActivityTraceFormField": {
             "description": "When this setting is disabled, learners cannot associate traces with their activity.",
