@@ -181,6 +181,9 @@
             },
             "scope": {
               "title": "Activity scope"
+            },
+            "targetGroups": {
+              "title": "Target group(s)"
             }
           },
           "buttons": {
