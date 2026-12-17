@@ -1,7 +1,7 @@
+import { getLoremPicsumResponse, mockImageBlob } from '#shared/__mocks__/fixtures/files.fixtures'
 import { ErrorCodes, HttpStatusCode } from '@avenirs-esr/shared'
 import { getDownloadActivityFileUrl, getDownloadAttachmentUrl, getDownloadDraftFileUrl, getGetResourceByFileIdUrl } from '@avenirs-esr/shared/api/avenir-esr'
 import { http, HttpResponse } from 'msw'
-import { getLoremPicsumResponse, mockImageBlob } from '@/__mocks__/fixtures/shared/files.fixtures'
 
 const getRessourceFileByIdHandler = http.get(`*${getGetResourceByFileIdUrl(':id')}`, async ({ params }) => {
   const id = params.id as string | undefined
