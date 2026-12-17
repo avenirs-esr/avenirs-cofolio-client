@@ -11,6 +11,7 @@ import {
   ACTIVITY_TRACE_SETTING_DISABLED_VALUE,
   ACTIVITY_TRACE_SETTING_INFINITY_VALUE
 } from '@/features/staff/activities/config'
+import ActivityTargetsSections from '@/features/staff/activities/views/NationalActivityCatalogView/components/ActivityTargetsSections/ActivityTargetsSections.vue'
 import NationalActivityExecutionPeriodDetails from '@/features/staff/activities/views/NationalActivityCatalogView/components/NationalActivityExecutionPeriodDetails/NationalActivityExecutionPeriodDetails.vue'
 
 export interface NationalActivitySettingDetailsProps {
@@ -56,6 +57,11 @@ const assessmentGradeLabel = computed(() => t(
     :title-icon="MDI_ICONS.ALERT_CIRCLE_OUTLINE"
     data-testid="national-activity-setting-details"
   >
+    <ActivityTargetsSections
+      v-if="!isSubActivity"
+      :activity="activity"
+    />
+
     <NationalActivityExecutionPeriodDetails
       v-if="!!activity.startDate && !!activity.endDate"
       :start-date="activity.startDate"

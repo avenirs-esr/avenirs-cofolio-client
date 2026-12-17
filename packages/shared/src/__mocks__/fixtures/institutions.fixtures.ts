@@ -1,4 +1,4 @@
-import type { FindAllInstitutionsParams, InstitutionAdministratorUserDTO, InstitutionSummaryDTO } from '#shared/api/avenir-esr'
+import type { FindAllInstitutionsParams, InstitutionAdministratorUserDTO, InstitutionDTO, InstitutionSummaryDTO } from '#shared/api/avenir-esr'
 import { EInstitutionType } from '#shared/api/avenir-esr'
 
 export const MOCKED_INSTITUTIONS_TOTAL_ELEMENTS = 10
@@ -50,6 +50,19 @@ export function createMockedInstitutionSummaryDTO (
 
 export function createMockedInstitutionSummaryDTOs (count: number, type?: EInstitutionType): InstitutionSummaryDTO[] {
   return Array.from({ length: count }, (_, index) => createMockedInstitutionSummaryDTO(index, type))
+}
+
+export function createMockedInstitutionDTO (
+  index: number,
+  type: EInstitutionType = EInstitutionType.PRIMARY
+): InstitutionDTO {
+  const { id, name } = createMockedInstitutionSummaryDTO(index, type)
+
+  return { id, name, type }
+}
+
+export function createMockedInstitutionDTOs (count: number, type?: EInstitutionType): InstitutionDTO[] {
+  return Array.from({ length: count }, (_, index) => createMockedInstitutionDTO(index, type))
 }
 
 export function createMockedFindAllInstitutionsResponse (

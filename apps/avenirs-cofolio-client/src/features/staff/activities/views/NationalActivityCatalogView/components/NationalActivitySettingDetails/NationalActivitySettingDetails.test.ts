@@ -4,12 +4,15 @@ import type { NationalActivitySettingDetailsProps } from '@/features/staff/activ
 import { MDI_ICONS } from '@avenirs-esr/avenirs-dsav'
 import { AvBadgeStub, BddTest } from '@avenirs-esr/avenirs-dsav/test-utils'
 import { ICONS, IconTitleCardContainerStub } from '@avenirs-esr/shared'
+import { createMockedInstitutionDTOs } from '@avenirs-esr/shared/mocks/fixtures/institutions'
 import { interpolateTranslation } from '@avenirs-esr/shared/test-utils/unit'
 import { mount } from '@vue/test-utils'
 import { beforeEach, expect } from 'vitest'
 import { mockedActivityContent, mockedSubActivityContent, mockedSubActivityContentWithPeriod } from '@/__mocks__/fixtures/staffs/activities.fixtures'
+import { mockGroup } from '@/__mocks__/fixtures/staffs/groups.fixtures'
 import { EnabledDisabledStatusBadgeStub } from '@/common/components/badges/EnabledDisabledStatusBadge/EnabledDisabledStatusBadge.stub'
 import { ACTIVITY_FEEDBACK_ALLOWED_ITERATIONS_DISABLED, ACTIVITY_FEEDBACK_ALLOWED_ITERATIONS_INFINITY, ACTIVITY_TRACE_SETTING_DISABLED_VALUE, ACTIVITY_TRACE_SETTING_INFINITY_VALUE } from '@/features/staff/activities/config'
+import { ActivityTargetsSectionsStub } from '@/features/staff/activities/views/NationalActivityCatalogView/components/ActivityTargetsSections/ActivityTargetsSections.stub'
 import { NationalActivityExecutionPeriodDetailsStub } from '@/features/staff/activities/views/NationalActivityCatalogView/components/NationalActivityExecutionPeriodDetails/NationalActivityExecutionPeriodDetails.stub'
 import NationalActivitySettingDetails from '@/features/staff/activities/views/NationalActivityCatalogView/components/NationalActivitySettingDetails/NationalActivitySettingDetails.vue'
 
@@ -46,6 +49,7 @@ BddTest().given('a national activity setting details component', () => {
   let wrapper: VueWrapper<InstanceType<typeof NationalActivitySettingDetails>>
 
   const stubs = {
+    ActivityTargetsSections: ActivityTargetsSectionsStub,
     AvBadge: AvBadgeStub,
     EnabledDisabledStatusBadge: EnabledDisabledStatusBadgeStub,
     IconTitleCardContainer: IconTitleCardContainerStub,
@@ -62,6 +66,7 @@ BddTest().given('a national activity setting details component', () => {
     })
   }
 
+  const getTargetsSections = () => wrapper.findComponent(ActivityTargetsSectionsStub)
   const getExecutionPeriodDetails = () => wrapper.findComponent(NationalActivityExecutionPeriodDetailsStub)
 
   const findByTestId = (testid: string) => wrapper.find(`[data-testid="${testid}"]`)
@@ -131,6 +136,54 @@ BddTest().given('a national activity setting details component', () => {
 
     BddTest().then('it should not render the assessment card', () => {
       expect(findByTestId(ASSESSMENT_TEST_ID).exists()).toBe(false)
+    })
+  })
+
+  BddTest().when('the activity is a main activity', () => {
+    const activity: ActivityContentDTO = {
+      ...defaultProps.activity,
+      national: false,
+      targetInstitutions: {
+        resolved: createMockedInstitutionDTOs(2),
+        unresolved: [],
+      },
+      targetGroups: {
+        resolved: [mockGroup],
+        unresolved: [],
+      },
+    }
+
+    beforeEach(() => {
+      mountWith({ activity })
+    })
+
+    BddTest().then('it should render the targets sections with the activity', () => {
+      const targetsSections = getTargetsSections()
+      expect(targetsSections.exists()).toBe(true)
+      expect(targetsSections.props('activity')).toEqual(activity)
+    })
+  })
+
+  BddTest().when('the activity is a national sub-activity', () => {
+    const activity: ActivityContentDTO = {
+      ...mockedSubActivityContent,
+      national: true,
+      targetInstitutions: {
+        resolved: createMockedInstitutionDTOs(2),
+        unresolved: [],
+      },
+      targetGroups: {
+        resolved: [mockGroup],
+        unresolved: [],
+      },
+    }
+
+    beforeEach(() => {
+      mountWith({ activity })
+    })
+
+    BddTest().then('it should not render the targets sections', () => {
+      expect(getTargetsSections().exists()).toBe(false)
     })
   })
 
