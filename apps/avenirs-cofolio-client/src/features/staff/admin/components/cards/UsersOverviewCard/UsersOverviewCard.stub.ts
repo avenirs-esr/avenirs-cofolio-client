@@ -1,6 +1,6 @@
+import type { UserInfoType } from '@avenirs-esr/shared'
 import type { EUserCategory, GroupOverviewDTO } from '@avenirs-esr/shared/api/avenir-esr'
 import type { PropType } from 'vue'
-import type { UserInfoType } from '@/features/staff/admin/types/users.types'
 
 export const UsersOverviewCardStub = defineComponent({
   name: 'UsersOverviewCard',

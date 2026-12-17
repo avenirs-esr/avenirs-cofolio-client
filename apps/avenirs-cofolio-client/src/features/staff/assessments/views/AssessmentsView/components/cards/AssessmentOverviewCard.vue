@@ -2,10 +2,9 @@
 import type {
   AssessmentTableRow
 } from '@/features/staff/assessments/views/AssessmentsView/components/dataDisplay/AssessmentsList/AssessmentsList.types'
-import { Card, useDateUtils } from '@avenirs-esr/shared'
+import { Card, useDateUtils, UserInfo } from '@avenirs-esr/shared'
 import { useI18n } from 'vue-i18n'
 import { ROUTES } from '@/common/constants'
-import UserInfo from '@/features/staff/admin/components/base/UserInfo/UserInfo.vue'
 import AssessmentStatusBadge from '@/features/staff/assessments/components/badges/AssessmentStatusBadge/AssessmentStatusBadge.vue'
 import AssessmentTypeBadge from '@/features/staff/assessments/components/badges/AssessmentTypeBadge/AssessmentTypeBadge.vue'
 import AssessmentActivityTitle from '@/features/staff/assessments/views/AssessmentsView/components/AssessmentActivityTitle/AssessmentActivityTitle.vue'

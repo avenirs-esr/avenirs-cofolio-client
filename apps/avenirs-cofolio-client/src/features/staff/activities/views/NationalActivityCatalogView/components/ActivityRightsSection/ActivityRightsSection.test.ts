@@ -2,7 +2,7 @@ import type { AvAutocompleteOption } from '@avenirs-esr/avenirs-dsav'
 import type { PagedResponseStaffCandidateDTO, StaffCandidateDTO } from '@avenirs-esr/shared/api/avenir-esr'
 import type { VueWrapper } from '@vue/test-utils'
 import { AvButtonStub, AvIconStub, AvSelectStub, BddTest } from '@avenirs-esr/avenirs-dsav/test-utils'
-import { ConfirmationModalStub, ErrorCodes, FormCancelConfirmButtonsStub, HttpStatusCode, IconTitleCardContainerStub, QuerySuspenseStub } from '@avenirs-esr/shared'
+import { ConfirmationModalStub, ErrorCodes, FormCancelConfirmButtonsStub, HttpStatusCode, IconTitleCardContainerStub, QuerySuspenseStub, UserInfoStub } from '@avenirs-esr/shared'
 import { EActivityRight, EActivityStatus, EAuthorization } from '@avenirs-esr/shared/api/avenir-esr'
 import { mountComponent } from '@avenirs-esr/shared/test-utils/unit'
 import { flushPromises } from '@vue/test-utils'
@@ -16,7 +16,6 @@ import ActivityRightsSection
   from '@/features/staff/activities/views/NationalActivityCatalogView/components/ActivityRightsSection/ActivityRightsSection.vue'
 import ActivityRightsUserRow
   from '@/features/staff/activities/views/NationalActivityCatalogView/components/ActivityRightsUserRow/ActivityRightsUserRow.vue'
-import { UserInfoStub } from '@/features/staff/admin/components/base/UserInfo/UserInfo.stub'
 import { AuthorizationTypeBadgeStub } from '@/features/staff/admin/views/InstitutionUserDetailedView/components/badges/AuthorizationTypeBadge/AuthorizationTypeBadge.stub'
 
 const mockIsMobile = ref(false)

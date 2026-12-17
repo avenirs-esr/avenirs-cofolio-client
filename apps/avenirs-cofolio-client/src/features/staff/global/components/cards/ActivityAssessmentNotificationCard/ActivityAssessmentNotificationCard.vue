@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import type { AssessmentRequestNotificationParameters, NotificationDTO } from '@avenirs-esr/shared/api/avenir-esr'
+import { toFullName } from '@avenirs-esr/shared'
 import { I18nT } from 'vue-i18n'
 import { ROUTES } from '@/common/constants'
 import NotificationCard from '@/common/notifications/components/NotificationCard/NotificationCard.vue'
-import { toFullName } from '@/common/utils/user/user'
 
 const { notification } = defineProps<{ notification: NotificationDTO }>()
 

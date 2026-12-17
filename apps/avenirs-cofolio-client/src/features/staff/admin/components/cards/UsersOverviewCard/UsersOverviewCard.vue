@@ -1,11 +1,11 @@
 <script lang="ts" setup>
+import type { UserInfoType } from '@avenirs-esr/shared'
 import type { EUserCategory, GroupOverviewDTO } from '@avenirs-esr/shared/api/avenir-esr'
-import type { UserInfoType } from '@/features/staff/admin/types/users.types'
 import { Card } from '@avenirs-esr/shared'
 import { useI18n } from 'vue-i18n'
 import UserCategoryBadge from '@/features/staff/admin/components/badges/UserCategoryBadge/UserCategoryBadge.vue'
 import GroupName from '@/features/staff/admin/components/base/GroupName/GroupName.vue'
-import UserInfo from '@/features/staff/admin/components/base/UserInfo/UserInfo.vue'
+import UserInfoWrapper from '@/features/staff/admin/components/base/UserInfoWrapper/UserInfoWrapper.vue'
 
 export interface UsersOverviewCardProps {
   user: UserInfoType
@@ -28,7 +28,7 @@ const { t } = useI18n()
     :data-user-id="user.id"
   >
     <div class="av-col av-gap-sm">
-      <UserInfo
+      <UserInfoWrapper
         :user="user"
         with-nav
       />

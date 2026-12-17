@@ -1,6 +1,6 @@
+import type { UserInfoType } from '@avenirs-esr/shared'
 import type { GroupOverviewDTO } from '@avenirs-esr/shared/api/avenir-esr'
 import type { VueWrapper } from '@vue/test-utils'
-import type { UserInfoType } from '@/features/staff/admin/types/users.types'
 import { BddTest } from '@avenirs-esr/avenirs-dsav/test-utils'
 import { CardStub } from '@avenirs-esr/shared'
 import { EGroupType, EUserCategory } from '@avenirs-esr/shared/api/avenir-esr'
@@ -9,7 +9,7 @@ import { RouterLinkStub } from '@vue/test-utils'
 import { beforeEach, expect } from 'vitest'
 import { UserCategoryBadgeStub } from '@/features/staff/admin/components/badges/UserCategoryBadge/UserCategoryBadge.stub'
 import { GroupNameStub } from '@/features/staff/admin/components/base/GroupName/GroupName.stub'
-import { UserInfoStub } from '@/features/staff/admin/components/base/UserInfo/UserInfo.stub'
+import { UserInfoWrapperStub } from '@/features/staff/admin/components/base/UserInfoWrapper/UserInfoWrapper.stub'
 import UsersOverviewCard from '@/features/staff/admin/components/cards/UsersOverviewCard/UsersOverviewCard.vue'
 
 BddTest().given('a users overview card', () => {
@@ -37,7 +37,7 @@ BddTest().given('a users overview card', () => {
   const stubs = {
     RouterLink: RouterLinkStub,
     Card: CardStub,
-    UserInfo: UserInfoStub,
+    UserInfoWrapper: UserInfoWrapperStub,
     GroupName: GroupNameStub,
     UserCategoryBadge: UserCategoryBadgeStub,
   }
@@ -63,7 +63,7 @@ BddTest().given('a users overview card', () => {
 
   const getRouterLink = () => wrapper.findComponent(RouterLinkStub)
   const getCard = () => wrapper.find('[data-testid="users-overview-card"]')
-  const getUserInfo = () => wrapper.findComponent(UserInfoStub)
+  const getUserInfo = () => wrapper.findComponent(UserInfoWrapperStub)
   const getFormations = () => wrapper.find('[data-testid="formations"]')
   const getGroups = () => wrapper.find('[data-testid="groups"]')
   const getCategories = () => wrapper.find('[data-testid="categories"]')

@@ -90,6 +90,9 @@
         },
         "ToolBanner": {
           "alt": "Image décorative de l'outil"
+        },
+        "UserInfo": {
+          "imgAlt": "Avatar"
         }
       },
       "cards": {

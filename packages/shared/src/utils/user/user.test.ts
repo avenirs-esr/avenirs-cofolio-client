@@ -1,6 +1,6 @@
+import { toFullName } from '#shared/utils/user/user'
 import { BddTest } from '@avenirs-esr/avenirs-dsav/test-utils'
 import { expect } from 'vitest'
-import { toFullName } from '@/common/utils/user/user'
 
 BddTest().given('a full name formatter', () => {
   BddTest().when('both first and last names are provided', () => {
