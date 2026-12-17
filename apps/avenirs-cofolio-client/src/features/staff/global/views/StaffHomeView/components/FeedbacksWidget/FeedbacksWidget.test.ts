@@ -4,7 +4,7 @@ import { QuerySuspenseStub } from '@avenirs-esr/shared'
 import { mountComponent } from '@avenirs-esr/shared/test-utils/unit'
 import { flushPromises } from '@vue/test-utils'
 import { beforeEach, vi } from 'vitest'
-import { getStaffFeedbacksErrorHandler, getStaffFeedbacksOverviewHandler } from '@/__mocks__/msw/handlers/staffs/feedbacks.handlers'
+import { getStaffFeedbacksAllSubmittedHandler, getStaffFeedbacksEmptyHandler, getStaffFeedbacksErrorHandler, getStaffFeedbacksOverviewHandler } from '@/__mocks__/msw/handlers/staffs/feedbacks.handlers'
 import { server } from '@/__mocks__/msw/server'
 import { HomeWidgetStub } from '@/common/components/cards/HomeWidget/HomeWidget.stub'
 import { FeedbackLongIconCardStub } from '@/features/staff/global/views/StaffHomeView/components/FeedbackLongIconCard/FeedbackLongIconCard.stub'
@@ -42,6 +42,50 @@ BddTest().given('a feedbacks widget', async () => {
           const cards = wrapper.findAllComponents(FeedbackLongIconCardStub)
           expect(cards.length).toBeGreaterThan(0)
         })
+      })
+
+      BddTest().then('it should not render the query suspense empty state', () => {
+        expect(wrapper.find('[data-testid="query-suspense-empty"]').exists()).toBe(false)
+      })
+    })
+
+    BddTest().and('the query returns no feedbacks', () => {
+      beforeEach(async () => {
+        vi.clearAllMocks()
+        server.use(getStaffFeedbacksEmptyHandler)
+
+        wrapper = mountComponent(FeedbacksWidget, { props, global: { stubs } })
+
+        await flushPromises()
+      })
+
+      BddTest().then('it should render the query suspense empty state', () => {
+        expect(wrapper.find('[data-testid="query-suspense-empty"]').exists()).toBe(true)
+        expect(wrapper.find('[data-testid="query-suspense-empty"]').text()).toContain('Vous n’avez aucune demande de feedback à traiter pour le moment.')
+      })
+
+      BddTest().then('it should not render any feedback long icon card', () => {
+        expect(wrapper.findAllComponents(FeedbackLongIconCardStub)).toHaveLength(0)
+      })
+    })
+
+    BddTest().and('the query returns only submitted feedbacks', () => {
+      beforeEach(async () => {
+        vi.clearAllMocks()
+        server.use(getStaffFeedbacksAllSubmittedHandler)
+
+        wrapper = mountComponent(FeedbacksWidget, { props, global: { stubs } })
+
+        await flushPromises()
+      })
+
+      BddTest().then('it should render the query suspense empty state', () => {
+        expect(wrapper.find('[data-testid="query-suspense-empty"]').exists()).toBe(true)
+        expect(wrapper.find('[data-testid="query-suspense-empty"]').text()).toContain('Vous n’avez aucune demande de feedback à traiter pour le moment.')
+      })
+
+      BddTest().then('it should not render any feedback long icon card', () => {
+        expect(wrapper.findAllComponents(FeedbackLongIconCardStub)).toHaveLength(0)
       })
     })
 

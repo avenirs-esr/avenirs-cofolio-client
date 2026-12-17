@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { MDI_ICONS } from '@avenirs-esr/avenirs-dsav'
 import { QuerySuspense, useApiErrors } from '@avenirs-esr/shared'
-import { useGetStaffFeedbacks } from '@avenirs-esr/shared/api/avenir-esr'
+import { EFeedbackStatus, useGetStaffFeedbacks } from '@avenirs-esr/shared/api/avenir-esr'
 import { useI18n } from 'vue-i18n'
 import HomeWidget from '@/common/components/cards/HomeWidget/HomeWidget.vue'
 import { ROUTES } from '@/common/constants'
@@ -22,6 +22,8 @@ const {
   isFetching
 } = useGetStaffFeedbacks(params)
 const feedbacks = computed(() => data.value?.data || [])
+
+const areAllFeedbacksSubmitted = computed(() => feedbacks.value.every(feedback => feedback.status === EFeedbackStatus.SUBMITTED))
 </script>
 
 <template>
@@ -36,7 +38,7 @@ const feedbacks = computed(() => data.value?.data || [])
   >
     <QuerySuspense
       :is-loading="isLoading || isFetching"
-      :is-empty="feedbacks.length === 0"
+      :is-empty="feedbacks.length === 0 || areAllFeedbacksSubmitted"
       :error="error"
       :error-title="t('staff.global.views.StaffHomeView.widgets.FeedbacksWidget.error')"
       :error-description="getErrorMessage(error)"

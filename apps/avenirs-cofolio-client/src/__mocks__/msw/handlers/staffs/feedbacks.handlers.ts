@@ -1,7 +1,7 @@
-import type { EFeedbackStatus, FeedbackDashboardDTO, FeedbackDetailsDTO, FeedbackOverviewDTO, FileDTO, PagedResponseFeedbackStaffListItemDTO } from '@avenirs-esr/shared/api/avenir-esr'
+import type { FeedbackDashboardDTO, FeedbackDetailsDTO, FeedbackOverviewDTO, FileDTO, PagedResponseFeedbackStaffListItemDTO } from '@avenirs-esr/shared/api/avenir-esr'
 import { ErrorCodes, HttpStatusCode } from '@avenirs-esr/shared'
 import {
-
+  EFeedbackStatus,
   getDeleteFeedbackAttachmentUrl,
   getGetFeedbackDashboardUrl,
   getGetFeedbackDetailsUrl,
@@ -12,8 +12,10 @@ import {
   getUploadFeedbackAttachmentUrl
 
 } from '@avenirs-esr/shared/api/avenir-esr'
+import { successJsonResponse } from '@avenirs-esr/shared/test-utils/msw'
 import { http, HttpResponse } from 'msw'
 import {
+  allFeedbacks,
   createMockedPagedResponseFeedbackStaffListItemDTO,
   getMockedFeedbackDashboard,
   getMockedStaffFeedbacksPaginated,
@@ -153,6 +155,19 @@ export const getStaffFeedbacksErrorHandler = http.get(`*${getGetStaffFeedbacksUr
 export const getStaffFeedbacksOverviewHandler = http.get(`*${getGetStaffFeedbacksUrl()}`, () => {
   const mockData = createMockedPagedResponseFeedbackStaffListItemDTO(3, 3, 0)
   return HttpResponse.json(mockData)
+})
+
+export const getStaffFeedbacksEmptyHandler = http.get(`*${getGetStaffFeedbacksUrl()}`, () =>
+  successJsonResponse<PagedResponseFeedbackStaffListItemDTO>(
+    { data: [], page: { pageSize: 3, totalElements: 0, totalPages: 0, page: 0 } }
+  ))
+
+export const getStaffFeedbacksAllSubmittedHandler = http.get(`*${getGetStaffFeedbacksUrl()}`, () => {
+  const submittedFeedbacks = allFeedbacks.filter(feedback => feedback.status === EFeedbackStatus.SUBMITTED)
+  return successJsonResponse<PagedResponseFeedbackStaffListItemDTO>({
+    data: submittedFeedbacks,
+    page: { pageSize: 3, totalElements: submittedFeedbacks.length, totalPages: 1, page: 0 }
+  })
 })
 
 export const updateFeedbackHandler = http.put(`*${getUpdateFeedbackUrl(':feedbackId')}`, ({ params }) => {
