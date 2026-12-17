@@ -4982,14 +4982,6 @@
             "schema": {
               "$ref": "#/components/schemas/EInstitutionType"
             }
-          },
-          {
-            "name": "X-ADMIN-TOKEN",
-            "in": "header",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
           }
         ],
         "responses": {
@@ -5536,6 +5528,82 @@
         "responses": {
           "200": {
             "description": "OK"
+          }
+        }
+      }
+    },
+    "/back-office/institutions/{institutionId}/administrators": {
+      "get": {
+        "tags": [
+          "institution-administrator-controller"
+        ],
+        "operationId": "getInstitutionAdministrators",
+        "parameters": [
+          {
+            "name": "institutionId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/InstitutionAdministratorUserDTO"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "institution-administrator-controller"
+        ],
+        "operationId": "addInstitutionAdministrators",
+        "parameters": [
+          {
+            "name": "institutionId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AddInstitutionAdministratorsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/InstitutionAdministratorUserDTO"
+                  }
+                }
+              }
+            }
           }
         }
       }
@@ -12012,6 +12080,42 @@
           "institutionId",
           "name",
           "url"
+        ]
+      },
+      "AddInstitutionAdministratorsRequest": {
+        "type": "object",
+        "properties": {
+          "externalUserIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        }
+      },
+      "InstitutionAdministratorUserDTO": {
+        "type": "object",
+        "properties": {
+          "externalUserId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "firstName": {
+            "type": "string"
+          },
+          "lastName": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "email",
+          "externalUserId",
+          "firstName",
+          "lastName"
         ]
       },
       "DesignateInstitutionAdministratorRequest": {

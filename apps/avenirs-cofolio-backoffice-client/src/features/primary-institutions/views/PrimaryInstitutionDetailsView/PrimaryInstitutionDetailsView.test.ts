@@ -1,6 +1,6 @@
 import type { VueWrapper } from '@vue/test-utils'
 import { AvButtonStub, BddTest } from '@avenirs-esr/avenirs-dsav/test-utils'
-import { DetailPageTitleStub } from '@avenirs-esr/shared'
+import { DetailPageTitleStub, InstitutionAdminsContainerStub } from '@avenirs-esr/shared'
 import { INVALID_INSTITUTION_ID } from '@avenirs-esr/shared/mocks/fixtures/institutions'
 import { mountComponent } from '@avenirs-esr/shared/test-utils/unit'
 import { flushPromises } from '@vue/test-utils'
@@ -28,7 +28,8 @@ BddTest().given('a PrimaryInstitutionDetailsView component', () => {
 
   const stubs = {
     DetailPageTitle: DetailPageTitleStub,
-    AvButton: AvButtonStub
+    AvButton: AvButtonStub,
+    InstitutionAdminsContainer: InstitutionAdminsContainerStub
   }
 
   const mountView = async (id = institutionId) => {
@@ -44,6 +45,7 @@ BddTest().given('a PrimaryInstitutionDetailsView component', () => {
 
   const getDetailPageTitle = () => wrapper.findComponent(DetailPageTitleStub)
   const getAvButton = () => wrapper.findComponent(AvButtonStub)
+  const getInstitutionAdminsContainer = () => wrapper.findComponent(InstitutionAdminsContainerStub)
 
   beforeEach(async () => {
     await mountView()
@@ -74,6 +76,16 @@ BddTest().given('a PrimaryInstitutionDetailsView component', () => {
 
     BddTest().then('it should enable the update button', () => {
       expect(getAvButton().props('disabled')).toBe(false)
+    })
+
+    BddTest().then('it should pass the institution id to the administrators container', () => {
+      expect(getInstitutionAdminsContainer().props('id')).toBe(institutionId)
+    })
+
+    BddTest().then('it should update the administrators container when the institution id changes', async () => {
+      await wrapper.setProps({ id: 'institution-4' })
+
+      expect(getInstitutionAdminsContainer().props('id')).toBe('institution-4')
     })
 
     BddTest().then('it should navigate to the update page when clicking the button', async () => {

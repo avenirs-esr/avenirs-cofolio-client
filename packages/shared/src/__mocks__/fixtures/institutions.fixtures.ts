@@ -1,8 +1,34 @@
-import type { FindAllInstitutionsParams, InstitutionSummaryDTO } from '#shared/api/avenir-esr'
+import type { FindAllInstitutionsParams, InstitutionAdministratorUserDTO, InstitutionSummaryDTO } from '#shared/api/avenir-esr'
 import { EInstitutionType } from '#shared/api/avenir-esr'
 
 export const MOCKED_INSTITUTIONS_TOTAL_ELEMENTS = 10
+export const MOCKED_INSTITUTION_ADMINISTRATORS_TOTAL_ELEMENTS = 3
 export const INVALID_INSTITUTION_ID = 'INVALID_ID'
+
+export function createMockedInstitutionAdministratorUserDTO (
+  index: number,
+  overrides: Partial<InstitutionAdministratorUserDTO> = {}
+): InstitutionAdministratorUserDTO {
+  return {
+    externalUserId: `administrator-${index}`,
+    firstName: `Prénom ${index}`,
+    lastName: `Nom ${index}`,
+    email: `administrator-${index}@example.com`,
+    ...overrides,
+  }
+}
+
+export function createMockedGetInstitutionAdministratorsResponse (
+  count: number = MOCKED_INSTITUTION_ADMINISTRATORS_TOTAL_ELEMENTS
+): InstitutionAdministratorUserDTO[] {
+  return Array.from({ length: count }, (_, index) => createMockedInstitutionAdministratorUserDTO(index))
+}
+
+export function createMockedAddInstitutionAdministratorsResponse (externalUserIds: string[]): InstitutionAdministratorUserDTO[] {
+  return [...new Set(externalUserIds)].map((externalUserId, index) =>
+    createMockedInstitutionAdministratorUserDTO(index, { externalUserId })
+  )
+}
 
 export function createMockedInstitutionSummaryDTO (
   index: number,
