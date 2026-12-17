@@ -75,7 +75,7 @@ const to = computed(() => {
 </script>
 
 <template>
-  <div class="valorized-item av-row av-pt-sm">
+  <div class="valorized-item av-row--md av-col av-pt-sm av-gap-sm">
     <div
       class=" av-col av-gap-xs av-w-full"
       data-testid="valorized-item"
