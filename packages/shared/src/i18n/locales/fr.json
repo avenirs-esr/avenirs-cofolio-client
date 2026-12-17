@@ -105,6 +105,14 @@
         }
       },
       "containers": {
+        "InstitutionAdminsContainer": {
+          "table": {
+            "columns": {
+              "user": "Identité"
+            }
+          },
+          "title": "Administration de l'établissement"
+        },
         "ToolDetailsContainer": {
           "labels": {
             "url": "URL de l'outil"

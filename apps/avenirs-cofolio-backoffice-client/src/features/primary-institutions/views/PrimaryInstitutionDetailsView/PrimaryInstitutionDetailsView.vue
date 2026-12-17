@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { AvButton, MDI_ICONS } from '@avenirs-esr/avenirs-dsav'
-import { DetailPageTitle } from '@avenirs-esr/shared'
+import { DetailPageTitle, InstitutionAdminsContainer } from '@avenirs-esr/shared'
 import { useFindInstitutionById } from '@avenirs-esr/shared/api/avenir-esr'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
@@ -42,4 +42,6 @@ function onUpdateSelected () {
       />
     </template>
   </DetailPageTitle>
+
+  <InstitutionAdminsContainer :id="institutionId" />
 </template>
