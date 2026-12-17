@@ -175,6 +175,14 @@
             "saveSuccess": "Autorisations enregistrées",
             "title": "Gestion des droits"
           },
+          "ActivityTargetsSections": {
+            "badges": {
+              "national": "National"
+            },
+            "scope": {
+              "title": "Portée de l'activité"
+            }
+          },
           "buttons": {
             "resumeDraft": "Reprendre le brouillon"
           },

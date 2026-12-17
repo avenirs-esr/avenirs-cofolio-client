@@ -175,6 +175,14 @@
             "saveSuccess": "Permissions saved",
             "title": "Rights management"
           },
+          "ActivityTargetsSections": {
+            "badges": {
+              "national": "National"
+            },
+            "scope": {
+              "title": "Activity scope"
+            }
+          },
           "buttons": {
             "resumeDraft": "Resume the draft"
           },
