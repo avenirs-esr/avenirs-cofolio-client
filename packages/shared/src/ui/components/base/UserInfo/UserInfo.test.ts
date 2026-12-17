@@ -1,10 +1,22 @@
 import type { UserInfoType } from '#shared/ui/components/base/UserInfo/UserInfo.type'
 import type { VueWrapper } from '@vue/test-utils'
+import { mockImageBlob } from '#shared/__mocks__/fixtures/files.fixtures'
 import UserInfo from '#shared/ui/components/base/UserInfo/UserInfo.vue'
 import { AvIconStub, BddTest } from '@avenirs-esr/avenirs-dsav/test-utils'
 import { mountComponent } from '@avenirs-esr/shared/test-utils/unit'
 import { flushPromises } from '@vue/test-utils'
-import { beforeEach, expect } from 'vitest'
+import { afterEach, beforeEach, expect, vi } from 'vitest'
+
+const mockObjectUrl = 'blob:http://localhost/profile-picture'
+const mockCreateObjectURL = vi.fn(() => mockObjectUrl)
+const mockRevokeObjectURL = vi.fn()
+
+const OriginalURL = URL
+
+class MockURL extends OriginalURL {
+  static createObjectURL = mockCreateObjectURL
+  static revokeObjectURL = mockRevokeObjectURL
+}
 
 BddTest().given('a user information component', () => {
   let wrapper: VueWrapper<InstanceType<typeof UserInfo>>
@@ -22,17 +34,14 @@ BddTest().given('a user information component', () => {
     profilePictureId: 'TEST_ID',
   }
 
-  const mountWith = async (
-    user: UserInfoType = userWithoutPicture,
-    hoverable = false,
-  ) => {
+  const stubs = {
+    AvIcon: AvIconStub,
+  }
+
+  const mountWith = async (user: UserInfoType = userWithoutPicture, hoverable = false) => {
     wrapper = mountComponent(UserInfo, {
       props: { user, hoverable },
-      global: {
-        stubs: {
-          AvIcon: AvIconStub,
-        },
-      },
+      global: { stubs },
     })
 
     await flushPromises()
@@ -44,13 +53,19 @@ BddTest().given('a user information component', () => {
   const getProfilePicture = () => wrapper.find('[data-testid="profile-picture"]')
   const getDefaultAccountIcon = () => wrapper.find('[data-testid="default-account-icon"]')
 
+  beforeEach(() => {
+    vi.stubGlobal('URL', MockURL)
+  })
+
+  afterEach(() => {
+    wrapper?.unmount()
+    vi.unstubAllGlobals()
+    vi.clearAllMocks()
+  })
+
   BddTest().when('the component is mounted without a profile picture', () => {
     beforeEach(async () => {
       await mountWith()
-    })
-
-    BddTest().then('it should expose the user id on the container', () => {
-      expect(getContainer().attributes('data-user-id')).toBe(userWithoutPicture.id)
     })
 
     BddTest().then('it should display the capitalized full name', () => {
@@ -61,12 +76,32 @@ BddTest().given('a user information component', () => {
       expect(getEmail().text()).toBe('alice.dupont@example.com')
     })
 
+    BddTest().then('it should expose the user id on the container', () => {
+      expect(getContainer().attributes('data-user-id')).toBe(userWithoutPicture.id)
+    })
+
     BddTest().then('it should display the default account icon', () => {
       expect(getDefaultAccountIcon().exists()).toBe(true)
     })
 
     BddTest().then('it should not display the profile picture', () => {
       expect(getProfilePicture().exists()).toBe(false)
+    })
+  })
+
+  BddTest().when('the component is mounted with hoverable enabled', () => {
+    beforeEach(async () => {
+      await mountWith(userWithoutPicture, true)
+    })
+
+    BddTest().then('it should apply the link class to the name', () => {
+      expect(getName().classes()).toContain('av-link')
+    })
+  })
+
+  BddTest().when('the component is mounted with hoverable disabled', () => {
+    beforeEach(async () => {
+      await mountWith(userWithoutPicture, false)
     })
 
     BddTest().then('it should not apply the link class to the name', () => {
@@ -81,8 +116,13 @@ BddTest().given('a user information component', () => {
 
     BddTest().then('it should display the profile picture', () => {
       expect(getProfilePicture().exists()).toBe(true)
-      expect(getProfilePicture().attributes('src')).toBeTruthy()
+      expect(getProfilePicture().attributes('src')).toBe(mockObjectUrl)
       expect(getProfilePicture().attributes('alt')).toBeTruthy()
+    })
+
+    BddTest().then('it should create an object URL from the image blob', () => {
+      expect(mockCreateObjectURL).toHaveBeenCalledOnce()
+      expect(mockCreateObjectURL).toHaveBeenCalledWith(mockImageBlob)
     })
 
     BddTest().then('it should not display the default account icon', () => {
@@ -105,13 +145,15 @@ BddTest().given('a user information component', () => {
     })
   })
 
-  BddTest().when('the component is mounted with hoverable enabled', () => {
+  BddTest().when('the component is unmounted with a profile picture', () => {
     beforeEach(async () => {
-      await mountWith(userWithoutPicture, true)
+      await mountWith(userWithPicture)
     })
 
-    BddTest().then('it should apply the link class to the name', () => {
-      expect(getName().classes()).toContain('av-link')
+    BddTest().then('it should revoke the object URL', () => {
+      wrapper.unmount()
+
+      expect(mockRevokeObjectURL).toHaveBeenCalledWith(mockObjectUrl)
     })
   })
 })

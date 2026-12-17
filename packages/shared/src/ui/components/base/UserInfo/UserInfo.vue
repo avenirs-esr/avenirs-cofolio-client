@@ -1,8 +1,9 @@
 <script lang="ts" setup>
 import type { UserInfoType } from '#shared/ui/components/base/UserInfo/UserInfo.type'
+import { useStorageImage } from '#shared/composables/use-storage-image/use-storage-image'
+import { SQUARE_PICTURE_RATIO } from '#shared/utils/image.config'
 import { toFullName } from '#shared/utils/user/user'
 import { AvIcon, MDI_ICONS } from '@avenirs-esr/avenirs-dsav'
-import { SQUARE_PICTURE_RATIO, useStorageImage } from '@avenirs-esr/shared'
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 

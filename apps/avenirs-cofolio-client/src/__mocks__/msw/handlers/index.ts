@@ -1,7 +1,6 @@
 import { sharedHandlers } from '@avenirs-esr/shared/mocks/msw'
 import { cguHandlers } from '@/__mocks__/msw/handlers/shared/cgu.handlers'
 import { externalUserHandlers } from '@/__mocks__/msw/handlers/shared/external-user.handlers'
-import { filesHandlers } from '@/__mocks__/msw/handlers/shared/files.handlers'
 import { genericHandlers } from '@/__mocks__/msw/handlers/shared/generic.handlers'
 import { notificationsHandlers } from '@/__mocks__/msw/handlers/shared/notifications.handlers'
 import { staffsActivitiesHandlers } from '@/__mocks__/msw/handlers/staffs/activities.handlers'
@@ -29,7 +28,6 @@ import { studentUserHandlers } from '@/__mocks__/msw/handlers/student/user.handl
 export const handlers = [
   ...sharedHandlers,
   ...cguHandlers,
-  ...filesHandlers,
   ...notificationsHandlers,
   ...staffNotificationsHandlers,
   ...staffGroupsHandlers,
