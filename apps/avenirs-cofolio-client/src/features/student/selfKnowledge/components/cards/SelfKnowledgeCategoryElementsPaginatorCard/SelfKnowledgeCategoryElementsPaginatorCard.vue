@@ -157,7 +157,7 @@ function onElementDeleted () {
   &__cards {
     > * {
       flex: 1 1 calc((100% - 2 * var(--spacing-md)) / 3);
-      min-width: 20rem;
+      min-width: min(20rem, 100%);
       max-width: calc((100% - 2 * var(--spacing-md)) / 3);
     }
   }
