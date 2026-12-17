@@ -32,7 +32,7 @@ restoreSavedState(MIND_MAP_FLOW_ID, '1')
 
 <template>
   <div class="av-col av-gap-sm">
-    <div class="av-row av-align-center av-gap-sm">
+    <div class="av-row av-align-center av-gap-sm av-wrap">
       <AvButton
         :label="t('global.buttons.undo')"
         :icon="MDI_ICONS.UNDO"
