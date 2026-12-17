@@ -122,6 +122,7 @@ watch(content, () => {
     <template #title>
       <div class="av-row av-flex-fill av-align-center av-justify-between av-gap-sm">
         <AvIconText
+          wrap-anywhere
           typography-class="n4"
           :icon="ICONS.ACTIVITY_PERSPECTIVE"
           icon-color="var(--dark-background-primary1)"
