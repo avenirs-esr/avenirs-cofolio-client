@@ -1,19 +1,19 @@
 <script setup lang="ts">
-import type { ActivityContentDTO, InstitutionDTO } from '@avenirs-esr/shared/api/avenir-esr'
+import type { ActivityContentDTO, GroupDTO, InstitutionDTO } from '@avenirs-esr/shared/api/avenir-esr'
 import { AvBadge } from '@avenirs-esr/avenirs-dsav'
 import { ICONS, IconTitleCardContainer } from '@avenirs-esr/shared'
 import { useI18n } from 'vue-i18n'
 import ActivityTargetCompactCard from '@/features/staff/activities/components/cards/ActivityTargetCompactCard/ActivityTargetCompactCard.vue'
 
 export interface ActivityTargetsSectionsProps {
-  activity: Pick<ActivityContentDTO, 'national' | 'targetInstitutions'>
+  activity: Pick<ActivityContentDTO, 'national' | 'targetInstitutions' | 'targetGroups'>
 }
 
 interface TargetsCard {
-  id: 'scope'
+  id: 'scope' | 'target-groups'
   title: string
   icon: string
-  targets: InstitutionDTO[]
+  targets: Array<InstitutionDTO | GroupDTO>
 }
 
 const { activity } = defineProps<ActivityTargetsSectionsProps>()
@@ -27,6 +27,12 @@ const cards = computed(() => {
       title: t('staff.activities.views.NationalActivityCatalogView.ActivityTargetsSections.scope.title'),
       icon: ICONS.TARGETS,
       targets: activity.targetInstitutions.resolved,
+    },
+    {
+      id: 'target-groups',
+      title: t('staff.activities.views.NationalActivityCatalogView.ActivityTargetsSections.targetGroups.title'),
+      icon: ICONS.GROUPS,
+      targets: activity.targetGroups.resolved,
     },
   ]
 

@@ -181,6 +181,9 @@
             },
             "scope": {
               "title": "Portée de l'activité"
+            },
+            "targetGroups": {
+              "title": "Groupe(s) cible(s)"
             }
           },
           "buttons": {
