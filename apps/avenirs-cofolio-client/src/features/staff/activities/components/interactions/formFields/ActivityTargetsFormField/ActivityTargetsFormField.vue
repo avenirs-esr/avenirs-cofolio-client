@@ -2,7 +2,7 @@
 import type { AvAutocompleteOption } from '@avenirs-esr/avenirs-dsav'
 import type { IdTitle } from '@avenirs-esr/shared'
 import type { ActivityDraftUpdateRequest } from '@avenirs-esr/shared/api/avenir-esr'
-import type { ActivityTarget } from '@/features/staff/activities/types/activity-targets.types'
+import type { ActivityTarget, ActivityTargetType } from '@/features/staff/activities/types/activity-targets.types'
 import type { EditActivityForm } from '@/features/staff/activities/types/forms.types'
 import { AvMessage, MDI_ICONS } from '@avenirs-esr/avenirs-dsav'
 import { Card, QuerySuspense } from '@avenirs-esr/shared'
@@ -10,6 +10,8 @@ import { useStaffScope } from '@avenirs-esr/shared/api/avenir-esr'
 import { useI18n } from 'vue-i18n'
 import Autocomplete from '@/common/components/interaction/selects/Autocomplete/Autocomplete.vue'
 import DeleteOverlay from '@/common/components/overlay/DeleteOverlay/DeleteOverlay.vue'
+import ActivityTargetCompactCard from '@/features/staff/activities/components/cards/ActivityTargetCompactCard/ActivityTargetCompactCard.vue'
+import { useActivityTargetTypeLabel } from '@/features/staff/activities/composables/use-activity-target-type-label/use-activity-target-type-label'
 import { scopeToActivityTargets } from '@/features/staff/activities/utils/activity-targets.utils'
 import ToggleParameterCard from '@/features/staff/global/components/cards/ToggleParameterCard/ToggleParameterCard.vue'
 
@@ -18,7 +20,7 @@ interface ActivityTargetsFormFieldProps {
 }
 
 interface SelectedTarget extends IdTitle {
-  typeLabel: string
+  type: ActivityTargetType
 }
 
 const { form } = defineProps<ActivityTargetsFormFieldProps>()
@@ -28,6 +30,7 @@ const emit = defineEmits<{
 }>()
 
 const { t } = useI18n()
+const { getActivityTargetTypeLabel } = useActivityTargetTypeLabel()
 
 const search = ref('')
 
@@ -43,17 +46,13 @@ const selectedIds = computed(() => [...institutionIds.value, ...groupIds.value])
 const isNationalField = form.useField({ name: 'isNational' })
 const hasOldTargets = selectedIds.value.length > 0
 
-function getTypeLabel (target: ActivityTarget): string {
-  return t(`staff.activities.views.EditNationalActivityView.ActivityTargetsFormField.types.${target.type}`)
-}
-
 function toOption (target: ActivityTarget): AvAutocompleteOption {
   const context = target.path.length > 0 ? ` · ${target.path.join(' › ')}` : ''
 
   return {
     value: target.id,
     label: target.title,
-    description: `${getTypeLabel(target)}${context}`,
+    description: `${getActivityTargetTypeLabel(target.type)}${context}`,
   }
 }
 
@@ -65,9 +64,7 @@ function toSelectedTarget (id: string, isInstitution: boolean): SelectedTarget {
   return {
     id,
     title: target?.title ?? t('staff.activities.views.EditNationalActivityView.ActivityTargetsFormField.outOfScopeTitle'),
-    typeLabel: target
-      ? getTypeLabel(target)
-      : t(`staff.activities.views.EditNationalActivityView.ActivityTargetsFormField.types.${isInstitution ? 'INSTITUTION' : 'GROUP'}`),
+    type: target?.type ?? (isInstitution ? 'INSTITUTION' : 'GROUP'),
   }
 }
 
@@ -210,19 +207,12 @@ function removeTarget (id: string) {
             button-theme="PRIMARY"
             @delete="() => removeTarget(item.id)"
           >
-            <div
-              class="av-col av-gap-xxs av-py-xs av-pl-sm av-pr-xl av-border-width-sm av-border-style-solid av-border-stroke av-radius-md av-background-base"
+            <ActivityTargetCompactCard
+              :title="item.title"
+              :type="item.type"
+              padding-right="xl"
               data-testid="activity-targets-selected-item"
-            >
-              <span
-                class="caption-light av-text-text1"
-                data-testid="activity-targets-selected-type"
-              >{{ item.typeLabel }}</span>
-              <span
-                class="b2-bold av-text-text1 av-wrap-anywhere"
-                :title="item.title"
-              >{{ item.title }}</span>
-            </div>
+            />
           </DeleteOverlay>
         </div>
       </Card>
