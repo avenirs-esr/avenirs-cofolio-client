@@ -1,5 +1,6 @@
+import type { UserInfoType } from '#shared/ui/components/base/UserInfo/UserInfo.type'
 import type { PropType } from 'vue'
-import type { UserInfoType } from '@/features/staff/admin/types/users.types'
+import { defineComponent } from 'vue'
 
 export const UserInfoStub = defineComponent({
   name: 'UserInfo',
@@ -8,17 +9,19 @@ export const UserInfoStub = defineComponent({
       type: Object as PropType<UserInfoType>,
       required: true,
     },
-    withNav: {
+    hoverable: {
       type: Boolean,
       default: false,
     },
   },
   template: `
-    <div data-testid="user-info">
+    <div data-testid="user-info" :data-user-id="user.id">
       <div v-if="user.profilePictureId" data-testid="profile-picture" />
       <div v-else data-testid="default-account-icon" />
-      <span data-testid="name">{{ user.firstName }} {{ user.lastName }}</span>
-      <span v-if="user.email" data-testid="email">{{ user.email }}</span>
+      <span data-testid="name" :class="{ 'av-link': hoverable }">
+        {{ user.firstName }} {{ user.lastName }}
+      </span>
+      <span data-testid="email">{{ user.email }}</span>
     </div>
   `,
 })

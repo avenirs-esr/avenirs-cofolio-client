@@ -1,11 +1,11 @@
 <script lang="ts" setup>
 import type { AvSelectModelValue, AvSelectOption } from '@avenirs-esr/avenirs-dsav'
-import type { UserInfoType } from '@/features/staff/admin/types/users.types'
+import type { UserInfoType } from '@avenirs-esr/shared'
 import { AvCard, AvIcon, AvSelect, AvTooltip, useAvBreakpoints } from '@avenirs-esr/avenirs-dsav'
+import { UserInfo } from '@avenirs-esr/shared'
 import { EActivityRight, EAuthorization } from '@avenirs-esr/shared/api/avenir-esr'
 import { useI18n } from 'vue-i18n'
 import DeleteOverlay from '@/common/components/overlay/DeleteOverlay/DeleteOverlay.vue'
-import UserInfo from '@/features/staff/admin/components/base/UserInfo/UserInfo.vue'
 import { useAuthorizationTypeConfig } from '@/features/staff/admin/views/InstitutionUserDetailedView/composables/use-authorization-type-config/use-authorization-type-config'
 
 export interface ActivityRightsUserRowProps {

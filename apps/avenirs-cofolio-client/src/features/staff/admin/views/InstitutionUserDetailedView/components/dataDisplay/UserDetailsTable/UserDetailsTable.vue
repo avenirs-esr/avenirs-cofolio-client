@@ -1,11 +1,10 @@
 <script lang="ts" setup>
 import type { AvTableColumn } from '@avenirs-esr/avenirs-dsav'
+import type { UserInfoType } from '@avenirs-esr/shared'
 import type { EUniverse, ExternalUserDetailDTO } from '@avenirs-esr/shared/api/avenir-esr'
-import type { UserInfoType } from '@/features/staff/admin/types/users.types'
 import { AvTable, useAvBreakpoints } from '@avenirs-esr/avenirs-dsav'
-import { Card } from '@avenirs-esr/shared'
+import { Card, UserInfo } from '@avenirs-esr/shared'
 import { useI18n } from 'vue-i18n'
-import UserInfo from '@/features/staff/admin/components/base/UserInfo/UserInfo.vue'
 import UniversesList from '@/features/staff/admin/views/InstitutionUserDetailedView/components/base/UniversesList/UniversesList.vue'
 
 interface UserDetailsTableRow {

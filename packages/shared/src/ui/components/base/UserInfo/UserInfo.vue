@@ -1,56 +1,38 @@
 <script lang="ts" setup>
-import type { UserInfoType } from '@/features/staff/admin/types/users.types'
+import type { UserInfoType } from '#shared/ui/components/base/UserInfo/UserInfo.type'
+import { toFullName } from '#shared/utils/user/user'
 import { AvIcon, MDI_ICONS } from '@avenirs-esr/avenirs-dsav'
-import { useStorageImage } from '@avenirs-esr/shared'
+import { SQUARE_PICTURE_RATIO, useStorageImage } from '@avenirs-esr/shared'
+import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { useIdentifyRoute } from '@/common/composables/use-identify-route/use-identitfy-route'
-import { PROFILE_PICTURE_RATIO, ROUTES } from '@/common/constants'
-import { toFullName } from '@/common/utils/user/user'
 
 export interface UserInfoProps {
   user: UserInfoType
-  withNav?: boolean
+  hoverable?: boolean
 }
 
-const { user, withNav = false } = defineProps<UserInfoProps>()
+const { user, hoverable = false } = defineProps<UserInfoProps>()
 
 const { t } = useI18n()
-const route = useRoute()
-const { isStaffAdminGroupsRoute } = useIdentifyRoute()
-
-const fullName = computed(() => toFullName(user.firstName, user.lastName))
 const { url: avatarUrl } = useStorageImage(() => user.profilePictureId)
-
-const profilePictureRatio = `${PROFILE_PICTURE_RATIO}`
-
-const AVATAR_SIZE = 2
-const avatarSizeRem = `${AVATAR_SIZE}rem`
 
 const hasImageError = ref(false)
 
-const to = computed(() => {
-  const groupId = route.params.id as string
+const fullName = computed(() => toFullName(user.firstName, user.lastName))
+const nameClass = computed(() => ({
+  'av-link': hoverable
+}))
 
-  return isStaffAdminGroupsRoute.value
-    ? {
-        name: ROUTES.STAFF.ADMIN.GROUP.USER.name,
-        params: { userId: user.id, groupId }
-      }
-    : {
-        name: ROUTES.STAFF.ADMIN.USER.name,
-        params: { id: user.id }
-      }
-})
+const profilePictureRatio = `${SQUARE_PICTURE_RATIO}`
 
-const routerProps = computed(() => withNav ? { to: to.value } : {})
+const AVATAR_SIZE = 2
+const avatarSizeRem = `${AVATAR_SIZE}rem`
 </script>
 
 <template>
-  <component
-    :is="withNav ? 'RouterLink' : 'div'"
-    v-bind="routerProps"
+  <div
     class="user-info av-row av-gap-sm av-align-center"
-    :class="{ 'user-info--hoverable': withNav }"
+
     data-testid="user-info"
     :data-user-id="user.id"
   >
@@ -77,31 +59,22 @@ const routerProps = computed(() => withNav ? { to: to.value } : {})
     <div class="av-col av-ellipsis-container">
       <span
         class="name b2-bold av-ellipsis"
+        :class="nameClass"
         data-testid="name"
       >
         {{ fullName }}
       </span>
       <span
-        v-if="user.email"
         class="b2-regular av-ellipsis"
         data-testid="email"
       >
         {{ user.email }}
       </span>
     </div>
-  </component>
+  </div>
 </template>
 
 <style lang="scss" scoped>
-.user-info {
-  &--hoverable:hover {
-    .name {
-      color: var(--light-foreground-primary2);
-      text-decoration: underline;
-    }
-  }
-}
-
 .picture-container {
   width: v-bind('avatarSizeRem');
   height: v-bind('avatarSizeRem');

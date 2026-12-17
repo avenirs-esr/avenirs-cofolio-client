@@ -1,6 +1,6 @@
+import type { UserInfoType } from '@avenirs-esr/shared'
 import type { EActivityRight } from '@avenirs-esr/shared/api/avenir-esr'
 import type { PropType } from 'vue'
-import type { UserInfoType } from '@/features/staff/admin/types/users.types'
 
 export const ActivityRightsUserRowStub = defineComponent({
   name: 'ActivityRightsUserRow',

@@ -4,7 +4,7 @@ import type { UsersListRow } from '@/features/staff/admin/components/dataDisplay
 import { AvTable, useAvBreakpoints } from '@avenirs-esr/avenirs-dsav'
 import UserCategoryBadge from '@/features/staff/admin/components/badges/UserCategoryBadge/UserCategoryBadge.vue'
 import GroupName from '@/features/staff/admin/components/base/GroupName/GroupName.vue'
-import UserInfo from '@/features/staff/admin/components/base/UserInfo/UserInfo.vue'
+import UserInfoWrapper from '@/features/staff/admin/components/base/UserInfoWrapper/UserInfoWrapper.vue'
 import UsersOverviewCard from '@/features/staff/admin/components/cards/UsersOverviewCard/UsersOverviewCard.vue'
 
 interface UsersOverviewListProps {
@@ -41,7 +41,7 @@ const { isBelowLg } = useAvBreakpoints()
     data-testid="users-overview-list-table"
   >
     <template #cell(user)="{ row }">
-      <UserInfo
+      <UserInfoWrapper
         :user="row.user"
         with-nav
       />

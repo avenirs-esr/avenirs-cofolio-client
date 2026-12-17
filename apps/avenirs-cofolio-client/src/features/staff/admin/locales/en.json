@@ -11,11 +11,6 @@
             }
           }
         },
-        "base": {
-          "UserInfo": {
-            "imgAlt": "Avatar"
-          }
-        },
         "dataDisplay": {
           "GroupsList": {
             "noResults": {

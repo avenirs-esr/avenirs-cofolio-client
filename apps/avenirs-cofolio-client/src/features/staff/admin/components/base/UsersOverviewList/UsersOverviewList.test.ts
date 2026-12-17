@@ -1,7 +1,7 @@
 import type { AvTableColumn } from '@avenirs-esr/avenirs-dsav'
+import type { UserInfoType } from '@avenirs-esr/shared'
 import type { VueWrapper } from '@vue/test-utils'
 import type { UsersListRow } from '@/features/staff/admin/components/dataDisplay/UsersList/UsersList.types'
-import type { UserInfoType } from '@/features/staff/admin/types/users.types'
 import { AvTableStub, BddTest } from '@avenirs-esr/avenirs-dsav/test-utils'
 import { EGroupType, EUserCategory } from '@avenirs-esr/shared/api/avenir-esr'
 import { mountComponent } from '@avenirs-esr/shared/test-utils/unit'
@@ -9,7 +9,7 @@ import { flushPromises } from '@vue/test-utils'
 import { beforeEach, expect, vi } from 'vitest'
 import { UserCategoryBadgeStub } from '@/features/staff/admin/components/badges/UserCategoryBadge/UserCategoryBadge.stub'
 import { GroupNameStub } from '@/features/staff/admin/components/base/GroupName/GroupName.stub'
-import { UserInfoStub } from '@/features/staff/admin/components/base/UserInfo/UserInfo.stub'
+import { UserInfoWrapperStub } from '@/features/staff/admin/components/base/UserInfoWrapper/UserInfoWrapper.stub'
 import UsersOverviewList from '@/features/staff/admin/components/base/UsersOverviewList/UsersOverviewList.vue'
 import { UsersOverviewCardStub } from '@/features/staff/admin/components/cards/UsersOverviewCard/UsersOverviewCard.stub'
 
@@ -70,7 +70,7 @@ BddTest().given('a users overview list', () => {
 
   const stubs = {
     AvTable: AvTableStub,
-    UserInfo: UserInfoStub,
+    UserInfoWrapper: UserInfoWrapperStub,
     GroupName: GroupNameStub,
     UsersOverviewCard: UsersOverviewCardStub,
     UserCategoryBadge: UserCategoryBadgeStub,
@@ -106,7 +106,7 @@ BddTest().given('a users overview list', () => {
   const getTable = () => wrapper.findComponent(AvTableStub)
   const getCardsContainer = () => wrapper.find('[data-testid="users-overview-list-cards"]')
   const getCards = () => wrapper.findAllComponents(UsersOverviewCardStub)
-  const getUserInfos = () => wrapper.findAllComponents(UserInfoStub)
+  const getUserInfos = () => wrapper.findAllComponents(UserInfoWrapperStub)
 
   beforeEach(() => {
     vi.clearAllMocks()

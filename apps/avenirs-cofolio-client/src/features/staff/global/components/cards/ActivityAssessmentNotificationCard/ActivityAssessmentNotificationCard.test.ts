@@ -1,12 +1,12 @@
 import type { NotificationDTO } from '@avenirs-esr/shared/api/avenir-esr'
 import type { VueWrapper } from '@vue/test-utils'
 import { BddTest } from '@avenirs-esr/avenirs-dsav/test-utils'
+import { toFullName } from '@avenirs-esr/shared'
 import { mountComponent } from '@avenirs-esr/shared/test-utils/unit'
 import { beforeEach, expect, vi } from 'vitest'
 import { mockedStaffNotification } from '@/__mocks__/fixtures/staffs/notifications.fixtures'
 import { ROUTES } from '@/common/constants'
 import { NotificationCardStub } from '@/common/notifications/components/NotificationCard/NotificationCard.stub'
-import { toFullName } from '@/common/utils/user/user'
 import ActivityAssessmentNotificationCard from '@/features/staff/global/components/cards/ActivityAssessmentNotificationCard/ActivityAssessmentNotificationCard.vue'
 
 const onRedirectMock = vi.fn()

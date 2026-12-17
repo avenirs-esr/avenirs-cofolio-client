@@ -1,9 +1,9 @@
 ---
 name: cofolio-testing-conventions
-description: "Cofolio unit test conventions using BddTest and shared MSW handlers and fixtures. Use when adding or refactoring Vue component, composable, API-dependent or utility tests, including MSW handler placement, in Cofolio apps or packages/shared."
+description: "Cofolio unit test conventions using BddTest and shared MSW handlers and fixtures. Use when adding or refactoring Vue component, composable, API-dependent or utility tests, or adding MSW fixtures and handlers, in Cofolio apps or packages/shared."
 metadata:
-  learned-at: "2026-11-27"
-  source-commit: "cb943eaab"
+  learned-at: "2026-12-17"
+  source-commit: "c175b78ba"
 ---
 
 # Cofolio testing conventions
@@ -27,3 +27,9 @@ Source: user correction, 2026-11-17, “Il ne faut jamais mock l'api mais utilis
 Never create `http.*` handlers inside test files. Add reusable and scenario-specific handlers to the matching `__mocks__/msw/handlers/*.handlers.ts` module and response data to `__mocks__/fixtures/*.fixtures.ts`, then import those handlers and use `server.use(...)` when a scenario needs to override defaults. To assert outgoing request details, observe the MSW server events rather than creating an ad hoc handler in the test.
 
 Source: user correction, 2026-11-27, “La création de handlers est interdite dans les fichiers de tests.”
+
+## Do not test mocks in isolation
+
+When adding MSW fixtures and handlers, do not add standalone tests that call the generated API solely to verify those mocks. Exercise them through tests for the components or other application behavior that use them.
+
+Source: user correction, 2026-12-17, “Ce fichier de test ne sert à rien, on ne fait âps ce genre de test”.
