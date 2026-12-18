@@ -6,7 +6,7 @@ import {
   AvCheckbox,
   AvDatePicker
 } from '@avenirs-esr/avenirs-dsav'
-import { computed, useId } from 'vue'
+import { computed, ref, useId } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 type AvDatePickerPassThroughProps = Omit<AvDatePickerProps, 'key' | 'errorMessage' | 'modelValue' | 'range' | 'type'>
@@ -59,6 +59,7 @@ const isOngoing = defineModel<boolean>('isOngoing', { required: false, default: 
 
 const componentId = useId()
 const isOngoingId = `${componentId}-ongoing`
+const resetKey = ref(0)
 
 const modelValue = computed<PickerModel>(() => {
   const startValue = toPickerValue(startDate.value, type, inputFormat)
@@ -76,6 +77,7 @@ const modelValue = computed<PickerModel>(() => {
 
 function onUpdateModelValue (value: AvDatePickerModel) {
   if (value === null) {
+    resetKey.value++
     startDate.value = ''
     endDate.value = ''
     return
@@ -112,7 +114,7 @@ const errorMessage = computed(() => [
 
 <template>
   <AvDatePicker
-    :key="`${type}-${isOngoing ? 'ongoing' : 'period'}`"
+    :key="`${type}-${isOngoing ? 'ongoing' : 'period'}-${resetKey}`"
     :error-message="errorMessage"
     :label="pickerLabel"
     :clear-label="pickerClearLabel"
