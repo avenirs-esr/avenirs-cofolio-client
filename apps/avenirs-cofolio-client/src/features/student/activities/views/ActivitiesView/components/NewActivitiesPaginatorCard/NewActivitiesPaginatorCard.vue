@@ -73,7 +73,7 @@ const paginationI18nKey = 'global.components.navigation.Pagination'
         </div>
 
         <div
-          class="av-row av-align-center av-gap-sm av-wrap"
+          class="av-row av-gap-sm av-wrap"
           data-testid="cards-layout"
         >
           <ActivityCard
