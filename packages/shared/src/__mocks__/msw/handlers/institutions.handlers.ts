@@ -1,6 +1,6 @@
-import type { AddInstitutionAdministratorsRequest, EInstitutionType, InstitutionSummaryDTO } from '#shared/api/avenir-esr'
+import type { AddInstitutionAdministratorsRequest, EInstitutionType, InstitutionAdministratorUserDTO, InstitutionSummaryDTO } from '#shared/api/avenir-esr'
+import { createMockedAffiliations } from '#shared/__mocks__/fixtures/affiliations.fixtures'
 import {
-  createMockedAddInstitutionAdministratorsResponse,
   createMockedFindAllInstitutionsResponse,
   createMockedFindInstitutionByIdResponse,
   createMockedGetInstitutionAdministratorsResponse,
@@ -8,6 +8,7 @@ import {
   MOCKED_INSTITUTIONS_TOTAL_ELEMENTS,
 } from '#shared/__mocks__/fixtures/institutions.fixtures'
 import {
+  EUserCategory,
   getAddInstitutionAdministratorsUrl,
   getFindAllInstitutionsUrl,
   getFindInstitutionByIdUrl,
@@ -16,6 +17,12 @@ import {
 import { HttpStatusCode } from '#shared/api/http-status'
 import { internalServerError, successJsonResponse } from '@avenirs-esr/shared/test-utils/msw'
 import { http, HttpResponse } from 'msw'
+
+const addedAdministrators = new Map<string, InstitutionAdministratorUserDTO[]>()
+
+export function resetMockedInstitutionAdministrators () {
+  addedAdministrators.clear()
+}
 
 export const findAllInstitutionsErrorHandler = http.get(`*${getFindAllInstitutionsUrl()}`, async () => {
   return internalServerError()
@@ -57,10 +64,15 @@ const getInstitutionAdministratorsHandler = http.get(`*${getGetInstitutionAdmini
     return internalServerError()
   }
 
-  return successJsonResponse(createMockedGetInstitutionAdministratorsResponse())
+  return successJsonResponse([
+    ...createMockedGetInstitutionAdministratorsResponse(),
+    ...(addedAdministrators.get(String(params.institutionId)) ?? []),
+  ])
 })
 
 export const addInstitutionAdministratorsErrorHandler = http.post(`*${getAddInstitutionAdministratorsUrl(':institutionId')}`, internalServerError)
+
+export const addInstitutionAdministratorsEmptyHandler = http.post(`*${getAddInstitutionAdministratorsUrl(':institutionId')}`, () => successJsonResponse([]))
 
 const addInstitutionAdministratorsHandler = http.post(`*${getAddInstitutionAdministratorsUrl(':institutionId')}`, async ({ params, request }) => {
   if (params.institutionId === INVALID_INSTITUTION_ID) {
@@ -72,7 +84,31 @@ const addInstitutionAdministratorsHandler = http.post(`*${getAddInstitutionAdmin
     return HttpResponse.json({ message: 'externalUserIds is required' }, { status: HttpStatusCode.BAD_REQUEST })
   }
 
-  return successJsonResponse(createMockedAddInstitutionAdministratorsResponse(body.externalUserIds))
+  const usersById = new Map(createMockedAffiliations().map(user => [user.id, user]))
+  const administrators: InstitutionAdministratorUserDTO[] = []
+  for (const id of new Set(body.externalUserIds)) {
+    const user = usersById.get(id)
+    if (!user) {
+      return HttpResponse.json({ message: 'User not found' }, { status: HttpStatusCode.NOT_FOUND })
+    }
+    if (!user.categories.includes(EUserCategory.STAFF)) {
+      return HttpResponse.json({ message: 'User must be staff' }, { status: HttpStatusCode.BAD_REQUEST })
+    }
+    administrators.push({ externalUserId: user.id, firstName: user.firstName, lastName: user.lastName, email: user.email })
+  }
+
+  const institutionId = String(params.institutionId)
+  const existing = addedAdministrators.get(institutionId) ?? []
+  const existingIds = new Set([
+    ...createMockedGetInstitutionAdministratorsResponse().map(admin => admin.externalUserId),
+    ...existing.map(admin => admin.externalUserId),
+  ])
+  addedAdministrators.set(institutionId, [
+    ...existing,
+    ...administrators.filter(admin => !existingIds.has(admin.externalUserId)),
+  ])
+
+  return successJsonResponse(administrators)
 })
 
 export const institutionsHandlers = [

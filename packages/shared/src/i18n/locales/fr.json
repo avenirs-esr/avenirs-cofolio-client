@@ -106,8 +106,13 @@
       },
       "containers": {
         "InstitutionAdminsContainer": {
+          "pendingStatusBadge": {
+            "ADD": "À ajouter"
+          },
           "table": {
             "columns": {
+              "actions": "Actions",
+              "status": "Statut",
               "user": "Identité"
             }
           },
@@ -317,6 +322,11 @@
           }
         },
         "selects": {
+          "InstitutionAddAdminSelect": {
+            "disabledTooltip": "Administre déjà cet établissement",
+            "label": "Ajouter des comptes administrateurs",
+            "placeholder": "Rechercher un compte"
+          },
           "SortSelect": {
             "DATE_ASC": "Trier du plus ancien au plus récent",
             "DATE_DESC": "Trier du plus récent au plus ancien",
