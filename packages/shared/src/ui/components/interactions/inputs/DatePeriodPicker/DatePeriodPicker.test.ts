@@ -140,11 +140,14 @@ BddTest().given('a date period picker', () => {
   })
 
   BddTest().when('the date picker emits null', () => {
+    let datePickerBeforeClear: ReturnType<typeof getDatePicker>['vm']
+
     beforeEach(() => {
       mountDatePeriodPicker({}, {
         endDate: '2025-03-01',
         startDate: '2024-02-01',
       })
+      datePickerBeforeClear = getDatePicker().vm
       getDatePicker().vm.$emit('update:modelValue', null)
     })
 
@@ -152,6 +155,12 @@ BddTest().given('a date period picker', () => {
       await vi.waitFor(() => {
         expect(wrapper.emitted('update:startDate')).toEqual([['']])
         expect(wrapper.emitted('update:endDate')).toEqual([['']])
+      })
+    })
+
+    BddTest().then('it should remount the date picker to reset its internal state', async () => {
+      await vi.waitFor(() => {
+        expect(getDatePicker().vm).not.toBe(datePickerBeforeClear)
       })
     })
   })
