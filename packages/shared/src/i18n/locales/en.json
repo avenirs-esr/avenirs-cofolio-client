@@ -106,8 +106,13 @@
       },
       "containers": {
         "InstitutionAdminsContainer": {
+          "pendingStatusBadge": {
+            "ADD": "To add"
+          },
           "table": {
             "columns": {
+              "actions": "Actions",
+              "status": "Status",
               "user": "Identity"
             }
           },
@@ -317,6 +322,11 @@
           }
         },
         "selects": {
+          "InstitutionAddAdminSelect": {
+            "disabledTooltip": "Already administers this institution",
+            "label": "Add administrators",
+            "placeholder": "Search for a user"
+          },
           "SortSelect": {
             "DATE_ASC": "Sort from oldest to newest",
             "DATE_DESC": "Sort from newest to oldest",

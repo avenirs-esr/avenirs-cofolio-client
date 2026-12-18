@@ -1,5 +1,5 @@
 import type { VueWrapper } from '@vue/test-utils'
-import { createMockedGetInstitutionAdministratorsResponse, INVALID_INSTITUTION_ID } from '#shared/__mocks__/fixtures/institutions.fixtures'
+import { createMockedGetInstitutionAdministratorsResponse, createMockedInstitutionAdministratorUserDTO, INVALID_INSTITUTION_ID } from '#shared/__mocks__/fixtures/institutions.fixtures'
 import { getInstitutionAdministratorsEmptyHandler, getInstitutionAdministratorsErrorHandler } from '#shared/__mocks__/msw/handlers/institutions.handlers'
 import { server } from '#shared/__mocks__/msw/server'
 import { ICONS } from '#shared/constants/icons'
@@ -7,9 +7,11 @@ import { mountComponent } from '#shared/test-utils/unit/mount-component'
 import { UserInfoStub } from '#shared/ui/components/base/UserInfo/UserInfo.stub'
 import { CardStub } from '#shared/ui/components/cards/Card/Card.stub'
 import { IconTitleCardContainerStub } from '#shared/ui/components/cards/IconTitleCardContainer/IconTitleCardContainer.stub'
+import { PendingAdminStatus } from '#shared/ui/components/containers/InstitutionAdminsContainer/InstitutionAdminsContainer.types'
 import InstitutionAdminsContainer from '#shared/ui/components/containers/InstitutionAdminsContainer/InstitutionAdminsContainer.vue'
 import { QuerySuspenseStub } from '#shared/ui/components/containers/QuerySuspense/QuerySuspense.stub'
-import { AvTableStub, BddTest } from '@avenirs-esr/avenirs-dsav/test-utils'
+import InstitutionAddAdminSelect from '#shared/ui/components/interactions/selects/InstitutionAddAdminSelect/InstitutionAddAdminSelect.vue'
+import { AvBadgeStub, AvButtonStub, AvSelectStub, AvTableStub, BddTest } from '@avenirs-esr/avenirs-dsav/test-utils'
 import { afterEach, beforeEach, expect, vi } from 'vitest'
 import { ref } from 'vue'
 
@@ -29,6 +31,9 @@ BddTest().given('an institution administrators container', () => {
   let wrapper: VueWrapper<InstanceType<typeof InstitutionAdminsContainer>>
 
   const stubs = {
+    AvBadge: AvBadgeStub,
+    AvButton: AvButtonStub,
+    AvSelect: AvSelectStub,
     AvTable: AvTableStub,
     Card: CardStub,
     IconTitleCardContainer: IconTitleCardContainerStub,
@@ -142,6 +147,46 @@ BddTest().given('an institution administrators container', () => {
       expect(getQuerySuspense().props('isEmpty')).toBe(true)
       expect(wrapper.find('[data-testid="query-suspense-empty"]').exists()).toBe(true)
       expect(getTable().exists()).toBe(false)
+    })
+  })
+
+  BddTest().when('an administrator is pending in edit mode', () => {
+    const pendingAdmin = { ...createMockedInstitutionAdministratorUserDTO(10), status: PendingAdminStatus.ADD }
+
+    beforeEach(async () => {
+      wrapper = mountComponent(InstitutionAdminsContainer, {
+        props: { id: 'institution-3', editMode: true, pendingAdmins: [pendingAdmin] },
+        global: { stubs },
+      })
+      await vi.waitFor(() => {
+        expect(getQuerySuspense().props('isLoading')).toBe(false)
+      })
+    })
+
+    BddTest().then('it displays the pending user alongside existing administrators', () => {
+      expect(wrapper.getComponent(InstitutionAddAdminSelect).props('modelValue')).toEqual([pendingAdmin])
+      expect(getTable().props('rows')).toEqual([
+        expect.objectContaining({ id: pendingAdmin.externalUserId, status: PendingAdminStatus.ADD }),
+        ...administrators.map(admin => expect.objectContaining({
+          id: admin.externalUserId,
+          status: PendingAdminStatus.NONE,
+        })),
+      ])
+      expect(getTable().props('columns')).toEqual([
+        expect.objectContaining({ key: 'user' }),
+        expect.objectContaining({ key: 'status' }),
+        expect.objectContaining({ key: 'actions' }),
+      ])
+    })
+
+    BddTest().then('cancelling the pending row removes it from the model', async () => {
+      await wrapper.getComponent(AvButtonStub).trigger('click')
+      expect(wrapper.emitted('update:pendingAdmins')?.at(-1)).toEqual([[]])
+    })
+
+    BddTest().then('it forwards changes from the select to the parent model', () => {
+      wrapper.getComponent(InstitutionAddAdminSelect).vm.$emit('update:modelValue', [])
+      expect(wrapper.emitted('update:pendingAdmins')?.at(-1)).toEqual([[]])
     })
   })
 

@@ -26,13 +26,13 @@ import { tracesHandlers } from '@/__mocks__/msw/handlers/student/traces.handlers
 import { studentUserHandlers } from '@/__mocks__/msw/handlers/student/user.handlers'
 
 export const handlers = [
+  ...staffAffiliationsHandlers,
   ...sharedHandlers,
   ...cguHandlers,
   ...notificationsHandlers,
   ...staffNotificationsHandlers,
   ...staffGroupsHandlers,
   ...staffUserHandlers,
-  ...staffAffiliationsHandlers,
   ...assessmentsHandlers,
   ...studentNotificationsHandlers,
   ...studentUserHandlers,

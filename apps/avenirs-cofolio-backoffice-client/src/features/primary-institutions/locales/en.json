@@ -3,6 +3,11 @@
     "views": {
       "PrimaryInstitutionsView": {
         "title": "Primary institutions"
+      },
+      "PrimaryInstitutionUpdateView": {
+        "confirmDisabled": "No selection of account addition for the administration of this institution",
+        "error": "An error occurred while updating the institution",
+        "success": "The institution has been successfully updated"
       }
     }
   }

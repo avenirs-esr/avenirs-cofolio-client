@@ -3,6 +3,11 @@
     "views": {
       "PrimaryInstitutionsView": {
         "title": "Établissements principaux"
+      },
+      "PrimaryInstitutionUpdateView": {
+        "confirmDisabled": "Aucune sélection d'ajout de compte pour l'administration de cet établissement",
+        "error": "Une erreur est survenue lors de la mise à jour de l'établissement",
+        "success": "L'établissement a été mis à jour avec succès"
       }
     }
   }
