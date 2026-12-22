@@ -19,6 +19,7 @@ const {
 
 defineSlots<{
   title?: Slot
+  badges?: Slot
   actions?: Slot
 }>()
 
@@ -48,7 +49,14 @@ const { breadcrumbLinks } = useBreadcrumb(() => trailingLinks)
             :size="2"
           />
         </div>
-        <div class="av-ml-auto">
+        <div class="av-ml-auto av-row av-align-center av-gap-md av-wrap">
+          <div
+            v-if="$slots.badges"
+            class="av-row av-align-center av-gap-xs av-wrap"
+            data-testid="page-title-badges"
+          >
+            <slot name="badges" />
+          </div>
           <slot name="actions" />
         </div>
       </div>

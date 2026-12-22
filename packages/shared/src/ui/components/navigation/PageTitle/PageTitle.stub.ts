@@ -4,7 +4,7 @@ import { defineComponent } from 'vue'
 
 export const PageTitleStub = defineComponent({
   name: 'PageTitle',
-  template: '<div data-testid="page-title"><slot name="title" /><slot name="actions" /></div>',
+  template: '<div data-testid="page-title"><slot name="title" /><slot name="badges" /><slot name="actions" /></div>',
   props: {
     title: {
       type: String,

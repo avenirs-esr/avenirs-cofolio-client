@@ -15,6 +15,7 @@ export const UpdatePageTitleStub = defineComponent({
   template: `
     <div data-testid="update-page-title">
       <slot name="title" />
+      <slot name="badges" />
       <slot name="actions" />
     </div>
   `

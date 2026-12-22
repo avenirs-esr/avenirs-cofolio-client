@@ -132,4 +132,37 @@ BddTest().given('a page title', () => {
       expect(slotActionsElement.text()).toBe(slotActions)
     })
   })
+
+  BddTest().when('the component is mounted with the badges slot', () => {
+    const slotBadge = 'Slot Badge'
+
+    beforeEach(async () => {
+      wrapper = await mountWithRouter<typeof PageTitle>(PageTitle, {
+        props,
+        slots: {
+          badges: `<span class="slot-badge">${slotBadge}</span>`
+        },
+        global: { stubs }
+      })
+    })
+
+    BddTest().then('it should render the badges slot inside the badges container', () => {
+      const badgesContainer = wrapper.find('[data-testid="page-title-badges"]')
+      expect(badgesContainer.exists()).toBe(true)
+      expect(badgesContainer.find('.slot-badge').text()).toBe(slotBadge)
+    })
+  })
+
+  BddTest().when('the component is mounted without the badges slot', () => {
+    beforeEach(async () => {
+      wrapper = await mountWithRouter<typeof PageTitle>(PageTitle, {
+        props,
+        global: { stubs }
+      })
+    })
+
+    BddTest().then('it should not render the badges container', () => {
+      expect(wrapper.find('[data-testid="page-title-badges"]').exists()).toBe(false)
+    })
+  })
 })

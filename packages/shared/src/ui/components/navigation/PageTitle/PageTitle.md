@@ -1,6 +1,6 @@
 # PageTitle
 
-En-tête de page avec fil d’Ariane, titre, infobulle facultative et actions. Le composant appartient à la catégorie `navigation`, car il présente la position de la page dans la navigation de l’application.
+En-tête de page avec fil d’Ariane, titre, infobulle facultative, badges et actions. Le composant appartient à la catégorie `navigation`, car il présente la position de la page dans la navigation de l’application.
 
 ## API publique
 
@@ -15,6 +15,7 @@ En-tête de page avec fil d’Ariane, titre, infobulle facultative et actions. L
 | Slot | Description |
 | --- | --- |
 | `title` | Remplace le titre par défaut. |
+| `badges` | Affiche les badges caractérisant l’élément principal de la page, à droite du titre et avant les actions. Ils passent sous le titre quand la largeur est insuffisante. La zone n’est pas rendue sans ce slot. `UpdatePageTitle` le transmet. |
 | `actions` | Affiche les actions à droite du titre. |
 
 ## Fil d’Ariane
@@ -31,4 +32,4 @@ Shared est la source de vérité pour `global.breadcrumb.ariaLabel` et `global.b
 
 ## Tests
 
-Les tests unitaires du composant et du composable sont co-localisés dans shared. Le stub conserve les props `title` et `trailingLinks`, les slots `title` et `actions`, ainsi que la transmission des attributs.
+Les tests unitaires du composant et du composable sont co-localisés dans shared. Le stub conserve les props `title` et `trailingLinks`, les slots `title`, `badges` et `actions`, ainsi que la transmission des attributs.

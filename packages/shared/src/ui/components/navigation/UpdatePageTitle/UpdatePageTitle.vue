@@ -9,6 +9,7 @@ import { useI18n } from 'vue-i18n'
 defineProps<PageTitleProps>()
 
 defineSlots<{
+  badges?: Slot
   actions?: Slot
 }>()
 
@@ -35,6 +36,12 @@ const { isTruncated } = useTextTruncation(titleRef)
           >{{ title }}</span>
         </AvTooltip>
       </h1>
+    </template>
+    <template
+      v-if="$slots.badges"
+      #badges
+    >
+      <slot name="badges" />
     </template>
     <template #actions>
       <slot name="actions" />

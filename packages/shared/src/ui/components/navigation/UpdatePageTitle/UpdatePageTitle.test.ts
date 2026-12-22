@@ -66,6 +66,30 @@ BddTest().given('an update page title', () => {
       expect(highlightedTitle.exists()).toBe(true)
       expect(highlightedTitle.text()).toBe(title)
     })
+
+    BddTest().then('it should not pass the badges slot to PageTitle', () => {
+      expect(wrapper.getComponent(PageTitleStub).vm.$slots.badges).toBeUndefined()
+    })
+  })
+
+  BddTest().when('the component has badges slot', () => {
+    beforeEach(async () => {
+      wrapper = await mountWithRouter<typeof UpdatePageTitle>(UpdatePageTitle, {
+        props,
+        slots: {
+          badges: '<span class="slot-badge">Badge</span>'
+        },
+        global: {
+          stubs
+        }
+      })
+    })
+
+    BddTest().then('it should render the badges slot', () => {
+      const badgesSlot = wrapper.find('.slot-badge')
+      expect(badgesSlot.exists()).toBe(true)
+      expect(badgesSlot.text()).toBe('Badge')
+    })
   })
 
   BddTest().when('the component has actions slot', () => {
