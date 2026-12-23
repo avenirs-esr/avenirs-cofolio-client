@@ -463,9 +463,12 @@ watch(content, (newContent) => {
   <PageTitle
     :title="title"
     :trailing-links="trailingLinks"
-  />
+  >
+    <template #actions>
+      <UpdateInProgressBadge :show="isEditMode" />
+    </template>
+  </PageTitle>
   <div class="av-col av-gap-sm">
-    <UpdateInProgressBadge :show="isEditMode" />
     <QuerySuspense
       :is-loading
       :error
