@@ -480,7 +480,7 @@ watch(content, (newContent) => {
           :active-tab="activeTab"
           :is-sub-activity
         />
-        <div class="av-col av-flex-fill">
+        <div class="av-col av-ellipsis-container">
           <AvTabs
             v-if="!isSubActivity"
             v-model="activeTab"

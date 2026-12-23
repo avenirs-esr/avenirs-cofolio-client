@@ -109,7 +109,7 @@ async function publishActivityDraft () {
 
 <template>
   <div class="av-col av-gap-xs">
-    <div class="av-row av-gap-sm av-justify-end">
+    <div class="av-row av-gap-sm av-justify-end av-wrap">
       <AvButton
         data-testid="exit-button"
         :icon="MDI_ICONS.CLOSE_CIRCLE_OUTLINE"
