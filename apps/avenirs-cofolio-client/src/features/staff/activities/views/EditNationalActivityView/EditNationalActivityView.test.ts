@@ -231,8 +231,8 @@ BddTest().given('a national activity view', () => {
       ])
     })
 
-    BddTest().then('it should not render the update in progress badge', () => {
-      const badge = wrapper.findComponent(UpdateInProgressBadgeStub)
+    BddTest().then('it should not show the update in progress badge in the page title', () => {
+      const badge = wrapper.findComponent(PageTitleStub).findComponent(UpdateInProgressBadgeStub)
       expect(badge.exists()).toBe(true)
       expect(badge.props('show')).toBe(false)
     })
@@ -257,8 +257,8 @@ BddTest().given('a national activity view', () => {
       ])
     })
 
-    BddTest().then('it should always render the update in progress badge', () => {
-      const badge = wrapper.findComponent(UpdateInProgressBadgeStub)
+    BddTest().then('it should show the update in progress badge in the page title', () => {
+      const badge = wrapper.findComponent(PageTitleStub).findComponent(UpdateInProgressBadgeStub)
       expect(badge.exists()).toBe(true)
       expect(badge.props('show')).toBe(true)
     })
