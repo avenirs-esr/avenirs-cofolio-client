@@ -35,7 +35,7 @@ defineSlots<{
     :title-only="titleOnly"
   >
     <template #title>
-      <div class="av-row av-w-full av-gap-md av-align-center av-justify-between">
+      <div class="av-row av-w-full av-gap-md av-align-center av-justify-between av-wrap">
         <AvIconText
           :icon="titleIcon"
           :text="required ? `${title} *` : title"
